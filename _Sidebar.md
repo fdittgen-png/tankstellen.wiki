@@ -1,10 +1,14 @@
 ### Tankstellen Wiki
 
-**Getting Started**
+**For Users**
 - [[Home]]
+- [[User-Guide]]
+- [[Features]]
+- [[Reporting-Issues]]
+
+**Getting Started**
 - [[Getting-Started]]
 - [[Architecture]]
-- [[Features]]
 
 **Development**
 - [[Contributing]]

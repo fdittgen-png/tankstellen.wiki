@@ -147,6 +147,60 @@ See [[Testing]] for detailed testing conventions and patterns.
 - Update `CHANGELOG.md` as part of the release PR, not after
 - Build number (`+N` in pubspec) is auto-incremented via CI run number
 
+## Android Release Signing (CI Secrets)
+
+As of #48 the Android release signing flow is secrets-first. Release builds
+(both local and CI) fail fast if they cannot resolve a real signing config --
+no silent fallback to the debug key.
+
+### Local development
+
+Either set three environment variables in your shell (preferred):
+
+```bash
+export ANDROID_KEYSTORE_PATH="$HOME/.android/fuel-prices-release.jks"
+export ANDROID_KEYSTORE_PASSWORD="<your store password>"
+export ANDROID_KEY_ALIAS="fuel-prices"
+# optional: export ANDROID_KEY_PASSWORD=... (falls back to store password)
+```
+
+Or keep the legacy `android/key.properties` file at the repo root with the
+four `storePassword` / `keyPassword` / `keyAlias` / `storeFile` lines. Both
+paths still work; env vars take precedence. Neither file nor env var ever
+goes to git -- `key.properties` is gitignored and env vars live in your
+shell rc.
+
+If neither is set and you run `flutter build apk --release`, gradle throws a
+`GradleException` with a message naming every env var you need to set.
+That's the whole point of #48 -- never ship a debug-signed release artefact
+by accident.
+
+### CI
+
+Release CI consumes three repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` -- `base64 -w0` of the `.jks` file
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+
+The `build-android` job base64-decodes the keystore into `$RUNNER_TEMP`,
+exports the three env vars, builds, then unconditionally deletes the
+decoded file in an `if: always()` cleanup step. See [[Security]] "Android
+Release Signing" for the full rationale.
+
+To create or rotate a secret:
+
+```bash
+gh secret set ANDROID_KEYSTORE_BASE64 --body-file keystore-base64.txt
+gh secret set ANDROID_KEYSTORE_PASSWORD  # gh prompts for the value interactively
+gh secret set ANDROID_KEY_ALIAS --body "fuel-prices"
+gh secret list                             # verify all three are present
+```
+
+Never paste secret values into chat, PR bodies, commit messages, or logs.
+The interactive `gh secret set` prompt goes directly from stdin to the
+GitHub API without touching your shell history.
+
 ## Related Pages
 
 - [[Getting-Started]] -- Environment setup

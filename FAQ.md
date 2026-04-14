@@ -66,6 +66,26 @@ Per fill-up: date, fuel type, litres, total cost, odometer, and free-text notes.
 ### Why don't I see prices for my country?
 Either: (a) the country isn't supported yet (see [[Adding-a-Country]] for how to add it), (b) the API requires a key you haven't entered (currently only Germany), or (c) the API is down -- the search status banner will say "stale cache" or "demo data" in that case.
 
+### Why does a station show "Station indépendante" under the address?
+The station has no brand in the upstream API and the address/services heuristic didn't find a brand keyword either (common for small French independents that aren't part of any chain). This is a **label, not a bug** -- it explicitly tells you the station is genuinely unaffiliated with a major network. Prior to this label, brandless stations rendered nothing where the brand should be, which made it impossible to distinguish genuine independents from brand-detection failures.
+
+### Why is the "Signaler un problème" submit button greyed out?
+You're in a country where neither reporting backend is configured:
+- The **Tankerkoenig complaint endpoint** only accepts reports for German stations and needs a Tankerkoenig API key
+- **TankSync community reports** need TankSync to be set up (Settings > TankSync)
+
+If neither is available, the screen shows a banner explaining what's missing and keeps the submit button disabled to prevent silent failures. Set up TankSync to enable community reports in any country, or add a Tankerkoenig API key if you're in Germany.
+
+### Where does the error log end up?
+If you've toggled **Error Reporting** on during GDPR consent and the build has a Sentry DSN baked in (official releases do), errors go to Sentry and the maintainer can act on them. Otherwise, and always in parallel, the app records errors locally to a Hive box with a 7-day / 50-entry cap. You can export that log any time from **Settings > Privacy dashboard** with the "Copy error log to clipboard" button, then paste the JSON into a GitHub issue or an email to share with the maintainer. No network is involved unless Sentry is configured and opted-in -- the export button is always available offline.
+
+### My "Others" brand filter is showing stations with known brands like Total / Esso. Why?
+That was a bug (tracked and fixed as issue #481). Two causes compounded:
+1. The chip-count builder was silently dropping stations with empty brand strings, so the totals didn't add up.
+2. The OSM brand enricher was writing whatever OpenStreetMap returned in the `name` field directly to its cache, including garbage values that leaked into the chip strip as mystery labels.
+
+The fix adds a sanitiser that rejects implausible brand strings (too short, phone numbers, opening-hours strings) on both read and write, so historically poisoned cache entries get re-enriched on next search. If you still see the issue after an update, clearing the app's cache from **Settings > Storage & cache > Clear cache** forces a fresh enrichment pass.
+
 ---
 
 ## Building from source

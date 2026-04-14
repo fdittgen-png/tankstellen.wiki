@@ -121,7 +121,8 @@ View all data stored locally on your device:
 - Number of favorites, alerts, ignored stations, ratings
 - GPS position storage status
 - API key encryption status
-- Export your data as JSON
+- Export your data as JSON or CSV (copies to clipboard, no file written to external storage)
+- **Copy error log to clipboard** — exports every locally-recorded error trace as a pretty-printed JSON document. Paste into a GitHub issue to share bug reports with the maintainer, no Sentry / crash-reporting opt-in required
 - Delete all local data with one tap
 
 ---

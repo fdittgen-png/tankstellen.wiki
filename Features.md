@@ -84,6 +84,25 @@ Charts auto-detect the best fuel type to display: diesel > e10 > e5 > first avai
 ### Station Information
 Full station details: name, brand, address, opening hours, all available fuel prices.
 
+### Independent station label
+Stations returned by a country API without a detectable brand (common for small
+independents in France / Prix Carburants, where the upstream data has no brand
+field at all) get an explicit **"Station indépendante"** subtitle under the
+street address. This replaces the previous "brand just disappears" behaviour
+that made it impossible to tell a genuine independent from a brand-detection
+bug. The label is rendered in muted italic and the underlying `brand` value is
+the sentinel `BrandRegistry.independentLabel`; chip filters still bucket this
+into `Others` so the filter counts stay consistent with the display.
+
+### Foldable Services section
+On stations with many services (highway / 24/7 automats routinely return 10+),
+the **Services** section is an `ExpansionTile` collapsed by default. The
+header shows the service count in parentheses -- e.g. "Services (10)" -- so
+you can see the magnitude at a glance without needing to expand. Tapping the
+header expands the chips with the standard Material animation; tapping again
+collapses them. Keeps the detail screen's rating + price-history sections
+visible above the fold.
+
 ### Station Ratings
 5-star rating system with three privacy modes:
 - **Local only** -- stored on device
@@ -182,6 +201,65 @@ A "demo mode" path is always available -- users can skip the API key step and ex
 ## Help Banners
 
 First-run educational banners on key screens (search criteria, favorites, alerts) that explain non-obvious features. Each banner is dismissible and the dismissal is persisted per-banner via `StorageKeys.helpBanner*`.
+
+## Community Reports
+
+Users can flag incorrect prices and open/closed status at any station via the
+**"Signaler un problème"** screen reached from the station detail page's
+flag icon. The feature is country-aware:
+
+- **Germany with a Tankerkoenig API key** -- reports are submitted to the
+  official Tankerkoenig complaint endpoint AND, if TankSync is connected,
+  also logged to the TankSync community reports table.
+- **Any other country with TankSync connected** -- reports are logged to
+  the TankSync community reports table only, tagged with the **actual**
+  country code (previously this was hardcoded to "DE", mislabelling every
+  French / Spanish / Italian report as German data).
+- **Countries without TankSync and without a Tankerkoenig key** -- the
+  screen shows an explicit error-container banner explaining that no
+  reporting backend is configured, and the submit button is disabled.
+  Previously the submit button stayed enabled and silently failed on
+  every attempt.
+
+The fuel-type report set today is E5 / E10 / Diesel plus "shown open
+but closed" / "shown closed but open". Additional fuel types (E85, SP98,
+LPG) and metadata report types (wrong name, wrong address) are tracked in
+[issue #484](https://github.com/fdittgen-png/tankstellen/issues/484) and
+blocked on a Supabase schema change.
+
+## Error Reporting & Observability
+
+Opt-in Sentry-backed crash reporting plus a local error log you can
+export from the Privacy dashboard.
+
+### Sentry (opt-in)
+During GDPR consent the user can toggle **Error Reporting** on. The app
+initialises Sentry only when BOTH (a) the toggle is on, AND (b) a DSN is
+resolvable. The DSN is resolved in this priority order:
+
+1. User-stored `sentry_dsn` setting (for advanced users pointing at their
+   own self-hosted Sentry instance)
+2. Build-time `--dart-define=SENTRY_DSN=...` (baked in by the official
+   release workflow from a GitHub Secret)
+3. Empty -- Sentry is not initialised
+
+If the DSN resolves but the user has revoked the consent toggle, Sentry
+still does not initialise. No data leaves the device without explicit
+consent.
+
+### Local error log export
+Regardless of Sentry state, the app records structured error traces
+locally via `TraceRecorder` into a Hive box with a 7-day / 50-entry cap.
+The **Privacy dashboard** (Settings > Privacy) has a "Copy error log to
+clipboard (N)" button that serialises every trace into a pretty-printed
+JSON document and copies it to the clipboard. The user can paste the
+JSON into a GitHub issue, an email, or any text editor. The log contains
+no personally identifying information -- just stack traces, error
+categories, breadcrumbs, and app state snapshots.
+
+This gives users a way to share bug reports with the maintainer even when
+Sentry is not configured, and gives the maintainer a way to accept bug
+reports without requiring users to opt into network-based crash reporting.
 
 ## Profile & Settings
 

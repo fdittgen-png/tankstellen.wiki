@@ -128,6 +128,70 @@ The CI pipeline includes automated security measures:
 - **Dependency check** flagging outdated packages with security advisories
 - **No secrets in code** -- API keys and keystores stored in GitHub Secrets only
 
+## Android Release Signing
+
+The release keystore was rotated in April 2026 (tracking issue #48) after an
+audit flagged plaintext passwords sitting in the working directory. Signing
+now follows a fail-fast, secrets-first model:
+
+### Resolution order (gradle)
+
+`android/app/build.gradle.kts` resolves the release signing config in this
+priority order on every build:
+
+1. **Environment variables** -- `ANDROID_KEYSTORE_PATH`,
+   `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (plus optional
+   `ANDROID_KEY_PASSWORD`, falling back to the store password). This is the CI
+   path and also the recommended local-dev path via `direnv` or a shell rc
+   file.
+2. **Legacy `key.properties`** at the project root -- still supported for
+   developer convenience but slated for removal once every contributor
+   switches to env vars.
+3. **Neither available** -- `GradleException` with an error message naming
+   every env var the user must set. No silent fallback to the debug signing
+   key. Prior to #48 the release build silently dropped to debug signing when
+   `key.properties` was missing, which meant every CI master-push artefact
+   was debug-signed without anyone noticing.
+
+### CI pipeline
+
+The `build-android` job in `.github/workflows/ci.yml` decodes a base64
+keystore from a GitHub Secret into `$RUNNER_TEMP` (outside the checkout, so
+it cannot end up in any artefact), exports the three env vars gradle reads,
+runs the APK + AAB build, then unconditionally removes the decoded keystore
+in an `if: always()` cleanup step.
+
+### Required repository secrets
+
+Release CI cannot run without these three secrets:
+
+- `ANDROID_KEYSTORE_BASE64` -- `base64` of `fuel-prices-release.jks`
+- `ANDROID_KEYSTORE_PASSWORD` -- the store/key password (same value)
+- `ANDROID_KEY_ALIAS` -- `fuel-prices`
+
+If any of the three is missing the CI step fails fast with a descriptive
+`::error::` message referencing #48. Never paste secret values into
+conversations, chat, or PR bodies -- use `gh secret set --body-file -` to
+pipe from a local file (which should live inside OneDrive Personal Vault or
+a password manager, never inside the repo).
+
+## Error Reporting & Observability
+
+See [[Features]] "Error Reporting & Observability" for the user-facing
+behaviour. Security-relevant notes:
+
+- **No data leaves the device unless** (a) the user has explicitly consented
+  via the GDPR screen's "Error Reporting" toggle AND (b) a Sentry DSN is
+  either baked in at build time (`--dart-define=SENTRY_DSN=...`) or entered
+  manually in Settings.
+- Local error traces are persisted to a Hive box (`error_traces`) with a
+  7-day / 50-entry cap enforced by `TraceStorage._prune`. They stay on
+  device until the user exports or clears them via the Privacy dashboard.
+- The export serialises every trace into a pretty-printed JSON document
+  via `Clipboard.setData` -- no `share_plus` dependency, no file written
+  to external storage, no network roundtrip. The user decides where to
+  paste the log.
+
 ## Privacy Policy
 
 The full privacy policy is available at [privacy-policy/index.html](https://github.com/fdittgen-png/tankstellen/blob/master/docs/privacy-policy/index.html) and within the app under Settings.

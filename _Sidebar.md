@@ -4,6 +4,7 @@
 - [[Home]]
 - [[User-Guide]]
 - [[Features]]
+- [[FAQ]]
 - [[Reporting-Issues]]
 
 **Getting Started**

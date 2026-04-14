@@ -6,7 +6,7 @@ A complete guide to using Tankstellen — the free, privacy-first fuel price com
 
 ### First Launch
 1. **Grant location permission** when prompted — needed to find nearby stations
-2. **Choose your country** — France, Germany, Italy, Spain, Austria, Belgium, Luxembourg, and more
+2. **Choose your country** -- 11 supported: Germany, France, Austria, Spain, Italy, Denmark, Portugal, United Kingdom, Argentina, Australia, Mexico
 3. **Set your preferred fuel type** — E5, E10, Diesel, SP98, etc.
 4. **Optional**: Add an API key for your country (e.g., Tankerkönig for Germany) — see [[Getting-Started]] for details
 
@@ -70,6 +70,30 @@ Two Android widgets are available:
 - **Nearest Widget** — Updates automatically as you move
 
 To add a widget: long-press on your home screen → Widgets → Tankstellen → choose Favorites or Nearest.
+
+### Vehicle Profiles & Fill-up Tracking
+
+Tankstellen can track your fuel consumption per vehicle:
+- Add a vehicle in **Settings > My vehicles** (combustion, hybrid, or EV)
+- Log every fill-up in **Settings > Consumption log**:
+  - Manual entry (date, litres, total cost, odometer)
+  - **Receipt scan** (point the camera at the station receipt)
+  - **OBD-II import** (read the odometer from your car's diagnostic port)
+- The app computes L/100km and shows a 30-day chart per vehicle
+- The **Calculator** in Settings uses your vehicle data to estimate tank fill cost and cross-station savings
+
+### Carbon Footprint Dashboard
+
+Settings > Carbon dashboard shows your CO2 emissions from logged fill-ups, with a 30-day rolling chart and a comparison against country-average vehicle emissions. EV vehicles use the local grid mix.
+
+### Choosing Your Landing Screen
+
+In **Settings > Edit profile**, set "Start screen" to choose what opens when the app launches:
+- **Nearest stations** (default)
+- **Cheapest nearby** -- pre-sorted by price
+- **Favorites** -- straight to your saved stations
+- **Map** -- last known map view
+
 
 ---
 

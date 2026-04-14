@@ -101,6 +101,88 @@ Swipe left to hide any station from results, map, and routes. Synced to TankSync
 
 See favorite station prices without opening the app. Updated via background refresh.
 
+## Driving Mode
+
+Full-screen, in-car friendly map view. Tap the **car icon** on the regular map to enter driving mode:
+- Large, distance-based markers optimized for at-a-glance reading
+- Three large action buttons: Position / Nearest / Exit
+- Auto-refresh as you drive (configurable distance threshold)
+- Optional voice announcements when a cheap station is nearby
+- Wake-lock keeps the screen on while in driving mode
+
+## Vehicle Profiles
+
+Manage one or more **vehicle profiles** for personalised consumption and EV recommendations:
+- Combustion vehicles: tank capacity (L), preferred fuel type
+- EV vehicles: battery (kWh), max charging power (kW), supported connector types (CCS / Type 2 / CHAdeMO / Tesla), min/max state-of-charge preferences
+- Hybrids supported (both combustion and EV fields)
+- Vehicle data feeds the Calculator, Carbon dashboard, and EV station ranking
+
+## Fuel Consumption Tracking
+
+Log every fill-up to compute real-world consumption and cost trends:
+- **Manual entry** -- date, fuel type, litres, total cost, odometer reading, optional notes
+- **Receipt scan** -- point the camera at a station receipt; OCR extracts litres, total cost, and date for verification
+- **OBD-II import** -- read the odometer reading directly from the car's diagnostic port via an ELM327 adapter (Bluetooth integration ready, currently uses a fake transport pending hardware testing)
+- Per-vehicle consumption charts in L/100km
+- Per-station price history derived from your own fill-ups
+
+## Calculator
+
+Quick fuel-related calculations from the Settings menu:
+- Tank fill cost ("how much does a full tank cost at this station?")
+- Cross-station price comparisons (worth driving X km for Y c/L savings?)
+- Per-vehicle fuel budget projections
+
+## Carbon Footprint Dashboard
+
+Tracks your CO2 emissions from logged fill-ups:
+- Total emissions per vehicle (kg CO2)
+- 30-day rolling chart
+- Comparison against country-average vehicle emissions
+- Includes both combustion (well-to-wheel) and EV (grid-mix-aware) calculations
+
+## Saved Itineraries
+
+Multi-stop route planner that survives across sessions:
+- Save a planned route with start, destination, intermediate waypoints, and preferred fuel
+- Sync to TankSync for cross-device access
+- Re-run a saved route to refresh prices
+- Export waypoints to Google Maps / Waze / Apple Maps in driving order
+
+## Brand Registry & Filter
+
+Country-specific brand recognition and filtering:
+- Internal **brand registry** maps the raw brand strings returned by APIs (Total, TotalEnergies, Total Access, Esso, Shell, etc.) to canonical brand entries with logos
+- Filter results by one or many brands via the criteria sheet
+- Brand chip strip on the search results screen for one-tap filtering
+- Quality score per country shown in the Brand Coverage page (Settings > Diagnostics)
+
+## Landing Screen Selection
+
+Choose what the app opens to after launch (Profile > Edit > Landing screen):
+- **Nearest stations** (default) -- search GPS-nearby stations
+- **Cheapest nearby** -- pre-sorted by price
+- **Favorites** -- straight to the favorites tab
+- **Map** -- open the map at your last known location
+
+The router applies your preference only on transitions out of consent / setup, never on every navigation back to `/`.
+
+## Onboarding & Setup
+
+Multi-step wizard on first launch:
+1. Welcome screen with hero icon and language picker
+2. Country selector with API source info per country
+3. Optional API key input with format validation (UUID 8-4-4-4-12)
+4. Profile defaults (preferred fuel, default radius, landing screen)
+5. GDPR consent (granular: location, error reporting, cloud sync)
+
+A "demo mode" path is always available -- users can skip the API key step and explore the app with sample data.
+
+## Help Banners
+
+First-run educational banners on key screens (search criteria, favorites, alerts) that explain non-obvious features. Each banner is dismissible and the dismissal is persisted per-banner via `StorageKeys.helpBanner*`.
+
 ## Profile & Settings
 
 ### Country Profiles

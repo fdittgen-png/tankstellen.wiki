@@ -79,6 +79,7 @@ Keys are stored securely on-device (Android Keystore) -- never embedded in sourc
 | [[CI-CD]] | GitHub Actions workflows, deployment pipeline |
 | [[Security]] | API key storage, encryption, GDPR |
 | [[Localization]] | ARB files, adding languages, conflict resolution |
+| [[FAQ]] | Common questions: privacy, API keys, build issues, contributing |
 
 ## License
 

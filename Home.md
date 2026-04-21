@@ -44,6 +44,7 @@ Every language version includes the same 10 pages:
 - **Quality** — [Testing & TDD](Dev-Testing-TDD-Pyramid) · [Error Reporting & Tracing](Dev-Error-Reporting-Tracing)
 - **Deep dives** — [OBD2 Implementation](Dev-OBD2-Implementation) · [Fuzzy Logic Price Predictions](Dev-Fuzzy-Logic-Price-Predictions) · [Localization (ARB)](Dev-Localization-ARB)
 - **Workflow** — [CI/CD Pipeline](Dev-CI-CD-Pipeline) · [GitHub Workflow](Dev-GitHub-Workflow) · [Creating Issues](Dev-Creating-Issues) · [Contributing](Dev-Contributing) · [Adding a Country](Dev-Adding-A-Country)
+- **Reference** — [Official Docs & SDKs](Dev-Official-Docs-SDKs) — every external API, SDK, and country data source we use
 
 ---
 

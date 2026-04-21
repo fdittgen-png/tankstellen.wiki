@@ -39,6 +39,9 @@
 - [Fuzzy Price Predictions](Dev-Fuzzy-Logic-Price-Predictions)
 - [Localization (ARB)](Dev-Localization-ARB)
 
+*Reference*
+- [Official Docs & SDKs](Dev-Official-Docs-SDKs)
+
 *Workflow*
 - [CI/CD](Dev-CI-CD-Pipeline)
 - [GitHub Workflow](Dev-GitHub-Workflow)

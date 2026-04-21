@@ -40,6 +40,9 @@ Technical documentation for contributing to or customising Tankstellen. All deve
 - [Contributing](Dev-Contributing) — Fork, branch, submit, customise for personal use
 - [Adding a Country](Dev-Adding-A-Country) — Step-by-step playbook for a new country API
 
+### Reference
+- [Official Docs & SDKs](Dev-Official-Docs-SDKs) — every external API, package, and country data source with links
+
 ---
 
 ## Core facts for contributors

@@ -1,13 +1,12 @@
 # Tankstellen — User Guide (English)
 
-> *Smarter pump. Smarter drive. Save twice.*
+> *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
-Tankstellen is a free, open-source app that helps you:
+Tankstellen is a free, open-source app for **cutting the running cost of your car**. It works on three fronts:
 
-- **Pay less at the pump** — compare live fuel prices across 11 countries
-- **Burn less behind the wheel** — log fill-ups, see your consumption, get an eco-score per tank
-- **Plan smart trips** — find the cheapest refuel stop along a route
-- **Drive electric too** — find EV charging stations with matching connectors
+1. **Pay less at the pump** — live fuel-price comparison across 11 countries, route-aware "cheapest stop" planning, drop alerts, and 30-day price history.
+2. **Burn less behind the wheel** — plug in any ELM327-compatible OBD-II adapter and the app coaches you, scores each trip, and surfaces the moments that wasted fuel (hard accel, idling, wrong gear, cold starts).
+3. **See what you actually spent** — fill-up log (manual, receipt-OCR, pump-display OCR, or OBD-II auto-import on disconnect), full trip history with cost per trip, CO₂ dashboard, fuel-budget projections.
 
 No ads. No tracking. No Google Play Services. No Firebase. Your data stays on your phone unless you explicitly enable cloud sync.
 
@@ -22,7 +21,7 @@ No ads. No tracking. No Google Play Services. No Firebase. Your data stays on yo
 | [Favorites & Alerts](User-en-Favorites-And-Alerts) | Save stations, set price thresholds, receive notifications |
 | [Route Planning](User-en-Route-Planning) | Find the cheapest or best-balanced refuel stop on your trip |
 | [EV Charging](User-en-EV-Charging) | Find charging stations, filter by connector and power |
-| [Consumption & OBD2](User-en-Consumption-And-OBD2) | Track fill-ups, connect an OBD2 adapter, read eco-score |
+| [Consumption & OBD2](User-en-Consumption-And-OBD2) | Track fill-ups, connect an OBD2 adapter, read your driving score, eco-coach, gear coaching |
 | [Price History & Predictions](User-en-Price-History-And-Predictions) | 30-day charts, "best time to fill" recommendations |
 | [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Multi-profile, cloud sync, data controls |
 | [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | No prices showing? API-key errors? OBD2 won't connect? |
@@ -44,5 +43,6 @@ Prices are fetched from the official government open-data source of each country
 3. Pick your country (auto-detected from system locale).
 4. Enter any API keys needed (Germany).
 5. Tap **Search** to find the cheapest station near you.
+6. *(Optional, but where the savings really compound)* — pair an OBD-II adapter from the **Consumption** tab and start recording trips. The app needs a few drives to learn your vehicle before scores stabilise.
 
 Continue with [Getting Started →](User-en-Getting-Started)

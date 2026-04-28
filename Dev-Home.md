@@ -2,6 +2,10 @@
 
 Technical documentation for contributing to or customising Tankstellen. All developer docs are in English — the user-facing wiki is translated per country.
 
+## Why this app exists (one paragraph)
+
+Tankstellen targets the running cost of a car through three layers: cheaper fuel at the pump (Layer 1 — country APIs, route search, alerts, predictions), less consumption per kilometre (Layer 2 — OBD-II coaching, driving score, insights), and full transparency over what was actually spent (Layer 3 — fill-up log, trip history, CO₂ dashboard, maintenance analyzer). When in doubt, ask: *"Which layer does this feature serve?"* — if the answer is "none," it doesn't ship.
+
 ## Start here
 
 - **New to the codebase?** → [Architecture Overview](Dev-Architecture-Overview) → [Project Structure](Dev-Project-Structure)
@@ -29,12 +33,12 @@ Technical documentation for contributing to or customising Tankstellen. All deve
 - [Error Reporting & Tracing](Dev-Error-Reporting-Tracing) — `TraceRecorder`, error classification, global handlers, consent-gated reports
 
 ### Deep dives
-- [OBD2 Implementation](Dev-OBD2-Implementation) — transport abstraction, adapter registry, PID parsing, permissions
+- [OBD2 Implementation](Dev-OBD2-Implementation) — transport abstraction, adapter registry, PID parsing, permissions, auto-record state machine
 - [Fuzzy Logic Price Predictions](Dev-Fuzzy-Logic-Price-Predictions) — the "best time to fill" recommendation engine, learning phase, limitations
-- [Localization (ARB)](Dev-Localization-ARB) — 23 locales, key-parity test, gen-l10n
+- [Localization (ARB)](Dev-Localization-ARB) — 23 locales, key-parity test, gen-l10n, **ARB fragment pattern** in `lib/l10n/_fragments/`
 
 ### Workflow
-- [CI/CD Pipeline](Dev-CI-CD-Pipeline) — GitHub Actions, artefacts, release tagging
+- [CI/CD Pipeline](Dev-CI-CD-Pipeline) — GitHub Actions, artefacts, release tagging, daily 18:00 Paris open-testing release
 - [GitHub Workflow](Dev-GitHub-Workflow) — Git flow, conventional commits, squash-merge, PR rules
 - [Creating Issues](Dev-Creating-Issues) — Templates, labels, milestones, triage
 - [Contributing](Dev-Contributing) — Fork, branch, submit, customise for personal use
@@ -51,11 +55,11 @@ Technical documentation for contributing to or customising Tankstellen. All deve
 |---|---|
 | **Language** | Dart 3.11 |
 | **Framework** | Flutter 3.41 (stable channel) |
-| **Lint** | `flutter_lints` + custom rules (see `analysis_options.yaml`) |
+| **Lint** | `flutter_lints` + custom rules (see `analysis_options.yaml`); plain `flutter analyze` must pass with zero warnings (CI fails on info-level too) |
 | **State** | Riverpod 3 with `@riverpod` / `@Riverpod(keepAlive: true)` code-gen |
 | **Models** | Freezed + json_serializable |
 | **Storage** | Hive (encrypted boxes, AES from FlutterSecureStorage) |
 | **HTTP** | Dio with `RateLimitInterceptor` |
 | **Background** | WorkManager |
-| **Testing** | `flutter_test`, `mocktail`, coverage via `flutter test --coverage` |
-| **Policy** | Zero `flutter analyze` warnings before commit; tests required for every change |
+| **Testing** | `flutter_test`, `mocktail`, coverage via `flutter test --coverage`; gate currently 40 % (was 45 %, see CHANGELOG 5.0.0) |
+| **Policy** | Zero `flutter analyze` warnings before commit; tests required for every change; new i18n keys go in `lib/l10n/_fragments/<feature>_<locale>.arb` (NOT in the aggregated `app_*.arb` files); features must serve at least one of the three savings layers |

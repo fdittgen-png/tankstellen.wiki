@@ -1,13 +1,12 @@
 # Tankstellen — Guide de l'utilisateur (Français)
 
-> *« Pompe maligne. Conduite maligne. Double économie. »*
+> *Payer moins par litre. En brûler moins par kilomètre. Voir exactement où est passé l'argent.*
 
-Tankstellen est une application gratuite et open-source qui t'aide à :
+Tankstellen est une application gratuite et open-source pour **réduire le coût de fonctionnement de ta voiture**. Elle s'attaque au problème sur trois fronts :
 
-- **Payer moins à la pompe** — compare les prix du carburant en direct dans 11 pays
-- **Brûler moins au volant** — enregistre tes pleins, consulte ta consommation, obtiens un éco-score par plein
-- **Planifier des trajets malins** — trouve l'arrêt carburant le moins cher sur ton itinéraire
-- **Rouler électrique aussi** — trouve les bornes de recharge avec des connecteurs compatibles
+1. **Payer moins à la pompe** — comparaison des prix carburant en direct sur 11 pays, planification d'arrêt « le moins cher » sur l'itinéraire, alertes de baisse, historique 30 jours et un modèle « meilleur moment pour faire le plein ».
+2. **Brûler moins au volant** — branche n'importe quel adaptateur OBD-II compatible ELM327 : éco-coach en direct, score par trajet, insights sur l'accélération forte, le ralenti, le mauvais rapport et les démarrages à froid.
+3. **Voir où passe vraiment l'argent** — journal des pleins (manuel, OCR de ticket, OCR d'écran de pompe, ou import auto OBD-II à la déconnexion), historique complet des trajets avec coût par trajet, tableau de bord CO₂, projections de budget carburant.
 
 Pas de pub. Pas de pistage. Pas de Google Play Services. Pas de Firebase. Tes données restent sur ton téléphone sauf si tu actives explicitement la synchronisation cloud.
 
@@ -22,7 +21,7 @@ Pas de pub. Pas de pistage. Pas de Google Play Services. Pas de Firebase. Tes do
 | [Favoris et alertes](User-fr-Favorites-And-Alerts) | Enregistrer des stations, définir des seuils de prix, recevoir des notifications |
 | [Planification d'itinéraire](User-fr-Route-Planning) | Trouver l'arrêt carburant le moins cher ou le mieux équilibré sur ton trajet |
 | [Recharge électrique](User-fr-EV-Charging) | Trouver des bornes de recharge, filtrer par connecteur et puissance |
-| [Consommation et OBD2](User-fr-Consumption-And-OBD2) | Suivre les pleins, connecter un adaptateur OBD2, lire l'éco-score |
+| [Consommation et OBD2](User-fr-Consumption-And-OBD2) | Suivre les pleins, connecter un adaptateur OBD2, lire le score de conduite, l'éco-coach, le coaching des rapports |
 | [Historique et prévisions de prix](User-fr-Price-History-And-Predictions) | Graphiques sur 30 jours, recommandations du « meilleur moment pour faire le plein » |
 | [Confidentialité, profils et synchro](User-fr-Privacy-Profiles-Sync) | Multi-profils, synchronisation cloud, contrôle des données |
 | [Dépannage et FAQ](User-fr-Troubleshooting-FAQ) | Pas de prix affichés ? Erreurs de clé API ? L'OBD2 ne se connecte pas ? |
@@ -44,5 +43,6 @@ Les prix sont récupérés depuis la source officielle de données ouvertes du g
 3. Choisis ton pays (détecté automatiquement depuis la langue du système).
 4. Saisis les clés API nécessaires (Allemagne).
 5. Appuie sur **Recherche** pour trouver la station la moins chère près de toi.
+6. *(Optionnel, mais c'est là que les économies se cumulent)* — branche un adaptateur OBD-II depuis l'onglet **Consommation** et laisse l'application enregistrer tes trajets. Quelques trajets sont nécessaires pour que les scores se stabilisent.
 
 Continue avec [Premiers pas →](User-fr-Getting-Started)

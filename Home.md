@@ -6,6 +6,10 @@
 
 A car loses you money in three places: at the pump, on the road, and in everything you forgot to track. Tankstellen attacks all three.
 
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+</a>
+
 ---
 
 ## The objective: a cheaper kilometre

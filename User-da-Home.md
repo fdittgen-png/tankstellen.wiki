@@ -11,6 +11,10 @@ Tankstellen er en gratis open source-app, der hjælper dig med at:
 
 Ingen reklamer. Ingen sporing. Ingen Google Play Services. Ingen Firebase. Dine data bliver på din telefon, medmindre du udtrykkeligt aktiverer cloud-synkronisering.
 
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+</a>
+
 ---
 
 ## Hvad indeholder denne brugervejledning

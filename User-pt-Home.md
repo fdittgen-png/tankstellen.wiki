@@ -11,6 +11,10 @@ Tankstellen é uma aplicação gratuita e de código aberto que te ajuda a:
 
 Sem publicidade. Sem rastreamento. Sem Google Play Services. Sem Firebase. Os teus dados ficam no telemóvel, a menos que atives explicitamente a sincronização na nuvem.
 
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+</a>
+
 ---
 
 ## O que encontras neste Guia do Utilizador

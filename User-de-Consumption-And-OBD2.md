@@ -50,16 +50,32 @@ Ein **OBD2-Adapter** ist ein kleines Gerät, das in den Diagnoseport deines Auto
 
 ### Unterstützte Adapter
 
-Tankstellen erkennt diese Adapter automatisch:
+Tankstellen erkennt **16 Adaptermodelle** anhand des Bluetooth-Namens. Jede Zeile trägt eine Kompatibilitätsstufe, damit du vor dem Kauf weißt, was dich erwartet:
 
-- **vLinker FS** (Bluetooth Classic SPP) — empfohlen, günstig, zuverlässig
-- **vLinker FD/MC** (BLE)
-- **OBDLink MX+** (BLE, der Goldstandard, teurer)
-- **Carista OBD2** (BLE)
-- **Veepeak BLE+**
-- **Generischer ELM327** (BLE oder Classic) — günstige Klone
+- ✅ **Getestet** — der Maintainer hat Pairing und Live-PID-Stream auf echter Hardware bestätigt. Sicherste Wahl, wenn du noch keinen besitzt.
+- 👤 **Vom Nutzer bestätigt** — mindestens ein Nutzer hat berichtet, dass das Modell funktioniert.
+- ⚠️ **Theoretisch** — Profilname und Bluetooth-Transport stimmen, aber es gibt noch keine durchgängige Verifizierung. Die meisten sollten trotzdem funktionieren; wenn deiner funktioniert (oder nicht), [öffne bitte ein Issue](https://github.com/fdittgen-png/tankstellen/issues), damit wir die Stufe anheben können.
 
-Jeder ELM327-kompatible Adapter sollte funktionieren; spezifische Modelle werden automatisch erkannt, damit die App die richtigen Init-Verzögerungen anwenden kann.
+| Adapter | Transport | Hinweise | Kompatibilität |
+|---|---|---|---|
+| vLinker FS | Classic BT | Meistverkauftes Amazon-EU-Modell; empfohlen | ✅ Getestet |
+| vLinker BM-Android | Classic BT | Classic-SPP-Pendant zum vLinker BM+ | ✅ Getestet |
+| SmartOBD (BLE) | BLE | Generischer ELM327-v1.5-Klon | 👤 Vom Nutzer bestätigt |
+| SmartOBD (Classic) | Classic BT | Dieselbe Marke, Classic-SPP-Variante | 👤 Vom Nutzer bestätigt |
+| vLinker FD / MC | BLE | Nordic-UART-FFF0-Familie | ⚠️ Theoretisch |
+| OBDLink MX+ | BLE | Scantool-Premium-Adapter | ⚠️ Theoretisch |
+| Carista OBD2 | BLE | Nordic-UART-FFF0-Familie | ⚠️ Theoretisch |
+| Veepeak BLE+ | BLE | Nordic-UART-FFF0-Familie | ⚠️ Theoretisch |
+| ieGeek Scanner | BLE | ELM327-v2.1-BLE-Klon | ⚠️ Theoretisch |
+| vLinker BM+ | BLE | BLE-only-Pendant zum vLinker BM | ⚠️ Theoretisch |
+| Konnwei KW902 | Classic BT | ELM327-v1.5-Classic-Klon | ⚠️ Theoretisch |
+| Vgate iCar Pro | BLE | BLE-Variante (WLAN-Variante hier nicht unterstützt) | ⚠️ Theoretisch |
+| Panlong WiFi | — | Nur WLAN; enthalten, damit der Picker falsch gepaarte Einträge beschriftet | ⚠️ Theoretisch |
+| BAFX 34t5 | Classic BT | Älterer ELM327 v1.5, vor allem in den USA verkauft | ⚠️ Theoretisch |
+| Generischer ELM327 (BLE) | BLE | Auffangprofil für unbekannte BLE-FFF0-Klone | ⚠️ Theoretisch |
+| Generischer ELM327 (Classic) | Classic BT | Auffangprofil für unbekannte Classic-SPP-Klone | ⚠️ Theoretisch |
+
+Steht dein Adapter nicht in der Liste, übernimmt automatisch das generische ELM327-Profil. Die meisten ELM327-v1.5/v2.1-Klone funktionieren; ältere oder exotische Chips brauchen unter Umständen längere Init-Verzögerungen (siehe *Verbindungsprobleme* unten).
 
 ### Adapter koppeln
 

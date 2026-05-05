@@ -50,16 +50,32 @@ An **OBD2 adapter** is a small device that plugs into your car's diagnostic port
 
 ### Supported adapters
 
-Tankstellen recognises these adapters automatically:
+Tankstellen recognises **16 adapter models** by Bluetooth advertisement name. Each row carries a compatibility tier so you know what to expect before buying:
 
-- **vLinker FS** (Bluetooth Classic SPP) — recommended, cheap, reliable
-- **vLinker FD/MC** (BLE)
-- **OBDLink MX+** (BLE, the gold standard, more expensive)
-- **Carista OBD2** (BLE)
-- **Veepeak BLE+**
-- **Generic ELM327** (BLE or Classic) — cheap clones
+- ✅ **Tested** — the maintainer has confirmed it pairs and streams live PID data on real hardware. Safest pick if you don't already own one.
+- 👤 **User-verified** — at least one user has reported it working.
+- ⚠️ **Theoretical** — the profile name and Bluetooth transport are correct, but no end-to-end verification yet. Most should still work; if yours does (or doesn't), [open an issue](https://github.com/fdittgen-png/tankstellen/issues) so we can promote it.
 
-Any ELM327-compatible adapter should work; specific models are auto-detected so the app can apply the right init delays.
+| Adapter | Transport | Notes | Compatibility |
+|---|---|---|---|
+| vLinker FS | Classic BT | Dominant Amazon-EU model; recommended | ✅ Tested |
+| vLinker BM-Android | Classic BT | Classic SPP sibling to vLinker BM+ | ✅ Tested |
+| SmartOBD (BLE) | BLE | Generic ELM327 v1.5 clone | 👤 User-verified |
+| SmartOBD (Classic) | Classic BT | Same brand, Classic SPP variant | 👤 User-verified |
+| vLinker FD / MC | BLE | Nordic UART FFF0 family | ⚠️ Theoretical |
+| OBDLink MX+ | BLE | Scantool premium adapter | ⚠️ Theoretical |
+| Carista OBD2 | BLE | Nordic UART FFF0 family | ⚠️ Theoretical |
+| Veepeak BLE+ | BLE | Nordic UART FFF0 family | ⚠️ Theoretical |
+| ieGeek Scanner | BLE | ELM327 v2.1 BLE clone | ⚠️ Theoretical |
+| vLinker BM+ | BLE | BLE-only sibling to vLinker BM | ⚠️ Theoretical |
+| Konnwei KW902 | Classic BT | ELM327 v1.5 Classic clone | ⚠️ Theoretical |
+| Vgate iCar Pro | BLE | BLE variant (WiFi variant not supported here) | ⚠️ Theoretical |
+| Panlong WiFi | — | WiFi-only; included so the picker labels mis-paired entries | ⚠️ Theoretical |
+| BAFX 34t5 | Classic BT | Legacy ELM327 v1.5, mostly US-sold | ⚠️ Theoretical |
+| Generic ELM327 (BLE) | BLE | Catch-all for unfamiliar BLE FFF0 clones | ⚠️ Theoretical |
+| Generic ELM327 (Classic) | Classic BT | Catch-all for unfamiliar Classic-SPP clones | ⚠️ Theoretical |
+
+If your adapter isn't in the list, the generic ELM327 profile picks it up automatically. Most ELM327 v1.5 / v2.1 clones work; older or exotic chips may need a longer init delay (see *Trouble connecting* below).
 
 ### Pairing an adapter
 

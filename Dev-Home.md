@@ -2,6 +2,8 @@
 
 Technical documentation for contributing to or customising Tankstellen. All developer docs are in English — the user-facing wiki is translated per country.
 
+> **Platform parity (since 2026-05-08):** features default to **both iOS and Android**. Single-platform features must follow the loosely-coupled plugin pattern documented in [ADR 0009](https://github.com/fdittgen-png/tankstellen/blob/master/docs/decisions/0009-cross-platform-default-and-plugin-pattern.md). iOS code-signing setup lives in [docs/guides/ios-codesigning.md](https://github.com/fdittgen-png/tankstellen/blob/master/docs/guides/ios-codesigning.md). Android releases ship via `daily-beta.yml`; iOS TestFlight via `ios-testflight.yml` — both must stay green on every PR.
+
 ## Why this app exists (one paragraph)
 
 Tankstellen targets the running cost of a car through three layers: cheaper fuel at the pump (Layer 1 — country APIs, route search, alerts, predictions), less consumption per kilometre (Layer 2 — OBD-II coaching, driving score, insights), and full transparency over what was actually spent (Layer 3 — fill-up log, trip history, CO₂ dashboard, maintenance analyzer). When in doubt, ask: *"Which layer does this feature serve?"* — if the answer is "none," it doesn't ship.

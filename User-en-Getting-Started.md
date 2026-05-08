@@ -2,11 +2,10 @@
 
 ## 1. Install
 
-Install Tankstellen from the [Google Play Store](https://play.google.com/store/apps/) or download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+Install Tankstellen from the [Google Play Store](https://play.google.com/store/apps/) or download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). The iPhone build is in **TestFlight beta** — request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
 
 **Minimum Android:** 7.0 (API 24). **Target:** Android 15.
-
-iOS is planned but not yet available.
+**Minimum iOS:** 15.5. **Target:** iOS 18.
 
 ## 2. First launch — consent
 
@@ -33,7 +32,7 @@ Most countries work out of the box. **Germany** requires a free API key because 
 - Copy the key — it looks like `00000000-0000-0000-0000-000000000002`
 - In the app: **Settings → API keys → Germany** → paste → *Save*
 
-The key is stored in the Android Keystore (hardware-backed encryption) and is never sent anywhere except to the Tankerkoenig API.
+The key is stored in the Android Keystore on Android (hardware-backed encryption) or the iOS Keychain on iPhone, and is never sent anywhere except to the Tankerkoenig API.
 
 ## 5. Your first search
 

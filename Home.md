@@ -10,6 +10,8 @@ A car loses you money in three places: at the pump, on the road, and in everythi
   <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
 </a>
 
+> **iPhone:** in TestFlight beta. Public App Store listing pending Apple's first-build review.
+
 ---
 
 ## The objective: a cheaper kilometre
@@ -75,7 +77,8 @@ Every language version includes the same 10 pages:
 - **OBD-II:** any ELM327-compatible adapter (BLE classic + dual-mode)
 - **Countries:** DE, FR, AT, ES, IT, DK, PT, UK, AR, AU, MX
 - **Languages:** 23 (BG, CS, DA, DE, EL, EN, ES, ET, FI, FR, HR, HU, IT, LT, LV, NB, NL, PL, PT, RO, SK, SL, SV)
-- **Privacy:** No Firebase, no Google Play Services, no tracking, no ads
+- **Privacy:** No Firebase, no Google Play Services, no Apple analytics SDKs, no tracking, no ads
+- **Platforms:** iOS (TestFlight today, App Store soon) and Android (Google Play). iOS and Android share the same Dart codebase; platform-specific surfaces (BLE OBD2, background tasks, widgets) live behind plugin interfaces.
 - **License:** MIT
 
 ## Links

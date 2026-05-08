@@ -11,12 +11,12 @@ A car loses you money in three places: at the pump, on the road, and in everythi
     <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="64"/>
   </a>
   &nbsp;
-  <a href="https://github.com/fdittgen-png/tankstellen/issues/new?title=TestFlight+invite+request">
-    <img alt="Download on the App Store (TestFlight beta)" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="64"/>
+  <a href="https://apps.apple.com/app/id6766543414">
+    <img alt="Download on the App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="64"/>
   </a>
 </p>
 
-> **iPhone:** in TestFlight beta — tap the App Store badge to request an invite. Public App Store listing pending Apple's first-build review.
+> **iPhone:** currently in TestFlight beta — the App Store page will populate once Apple's first-build review clears.
 
 ---
 

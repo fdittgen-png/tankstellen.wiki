@@ -1,10 +1,12 @@
-# Tankstellen Wiki
+# Sparkilo Wiki
 
 **A free, open-source companion app for cutting the running cost of your car** — 11 countries, 23 languages, privacy-first, no ads, no tracking.
 
 > *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
-A car loses you money in three places: at the pump, on the road, and in everything you forgot to track. Tankstellen attacks all three.
+A car loses you money in three places: at the pump, on the road, and in everything you forgot to track. Sparkilo attacks all three.
+
+<sub>The repo, bundle id (`de.tankstellen.fuelprices`), and internal package name remain `tankstellen` — that's the project's technical identity. **Sparkilo** is the public-facing brand on the App Store, Play Store, and the app's home-screen tile.</sub>
 
 <p>
   <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">

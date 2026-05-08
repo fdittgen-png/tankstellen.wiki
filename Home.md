@@ -1,4 +1,4 @@
-# Sparkilo Wiki
+# Sparkilo — a cheaper kilometre
 
 **A free, open-source companion app for cutting the running cost of your car** — 11 countries, 23 languages, privacy-first, no ads, no tracking.
 

@@ -2,6 +2,8 @@
 
 **[Home](Home)**
 
+**[📸 Screenshots](Screenshots)**
+
 ---
 
 **👤 User Guide**

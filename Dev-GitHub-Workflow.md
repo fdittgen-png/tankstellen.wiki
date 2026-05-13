@@ -113,18 +113,17 @@ A PR typically inherits labels from the issue it closes.
 - `v5.0.0-beta` — Beta launch, fresh public repo, production Play Store
 - `Backlog` — Not yet scheduled
 
-## The `/backlog`, `/pick-task`, `/implement`, `/ship` workflow
+## Backlog → branch → ship workflow
 
-Claude Code slash commands available in this repo:
+The standing routine for any contribution:
 
-- `/backlog` — show all open issues grouped by priority and milestone
-- `/pick-task` — AI-ranked suggestion for the next task
-- `/implement [issue]` — plan and implement (plan mode — user confirms — code)
-- `/ship` — run checks, commit, push, create PR, update project board
-- `/review` — review current branch against master
-- `/tankstellenfix` — autonomous issue-fix loop (mandatory for all issue work)
-
-See the in-repo `.claude/commands/` directory for exact behaviour.
+1. **Pick a task** from the open-issue list. Sort by priority (`P0 > P1 > P2 > P3`) then effort (`effort/small > medium > large`); skip anything labelled `blocked`. `gh issue list --limit 200` is a fine starting point.
+2. **Branch** named `<type>/<short-slug>-<issue-number>` (e.g. `feat/wait-time-pings-1119`).
+3. **Implement.** Keep commits small and squashable; commit footers reference the issue with `Refs #<n>`.
+4. **Check locally** — `flutter analyze` clean, `flutter test` green for the area you touched.
+5. **Push + PR** — open the PR with `Closes #<n>` in the body so the merge auto-closes the issue.
+6. **Review your own branch first** (`git diff master...HEAD`) before requesting review — easier to catch noise.
+7. **Squash-merge** once CI is green.
 
 ## Forbidden
 

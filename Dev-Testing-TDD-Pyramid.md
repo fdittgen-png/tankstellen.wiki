@@ -12,7 +12,7 @@ At time of writing the suite has **1400+ tests** and runs in ~40 s locally.
 
 ## Fakes over mocks
 
-Standing rule from `CLAUDE.md`: **prefer fakes over mocks for the service layer**. A fake is a small in-file class that fulfills the interface with explicit behaviour. Mocks with `when(...).thenReturn(...)` grow into untyped spaghetti.
+Standing project rule: **prefer fakes over mocks for the service layer**. A fake is a small in-file class that fulfills the interface with explicit behaviour. Mocks with `when(...).thenReturn(...)` grow into untyped spaghetti.
 
 Example:
 
@@ -37,7 +37,7 @@ class _FakeStationService extends StationService {
 
 ## Mandatory pre-fix test protocol
 
-For bug fixes this is not optional. From `CLAUDE.md`:
+For bug fixes this is not optional — standing project rule:
 
 1. **Trace the UI first** — `grep` the screen/widget file that triggers the bug. Read the exact method call.
 2. **Write a failing test** that calls the EXACT same method the UI calls (not the "correct" one). The test must fail for the same reason the app fails.
@@ -47,7 +47,7 @@ For bug fixes this is not optional. From `CLAUDE.md`:
 6. **Only THEN build APK** — never build before the test proves the fix works.
 7. **Ask "what else depends on this?"** — grep all callers of any changed function/getter before asserting new behaviour in tests.
 
-The memory files `feedback_trace_ui_before_fixing.md`, `feedback_tdd_must_match_real_call.md`, and `feedback_no_apk_before_test_proves_fix.md` capture the cost of ignoring this.
+These rules came out of incidents where the cost of skipping each step was high enough to write it down — keep them.
 
 ## Unit test conventions
 

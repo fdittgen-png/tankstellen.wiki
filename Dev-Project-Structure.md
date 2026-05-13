@@ -99,7 +99,6 @@ tankstellen/
 │
 ├── pubspec.yaml                   # Version (e.g. 5.0.0+5062), deps
 ├── analysis_options.yaml          # Lint rules
-├── CLAUDE.md                      # Project context for Claude Code
 └── README.md
 ```
 
@@ -130,7 +129,7 @@ features/<name>/
 
 ## File size limits
 
-Soft guidance from CLAUDE.md:
+Soft guidance from the project conventions:
 
 - Screens: under 300 lines — extract sections to `presentation/widgets/`
 - Providers: under 200 lines — extract logic to services or repositories

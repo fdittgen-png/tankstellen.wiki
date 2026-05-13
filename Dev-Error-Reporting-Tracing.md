@@ -168,7 +168,7 @@ Backed by values cached at app init.
 
 ### Never silent-catch
 
-CLAUDE.md forbids `catch (_) {}`. A static test (`test/lint/no_silent_catch_test.dart`) enforces this.
+The project conventions forbid `catch (_) {}`. A static test (`test/lint/no_silent_catch_test.dart`) enforces this.
 
 Good:
 ```dart

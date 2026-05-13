@@ -1,6 +1,6 @@
 # Adding a New Country
 
-The canonical "new feature" contribution — most contributors find their first PR here. This page walks through what's involved. For a fully-guided interactive version, run `/add-country` in Claude Code.
+The canonical "new feature" contribution — most contributors find their first PR here. This page walks through what's involved.
 
 ## Pre-flight
 

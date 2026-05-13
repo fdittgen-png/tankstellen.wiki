@@ -22,7 +22,7 @@ Automatically labeled `type/bug`, `needs-triage`.
 - **Problem** — what friction does the user feel?
 - **Proposal** — your suggested solution
 - **Alternatives** — what else could work?
-- **Which lens?** — *Pay less at the pump* or *burn less behind the wheel*? Both? Neither? (If neither, discuss the leitmotiv first — see CLAUDE.md.)
+- **Which lens?** — *Pay less at the pump* or *burn less behind the wheel*? Both? Neither? (If neither, discuss the leitmotiv first — see the project conventions doc.)
 - **Platform** — Android / iOS / both
 
 Automatically labeled `type/feature`, `needs-triage`.
@@ -88,18 +88,16 @@ Treat the open-issue list as a prioritised queue:
 - If an issue is `P0`/`P1` and hasn't moved in a month, it either isn't really P0/P1 or we have a process problem.
 - If an issue has >3 emoji reactions from distinct users but low priority label, bump priority.
 
-## Commands
+## Backlog operations
 
-From Claude Code in this repo:
+Common tasks against the open-issue list:
 
-```
-/backlog                   # full list grouped by priority + milestone
-/pick-task                 # next-task suggestion based on priority × effort × blockers
-/implement                 # start work on a picked task (plan → confirm → code)
-/ship                      # checks + commit + push + PR + board update
-```
+- **Full backlog** — `gh issue list --limit 200 --json number,title,labels,milestone,updatedAt`
+- **Pick next task** — sort the backlog by priority label (`P0 > P1 > P2 > P3`) then effort label (`effort/small > medium > large`); top of the list is the next task. Filter out anything labelled `blocked`.
+- **Start work** — open a branch named `<type>/<short-slug>-<issue-number>` (e.g. `feat/wait-time-pings-1119`), include `Refs #<issue>` in commit footers, and `Closes #<issue>` in the PR body.
+- **Ship** — run `flutter analyze` + `flutter test`, push the branch, open the PR with the closing keyword in the body, then update the GitHub Project board column manually if needed.
 
-See the CLAUDE.md section `Backlog Workflow` for the full specification.
+See the project conventions doc (`docs/CONVENTIONS.md` if it exists, otherwise this wiki's `Dev-GitHub-Workflow` page) for the full specification.
 
 ## Linking commits and PRs
 

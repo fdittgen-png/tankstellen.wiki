@@ -13,29 +13,35 @@ GitHub Actions. Definitions live in `.github/workflows/`.
 
 ## `ci.yml` — every PR
 
-```yaml
-jobs:
-  analyze:
-    steps:
-      - checkout
-      - setup-flutter (pinned 3.41.5)
-      - flutter pub get
-      - dart run build_runner build --delete-conflicting-outputs
-      - flutter analyze  # must be zero warnings
-  test:
-    runs-in-parallel-with: analyze
-    steps:
-      - checkout
-      - setup-flutter
-      - flutter pub get
-      - dart run build_runner build ...
-      - flutter test --coverage --reporter=expanded
-      - upload lcov.info as artefact
-```
+The current pipeline runs as a fan-out of focused jobs, most of them parallel:
 
-`analyze` and `test` run in parallel to keep the PR cycle under 5 min.
+| Job | Purpose |
+|---|---|
+| `changes` | Detects which paths changed so downstream jobs can skip irrelevant work |
+| `analyze` | `flutter analyze` — must be zero warnings |
+| `codegen-drift` | `dart run build_runner clean && build`, then asserts the generated `*.g.dart` / `*.freezed.dart` files match what's checked in (hash check). Catches stale Riverpod / Freezed codegen — see the standing rule below |
+| `test` | `flutter test --coverage` sharded into 4 partitions (`test 0..3`) for wall-clock parallelism |
+| `coverage-merge` | Merges the four shard `lcov.info` reports + enforces the **45 %** threshold on app code (excludes `lib/l10n/`, `*.g.dart`, `*.freezed.dart`) |
+| `startup-budget` | Asserts the app cold-starts within the configured budget — guards perf regressions |
+| `integration` | `integration_test/` flows on the emulator |
+| `security-scan` / `license-audit` / `dependency-check` | Third-party hygiene gates |
+| `build-android` | Per-ABI APK + AAB build on PRs touching code; gated on `changes.code` |
+| `release` | Tag-only — publishes the release artefacts to GitHub Releases |
+
+`analyze`, `codegen-drift`, the four `test` shards and `startup-budget` all run in parallel to keep the PR cycle under ~6 min.
 
 Pub and pub-cache are cached across runs keyed on `pubspec.lock`.
+
+### Codegen-drift gate — the standing rule
+
+Whenever you add a new Riverpod provider or a `freezed` class, run **clean** before pushing, not incremental:
+
+```bash
+dart run build_runner clean && \
+  dart run build_runner build --delete-conflicting-outputs
+```
+
+Incremental builds keep stale hashes from the previous run; CI's clean run regenerates from scratch and fails the drift gate if you forgot to commit the new `*.g.dart` / `*.freezed.dart`. This is the most common reason a green-locally PR fails in CI.
 
 ## Coverage threshold
 

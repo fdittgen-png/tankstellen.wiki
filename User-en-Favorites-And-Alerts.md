@@ -21,9 +21,15 @@ On a favorite card:
 - **Swipe right** — open in your navigation app
 - **Swipe left** — remove from favorites (with undo snackbar)
 
+### Landscape & tablet split layout
+
+On portrait phones, Favorites and Price Alerts live behind a tab switcher at the top of the screen. On **landscape phones** and on **any device wider than 600 dp** (most tablets), the two panes render **side-by-side** with a vertical divider — favorites on the left, alerts on the right. No tab toggling needed.
+
+This applies to both fuel-station and EV-charging favorites; the right pane stays the alerts list either way.
+
 ### Cross-device sync
 
-If you enable **TankSync** (see [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync)), your favorites are mirrored between devices. Sync is local-first: your local changes always win on conflict.
+If you enable **TankSync** (see [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync)), your favorites are mirrored between devices. Sync is local-first: your local changes always win on conflict. TankSync is **opt-in**; nothing is uploaded until you flip the toggle.
 
 ## Price Alerts
 
@@ -49,7 +55,7 @@ The background task fetches live prices for all stations you have alerts on, com
 
 ### Battery impact
 
-The check is a few KB of network traffic, runs in an OS-managed background slot, and respects Doze mode. Expected battery cost is negligible (< 0.5% per day).
+The check is a few KB of network traffic, runs in an OS-managed background slot, and respects Doze mode. Expected battery cost is negligible (< 0.5 % per day).
 
 ### Stop getting alerts
 
@@ -63,4 +69,5 @@ Open **Settings → Alerts**, or swipe left on the alert card to delete it. You 
 
 ---
 
+**See also:** [Finding Stations](User-en-Finding-Stations) · [Price History & Predictions](User-en-Price-History-And-Predictions)
 **Next:** [Route Planning →](User-en-Route-Planning)

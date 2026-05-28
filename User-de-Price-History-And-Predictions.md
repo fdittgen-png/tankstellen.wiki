@@ -1,52 +1,52 @@
-# Preishistorie & Vorhersagen
+# Preisverlauf & Vorhersagen
 
 ## Was die App aufzeichnet
 
-Jedes Mal, wenn du eine Tankstelle suchst, zeichnet die App den aktuellen Preis lokal auf deinem Handy auf. Mit der Zeit entsteht so eine **30-Tage-Preishistorie** pro Tankstelle.
+Jedes Mal, wenn du eine Tankstelle suchst, zeichnet die App den aktuellen Preis lokal auf deinem Telefon auf. Mit der Zeit entsteht so ein **30-Tage-Preisverlauf** pro Tankstelle.
 
-Es werden keine Preisdaten irgendwohin gesendet. Die Aufzeichnung geschieht nur auf deinem Gerät.
+Es werden keine Preisdaten irgendwohin gesendet. Die Aufzeichnung erfolgt ausschließlich auf deinem Gerät.
 
-**Dedup:** nur ein Eintrag pro Tankstelle pro Stunde. Wenn du dieselbe Tankstelle fünfmal in 10 Minuten suchst, erhält die Historie nur einen Eintrag.
+**Dedup:** nur ein Eintrag pro Tankstelle pro Stunde. Wenn du dieselbe Tankstelle fünfmal in 10 Minuten suchst, bekommt der Verlauf nur einen Eintrag.
 
-**Aufbewahrung:** Einträge, die älter als 30 Tage sind, werden automatisch gelöscht.
+**Aufbewahrung:** Einträge älter als 30 Tage werden automatisch gelöscht.
 
-## Historie ansehen
+## Verlauf ansehen
 
-Öffne eine Tankstellen-Detailseite. Unter dem Block mit dem aktuellen Preis siehst du:
+Öffne die Detailseite einer Tankstelle. Unter dem Block mit dem aktuellen Preis siehst du:
 
-- **Stundendiagramm** — Durchschnittspreis pro Tagesstunde, basierend auf den letzten 30 Tagen
-- **Wochentagsdiagramm** — Durchschnittspreis pro Wochentag
+- **Stundendiagramm** — Durchschnittspreis für jede Tagesstunde, basierend auf den letzten 30 Tagen
+- **Wochentagsdiagramm** — Durchschnittspreis für jeden Wochentag
 - **Min / Max / Ø / Trend** — zusammenfassende Statistiken
 
-Die **günstigste** Stunde/der günstigste Tag ist grün hervorgehoben, die teuerste/der teuerste rot.
+Die **günstigste** Stunde/der günstigste Tag ist grün hervorgehoben, die teuerste rot.
 
-## Empfehlung „Bester Tankzeitpunkt"
+## "Beste Tankzeit"-Empfehlung
 
-Wenn die App genug Preisänderungen gesehen hat, wird ein Banner wie dieses angezeigt:
+Wenn die App genügend Preisänderungen gesehen hat, erscheint ein Banner wie:
 
-> 💡 **Preise fallen typischerweise Dienstag 18:00–20:00** — ~3,2 Ct/L sparen
+> 💡 **Preise fallen typischerweise dienstags 18:00–20:00** — spare ca. 3,2 c/L
 
-Dies ist eine einfache, ehrliche Empfehlung basierend auf dem Muster in deiner Historie, keine Vorhersage der Zukunft.
+Das ist eine schlichte, ehrliche Empfehlung, basierend auf dem Muster in deinem Verlauf, keine Vorhersage der Zukunft.
 
 ## Die Lernphase
 
-Um verrauschte oder irreführende Ratschläge zu vermeiden, erscheint die Empfehlung erst, nachdem die App **mindestens 10 Preiseinträge** für diese Tankstelle in den letzten 30 Tagen gesehen hat. Unterhalb dieser Schwelle bleibt das Banner verborgen.
+Um keinen verrauschten oder irreführenden Rat zu geben, erscheint die Empfehlung erst, wenn die App **mindestens 10 Preisdatensätze** für diese Tankstelle in den letzten 30 Tagen gesehen hat. Unterhalb dieser Schwelle bleibt das Banner versteckt.
 
 Wie lange dauert es, bis das Banner erscheint?
 
-- Wenn du diese Tankstelle **oft** suchst (täglich oder aus den Favoriten), rechne mit ~10 Tagen.
-- Wenn die Tankstelle auch Teil eines **Preis-Alarms** ist, zeichnet die Hintergrundaufgabe alle 30–60 Minuten Preise auf — die Lernphase ist in wenigen Stunden abgeschlossen.
-- Wenn die Tankstelle weder Favorit noch Alarm ist, geschehen Aufzeichnungen nur, wenn du sie manuell suchst — das kann Wochen dauern.
+- Wenn du diese Tankstelle **oft** suchst (täglich oder aus den Favoriten), rechne mit ca. 10 Tagen.
+- Wenn die Tankstelle auch Teil eines **Preisalarms** ist, zeichnet die Hintergrundaufgabe alle 30–60 Minuten Preise auf — die Lernphase ist in wenigen Stunden abgeschlossen.
+- Wenn die Tankstelle weder Favorit noch Alarm ist, erfolgen Aufzeichnungen nur, wenn du sie manuell suchst — kann Wochen dauern.
 
-**Tipp:** Füge eine Tankstelle zu deinen Favoriten hinzu oder setze einen Alarm, um die Lernphase zu beschleunigen.
+**Tipp:** Füge eine Tankstelle zu deinen Favoriten hinzu oder richte einen Alarm ein, um die Lernphase zu beschleunigen.
 
-## Warum erscheint kein Banner für meinen Favoriten?
+## Warum gibt es kein Banner für meinen Favoriten?
 
 Häufigste Gründe:
 
-1. **Noch nicht genug Historie** — warte, bis die Hintergrundaufgabe mehrere Durchläufe abgeschlossen hat.
-2. **Preise haben nicht sinnvoll variiert** — wenn der Abstand zwischen Maximum und Minimum über 30 Tage unter 0,1 Ct/L liegt, wird keine Empfehlung angezeigt (es wäre den Aufwand nicht wert).
-3. **Tankstelle hat nur eine Kraftstoffart aufgezeichnet** — das Banner pro Kraftstoffart benötigt mindestens 10 Proben dieses Kraftstoffs.
+1. **Noch nicht genug Verlauf** — warte, bis die Hintergrundaufgabe mehrere Durchläufe abgeschlossen hat.
+2. **Preise haben sich nicht merklich verändert** — wenn der Min-Max-Abstand über 30 Tage unter 0,1 c/L liegt, wird keine Empfehlung gezeigt (es würde sich nicht lohnen, danach zu handeln).
+3. **Tankstelle hat nur eine Kraftstoffart aufgezeichnet** — das Banner pro Kraftstoffart braucht mindestens 10 Proben dieses Kraftstoffs.
 
 ## Was der Algorithmus *nicht* tut
 
@@ -54,14 +54,15 @@ Ehrliche Offenlegung:
 
 - Es ist **keine Prognose**. Er sagt nicht den morgigen Preis voraus; er fasst zusammen, was in den letzten 30 Tagen passiert ist.
 - Er ist **nicht wetter- oder ölmarktbewusst**.
-- Er nutzt **keine** Daten anderer Nutzer. Dein Handy, deine Historie.
+- Er nutzt **keine** Daten anderer Nutzer. Dein Telefon, dein Verlauf.
 
-Wenn du eine echte Marktprognose willst, folge den Kraftstoffpreis-Nachrichten deines Landes. Die Aufgabe der App hier ist es, Muster **in deinen lokalen Daten** zu erkennen — z. B. den Montagmorgen-Aufschlag in deiner Region.
+Wenn du eine echte Marktprognose willst, verfolge die Spritpreis-Nachrichten deines Landes. Die Aufgabe der App hier ist es, Muster **in deinen lokalen Daten** zu erkennen — z. B. den regionalen Montagmorgen-Aufschlag.
 
 ## Exportieren
 
-Gehe zu **Einstellungen → Daten → Preishistorie exportieren**, um eine CSV aller Einträge zu erhalten: Tankstelle, Kraftstoff, Preis, Zeitstempel. Nützlich, wenn du deine eigene Analyse aufbauen möchtest.
+Gehe zu **Einstellungen → Daten → Preisverlauf exportieren**, um eine CSV mit jedem Eintrag zu erhalten: Tankstelle, Kraftstoff, Preis, Zeitstempel. Die Datei wird im öffentlichen Ordner **Downloads** deines Geräts gespeichert, sodass jeder Dateimanager sie aufnehmen kann.
 
 ---
 
+**Siehe auch:** [Tankstellen finden](User-de-Finding-Stations) · [Favoriten & Alarme](User-de-Favorites-And-Alerts)
 **Weiter:** [Datenschutz, Profile & Sync →](User-de-Privacy-Profiles-Sync)

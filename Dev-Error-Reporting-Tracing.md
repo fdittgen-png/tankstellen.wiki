@@ -1,9 +1,65 @@
 # Error Reporting & Tracing
 
-Two complementary systems:
+Three complementary systems:
 
+- **`errorLogger.log`** — the single front door every catch site uses (Epic #2146). Layer-tagged, context-attached, never throws.
 - **Trace recorder** — silent, local, always-on. Captures every error for forensic reconstruction.
 - **Error reporter** — explicit, consent-gated. Composes a GitHub issue from a trace.
+
+## The `errorLogger.log` pattern (Epic #2146)
+
+Epic #2146 rerouted **309 silent / divergent catch blocks** through one canonical front door:
+
+```dart
+import 'package:tankstellen/core/logging/error_logger.dart';
+
+try {
+  await risky();
+} catch (e, st) {
+  unawaited(errorLogger.log(
+    ErrorLayer.services,
+    e,
+    st,
+    context: {'where': 'FooService.fetch', 'arg': sanitizedArg},
+  ));
+  rethrow;   // or recover, depending on the call site
+}
+```
+
+### Layers
+
+`ErrorLayer` (`lib/core/logging/error_logger.dart`) tags each error with the area of the codebase it came from. Eight layers cover the whole app:
+
+| Layer | What lives there |
+|---|---|
+| `ui` | User-facing screens, widgets, route guards, navigation observers |
+| `providers` | Riverpod providers — async notifiers, derived providers, observers |
+| `services` | HTTP / API clients, country fetchers, geocoding |
+| `storage` | Hive boxes, secure storage, file IO |
+| `sync` | TankSync / Supabase / cloud sync flows |
+| `background` | Foreground-isolate background work (timers, post-frame callbacks, foreground service runners) |
+| `isolate` | Code that may run inside the WorkManager / `dart:isolate` worker where Riverpod is unavailable. Routes to `IsolateErrorSpool` for later replay |
+| `other` | Anything not yet classified |
+
+### Routing
+
+`ErrorLogger` is a singleton bound from `AppInitializer` to the foreground `ProviderContainer`. At runtime:
+
+1. **Foreground isolate** (container bound) → delegates to `TraceRecorder.record`, which writes the trace to Hive and feeds Sentry.
+2. **Background isolate** (no container) → writes to `IsolateErrorSpool` (Hive ring buffer). The foreground app drains the spool on next launch and replays each entry through the same pipeline.
+
+### Recursive-loop pitfall — KEEP `debugPrint` IN TELEMETRY STORAGE
+
+The storage layer of the telemetry pipeline itself **must keep using `debugPrint`** for its own errors, never `errorLogger.log`. The reason is brutal: `IsolateErrorSpool` writes to a Hive box; if that write fails and we log the failure through `errorLogger`, the logger writes to the same spool, which fails the same way, which logs through the logger again — infinite recursion, app dies. The standing rule:
+
+```dart
+// lib/core/telemetry/storage/*.dart  — and only here
+} catch (e, st) {
+  debugPrint('IsolateErrorSpool write failed: $e\n$st');   // intentional
+}
+```
+
+The static lint scan `test/lint/no_raw_debugprint_error_test.dart` explicitly whitelists this layer; everywhere else, raw `debugPrint(error)` is rejected.
 
 ## Global handlers
 
@@ -168,15 +224,19 @@ Backed by values cached at app init.
 
 ### Never silent-catch
 
-The project conventions forbid `catch (_) {}`. A static test (`test/lint/no_silent_catch_test.dart`) enforces this.
+The project conventions forbid `catch (_) {}`. A static test (`test/lint/no_silent_catch_test.dart`) enforces this. Every catch site goes through `errorLogger.log` (see the section at the top of this page).
 
 Good:
 ```dart
 try {
   await risky();
 } catch (e, st) {
-  debugPrint('Context: $e');
-  traceRecorder.record(e, st);
+  unawaited(errorLogger.log(
+    ErrorLayer.services,
+    e,
+    st,
+    context: const {'where': 'FooService.fetch'},
+  ));
   rethrow;
 }
 ```
@@ -186,23 +246,26 @@ Bad:
 try { await risky(); } catch (_) {}
 ```
 
-### Always pass stack trace to `record`
+### Always pass the stack trace
 
-Without it, the breadcrumb is useless:
-
-```dart
-} catch (e, st) {
-  traceRecorder.record(e, st);
-}
-```
+Without it, the trace is useless. `errorLogger.log` accepts a nullable stack and will capture `StackTrace.current` at the call site if you pass `null`, but real catch handlers should always forward the `st` they were given.
 
 ### Pass service chain snapshot when available
 
-For service chain failures:
+For service-chain failures, attach the chain snapshot in `context`:
 
 ```dart
 try { ... } on ServiceChainExhaustedException catch (e, st) {
-  traceRecorder.record(e, st, serviceChainState: chain.snapshot());
+  unawaited(errorLogger.log(
+    ErrorLayer.services,
+    e,
+    st,
+    context: {
+      'where': 'StationServiceChain.fetch',
+      'snapshot': chain.snapshot().toMap(),
+    },
+  ));
+  rethrow;
 }
 ```
 

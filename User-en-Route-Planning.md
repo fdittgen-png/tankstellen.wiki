@@ -4,7 +4,7 @@ Find the right refuel stop for a planned trip — not just "cheapest near me", b
 
 ## Start a route search
 
-From the **Search** tab, pick **Route**. Enter:
+Tap the **central search FAB** and switch the source to **Route** in the Criteria sheet. Enter:
 
 - **Start** — your current GPS location, or type a start city/postal code
 - **Destination** — city, postal code, or coordinates
@@ -12,9 +12,17 @@ From the **Search** tab, pick **Route**. Enter:
 - **Segment length** — how far apart candidate stations should be (50 to 1000 km)
 - **Search strategy** — see below
 
-The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
+The FAB stays greyed-out until both the destination and a fuel type are filled in; a second tap then runs the search. The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
 
-## The three strategies
+## Partial results stream in
+
+A route can cross several countries, and one slow country API shouldn't make you wait for the rest. The route search now streams **partial results** — as each country answers, its stations appear in the list and a small banner shows which sources are still pending. You can tap a cheap result the moment it arrives without waiting for the slowest country to finish.
+
+## The strategies
+
+### 🏆 Best stops *(default)*
+
+Surfaces the **3–5 cheapest stations along the route** as ranked chips at the top of the result list. Detours are kept small so the chips are realistically reachable. This is what most drivers want: a short shortlist, ordered by price, ready to tap.
 
 ### 🎯 Cheapest
 
@@ -22,11 +30,11 @@ Picks the single lowest-price station on the entire route.
 
 Best for: long trips where you only refuel once and want maximum savings.
 
-### ⚖️ Balanced *(default)*
+### ⚖️ Balanced
 
 Scores each candidate by a mix of price and proximity to the polyline. A station 5 km off-route but 10 c/L cheaper may win; a station 50 km off-route has to be much cheaper to win.
 
-Best for: most day-to-day trips where a small detour is acceptable.
+Best for: day-to-day trips where a small detour is acceptable.
 
 ### 📏 Uniform
 
@@ -49,8 +57,9 @@ Switch to **All stations** if you want to see every station along the route, not
 ## Tips
 
 - Set **Avoid highways** in your profile if you want the router to prefer secondary roads.
-- For very long routes (>500 km), give the search a few extra seconds — it samples many stations.
+- For very long routes (>500 km), give the search a few extra seconds — it samples many stations per country.
 - If the start is "auto GPS" and you go offline, the route search falls back to the last fixed coordinates.
+- A route crossing 3+ countries will populate progressively — the partial-results banner tells you which APIs are still answering.
 
 ## Saved itineraries
 
@@ -58,4 +67,5 @@ Tap **Save route** on the results screen to keep the route for later. Saved itin
 
 ---
 
+**See also:** [Finding Stations](User-en-Finding-Stations) · [Favorites & Alerts](User-en-Favorites-And-Alerts)
 **Next:** [EV Charging →](User-en-EV-Charging)

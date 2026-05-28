@@ -60,8 +60,9 @@ If you want a true market forecast, follow your country's fuel-price news. The a
 
 ## Exporting
 
-Go to **Settings → Data → Export price history** to get a CSV of every record: station, fuel, price, timestamp. Useful if you want to build your own analysis.
+Go to **Settings → Data → Export price history** to get a CSV of every record: station, fuel, price, timestamp. The file is saved to your device's public **Downloads** folder so any file manager can pick it up.
 
 ---
 
+**See also:** [Finding Stations](User-en-Finding-Stations) · [Favorites & Alerts](User-en-Favorites-And-Alerts)
 **Next:** [Privacy, Profiles & Sync →](User-en-Privacy-Profiles-Sync)

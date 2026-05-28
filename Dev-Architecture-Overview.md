@@ -26,8 +26,11 @@ Feature-first clean architecture with a small, strict `core/` at the centre. Eve
 │ lib/app/shell_screen.dart — StatefulShellRoute.indexedStack  │
 │   Tabs: Search · Map · Favorites · Consumption · Settings   │
 │   NavigationRail on ≥600dp / BottomNavBar on <600dp         │
+│   Central search FAB owns search across every tab (#2113)   │
 └──────────────────────────────────────────────────────────────┘
 ```
+
+The bottom bar exposes one central **search FAB** that every tab funnels through. Surfaces that need a contextual action (Search criteria sheet wants the FAB to *run* the search instead of jumping to Search) register a `SearchFabAction` in `lib/app/shell/search_fab_action_provider.dart`; the FAB swaps its icon, tooltip and onTap accordingly.
 
 ## The three layers
 
@@ -57,7 +60,7 @@ features/search/
 Features don't reach into each other's internals. Cross-feature data flows through `core/` providers (e.g. `activeCountryProvider`) or shared entities.
 
 ### 3. `lib/core/` — cross-cutting concerns
-- `services/` — abstract `StationService`, `StationServiceChain`, per-country implementations, `GeocodingChain`
+- `services/` — abstract `StationService`, `StationServiceChain`, per-country implementations (17 countries — DE, FR, AT, ES, IT, DK, PT, LU, SI, GB, AR, AU, MX, KR, CL, GR, RO), `GeocodingChain`, `approach_detector.dart` (Epic #2065 — the geo-fence that feeds the PiP approach overlay; consumed by `lib/features/approach/providers/`)
 - `cache/` — `CacheManager`, `CacheKey`, `CacheTtl`
 - `storage/` — Hive boxes, per-feature stores (`FavoritesHiveStore`, `AlertsHiveStore`, ...)
 - `sync/` — Supabase client, sync services, isolate lock

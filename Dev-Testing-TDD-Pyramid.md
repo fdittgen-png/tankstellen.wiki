@@ -160,10 +160,29 @@ Cover:
 `test/lint/`:
 
 - `no_silent_catch_test.dart` — fails if any `catch (_) {}` is committed
-- `icon_button_tooltip_coverage_test.dart` — fails if any `IconButton` lacks tooltip
-- `no_context_after_await_test.dart` — suspicious patterns
+- `no_hardcoded_ui_strings_test.dart` — fails if any user-facing string is hard-coded instead of routed through `AppLocalizations`. The baseline may only ever decrease; the target is zero (epic #1657)
+- `file_length_test.dart` — caps every file at **400 lines**; the limit is the project's strongest signal that a file needs splitting
+- `no_raw_appbar_in_features_test.dart` / `no_raw_card_in_features_test.dart` — force feature code through the design-system wrappers
+- `arb_fragments_consistency_test.dart` — pins the ARB-fragment → top-level ARB build pipeline
+- `catch_block_stacktrace_coverage_test.dart` — fails if a `catch (e)` swallows the stack trace
 
 Static scans are the cheapest way to prevent regressions that would otherwise go through every code review.
+
+## Silencing the error-logger spool in unit tests
+
+Tests that exercise a code path which calls `errorLogger.log(...)` will, by default, flood test output with the spooled errors. Use the helper:
+
+```dart
+import 'package:tankstellen/core/telemetry/storage/isolate_error_spool.dart';
+
+void main() {
+  silenceErrorLoggerSpool();   // top of main(), before any group()
+
+  group('GithubIssueReporter', () { ... });
+}
+```
+
+The pattern came out of Epic #2146 (309 silent-catch sites rerouted through `errorLogger.log(ErrorLayer.<layer>, e, st, context: {...})`) — every test file that exercises those code paths now opens with this one-liner so legitimate test output isn't drowned in spool noise. See [Error Reporting & Tracing](Dev-Error-Reporting-Tracing) for the production logger contract.
 
 ## Coverage
 

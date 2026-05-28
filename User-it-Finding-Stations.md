@@ -1,30 +1,43 @@
 # Trovare stazioni
 
-Tre modalità di ricerca, più la vista mappa.
+## Il FAB centrale di ricerca
+
+Ogni scheda della barra di navigazione in basso si avvolge attorno a un grande **FAB di ricerca** centrale. È l'unico bersaglio per trovare stazioni in tutta l'app:
+
+- **Da qualsiasi scheda** → apre il ramo Ricerca.
+- **Nei risultati di ricerca o nella vista Mappa** → apre la scheda dei **Criteri** (tipo carburante, raggio, sorgente, modalità percorso).
+- **Dentro la scheda dei Criteri** → un secondo tocco **avvia** la ricerca.
+
+Il pulsante è consapevole del contesto: la sua icona e il suo tooltip cambiano per riflettere cosa farà, e in modalità percorso è disattivato finché non hai inserito una destinazione. I vecchi pulsanti inline "Cerca nei dintorni" e "Cerca lungo il percorso" sono spariti — ora pensa a tutto il FAB.
 
 ## Modalità di ricerca
 
-### Nelle vicinanze (GPS)
+Nella scheda dei Criteri scegli come l'app cerca le stazioni:
+
+### Vicine (GPS)
 Usa la tua posizione attuale. Scegli:
-- **Tipo di carburante** — Diesel, E5, E10, E98, GPL, metano, o ricarica EV
+- **Tipo carburante** — Diesel, E5, E10, Super 98, LPG, CNG o ricarica EV (l'elenco si adatta al tuo paese)
 - **Raggio** — da 1 a 50 km
 - **Ordinamento** — per prezzo (predefinito) o per distanza
 
-L'elenco dei risultati mostra marchio, indirizzo, stato di apertura, freschezza ("2 min fa") e prezzo.
+L'elenco risultati mostra brand, indirizzo, stato di apertura, freschezza ("2 min fa") e prezzo.
 
 ### Per codice postale
-Digita un codice postale nel formato del paese attivo (5 cifre DE, 5 cifre FR, ecc.). Utile per controllare i prezzi prima di un viaggio.
+Digita un codice postale che corrisponda al formato del tuo paese attivo (5 cifre DE, 5 cifre FR, 4 cifre AT, ecc.). Utile per controllare i prezzi prima di un viaggio.
 
 ### Per città
-Digita il nome di una città. L'app usa OpenStreetMap Nominatim per il geocoding. I risultati vengono messi in cache per 24 ore.
+Digita il nome di una città. L'app usa OpenStreetMap Nominatim per il geocoding. I risultati restano in cache per 24 ore.
+
+### Lungo un percorso
+Cambia la sorgente in **Percorso** e inserisci una destinazione — vedi [Pianificazione percorso](User-it-Route-Planning) per il flusso completo, inclusa la modalità "Migliori soste".
 
 ## Filtri
 
-Tocca l'icona del filtro per restringere:
+Dentro la scheda dei Criteri, tocca la riga dei filtri per restringere:
 
-- **Aperte ora** — escludi le stazioni chiuse
-- **Servizi** — autolavaggio, negozio, bagni, aria, idropulitrice (quando riportati dalla fonte dati)
-- **Metodi di pagamento accettati** — Apple Pay, Google Pay, contactless, app dei marchi, ecc.
+- **Aperto ora** — esclude le stazioni chiuse
+- **Servizi** — autolavaggio, negozio, bagni, aria, idropulitrice (quando segnalati dalla fonte dati)
+- **Metodi di pagamento accettati** — Apple Pay, Google Pay, contactless, app di brand, ecc.
 - **Stazioni ignorate** — le stazioni nascoste in precedenza restano nascoste in tutte le ricerche
 
 ## Indicatore di freschezza
@@ -33,44 +46,59 @@ Ogni risultato mostra quando il prezzo è stato aggiornato l'ultima volta. Color
 
 - **Verde** — meno di 5 minuti
 - **Giallo** — da 5 a 30 minuti
-- **Arancione** — fino a qualche ora (offline o cache obsoleta)
-- **Bordo rosso** — chiaramente obsoleto, più di un giorno
+- **Arancione** — fino a qualche ora (offline o cache vecchia)
+- **Bordo rosso** — chiaramente vecchio, oltre un giorno
 
-Se vedi dati obsoleti, tocca il pulsante di aggiornamento in alto. L'app riproverà l'API live.
+Se vedi dati vecchi, tocca il pulsante di aggiornamento in alto. L'app riprova con l'API live.
 
 ## Vista mappa
 
-Passa alla scheda **Mappa**. Ogni stazione visibile è un pin:
+Passa alla scheda **Mappa**. Ogni stazione visibile è uno spillo:
 
-- Il **colore** riflette il prezzo rispetto all'intervallo in vista (verde = economico, rosso = caro)
-- I **marker a cluster** appaiono quando si fa zoom out; tocca per fare zoom
-- **Tocca un pin** per vedere una scheda compatta con prezzo e pulsante di azione
+- Il **colore** riflette il prezzo rispetto al range visibile (verde = economico, rosso = caro)
+- **Marker a cluster** appaiono quando si fa zoom-out; tocca per ingrandire
+- **Tocca uno spillo** per vedere una scheda info compatta con prezzo e un pulsante azione
 
-Tieni premuto sulla mappa per posizionare un marker personalizzato e cercare da quel punto.
+Premi a lungo sulla mappa per inserire un marker personalizzato e cercare da quel punto.
 
-La mappa usa OpenStreetMap — gratis, senza dipendenza da Google, totalmente rispettosa della privacy.
+La mappa usa OpenStreetMap — gratuito, nessuna dipendenza Google, pienamente rispettoso della privacy.
 
-## Azioni swipe sulle schede dei risultati
+## Azioni swipe sulle schede risultato
 
 Su qualsiasi scheda stazione nell'elenco:
 
-- **Scorri a destra** — apri nella tua app di navigazione predefinita (Google Maps, Waze, OsmAnd, Organic Maps)
-- **Scorri a sinistra** — nascondi la stazione dai risultati (puoi ripristinarla da **Impostazioni → Stazioni ignorate**)
+- **Swipe a destra** — apre nell'app di navigazione predefinita (Google Maps, Waze, OsmAnd, Organic Maps)
+- **Swipe a sinistra** — nasconde la stazione dai risultati (puoi ripristinarla in **Impostazioni → Stazioni ignorate**)
 
 ## Dettaglio stazione
 
 Tocca una stazione per vedere:
 
+- Un **header brand** prominente in cima — fa fallback su brand → nome → strada, così un Intermarché con campo brand vuoto mostra comunque "Intermarché" in grande invece dell'indirizzo.
 - Indirizzo completo + orari di apertura
-- Tutti i tipi di carburante + prezzi (se riportati)
-- Metodi di pagamento accettati (e una scorciatoia per avviare l'app di pagamento)
-- Programmi fedeltà del marchio accettati
-- Storico prezzi (ultimi 30 giorni, se il tuo telefono ne ha registrato qualcuno)
-- Consiglio "miglior momento per fare rifornimento" (dopo la fase di apprendimento — vedi [Storico prezzi](User-it-Price-History-And-Predictions))
-- Valuta la stazione (★ 1-5) — privato, privato-con-sync, o condiviso
+- Tutti i tipi di carburante + prezzi (se segnalati) in una sezione prezzi dedicata
+- Metodi di pagamento accettati (e una scorciatoia per lanciare l'app di pagamento)
+- Programmi fedeltà del brand accettati
+- Storico prezzi (ultimi 30 giorni, se il telefono ne ha registrato qualcuno)
+- Consiglio "miglior momento per rifornire" (dopo la fase di apprendimento — vedi [Storico prezzi](User-it-Price-History-And-Predictions))
+- Valuta la stazione (★ 1–5) — privata, privata-con-sync o condivisa
 - Aggiungi ai preferiti
 - Imposta un avviso di prezzo
 
+L'AppBar in cima è volutamente minimale — freccia indietro + azioni. Il nome della stazione e il chip del prezzo più basso che stavano lassù duplicavano l'header del brand nel corpo, quindi sono spariti. Niente più animazione di entrata: la pagina atterra pulita.
+
+## Widget home
+
+Aggiungi il widget Tankstellen alla tua home Android per vedere i prezzi a colpo d'occhio senza aprire l'app.
+
+- Il widget mostra il tuo preferito più economico (o la stazione più vicina) e il prezzo attuale.
+- Tocca il widget — apre il dettaglio della stazione direttamente. Il routing è corretto sia che l'app sia stata chiusa a freddo sia che fosse già attiva in memoria.
+- Tocca l'**icona di aggiornamento** — recupera i prezzi in tempo reale in background senza aprire l'app.
+- I prezzi di background si aggiornano automaticamente ogni 30 min (in carica) o 1 h (altrimenti), nel rispetto della modalità Doze.
+
+Se il widget mostra dati vecchi e l'icona di aggiornamento non aiuta, vedi [Risoluzione problemi](User-it-Troubleshooting-FAQ#il-widget-della-home-non-si-aggiorna).
+
 ---
 
-**Avanti:** [Preferiti e avvisi →](User-it-Favorites-And-Alerts)
+**Vedi anche:** [Preferiti e avvisi](User-it-Favorites-And-Alerts) · [Pianificazione percorso](User-it-Route-Planning)
+**Prossimo:** [Preferiti e avvisi →](User-it-Favorites-And-Alerts)

@@ -27,7 +27,7 @@ The key is stored securely on-device (same vault as the Germany key).
 
 ## Search
 
-From the main **Search** tab, pick the **EV** fuel type. You can also use:
+Tap the central **search FAB**, pick the **EV** fuel type in the Criteria sheet, and run the search. You can also use:
 
 - **Radius search** — same as fuel, but returns charging stations
 - **Filters**: connector types, minimum kW, only stations currently available (real-time status when reported)
@@ -48,12 +48,13 @@ An EV station detail page shows:
 
 ## Favorites & alerts
 
-EV stations can be favorited just like fuel stations. Price alerts are less useful for charging because most operators use flat per-kWh tariffs — but connector-availability alerts are on the roadmap.
+EV stations can be favorited just like fuel stations. On landscape phones and tablets the favorites list and alerts pane render **side-by-side** (see [Favorites & Alerts](User-en-Favorites-And-Alerts)). Price alerts are less useful for charging because most operators use flat per-kWh tariffs — but connector-availability alerts are on the roadmap.
 
 ## Cross-border
 
-Earlier versions silently filtered out stations outside your "active country". This was intentionally removed — if you drive from Germany to France you see both countries' charging infrastructure on the same map.
+Earlier versions silently filtered out stations outside your "active country". This was intentionally removed — if you drive from Germany to France you see both countries' charging infrastructure on the same map. With 17 supported countries and OpenChargeMap's worldwide coverage, road-tripping across borders works out of the box.
 
 ---
 
+**See also:** [Finding Stations](User-en-Finding-Stations) · [Route Planning](User-en-Route-Planning)
 **Next:** [Consumption & OBD2 →](User-en-Consumption-And-OBD2)

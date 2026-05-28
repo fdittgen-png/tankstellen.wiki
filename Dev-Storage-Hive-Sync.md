@@ -96,6 +96,7 @@ Optional. Disabled by default. When enabled:
 | Ratings | `syncRating(rating)` | Upsert; `shared` flag controls row visibility |
 | Alerts | `syncAlerts()` | Union |
 | Profiles | via `syncProfiles()` | Last-write-wins per profile |
+| Trajets (OBD2 + GPS) | `itineraries_sync.dart` | **Opt-in even after TankSync is enabled**; off by default. Settings → TankSync → Sync trajets. New trips sync from the moment the toggle is on; a manual **Backfill** action pushes pre-existing trips. **Forget all synced trajets** scrubs just the trip rows server-side without disabling sync (#2055-era). |
 
 ### Conflict resolution
 

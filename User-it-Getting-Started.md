@@ -1,63 +1,75 @@
-# Per iniziare
+# Primi passi
 
-## 1. Installazione
+## 1. Installa
 
-Installa Tankstellen dal [Google Play Store](https://play.google.com/store/apps/) o scarica un APK di release dalle [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+Installa Tankstellen dal [Google Play Store](https://play.google.com/store/apps/) o scarica un APK di release da [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La build per iPhone è in **beta TestFlight** — richiedi un invito tramite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) finché la scheda App Store non sarà online.
 
 **Android minimo:** 7.0 (API 24). **Target:** Android 15.
+**iOS minimo:** 15.5. **Target:** iOS 18.
 
-iOS è previsto ma non ancora disponibile.
+## 2. Primo avvio — consenso GDPR
 
-## 2. Primo avvio — consenso
+Al primissimo avvio l'app mostra una **schermata di consenso GDPR** dedicata, prima di qualsiasi altra UI. Spiega ogni permesso e procede solo quando tocchi **Accetta**.
 
-Al primo avvio vedi una schermata di consenso:
+- **Permesso di posizione** — necessario per trovare stazioni vicino a te. Scegli *Mentre uso l'app*. Puoi usare un codice postale invece, se preferisci non condividere mai il GPS.
+- **Notifiche** — servono solo se vuoi gli avvisi di prezzo.
+- **Diagnostica** — opzionale. Non viene inviato nulla se non tocchi esplicitamente *Segnala problema*.
 
-- **Permesso di localizzazione** — necessario per trovare stazioni vicino a te. Scegli *Mentre usi l'app*. Puoi invece usare un codice postale se preferisci non condividere mai il GPS.
-- **Notifiche** — necessarie solo se vuoi ricevere avvisi di prezzo.
-- **Diagnostica** — facoltativa. Nulla viene inviato a meno che tu non tocchi esplicitamente *Segnala problema*.
+Se neghi la posizione, puoi comunque cercare per codice postale o scegliendo una città sulla mappa.
 
-Se neghi la localizzazione, puoi comunque cercare per codice postale o scegliendo una città sulla mappa.
+## 3. Scegli paese e lingua
 
-## 3. Scegli il tuo paese
+L'app rileva automaticamente entrambi dal locale di sistema. Se il rilevamento è sbagliato:
 
-L'app rileva automaticamente il tuo paese dalla lingua di sistema. Se il rilevamento è errato, vai su **Impostazioni → Paese** e scegli quello giusto. L'elenco mostra solo i paesi con un'API prezzi funzionante.
+- **Impostazioni → Paese** — scegli tra i 17 paesi supportati.
+- **Impostazioni → Lingua** — scegli tra 23 locali tradotti (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv). L'intera UI si aggiorna immediatamente.
 
-Cambiare paese svuota la cache dei dati delle stazioni in modo da ottenere risultati aggiornati per il nuovo paese.
+Cambiare paese svuota i dati delle stazioni in cache così ottieni risultati freschi per il nuovo paese.
 
-## 4. Chiavi API (solo Germania)
+## 4. Scegli un profilo (Base / Medio / Completo)
 
-La maggior parte dei paesi funziona subito. La **Germania** richiede una chiave API gratuita perché il servizio Tankerkoenig ha un limite di utilizzo per utente.
+In **Impostazioni → Profilo**, scegli uno dei tre preset — raggruppano le funzionalità così non devi attivarle una per una:
+
+- **Base** — ricerca prezzi, preferiti, avvisi, pianificazione percorso, ricarica EV. Nessun tracciamento consumi.
+- **Medio** — Base più la scheda **Consumi**. Rifornimenti manuali *e* registrazione tragitti solo GPS (nessun hardware OBD2 richiesto). Il valore stimato di L/100 km converge dopo 3–8 rifornimenti tramite la matrice di calibrazione per veicolo.
+- **Completo** — Medio più registrazione OBD2 dei tragitti (adattatore richiesto), registrazione automatica, gamification, fidelity card e gli eco-coach aptici/glide.
+
+Puoi cambiare profilo in qualsiasi momento, oppure attivare singole funzionalità in **Impostazioni → Funzionalità** per un mix personalizzato.
+
+## 5. API key (solo Germania)
+
+La maggior parte dei paesi funziona subito. La **Germania** richiede una API key gratuita perché il servizio Tankerkoenig è rate-limited per utente.
 
 - Apri [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
 - Clicca *Get an API key* e compila il (breve) modulo
-- Copia la chiave — ha un formato tipo `00000000-0000-0000-0000-000000000002`
-- Nell'app: **Impostazioni → Chiavi API → Germania** → incolla → *Salva*
+- Copia la chiave — è simile a `00000000-0000-0000-0000-000000000002`
+- Nell'app: **Impostazioni → API key → Germania** → incolla → *Salva*
 
-La chiave viene memorizzata nell'Android Keystore (crittografia supportata dall'hardware) e non viene mai inviata da nessuna parte tranne che all'API Tankerkoenig.
+La chiave è salvata nel Keystore Android (crittografia hardware-backed) su Android, o nella Keychain iOS su iPhone, e non viene mai inviata altrove se non all'API Tankerkoenig.
 
-## 5. La tua prima ricerca
+## 6. La tua prima ricerca
 
-Apri la scheda **Ricerca**. Hai tre modalità:
+Tocca il **FAB centrale** nella barra di navigazione in basso — è l'unico pulsante di ricerca in tutte le schede e sa cosa fare in base a dove ti trovi:
 
-- **Nelle vicinanze** — usa il GPS, mostra le stazioni entro il raggio scelto
-- **Per codice postale** — digita un CAP, scegli il tipo di carburante, imposta il raggio
-- **Per città** — digita il nome di una città, scegli tra i suggerimenti
+- Nella scheda **Risultati di ricerca** o **Mappa** → apre la scheda dei **Criteri** così puoi scegliere tipo di carburante, raggio e posizione di partenza.
+- Dentro la scheda dei **Criteri** → un nuovo tocco **avvia** la ricerca.
+- In qualsiasi altra scheda → salta al ramo Ricerca.
 
-Tocca *Ricerca*. Ottieni un elenco di stazioni ordinato per prezzo (prima le più economiche). Tocca una stazione per vedere dettagli, orari di apertura, metodi di pagamento accettati e ottenere le indicazioni stradali.
+Ottieni un elenco di stazioni ordinato per prezzo (più economiche prima). Tocca una stazione per vedere dettagli, orari di apertura, metodi di pagamento accettati e ricevere indicazioni stradali. Vedi [Trovare stazioni](User-it-Finding-Stations) per il quadro completo.
 
-## 6. Personalizza la schermata principale
+## 7. Personalizza la schermata iniziale
 
-Vai su **Impostazioni → Schermata iniziale**. Puoi scegliere cosa si apre quando tocchi l'icona dell'app:
+Vai in **Impostazioni → Schermata iniziale**. Puoi scegliere cosa si apre quando tocchi l'icona dell'app:
 
-- **Più economica nelle vicinanze** (predefinita) — ricerca istantanea con gli ultimi criteri
+- **Le più economiche vicine** (predefinito) — ricerca istantanea con i tuoi ultimi criteri
 - **Stazione più vicina** — risultato singolo, percorso più rapido
 - **Preferiti** — direttamente alle tue stazioni salvate
 - **Mappa** — mappa completa con marker a cluster
 
-## 7. Unità di misura
+## 8. Unità
 
-Sotto **Impostazioni → Unità** puoi scegliere come visualizzare distanze, volumi e prezzi. I valori predefiniti dipendono dal paese: metrico (km, L, €/L) nell'Europa continentale; imperiale (mi, gal) dove appropriato.
+In **Impostazioni → Unità** puoi scegliere come mostrare distanze, volumi e prezzi. I valori predefiniti dipendono dal paese: metrico (km, L, €/L) nell'Europa continentale; imperiale-style (mi per i cartelli stradali nel Regno Unito, c/L per AU, ecc.) dove appropriato.
 
 ---
 
-**Avanti:** [Trovare stazioni →](User-it-Finding-Stations)
+**Prossimo:** [Trovare stazioni →](User-it-Finding-Stations)

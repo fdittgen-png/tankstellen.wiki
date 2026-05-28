@@ -1,6 +1,6 @@
 # Adding a New Country
 
-The canonical "new feature" contribution — most contributors find their first PR here. This page walks through what's involved.
+The canonical "new feature" contribution — most contributors find their first PR here. This page walks through what's involved. The app currently ships **17 supported countries** (DE, FR, AT, ES, IT, DK, PT, LU, SI, GB, AR, AU, MX, KR, CL, GR, RO) — adding the 18th follows the same recipe.
 
 ## Pre-flight
 
@@ -19,7 +19,7 @@ File a **New Country API** issue with these answers before writing code — it a
 
 ### 1. Define the `CountryConfig`
 
-`lib/core/country/countries.dart`
+`lib/core/country/country_config.dart` — the `CountryConfig` class is at the top, the `Countries` registry (with `Countries.all` and `Countries.verified`) is at the bottom of the same file.
 
 ```dart
 class Countries {
@@ -45,7 +45,7 @@ class Countries {
 }
 ```
 
-Add it to `Countries.all` so it shows up in settings.
+Add it to `Countries.all` so the registry picks it up. Until the live endpoint is confirmed, set `verified: false` — the country stays registered (so station IDs carrying its prefix still resolve) but is hidden from the user-facing country pickers, which iterate `Countries.verified` instead of `Countries.all`. Flip to `true` once you've end-to-end-tested live prices.
 
 ### 2. Write the `StationService` implementation
 

@@ -2,65 +2,72 @@
 
 ## Favoris
 
-Marque n'importe quelle station comme favorite en appuyant sur l'icône ★ sur l'écran de détail de la station ou sur une carte de résultat de recherche.
+Marquez n'importe quelle station comme favorite en touchant l'icône ★ sur l'écran de détail ou sur une carte de résultat.
 
-L'onglet **Favoris** affiche toutes tes stations enregistrées avec les prix en direct. Les prix se rafraîchissent automatiquement quand tu ouvres l'onglet (dans le respect du cache API de 5 minutes).
+L'onglet **Favoris** affiche toutes vos stations sauvegardées avec les prix en direct. Les prix se rafraîchissent automatiquement à l'ouverture de l'onglet (en respectant le cache API de 5 minutes).
 
 ### Ce qui est enregistré
-Chaque favori stocke l'ID de la station, ses données complètes (adresse, services, moyens de paiement acceptés, etc.) et les derniers prix. Ainsi les favoris fonctionnent **hors ligne** — les derniers prix connus sont affichés même sans connexion réseau.
+Chaque favori stocke l'ID de la station, ses données complètes (adresse, équipements, moyens de paiement acceptés, etc.) et les derniers prix. Ainsi, les favoris fonctionnent **hors ligne** — les derniers prix connus sont affichés même sans connexion réseau.
 
 ### Ordre de tri
-- Par prix (le moins cher en premier, par défaut)
-- Par distance depuis toi
+- Par prix (le moins cher d'abord, par défaut)
+- Par distance par rapport à vous
 - Alphabétique
 
-### Actions de balayage
+### Actions par balayage
 
-Sur une carte de favori :
+Sur une carte favorite :
 
-- **Balayer vers la droite** — ouvrir dans ton application de navigation
-- **Balayer vers la gauche** — retirer des favoris (avec snackbar d'annulation)
+- **Balayer vers la droite** — ouvre dans votre application de navigation
+- **Balayer vers la gauche** — retire des favoris (avec snackbar d'annulation)
 
-### Synchronisation multi-appareils
+### Mise en page paysage et tablette en double volet
 
-Si tu actives **TankSync** (voir [Confidentialité, profils et synchro](User-fr-Privacy-Profiles-Sync)), tes favoris sont miroir entre appareils. La synchro est « local-first » : tes modifications locales gagnent toujours en cas de conflit.
+Sur les téléphones en portrait, les Favoris et les Alertes de prix se trouvent derrière un sélecteur d'onglets en haut de l'écran. Sur les **téléphones en paysage** et sur **tout appareil de plus de 600 dp de large** (la plupart des tablettes), les deux volets sont affichés **côte à côte** avec un séparateur vertical — les favoris à gauche, les alertes à droite. Aucun changement d'onglet nécessaire.
+
+Cela s'applique aussi bien aux favoris de stations-service qu'aux favoris de recharge VE ; le volet de droite reste la liste des alertes dans les deux cas.
+
+### Synchronisation entre appareils
+
+Si vous activez **TankSync** (voir [Confidentialité, profils et synchronisation](User-fr-Privacy-Profiles-Sync)), vos favoris sont reflétés entre vos appareils. La synchronisation est local-first : vos modifications locales l'emportent toujours en cas de conflit. TankSync est **opt-in** ; rien n'est envoyé tant que vous n'avez pas activé l'interrupteur.
 
 ## Alertes de prix
 
-Une alerte est une règle du type « préviens-moi quand le E10 à la station X descend sous 1,65 €/L ». Tu peux en créer une depuis n'importe quelle page de détail de station.
+Une alerte est une règle du type « préviens-moi quand le E10 à la station X passe sous 1,65 €/L ». Vous pouvez en créer une depuis n'importe quelle page de détail de station.
 
 ### Créer une alerte
 
-1. Appuie sur **Définir une alerte** sur le détail de la station.
-2. Choisis le **type de carburant**.
-3. Règle le **seuil** de prix.
-4. Facultatif : **actif entre** telles heures (p. ex. uniquement en semaine 7h–9h).
-5. Enregistre.
+1. Touchez **Définir une alerte** sur le détail de la station.
+2. Choisissez le **type de carburant**.
+3. Définissez le **prix seuil**.
+4. Optionnellement : **actif entre** certaines heures (par ex. uniquement en semaine de 7 h à 9 h).
+5. Enregistrez.
 
 ### Comment les alertes sont vérifiées
 
-L'application exécute une tâche d'arrière-plan :
+L'application exécute une tâche en arrière-plan :
 
-- Toutes les **30 minutes** si ton téléphone est en charge
-- Toutes les **1 heure** sinon
-- Uniquement quand le téléphone a une connexion réseau
+- Toutes les **30 minutes** si votre téléphone est en charge
+- Toutes les **heures** sinon
+- Uniquement lorsque le téléphone est connecté au réseau
 
-La tâche d'arrière-plan récupère les prix en direct pour toutes les stations sur lesquelles tu as des alertes, compare chacune au seuil et si un prix descend en dessous, déclenche une **notification locale**. Appuie sur la notification pour aller au détail de la station.
+La tâche en arrière-plan récupère les prix en direct pour toutes les stations sur lesquelles vous avez une alerte, compare chaque prix au seuil, et si un prix passe en dessous, déclenche une **notification locale**. Touchez la notification pour ouvrir directement le détail de la station.
 
 ### Impact sur la batterie
 
-La vérification représente quelques Ko de trafic réseau, s'exécute dans un créneau d'arrière-plan géré par l'OS, et respecte le mode Doze. Coût attendu sur la batterie : négligeable (< 0,5 % par jour).
+Le contrôle représente quelques Ko de trafic réseau, s'exécute dans un créneau d'arrière-plan géré par l'OS et respecte le mode Doze. Le coût batterie attendu est négligeable (< 0,5 % par jour).
 
 ### Arrêter de recevoir des alertes
 
-Ouvre **Paramètres → Alertes**, ou balaye vers la gauche sur la carte d'alerte pour la supprimer. Tu peux aussi mettre une alerte en pause (bascule) sans la supprimer.
+Ouvrez **Paramètres → Alertes**, ou balayez vers la gauche sur la carte d'alerte pour la supprimer. Vous pouvez aussi mettre une alerte en pause (interrupteur) sans la supprimer.
 
 ### Remarques et astuces
 
-- **Les alertes n'utilisent pas le GPS** — seulement les coordonnées mises en cache de la station.
-- Les seuils sont par **type de carburant**. Une seule station peut avoir plusieurs alertes (une pour E10, une autre pour Diesel).
-- Si tu as désactivé les notifications au niveau système, la bascule dans l'application ne déclenchera rien. Réactive-les dans **Paramètres Android → Applications → Tankstellen → Notifications**.
+- **Les alertes n'utilisent pas le GPS** — seulement les coordonnées en cache de la station.
+- Les seuils se définissent par **type de carburant**. Une même station peut avoir plusieurs alertes (une pour E10, une autre pour Diesel).
+- Si vous avez désactivé les notifications au niveau système, l'interrupteur dans l'app ne déclenchera rien. Réactivez-les dans **Paramètres Android → Applications → Tankstellen → Notifications**.
 
 ---
 
+**Voir aussi :** [Trouver des stations](User-fr-Finding-Stations) · [Historique des prix et prédictions](User-fr-Price-History-And-Predictions)
 **Suivant :** [Planification d'itinéraire →](User-fr-Route-Planning)

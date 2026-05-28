@@ -1,66 +1,73 @@
-# Favoritter og prisvarsler
+# Favoritter og prisalarmer
 
 ## Favoritter
 
-Markér enhver tankstation som favorit ved at trykke på ★-ikonet på tankstationens detaljeskærm eller på et søgeresultatkort.
+Markér en hvilken som helst tankstation som favorit ved at trykke på ★-ikonet på stationdetaljerne eller på et søgeresultatkort.
 
-Fanen **Favoritter** viser alle dine gemte tankstationer med live-priser. Priser opdateres automatisk, når du åbner fanen (under hensyntagen til den 5-minutters API-cache).
+Fanen **Favoritter** viser alle dine gemte tankstationer med live-priser. Priserne opdateres automatisk, når du åbner fanen (under hensyntagen til 5-minutters API-cachen).
 
 ### Hvad gemmes
-Hver favorit gemmer tankstationens ID, dens fulde data (adresse, faciliteter, accepterede betalinger osv.) og de seneste priser. På den måde virker favoritter **offline** — de sidst kendte priser vises selv uden netværksforbindelse.
+Hver favorit gemmer stationens ID, dens fulde data (adresse, faciliteter, accepterede betalingsformer osv.) og de seneste priser. Sådan virker favoritter **offline** — de senest kendte priser vises også uden netværksforbindelse.
 
 ### Sorteringsrækkefølge
-- Efter pris (billigste først, standard)
+- Efter pris (billigst først, standard)
 - Efter afstand fra dig
 - Alfabetisk
 
-### Stryg-handlinger
+### Strygehandlinger
 
 På et favoritkort:
 
 - **Stryg til højre** — åbn i din navigationsapp
 - **Stryg til venstre** — fjern fra favoritter (med fortryd-snackbar)
 
-### Synkronisering på tværs af enheder
+### Liggende layout og tablet-opdeling
 
-Hvis du aktiverer **TankSync** (se [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync)), spejles dine favoritter mellem enheder. Synkronisering er local-first: dine lokale ændringer vinder altid ved konflikt.
+På portræt-telefoner ligger Favoritter og prisalarmer bag et fane-skift øverst på skærmen. På **liggende telefoner** og på **enhver enhed bredere end 600 dp** (de fleste tablets) gengives de to ruder **side om side** med en lodret skillelinje — favoritter til venstre, alarmer til højre. Ingen fane-skift nødvendigt.
 
-## Prisvarsler
+Dette gælder både for tankstations- og EV-opladningsfavoritter; den højre rude er alarmlisten under alle omstændigheder.
 
-Et varsel er en regel som "giv mig besked, når E10 på tankstation X falder under 12,30 kr./L". Du kan oprette et fra enhver tankstationsdetaljeside.
+### Synkronisering mellem enheder
 
-### Opret et varsel
+Hvis du aktiverer **TankSync** (se [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync)), spejles dine favoritter mellem enheder. Synkronisering er local-first: dine lokale ændringer vinder altid ved konflikt. TankSync er **tilvalg**; intet uploades, før du slår kontakten til.
 
-1. Tryk på **Opret varsel** på tankstationsdetaljerne.
+## Prisalarmer
+
+En alarm er en regel som "giv mig besked, når E10 hos tankstation X falder under 1,65 €/L". Du kan oprette en fra en hvilken som helst stationdetaljeside.
+
+### Oprettelse af en alarm
+
+1. Tryk på **Opret alarm** på stationdetaljerne.
 2. Vælg **brændstoftype**.
-3. Sæt **tærskelpris**.
-4. Valgfrit: **aktiv mellem** timer (f.eks. kun hverdage 7-9).
+3. Sæt **grænsepris**.
+4. Valgfrit: **aktiv mellem** kl. (f.eks. kun hverdage 7-9).
 5. Gem.
 
-### Hvordan varsler tjekkes
+### Sådan tjekkes alarmer
 
 Appen kører en baggrundsopgave:
 
-- Hver **30. minut** hvis din telefon oplades
-- Hver **1. time** ellers
-- Kun når telefonen har en netværksforbindelse
+- Hver **30. minut**, hvis din telefon er under opladning
+- Hver **time** ellers
+- Kun når telefonen har netværksforbindelse
 
-Baggrundsopgaven henter live-priser for alle tankstationer, du har varsler på, sammenligner hver med tærsklen, og hvis en pris falder under, udløser en **lokal notifikation**. Tryk på notifikationen for at hoppe til tankstationsdetaljerne.
+Baggrundsopgaven henter live-priser for alle tankstationer, du har alarmer på, sammenligner hver med grænsen, og hvis en pris falder under, udløses en **lokal notifikation**. Tryk på notifikationen for at springe til stationdetaljerne.
 
 ### Batteripåvirkning
 
-Tjekket er et par KB netværkstrafik, kører i en OS-styret baggrundsslot og respekterer Doze-mode. Forventet batteriomkostning er ubetydelig (< 0,5 % pr. dag).
+Tjekket er nogle få KB netværkstrafik, kører i et OS-styret baggrundsslot og respekterer Doze-tilstand. Forventet batteriomkostning er ubetydelig (< 0,5 % pr. dag).
 
-### Stop med at modtage varsler
+### Stop alarmer
 
-Åbn **Indstillinger → Varsler**, eller stryg til venstre på varselskortet for at slette det. Du kan også sætte et varsel på pause (kontakt) uden at slette det.
+Åbn **Indstillinger → Alarmer**, eller stryg til venstre på alarmkortet for at slette den. Du kan også pause en alarm (kontakt) uden at slette den.
 
-### Bemærkninger og tips
+### Noter og tips
 
-- **Varsler bruger ikke GPS** — kun tankstationens cachede koordinater.
-- Tærskler er pr. **brændstoftype**. En enkelt tankstation kan have flere varsler (et for E10, et andet for Diesel).
-- Hvis du har deaktiveret notifikationer på systemniveau, vil kontakten i appen ikke udløse. Genaktivér i **Android Indstillinger → Apps → Tankstellen → Notifikationer**.
+- **Alarmer bruger ikke GPS** — kun tankstationens cachelagrede koordinater.
+- Grænser er pr. **brændstoftype**. En enkelt tankstation kan have flere alarmer (en for E10, en anden for Diesel).
+- Hvis du har slået notifikationer fra på systemniveau, vil knappen i appen ikke udløse noget. Slå til igen i **Android Indstillinger → Apps → Tankstellen → Notifikationer**.
 
 ---
 
+**Se også:** [Find tankstationer](User-da-Finding-Stations) · [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions)
 **Næste:** [Ruteplanlægning →](User-da-Route-Planning)

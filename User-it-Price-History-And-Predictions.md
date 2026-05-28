@@ -2,66 +2,67 @@
 
 ## Cosa registra l'app
 
-Ogni volta che cerchi una stazione, l'app registra il prezzo attuale localmente sul telefono. Nel tempo, si costruisce uno **storico prezzi a 30 giorni** per stazione.
+Ogni volta che cerchi una stazione, l'app registra il prezzo attuale localmente sul telefono. Nel tempo si costruisce uno **storico prezzi a 30 giorni** per stazione.
 
-Nessun dato di prezzo viene inviato da nessuna parte. La registrazione avviene solo sul tuo dispositivo.
+Nessun dato di prezzo viene inviato altrove. La registrazione avviene solo sul tuo dispositivo.
 
-**Dedup:** un solo record per stazione all'ora. Se cerchi la stessa stazione cinque volte in 10 minuti, lo storico ottiene una sola voce.
+**Deduplica:** solo un record per stazione per ora. Se cerchi la stessa stazione cinque volte in 10 minuti, lo storico ottiene una sola voce.
 
-**Conservazione:** i record più vecchi di 30 giorni vengono eliminati automaticamente.
+**Conservazione:** i record più vecchi di 30 giorni vengono cancellati automaticamente.
 
 ## Visualizzare lo storico
 
-Apri una pagina di dettaglio stazione. Sotto il blocco del prezzo attuale vedrai:
+Apri una pagina di dettaglio stazione. Sotto il blocco prezzo attuale vedrai:
 
-- **Grafico orario** — prezzo medio per ogni ora del giorno, in base agli ultimi 30 giorni
-- **Grafico per giorno della settimana** — prezzo medio per ogni giorno feriale
-- **Min / Max / Media / Trend** — statistiche riepilogative
+- **Grafico orario** — prezzo medio per ogni ora del giorno, basato sugli ultimi 30 giorni
+- **Grafico giorno-della-settimana** — prezzo medio per ogni giorno della settimana
+- **Min / Max / Media / Trend** — statistiche di sintesi
 
-L'ora/giorno **più economico** è evidenziato in verde, il più costoso in rosso.
+L'ora/giorno **più economici** sono evidenziati in verde, i più costosi in rosso.
 
-## Consiglio "miglior momento per fare rifornimento"
+## Consiglio "miglior momento per rifornire"
 
-Se l'app ha visto abbastanza variazioni di prezzo, mostrerà un banner tipo:
+Se l'app ha visto abbastanza variazioni di prezzo, mostrerà un banner del tipo:
 
-> 💡 **I prezzi di solito scendono martedì 18:00-20:00** — risparmi ~3,2 c/L
+> 💡 **I prezzi calano tipicamente martedì 18:00–20:00** — risparmi ~3,2 c/L
 
-È un consiglio semplice e onesto basato sul pattern del tuo storico, non una previsione del futuro.
+È un consiglio semplice e onesto basato sul pattern nel tuo storico, non una previsione del futuro.
 
 ## La fase di apprendimento
 
-Per evitare di dare consigli rumorosi o fuorvianti, il consiglio appare solo quando l'app ha visto **almeno 10 record di prezzo** per quella stazione negli ultimi 30 giorni. Sotto questa soglia il banner resta nascosto.
+Per evitare consigli rumorosi o fuorvianti, il suggerimento appare solo quando l'app ha visto **almeno 10 record di prezzo** per quella stazione negli ultimi 30 giorni. Sotto quella soglia il banner resta nascosto.
 
-Quanto tempo prima che il banner appaia?
+Quanto tempo prima che appaia il banner?
 
-- Se cerchi questa stazione **spesso** (quotidianamente o dai preferiti), aspettati ~10 giorni.
-- Se la stazione fa anche parte di un **avviso di prezzo**, l'attività in background registra i prezzi ogni 30-60 minuti — la fase di apprendimento si completa in poche ore.
-- Se la stazione non è né un preferito né un avviso, le registrazioni avvengono solo quando la cerchi manualmente — potrebbero volerci settimane.
+- Se cerchi questa stazione **spesso** (ogni giorno o dai preferiti), aspettati ~10 giorni.
+- Se la stazione è anche parte di un **avviso di prezzo**, il task in background registra prezzi ogni 30–60 minuti — la fase di apprendimento si completa in poche ore.
+- Se la stazione non è né preferita né avviso, le registrazioni avvengono solo quando la cerchi manualmente — potrebbe richiedere settimane.
 
-**Consiglio:** aggiungi una stazione ai preferiti o imposta un avviso per velocizzare la fase di apprendimento.
+**Suggerimento:** aggiungi una stazione ai preferiti o imposta un avviso per accelerare la fase di apprendimento.
 
-## Perché non c'è un banner per il mio preferito?
+## Perché non c'è il banner per il mio preferito?
 
-Motivi più comuni:
+Cause più comuni:
 
-1. **Storico ancora insufficiente** — attendi che l'attività in background completi diverse esecuzioni.
-2. **I prezzi non sono variati in modo significativo** — se il divario max-min nei 30 giorni è inferiore a 0,1 c/L, non viene mostrato alcun consiglio (non varrebbe la pena agire).
-3. **La stazione ha un solo tipo di carburante registrato** — il banner per tipo di carburante richiede almeno 10 campioni di quel carburante.
+1. **Storico ancora insufficiente** — aspetta che il task in background completi diverse esecuzioni.
+2. **I prezzi non sono variati in modo significativo** — se il divario max-min sui 30 giorni è inferiore a 0,1 c/L, nessun consiglio è mostrato (non varrebbe la pena agire).
+3. **La stazione ha registrato un solo tipo carburante** — il banner per tipo carburante richiede almeno 10 campioni di quel carburante.
 
 ## Cosa l'algoritmo *non* fa
 
-Disclosure onesta:
+Dichiarazione onesta:
 
-- **Non è una previsione.** Non predice il prezzo di domani; riassume cosa è successo negli ultimi 30 giorni.
-- **Non conosce meteo o mercato petrolifero.**
+- **Non è una previsione**. Non predice il prezzo di domani; riassume cosa è successo negli ultimi 30 giorni.
+- **Non considera meteo o mercato petrolifero**.
 - **Non** usa dati di altri utenti. Il tuo telefono, il tuo storico.
 
-Se vuoi una vera previsione di mercato, segui le notizie sui prezzi del carburante del tuo paese. Il compito dell'app qui è individuare pattern **nei tuoi dati locali** — ad es. il ricarico del lunedì mattina nella tua regione.
+Se vuoi una vera previsione di mercato, segui le notizie sui prezzi del carburante del tuo paese. Il compito dell'app qui è individuare pattern **nei tuoi dati locali** — ad es. il rincaro regionale del lunedì mattina.
 
-## Esportare
+## Esportazione
 
-Vai su **Impostazioni → Dati → Esporta storico prezzi** per ottenere un CSV di ogni record: stazione, carburante, prezzo, timestamp. Utile se vuoi costruire la tua analisi.
+Vai in **Impostazioni → Dati → Esporta storico prezzi** per ottenere un CSV di ogni record: stazione, carburante, prezzo, timestamp. Il file viene salvato nella cartella pubblica **Download** del dispositivo, così qualsiasi file manager può recuperarlo.
 
 ---
 
-**Avanti:** [Privacy, profili e sincronizzazione →](User-it-Privacy-Profiles-Sync)
+**Vedi anche:** [Trovare stazioni](User-it-Finding-Stations) · [Preferiti e avvisi](User-it-Favorites-And-Alerts)
+**Prossimo:** [Privacy, profili e sync →](User-it-Privacy-Profiles-Sync)

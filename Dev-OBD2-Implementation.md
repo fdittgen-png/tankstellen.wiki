@@ -190,10 +190,32 @@ Unit tests cover:
 
 Widget tests for `obd2_adapter_picker.dart` drive each `_Phase` via a fake `Obd2ConnectionService`.
 
+## Auto-record orchestrator (Epic #2055-era)
+
+`auto_trip_coordinator.dart` + `background_adapter_listener.dart` + the per-platform adapter listeners (`android_background_adapter_listener.dart`, `ios_state_restoration_service.dart`) together implement the fully hands-off recording flow:
+
+1. **Adapter ↔ vehicle pairing** — the first manual pairing persists an `Obd2AdapterProfile` association on the active vehicle.
+2. **Auto-connect on BLE proximity** — the OS-level Bluetooth listener fires `tankstellen/auto_record/methods.start(mac)` from native when the adapter advertises. The coordinator picks up the ELM channel without surfacing the picker UI.
+3. **Auto-start on movement** — once the channel is up and GPS confirms motion, `TripRecordingController.startObd2()` runs unprompted.
+4. **Auto-save on disconnect** — when the ELM byte channel reports the adapter has powered down, `paused_trip_recovery_service.dart` finalises and saves the trajet.
+
+`auto_record_trace_log.dart` writes a Hive-backed event log of every state transition for diagnosability — when an auto-record run misbehaves, this is the first place to look.
+
+> **iOS caveat (#1542):** the OS-level background wake required for "auto-connect when the adapter powers up after the app is killed" is still in progress. `ios_state_restoration_service.dart` ships today and handles the connection-side state restoration, but until #1542 lands the round-trip is not verified end-to-end. Android handles the full flow today.
+
+## Fast reconnect
+
+After a transient drop (LED blink, momentary out-of-range), the adapter ID and last-known service/characteristic UUIDs are cached, so reconnect skips the full scan + adapter-resolution dance. The flow:
+
+1. `Obd2ConnectionService.connect()` records the resolved `Obd2AdapterProfile` against the device ID in a small Hive cache.
+2. On reconnect attempt, the cache returns the profile in O(1) — no `scan()` window needed.
+3. The byte channel re-opens, the ELM init sequence is re-run (`ATZ`, `ATE0`, ...), and live sampling resumes.
+
+The cache is invalidated when the user manually unpairs or when init fails three times in a row (counterfeit chip likely).
+
 ## Roadmap
 
-- **Trip recording** (#726) — a live session that logs speed/RPM/MAF to build a trip summary; wiring is ready, UI is pending.
-- **iOS support** — depends on flutter_blue_plus iOS parity and App Store OBD2 guidelines.
+- **iOS auto-record background wake** (#1542) — the last piece needed to bring full hands-off parity to iOS.
 - **Standard Mode 22 manufacturer PIDs** — currently only VW-group VIN hash is used; extending to Volvo, BMW, Renault packs would widen odometer coverage.
 
 ## Related

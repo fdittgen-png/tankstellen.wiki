@@ -1,52 +1,54 @@
 # Tankstellen — Benutzerhandbuch (Deutsch)
 
-> *Weniger pro Liter zahlen. Weniger pro Kilometer verbrennen. Sehen, was wirklich ausgegeben wurde.*
+> *Zahle weniger pro Liter. Verbrauche weniger davon pro Kilometer. Sieh genau, was du ausgegeben hast.*
 
-Tankstellen ist eine kostenlose, quelloffene App, die **die laufenden Kosten deines Autos senkt**. Sie greift an drei Fronten an:
+Tankstellen ist eine kostenlose Open-Source-App, mit der du die **laufenden Kosten deines Autos senkst**. Sie arbeitet an drei Fronten:
 
-1. **An der Zapfsäule weniger zahlen** — Live-Kraftstoffpreise aus 11 Ländern, routenoptimiertes „günstigster Stopp", Preisalarme, 30-Tage-Preishistorie und ein „bester Tankzeitpunkt"-Modell.
-2. **Hinterm Steuer weniger verbrauchen** — schließe einen ELM327-kompatiblen OBD-II-Adapter an: Live-Eco-Coach, Fahrtbewertung, Insights zu starkem Beschleunigen, Leerlauf, falschem Gang und Kaltstarts.
-3. **Sehen, was wirklich ausgegeben wurde** — Tankprotokoll (manuell, Beleg-OCR, Anzeige-OCR oder OBD-II-Auto-Import beim Trennen), komplette Fahrthistorie mit Kosten pro Fahrt, CO₂-Dashboard, Kraftstoffbudget-Prognose.
+1. **Weniger an der Zapfsäule zahlen** — Live-Spritpreisvergleich in **17 Ländern**, routenbezogene "Beste Stopps"-Planung, Preisalarme und 30-Tage-Preisverlauf.
+2. **Weniger hinter dem Steuer verbrauchen** — Fahrten allein per GPS deines Telefons aufzeichnen (keine Hardware nötig) oder einen beliebigen ELM327-kompatiblen OBD-II-Adapter einstecken für Live-Coaching, Bewertungen pro Fahrt und die Momente, die Sprit verschwendet haben.
+3. **Sehen, was du wirklich ausgegeben hast** — Tankprotokoll (manuell, Quittungs-OCR, Zapfsäulen-OCR oder Auto-Import beim OBD-II-Trennen), vollständige Fahrthistorie mit Kosten pro Fahrt, CO₂-Dashboard, Sprit-Budget-Prognosen.
 
-Keine Werbung. Kein Tracking. Keine Google Play Services. Kein Firebase. Deine Daten bleiben auf deinem Handy, es sei denn, du aktivierst ausdrücklich die Cloud-Synchronisation.
+Keine Werbung. Kein Tracking. Keine Google Play Services. Kein Firebase. Deine Daten bleiben auf deinem Telefon, sofern du nicht ausdrücklich die Cloud-Synchronisation aktivierst.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+  <img alt="Bei Google Play laden" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
 </a>
 
 ---
 
-## Was dieses Benutzerhandbuch enthält
+## Was steht in diesem Benutzerhandbuch
 
 | Seite | Was du lernst |
 |---|---|
-| [Erste Schritte](User-de-Getting-Started) | Installieren, Land wählen, App beim ersten Start konfigurieren |
-| [Tankstellen finden](User-de-Finding-Stations) | Nach Stadt, GPS oder Radius suchen, Karte nutzen, nach Kraftstoffart filtern |
-| [Favoriten & Preis-Alarme](User-de-Favorites-And-Alerts) | Tankstellen speichern, Preisschwellen setzen, Benachrichtigungen erhalten |
-| [Routenplanung](User-de-Route-Planning) | Den günstigsten oder ausgewogensten Tankstopp für deine Fahrt finden |
-| [EV-Laden](User-de-EV-Charging) | Ladestationen finden, nach Stecker und Leistung filtern |
-| [Verbrauch & OBD2](User-de-Consumption-And-OBD2) | Tankfüllungen protokollieren, OBD2-Adapter verbinden, Fahrtbewertung lesen, Eco-Coach, Gang-Coaching |
-| [Preishistorie & Vorhersagen](User-de-Price-History-And-Predictions) | 30-Tage-Diagramme, Empfehlungen für den „besten Tankzeitpunkt" |
-| [Datenschutz, Profile & Sync](User-de-Privacy-Profiles-Sync) | Mehrere Profile, Cloud-Sync, Datenkontrollen |
-| [Fehlerbehebung & FAQ](User-de-Troubleshooting-FAQ) | Keine Preise? API-Key-Fehler? OBD2 verbindet sich nicht? |
+| [Erste Schritte](User-de-Getting-Started) | Installation, Land auswählen, App beim ersten Start konfigurieren |
+| [Tankstellen finden](User-de-Finding-Stations) | Zentraler Such-FAB, Kartenansicht, Filter, Home-Screen-Widget |
+| [Favoriten & Alarme](User-de-Favorites-And-Alerts) | Tankstellen speichern, Preisschwellen festlegen, Querformat-Splitlayout |
+| [Routenplanung](User-de-Route-Planning) | "Beste Stopps" entlang deiner Route, Streaming von Teilergebnissen |
+| [EV-Laden](User-de-EV-Charging) | Ladestationen finden, nach Steckertyp und Leistung filtern |
+| [Verbrauch & OBD2](User-de-Consumption-And-OBD2) | GPS-Trajets, OBD2-Fahrtaufzeichnung, das PiP-Overlay, Auto-Aufzeichnung, Annäherungs-Overlay |
+| [Preisverlauf & Vorhersagen](User-de-Price-History-And-Predictions) | 30-Tage-Diagramme, "beste Tankzeit"-Empfehlungen |
+| [Datenschutz, Profile & Sync](User-de-Privacy-Profiles-Sync) | Multi-Profil, DSGVO-Einwilligung, TankSync (Opt-in), Datenexport |
+| [Fehlerbehebung & FAQ](User-de-Troubleshooting-FAQ) | Keine Preise sichtbar? API-Key-Fehler? OBD2 verbindet nicht? |
 
 ---
 
-## Die 11 unterstützten Länder
+## Die 17 unterstützten Länder
 
-🇩🇪 Deutschland · 🇫🇷 Frankreich · 🇦🇹 Österreich · 🇪🇸 Spanien · 🇮🇹 Italien · 🇩🇰 Dänemark · 🇵🇹 Portugal · 🇬🇧 Vereinigtes Königreich · 🇦🇷 Argentinien · 🇦🇺 Australien · 🇲🇽 Mexiko
+🇩🇪 Deutschland · 🇫🇷 Frankreich · 🇦🇹 Österreich · 🇪🇸 Spanien · 🇮🇹 Italien · 🇩🇰 Dänemark · 🇵🇹 Portugal · 🇱🇺 Luxemburg · 🇸🇮 Slowenien · 🇬🇧 Vereinigtes Königreich · 🇦🇷 Argentinien · 🇦🇺 Australien · 🇲🇽 Mexiko · 🇰🇷 Südkorea · 🇨🇱 Chile · 🇬🇷 Griechenland · 🇷🇴 Rumänien
 
-Preise werden aus der offiziellen Open-Data-Quelle der jeweiligen Regierung bezogen. Deutschland benötigt einen kostenlosen API-Key (von [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); die anderen funktionieren sofort.
+Die Preise werden aus der offiziellen staatlichen Open-Data-Quelle jedes Landes geladen. Deutschland benötigt einen kostenlosen API-Key (von [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); die anderen funktionieren sofort.
+
+Die App ist außerdem in **23 Sprachen** übersetzt — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — und wählt anhand deiner Systemsprache automatisch die passende aus.
 
 ---
 
-## Zum ersten Mal hier? Fang hier an
+## Zum ersten Mal hier? Starte hier
 
-1. Installiere die App aus dem Play Store oder als direktes APK.
-2. Akzeptiere die DSGVO-/Datenschutz-Einwilligung.
-3. Wähle dein Land (wird automatisch aus der Systemsprache erkannt).
-4. Gib benötigte API-Keys ein (Deutschland).
-5. Tippe auf **Suche**, um die günstigste Tankstelle in deiner Nähe zu finden.
-6. *(Optional, aber genau hier potenzieren sich die Einsparungen)* — verbinde im **Verbrauch**-Tab einen OBD-II-Adapter und lass Fahrten aufzeichnen. Die App braucht ein paar Fahrten, um dein Fahrzeug zu lernen, bevor sich die Werte stabilisieren.
+1. Installiere die App aus dem Play Store oder per direktem APK.
+2. Akzeptiere die DSGVO-/Datenschutz-Einwilligung (beim ersten Start angezeigt).
+3. Wähle dein Land (automatisch anhand der Systemsprache erkannt).
+4. Trage alle nötigen API-Keys ein (Deutschland).
+5. Tippe auf den **zentralen Such-FAB** in der unteren Leiste, um die günstigste Tankstelle in deiner Nähe zu finden.
+6. *(Optional, aber hier vervielfachen sich die Ersparnisse)* — öffne den Tab **Verbrauch** und beginne, Trajets aufzuzeichnen. Einen OBD2-Adapter brauchst du nur im Profil Voll; das Profil Mittel zeichnet Fahrten allein mit dem Telefon-GPS auf.
 
 Weiter mit [Erste Schritte →](User-de-Getting-Started)

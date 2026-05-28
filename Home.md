@@ -1,6 +1,6 @@
 # Sparkilo — a cheaper kilometre
 
-**A free, open-source companion app for cutting the running cost of your car** — 11 countries, 23 languages, privacy-first, no ads, no tracking.
+**A free, open-source companion app for cutting the running cost of your car** — 17 countries, 23 languages, privacy-first, no ads, no tracking.
 
 > *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
@@ -28,8 +28,8 @@ Every feature in the app ladders up to the same goal — **reduce what your car 
 
 | Layer | What it does | Pays out |
 |---|---|---|
-| **1. Buy cheaper** | Live cross-country price comparison, route-aware "cheapest stop" planning, drop alerts, 30-day price history with a "best time to fill" model. | Every fill-up |
-| **2. Burn less** | OBD-II coaching (live haptic + visual eco-coach), per-trip driving score, hard-accel and idling insights, gear-coaching, throttle/RPM histogram, maintenance analyzer. | Every kilometre |
+| **1. Buy cheaper** | Live cross-country price comparison; one central FAB owns search across every tab; route-aware "cheapest stop" planning with partial-results streaming; drop alerts; 30-day price history with a "best time to fill" model. | Every fill-up |
+| **2. Burn less** | OBD-II coaching (live haptic + visual eco-coach), per-trip driving score, hard-accel and idling insights, gear-coaching, throttle/RPM histogram, maintenance analyzer, GPS-only trajet recorder (OBD2 optional). The PiP overlay's **approach mode** flips to a huge-price layout when you cross a station's radius — testable in-app from the Privacy Dashboard. | Every kilometre |
 | **3. See what you spent** | Fill-up log (manual / receipt-OCR / pump-OCR / OBD-II auto-import), trip history with cost detail, CO₂ dashboard, fuel-budget projections, service reminders. | Every month |
 
 Cheap fuel is the easiest win. Lean driving pays out forever. Transparency is what stops you fooling yourself.
@@ -82,8 +82,8 @@ Every language version includes the same 10 pages:
 - **State:** Riverpod 3 (code-gen)
 - **Storage:** Hive (encrypted, local-first) + optional Supabase (TankSync cloud)
 - **Maps:** flutter_map + OpenStreetMap
-- **OBD-II:** any ELM327-compatible adapter (BLE classic + dual-mode)
-- **Countries:** DE, FR, AT, ES, IT, DK, PT, UK, AR, AU, MX
+- **OBD-II:** any ELM327-compatible adapter (BLE classic + dual-mode) — optional; GPS-only trajets work without an adapter
+- **Countries:** DE, FR, AT, ES, IT, DK, PT, LU, SI, UK, AR, AU, MX, KR, CL, GR, RO
 - **Languages:** 23 (BG, CS, DA, DE, EL, EN, ES, ET, FI, FR, HR, HU, IT, LT, LV, NB, NL, PL, PT, RO, SK, SL, SV)
 - **Privacy:** No Firebase, no Google Play Services, no Apple analytics SDKs, no tracking, no ads
 - **Platforms:** iOS (TestFlight today, App Store soon) and Android (Google Play). iOS and Android share the same Dart codebase; platform-specific surfaces (BLE OBD2, background tasks, widgets) live behind plugin interfaces.

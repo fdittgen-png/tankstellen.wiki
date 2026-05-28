@@ -1,59 +1,60 @@
 # EV-opladning
 
-Tankstellen er ikke kun til brændstof — den integrerer data om ladestationer globalt via [OpenChargeMap](https://openchargemap.org).
+Tankstellen er ikke kun til brændstof — den integrerer data om ladestationer på verdensplan via [OpenChargeMap](https://openchargemap.org).
 
 ## Aktivér EV
 
-Åbn **Indstillinger → Køretøjer** og opret en EV-køretøjsprofil, eller slå **Vis EV på kort**-kontakten til i kortoverlayet.
+Åbn **Indstillinger → Køretøjer**, og opret en EV-køretøjsprofil, eller slå **Vis EV på kort**-kontakten til i kort-overlayet.
 
 En EV-køretøjsprofil har:
 
 - **Batterikapacitet** (kWh)
 - **Maks. AC-ladeeffekt** (kW)
 - **Maks. DC-ladeeffekt** (kW)
-- **Understøttede stik** — Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, 3-pin
+- **Understøttede stik** — Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, 3-bens
 
-Når du søger, filtrerer appen ladestationer til dem, der er kompatible med dit køretøjs stik.
+Når du søger, filtrerer appen tankstationerne ned til dem, der er kompatible med dit køretøjs stik.
 
 ## OpenChargeMap API-nøgle *(valgfri)*
 
-OpenChargeMap virker uden en nøgle med en langsom rate-grænse. For hurtigere resultater, få en gratis nøgle:
+OpenChargeMap virker uden nøgle ved en langsom rate limit. For hurtigere resultater kan du få en gratis nøgle:
 
 - Opret en konto på [openchargemap.org](https://openchargemap.org).
-- **My Profile → My Apps → New API key**.
-- Indsæt i **Indstillinger → API-nøgler → OpenChargeMap**.
+- **Min profil → Mine apps → Ny API-nøgle**.
+- Indsæt under **Indstillinger → API-nøgler → OpenChargeMap**.
 
-Nøglen gemmes sikkert på enheden (samme vault som Tyskland-nøglen).
+Nøglen gemmes sikkert på enheden (samme vault som Tysklands-nøglen).
 
 ## Søgning
 
-Fra hoved-**Søgning**-fanen vælg brændstoftypen **EV**. Du kan også bruge:
+Tryk på den centrale **søge-FAB**, vælg **EV**-brændstoftypen i Kriterier-arket, og kør søgningen. Du kan også bruge:
 
-- **Radius-søgning** — samme som brændstof, men returnerer ladestationer
-- **Filtre**: stiktyper, minimum kW, kun stationer aktuelt tilgængelige (realtidsstatus når rapporteret)
+- **Radiussøgning** — samme som brændstof, men returnerer ladestationer
+- **Filtre**: stiktyper, minimum kW, kun tankstationer der p.t. er tilgængelige (status i realtid når rapporteret)
 
-EV-stationer vises som blå pins på kortet. Farveintensiteten afspejler ladeeffekt (lyseblå = AC langsom, mørkeblå = DC hurtig).
+EV-tankstationer vises som blå pins på kortet. Farveintensiteten afspejler ladeeffekten (lyseblå = AC langsom, mørkeblå = DC hurtig).
 
-## Tankstationsdetaljer (EV)
+## Stationsdetaljer (EV)
 
-En EV-stations detaljeside viser:
+En EV-stationdetaljeside viser:
 
 - **Stik** — type, antal, maks. effekt pr. stik
-- **Tarif** — pris pr. kWh når kendt (ikke alle operatører offentliggør)
+- **Tarif** — pris pr. kWh når kendt (ikke alle operatører publicerer)
 - **Netværk** — f.eks. Ionity, Fastned, Tesla
-- **Tilgængelighedsstatus** — realtid når rapporteret
-- **Faciliteter** — mad, toiletter, shopping
-- **Åbningstider** — 24/7 eller operatørspecificeret
+- **Tilgængelighedsstatus** — i realtid når rapporteret
+- **Faciliteter** — mad, toilet, indkøb
+- **Åbningstider** — 24/7 eller operatør-angivet
 - **Anmeldelser** — fra OpenChargeMap-brugere
 
-## Favoritter og varsler
+## Favoritter og alarmer
 
-EV-stationer kan tilføjes som favoritter ligesom brændstofstationer. Prisvarsler er mindre nyttige for opladning, fordi de fleste operatører bruger flade pr. kWh-tariffer — men varsler om stiktilgængelighed er på roadmappet.
+EV-tankstationer kan markeres som favorit præcis som brændstoftankstationer. På liggende telefoner og tablets gengives favoritlisten og alarm-ruden **side om side** (se [Favoritter og alarmer](User-da-Favorites-And-Alerts)). Prisalarmer er mindre nyttige for opladning, fordi de fleste operatører bruger flade tariffer pr. kWh — men alarmer for stik-tilgængelighed er på roadmappen.
 
 ## Grænseoverskridende
 
-Tidligere versioner filtrerede lydløst tankstationer uden for dit "aktive land" fra. Dette blev bevidst fjernet — hvis du kører fra Tyskland til Frankrig, ser du begge landes ladeinfrastruktur på det samme kort.
+Tidligere versioner filtrerede stiltiende tankstationer uden for dit "aktive land" fra. Det blev bevidst fjernet — hvis du kører fra Tyskland til Frankrig, ser du begge landes ladeinfrastruktur på samme kort. Med 17 understøttede lande og OpenChargeMaps globale dækning virker grænseoverskridende turisme uden videre.
 
 ---
 
+**Se også:** [Find tankstationer](User-da-Finding-Stations) · [Ruteplanlægning](User-da-Route-Planning)
 **Næste:** [Forbrug og OBD2 →](User-da-Consumption-And-OBD2)

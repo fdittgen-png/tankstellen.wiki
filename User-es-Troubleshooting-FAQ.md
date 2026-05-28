@@ -1,93 +1,129 @@
 # Solución de problemas y FAQ
 
-## «No se encontraron precios»
+## "No se han encontrado precios"
 
-1. **Comprueba tu país.** Ajustes → País. Un perfil guardado para Alemania llamará a la API alemana; si viajas a Francia, cambia de país.
-2. **Comprueba la conexión.** Sin conexión → no hay precios en vivo. La app recurre a los últimos precios conocidos en caché (marcados como obsoletos en rojo).
-3. **Caída de la API del país.** Las APIs gubernamentales se caen a veces. Inténtalo de nuevo en unos minutos. Revisa [downdetector](https://downdetector.com) o la página de [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
-4. **Caché obsoleta.** Tira hacia abajo para refrescar o pulsa el botón de actualizar. La app reintenta la API.
+1. **Comprueba tu país.** Ajustes → País. Un perfil guardado para Alemania llamará a la API alemana; si viajas a Francia, cambia de país. La app soporta 17 países — asegúrate de haber elegido el correcto.
+2. **Comprueba la conectividad.** Sin conexión → sin precios en vivo. La app recurre a los últimos precios conocidos en caché (marcados como obsoletos en rojo).
+3. **Caída de la API del país.** Las APIs gubernamentales caen a veces. Vuelve a intentarlo en unos minutos. Revisa [downdetector](https://downdetector.com) o la página de [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
+4. **Caché obsoleta.** Tira para refrescar o pulsa el botón de refresco. La app reintenta la API.
 
-## Alemania: «Falta la clave API» o «Clave API inválida»
+## No encuentro el botón de búsqueda
+
+La app tiene un único **FAB central** en la barra de navegación inferior — es el único disparador de búsqueda en todas las pestañas.
+
+- En cualquier pestaña → pulsa para saltar a la rama de Búsqueda.
+- En la vista de Resultados o Mapa → abre la hoja de **Criterios** (combustible, radio, origen).
+- Dentro de la hoja de Criterios → un segundo toque **lanza** la búsqueda.
+
+Los antiguos botones "Buscar cerca" y "Buscar a lo largo de la ruta" dentro de la lista de resultados se han quitado. Si el FAB se ve atenuado, suele significar que estás en modo ruta sin haber rellenado un destino.
+
+## Alemania: "Falta clave API" o "Clave API no válida"
 
 - Necesitas una clave API **gratuita** de [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
 - El formato de la clave es un UUID: `00000000-0000-0000-0000-000000000002`.
 - Pégala en **Ajustes → Claves API → Alemania**.
-- Si sigue fallando, la clave puede haber sido limitada por uso intensivo. El servicio limita peticiones por clave — no compartas claves públicamente.
+- Si sigue fallando, puede que la clave esté limitada por uso intensivo. El servicio limita la frecuencia por clave — no compartas claves públicamente.
 
-## La ubicación es «desconocida» o el GPS no fija nunca
+## La ubicación es "desconocida" o el GPS no fija nunca
 
-- Abre Ajustes de Android → Ubicación → actívala. Concede a la app el permiso **Mientras se usa**.
-- ¿En interior? El GPS no puede fijar en interior. Sal fuera o usa la búsqueda por código postal.
-- Si la app dice *«Solo ubicación aproximada»* — activa la ubicación precisa en los ajustes del sistema.
+- Abre Ajustes de Android → Ubicación → actívala. Da a la app permiso **Mientras se usa**.
+- ¿Dentro de un edificio? El GPS no fija en interiores. Sal a la calle o usa la búsqueda por código postal.
+- Si la app dice *"Solo ubicación aproximada"* — activa la ubicación precisa en los ajustes del sistema.
 
-## El enrutamiento es lento o falla
+## El routing es lento o falla
 
-- El servicio de enrutamiento (OSRM) es público y a veces lento.
+- El servicio de routing (OSRM) es público y a veces lento.
+- Una ruta de varios países puede emitir **resultados parciales** — el banner de arriba te dice qué países siguen respondiendo. Puedes pulsar un resultado en cuanto aparezca.
 - Reintenta. La app cachea la polilínea, así que el segundo intento suele ser instantáneo.
-- Si ves timeouts de forma persistente, abre una incidencia indicando el origen/destino usado.
+- Si ves timeouts consistentemente, abre una issue indicando el origen y destino que usaste.
 
 ## El adaptador OBD2 no conecta
 
-**No se detecta nada durante el escaneo:**
+**No se encuentra nada durante el escaneo:**
 
-- El contacto del coche debe estar **encendido** (accesorio o run, no off). El motor en marcha está bien.
-- El LED del adaptador debe estar encendido y fijo (azul en la mayoría de modelos). Si parpadea o está apagado, vuelve a enchufarlo.
-- El Bluetooth debe estar activado en el teléfono.
-- Android 12+: ¿has concedido **Bluetooth Scan** y **Bluetooth Connect**? Abre Ajustes de Android → Aplicaciones → Tankstellen → Permisos.
-- Android 11 o inferior: la app necesita el permiso de **Ubicación** para enumerar dispositivos BLE (una peculiaridad del sistema operativo — la app nunca registra tu ubicación para esto).
+- El contacto del coche debe estar en **on** (accesorio o marcha, no apagado). El motor en marcha está bien.
+- El LED del adaptador debe estar encendido y fijo (azul en la mayoría). Si parpadea o está apagado, vuelve a encajarlo.
+- El Bluetooth debe estar activo en el móvil.
+- Android 12+: ¿concediste **Bluetooth Scan** y **Bluetooth Connect**? Abre Ajustes de Android → Aplicaciones → Tankstellen → Permisos.
+- Android 11 o anterior: la app necesita el permiso **Ubicación** para enumerar dispositivos BLE (una particularidad del sistema operativo — la app nunca registra tu ubicación para esto).
 
 **El adaptador es visible pero la conexión falla:**
 
-- Error *«No responde»* — clon barato. Espera 30 s y reintenta. Intenta arrancar brevemente el motor.
-- Error *«Fallo de inicialización de protocolo»* — chip ELM327 falsificado. Prueba otro modelo de adaptador; vLinker FS es una opción barata y fiable.
-- Error *«Permiso denegado»* — vuelve a concederlo en los ajustes del sistema; algunos Android olvidan los permisos de Bluetooth tras reiniciar.
+- Error *"Sin respuesta"* — clon barato. Espera 30 s y reintenta. Intenta arrancar del todo el motor brevemente.
+- Error *"Fallo de init de protocolo"* — chip ELM327 falsificado. Prueba otro modelo de adaptador; vLinker FS es una opción barata fiable.
+- Error *"Permiso denegado"* — vuelve a conceder en los ajustes del sistema; algunos Android olvidan los permisos Bluetooth tras reiniciar.
 
 **Conecta pero el cuentakilómetros marca 0 o un valor incorrecto:**
 
-- Es posible que tu coche no exponga el PID A6. La app reintenta con el PID 31 y el Modo 22 del fabricante (basado en VIN).
-- Algunos coches europeos más antiguos (anteriores a 2008) no exponen el cuentakilómetros por OBD2 en absoluto. Tendrás que teclearlo.
+- Es posible que tu coche no exponga el PID A6. La app reintenta con el PID 31 y con el Mode 22 del fabricante (basado en VIN).
+- Algunos coches europeos antiguos (anteriores a 2008) no exponen el cuentakilómetros por OBD2. Tendrás que teclearlo.
 
-## Las notificaciones no llegan para las alertas de precio
+## La grabación automática no se ha disparado
+
+La grabación automática requiere:
+
+1. **Adaptador emparejado a un vehículo** — el primer emparejamiento manual crea la asociación.
+2. **Grabación automática activada** en Ajustes → OBD2 → Grabación automática.
+3. **Bluetooth del móvil activo**, con la optimización de batería del sistema sin matar la app.
+
+> **iOS:** la activación en segundo plano a nivel del sistema operativo necesaria para "auto-conectar cuando el adaptador se enciende" está aún en curso (#1542). Hasta entonces, los usuarios de iOS inician los trayectos manualmente desde la pestaña Trayectos. Android gestiona el flujo manos libres completo a día de hoy.
+
+## La superposición PiP no muestra la disposición de precio
+
+La superposición de aproximación solo se dispara mientras se está **grabando un trayecto** *y* estás dentro de `profile.approachRadiusKm` (1 km por defecto) de una estación. Si quieres verificar que la interfaz cambia correctamente sin conducir, abre **Ajustes → Panel de privacidad → Probar superposición de aproximación** — el botón emite un estado sintético "dentro del radio" durante 30 s. Consulta [Consumo y OBD2 → Superposición de aproximación](User-es-Consumption-And-OBD2#superposición-de-aproximación) para la configuración completa.
+
+## Las notificaciones de alerta de precio no se disparan
 
 - ¿Notificaciones del sistema activadas? Ajustes de Android → Aplicaciones → Tankstellen → Notificaciones → **Permitir**.
-- ¿Teléfono en ahorro de batería ultra? Los ahorradores agresivos de Android matan WorkManager. Añade la app a la lista blanca: Ajustes → Batería → *no restringida*.
-- El teléfono estaba sin conexión a la hora de la comprobación programada. La comprobación se ejecuta en la próxima ventana de red.
-- El precio aún no ha bajado realmente del umbral.
+- ¿Móvil en ultra-ahorro de batería? Los ahorradores agresivos de Android matan WorkManager. Pon la app en lista blanca: Ajustes → Batería → *Sin restricciones*.
+- El móvil estaba sin conexión a la hora de la comprobación. La comprobación se ejecuta en la siguiente ventana de red.
+- El precio aún no ha bajado por debajo del umbral.
 
 ## El widget de pantalla de inicio no se actualiza
 
-- Android limita las actualizaciones del widget a una vez cada 30 min como mínimo. Es una política del sistema.
-- El widget usa la misma caché que la app. Abre la app y tira para refrescar para forzar una actualización.
+- Android limita las actualizaciones de widget a una cada ~30 min como mínimo. Es una política del sistema.
+- El widget usa la misma caché que la app. Pulsa el **icono de refresco del propio widget** — vuelve a obtener precios en segundo plano sin abrir la app.
+- Pulsar el widget abre la estación correcta tanto si la app estaba cerrada en frío como si seguía caliente en memoria; si no es así, abre una issue indicando modelo de móvil y versión de Android.
 
-## La app se cierra al abrirla
+## Favoritos EV y alertas se solapan en horizontal
 
-- Prueba **Ajustes → Borrar caché** (vía los ajustes del sistema de Android).
-- Si el fallo persiste, abre una incidencia con: versión de Android, modelo de teléfono, versión de la app (desde Ajustes → Acerca de) y el último informe de fallo (la app ofrece **Informar** en el siguiente arranque).
+En móviles en horizontal y en tabletas (anchura ≥ 600 dp), la pantalla de Favoritos muestra la lista de favoritos y la de alertas **lado a lado** con un divisor vertical. No hay selector de pestañas en esa disposición porque ambos paneles son visibles a la vez. Vuelve a vertical si prefieres el selector de pestañas.
+
+## "Guardar registro de errores" no escribe el archivo
+
+- El botón está en **Ajustes → Panel de privacidad** (antes decía "Copiar" — ahora es "Guardar" y realmente escribe en Descargas).
+- Comprueba que hayas concedido el permiso de acceso a archivos en el primer guardado.
+- Si el guardado falla, la app recurre a copiar el registro al portapapeles para que la acción nunca quede en silencio sin hacer nada.
+
+## La app se cierra al arrancar
+
+- Prueba **Ajustes → Borrar caché** (mediante los ajustes del sistema Android).
+- Si el cierre persiste, abre una issue indicando: versión de Android, modelo de móvil, versión de la app (en Ajustes → Acerca de) y el último informe de fallo (la app ofrece **Guardar** al siguiente arranque — el archivo está en Descargas).
 
 ## ¿Cómo hago copia de seguridad de mis datos?
 
-**Ajustes → Datos → Exportar todos los datos** → archivo JSON. Guárdalo en un lugar seguro. Al reinstalar, *Importar* en la misma pantalla.
+**Ajustes → Datos → Exportar todos los datos** → archivo JSON escrito en la carpeta pública **Descargas**. Guárdalo en lugar seguro. Al reinstalar, usa *Importar* en la misma pantalla.
 
-Los usuarios de TankSync no necesitan hacer esto — los datos viven en tu instancia de Supabase.
+Los usuarios de TankSync no necesitan hacer esto — los datos viven en tu instancia Supabase. Ten en cuenta que los trayectos solo se sincronizan si también has activado **Sincronizar trayectos** en los ajustes de TankSync (es opt-in).
 
 ## El mapa muestra teselas grises / en blanco
 
-- Ocurre de forma esporádica con conexiones débiles.
+- Ocurre puntualmente en conexiones débiles.
 - Desliza hacia abajo para refrescar el mapa.
-- Si persiste después de cerrar y reabrir la app, es posible que los servidores de teselas de OpenStreetMap estén limitando peticiones; inténtalo unos minutos más tarde.
+- Si persiste tras cerrar y reabrir la app, puede que los servidores de teselas de OpenStreetMap estén limitando la frecuencia; inténtalo unos minutos después.
 
-## ¿Cómo borro todos mis datos?
+## ¿Cómo elimino todos mis datos?
 
-**Ajustes → Datos → Restablecer app**. Borra todas las cajas Hive locales y limpia el almacenamiento seguro. Irreversible. Si usas TankSync, borra primero tu cuenta del servidor: **Ajustes → TankSync → Eliminar cuenta**.
+**Ajustes → Datos → Restablecer app**. Borra todas las cajas Hive locales y limpia el almacenamiento seguro. Irreversible. Si usas TankSync, elimina antes tu cuenta en el servidor: **Ajustes → TankSync → Eliminar cuenta**, o limpia solo las filas de viajes con **Olvidar todos los trayectos sincronizados**.
 
 ## ¿Puedo usar la app sin conexión?
 
-Parcialmente. Los favoritos funcionan sin conexión (se muestran los últimos precios conocidos). Las búsquedas requieren una llamada de red — no puedes descubrir nuevas estaciones sin ella. Los mapas cachean las teselas que has visto recientemente, así que las zonas que ya hayas visitado se cargan.
+Parcialmente. Los favoritos funcionan sin conexión (se muestran los últimos precios conocidos). Las búsquedas requieren una llamada de red — no puedes descubrir estaciones nuevas sin ella. Los mapas cachean las teselas que has visto recientemente, así que las zonas que ya hayas visitado cargan.
 
 ---
 
 ## Más ayuda
 
-- **Reportar un bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa la plantilla Bug Report.
-- **Solicitar una función:** plantilla Feature Request, o discútelo primero en [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
+- **Reportar un bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa la plantilla Bug Report. Adjunta el registro de errores guardado desde el Panel de privacidad.
+- **Solicitar una función:** plantilla Feature Request, o discútelo antes en [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
 - **Preguntas de privacidad:** consulta [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).

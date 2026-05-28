@@ -1,118 +1,155 @@
 # Suivi de consommation et OBD2
 
-La moitié « Conduite maligne » du slogan. Chaque litre que tu ne brûles pas, c'est de l'argent économisé et du CO₂ évité.
+La moitié « Conduire plus malin » du slogan. Chaque litre que vous ne brûlez pas, c'est de l'argent économisé et du CO₂ évité.
+
+Cette page couvre l'onglet Consommation — pleins manuels, trajets GPS seul, enregistrement de trajets OBD2, overlay Picture-in-Picture, enregistrement automatique et overlay d'approche. Activez l'onglet depuis **Paramètres → Profil** (Moyen ou Complet) ou via les bascules individuelles de fonctionnalités.
 
 ## Journal des pleins
 
-Sous l'onglet **Consommation** (active-le dans **Paramètres → Afficher la consommation**), appuie sur **➕ Ajouter un plein**. Saisis :
+Sous l'onglet **Consommation**, touchez **➕ Ajouter un plein**. Saisissez :
 
 - **Date** (auto = maintenant)
-- **Véhicule** — thermique ou électrique, depuis ton profil de véhicule
+- **Véhicule** — thermique ou VE, depuis votre profil de véhicule
 - **Type de carburant**
 - **Litres / kWh**
 - **Coût total**
-- **Relevé du compteur kilométrique**
-- Facultatif : **station**, **notes**
+- **Relevé compteur**
+- Optionnel : **station**, **notes**
 
 L'application calcule :
 
-- **L/100 km** (ou MPG selon tes unités)
+- **L/100 km** (ou MPG, selon vos unités)
 - **€/L**
 - **€/100 km**
-- **CO₂ par trajet** (en utilisant le facteur de combustion officiel pour ton carburant)
+- **CO₂ par trajet** (en utilisant le facteur de combustion officiel de votre carburant)
 
 ## Éco-score par plein
 
-À partir de la v5.0, chaque plein reçoit un badge comparant ton **L/100 km** à la moyenne glissante de tes trois derniers pleins du même carburant :
+Chaque plein reçoit un badge comparant votre **L/100 km** à une moyenne glissante de vos trois derniers pleins du même carburant :
 
 | Écart | Badge | Signification |
 |---|---|---|
-| ≥ 3 % **meilleur** | 🟢 En amélioration | Tu as brûlé sensiblement moins que ton niveau de référence |
-| dans les ±3 % | ⚪ Stable | À peu près comme d'habitude |
-| ≥ 3 % **pire** | 🟠 En dégradation | Tu as consommé plus — vérifie la pression des pneus, la conduite, le froid, le coffre de toit |
+| ≥ 3 % **mieux** | 🟢 En progrès | Vous avez brûlé sensiblement moins que votre référence |
+| à ±3 % | ⚪ Stable | À peu près comme d'habitude |
+| ≥ 3 % **pire** | 🟠 En recul | Vous avez consommé plus — vérifiez la pression des pneus, le style de conduite, le froid, le coffre de toit |
 
-**Phase d'apprentissage** : le badge ne s'affiche qu'une fois que tu as au moins 4 pleins du même type de carburant, pour que la moyenne glissante soit significative.
+**Phase d'apprentissage :** le badge n'apparaît qu'à partir de 4 pleins du même type de carburant, pour que la moyenne glissante soit significative.
 
 ## OCR de l'afficheur de pompe
 
-Au lieu de saisir, appuie sur le bouton **📷 Scanner** et pointe la caméra vers l'afficheur de la pompe. L'application lit les chiffres 7 segments et pré-remplit :
+Au lieu de saisir, touchez le bouton **📷 Scanner** et pointez l'appareil photo vers l'afficheur de la pompe. L'application lit les chiffres à 7 segments et pré-remplit :
 
 - Litres distribués
 - Coût total
 - Prix par litre
-- Numéro de pompe (si affiché)
+- Numéro de pompe (s'il est affiché)
 
-Fonctionne au mieux avec un téléphone stable, un bon éclairage et un cadrage horizontal. Si une valeur semble fausse, appuie pour modifier — le scan est un raccourci, pas un verrou.
+Fonctionne au mieux avec un téléphone stable, une lumière claire et un cadrage horizontal. Si une valeur semble incorrecte, touchez pour modifier — le scan est un raccourci, pas un verrou.
+
+## Trajets — enregistrer un trajet
+
+L'OBD2 est **optionnel**, pas obligatoire. Il y a deux modes d'enregistrement :
+
+### GPS seul (profil Moyen)
+
+Sur le profil Moyen, l'application enregistre les trajets avec le seul GPS du téléphone — sans adaptateur, sans appairage Bluetooth, sans matériel supplémentaire. L'onglet Trajets affiche en direct la distance, le temps écoulé, et une carte de l'itinéraire post-trajet que vous pouvez exporter en GPX.
+
+La valeur L/100 km est **estimée** : l'application calibre une matrice par véhicule à partir de vos pleins récents + des distances de trajets dérivées du GPS. Après **3 à 8 pleins**, l'estimation converge à quelques pourcents près de votre consommation réelle. Jusque-là, le trajet est affiché mais la L/100 km est marquée comme préliminaire.
+
+### Piloté par OBD2 (profil Complet)
+
+Sur le profil Complet, vous appairez une fois un adaptateur OBD2 compatible ELM327, puis vous lancez les trajets directement depuis l'onglet Trajets. Les flux PID en direct (régime, vitesse, débit de carburant, charge moteur, accélérateur) alimentent le coaching en cours de trajet et une L/100 km bien plus précise — sans phase de calibration.
+
+## Enregistrement automatique
+
+Une fois qu'un adaptateur est appairé à un véhicule, l'application peut prendre l'enregistrement entièrement en charge :
+
+- **Auto-appairage** — le premier appairage manuel mémorise l'association adaptateur ↔ véhicule.
+- **Auto-connexion à la proximité BLE** — quand l'OS voit l'adaptateur appairé s'annoncer, l'application se reconnecte en arrière-plan.
+- **Auto-démarrage au mouvement** — une fois connecté et en mouvement, le trajet démarre tout seul.
+- **Auto-sauvegarde à la déconnexion** — lorsque vous coupez le moteur et que l'adaptateur perd l'alimentation, le trajet est finalisé et sauvegardé.
+
+> **Note plateforme :** l'enregistrement automatique est **vérifié sur Android**. Sur iOS, le réveil en arrière-plan au niveau de l'OS nécessaire à « l'auto-connexion à la mise sous tension de l'adaptateur » est encore en chantier (suivi par l'issue #1542). Tant qu'il n'est pas livré, les utilisateurs iOS démarrent les trajets manuellement.
+
+## Overlay Picture-in-Picture
+
+Pendant qu'un trajet s'enregistre, vous pouvez réduire l'application en une petite tuile flottante (Picture-in-Picture Android). La tuile est **adaptative au contexte** — elle affiche le chiffre le plus utile pour l'état courant, suffisamment gros pour être lu d'un coup d'œil :
+
+| Situation | Grand chiffre | Ligne secondaire |
+|---|---|---|
+| **OBD2 connecté** | **L/100 km** en direct (ou L/h au ralenti) | distance · durée écoulée |
+| **GPS seul, en cours de trajet** (distance ≥ 0,1 km) | **Distance** parcourue | durée écoulée |
+| **Pré-roll** (GPS en cours de fixation, distance ≈ 0) | **Temps écoulé** | — |
+
+L'en-tête statique « L/100 km » des versions précédentes a disparu. Chaque disposition choisit le chiffre le plus utile en fonction de ce qui est réellement diffusé, pour que la tuile ne gaspille jamais de la place sur un placeholder.
+
+### Overlay d'approche
+
+Lorsqu'un trajet s'enregistre et que vous passez à moins de **`profile.approachRadiusKm`** (1 km par défaut) d'une station, la tuile PiP bascule sur une **disposition prix carburant** géante pour cette station. Vous voyez le prix pour votre carburant actif, la marque et la distance, tout cela suffisamment gros pour être lu d'un coup d'œil.
+
+La station ciblée dépend de **Paramètres → Profil → Overlay d'approche** :
+
+- **La plus proche** (par défaut) — la première station dont vous avez croisé le rayon.
+- **La moins chère dans le rayon** — la station la moins chère actuellement à l'intérieur de votre rayon.
+
+Quand vous quittez le rayon, la disposition prix reste affichée pendant un **délai de grâce de 5 secondes** avant de revenir à la tuile par défaut — les courtes incursions dans le rayon ne provoquent pas de scintillement.
+
+### Essayer l'overlay d'approche sans rouler
+
+Vous n'avez pas besoin de passer réellement devant une station pour voir l'overlay fonctionner. Ouvrez **Paramètres → Tableau de bord de confidentialité → Tester l'overlay d'approche**. Le bouton injecte un **état synthétique « dans le rayon »** pendant 30 secondes — la tuile PiP bascule immédiatement sur la disposition prix pour que vous puissiez vérifier qu'elle s'affiche, puis se réinitialise automatiquement.
 
 ## Adaptateur OBD2
 
-Un **adaptateur OBD2** est un petit boîtier qui se branche sur le port de diagnostic de ta voiture (généralement sous le tableau de bord) et expose les données moteur en temps réel via Bluetooth : régime, vitesse, débit de carburant, MAF, charge moteur et le **compteur kilométrique** précis.
+Un adaptateur OBD2 est un petit boîtier qui se branche sur le port de diagnostic de votre voiture (généralement sous le tableau de bord) et expose en temps réel les données moteur via Bluetooth : régime, vitesse, débit carburant, MAF, charge moteur et l'odomètre précis.
 
 ### Adaptateurs pris en charge
 
-Tankstellen reconnaît **16 modèles d'adaptateurs** d'après leur nom Bluetooth. Chaque ligne porte un niveau de compatibilité pour que tu saches à quoi t'attendre avant l'achat :
+Tankstellen reconnaît **16 modèles d'adaptateurs** par leur nom d'annonce Bluetooth. Chaque ligne porte un niveau de compatibilité pour que vous sachiez à quoi vous attendre avant d'acheter :
 
-- ✅ **Testé** — le mainteneur a confirmé l'appairage et la lecture PID en direct sur du matériel réel. Choix le plus sûr si tu n'en as pas encore.
-- 👤 **Vérifié par un utilisateur** — au moins un utilisateur a signalé que le modèle fonctionne.
-- ⚠️ **Théorique** — le profil et le transport Bluetooth sont corrects, mais aucune vérification de bout en bout pour l'instant. La plupart devraient quand même fonctionner ; si le tien marche (ou pas), [ouvre une issue](https://github.com/fdittgen-png/tankstellen/issues) pour qu'on puisse le promouvoir.
+- ✅ **Testé** — le mainteneur a confirmé qu'il s'appaire et diffuse les données PID en direct sur du matériel réel. Le choix le plus sûr si vous n'en possédez pas déjà un.
+- 👤 **Vérifié par utilisateur** — au moins un utilisateur a signalé qu'il fonctionne.
+- ⚠️ **Théorique** — le nom de profil et le transport Bluetooth sont corrects, mais il n'y a pas encore eu de vérification de bout en bout. La plupart devraient quand même fonctionner ; si le vôtre fonctionne (ou non), [ouvrez une issue](https://github.com/fdittgen-png/tankstellen/issues) pour que nous puissions le promouvoir.
 
 | Adaptateur | Transport | Notes | Compatibilité |
 |---|---|---|---|
-| vLinker FS | Classic BT | Modèle dominant sur Amazon EU ; recommandé | ✅ Testé |
-| vLinker BM-Android | Classic BT | Pendant SPP Classic du vLinker BM+ | ✅ Testé |
-| SmartOBD (BLE) | BLE | Clone générique ELM327 v1.5 | 👤 Vérifié par un utilisateur |
-| SmartOBD (Classic) | Classic BT | Même marque, variante SPP Classic | 👤 Vérifié par un utilisateur |
+| vLinker FS | BT classique | Modèle dominant Amazon-EU ; recommandé | ✅ Testé |
+| vLinker BM-Android | BT classique | Variante SPP classique du vLinker BM+ | ✅ Testé |
+| SmartOBD (BLE) | BLE | Clone générique ELM327 v1.5 | 👤 Vérifié par utilisateur |
+| SmartOBD (Classic) | BT classique | Même marque, variante SPP classique | 👤 Vérifié par utilisateur |
 | vLinker FD / MC | BLE | Famille Nordic UART FFF0 | ⚠️ Théorique |
-| OBDLink MX+ | BLE | Adaptateur Scantool haut de gamme | ⚠️ Théorique |
+| OBDLink MX+ | BLE | Adaptateur premium Scantool | ⚠️ Théorique |
 | Carista OBD2 | BLE | Famille Nordic UART FFF0 | ⚠️ Théorique |
 | Veepeak BLE+ | BLE | Famille Nordic UART FFF0 | ⚠️ Théorique |
-| ieGeek Scanner | BLE | Clone ELM327 v2.1 BLE | ⚠️ Théorique |
-| vLinker BM+ | BLE | Pendant BLE-only du vLinker BM | ⚠️ Théorique |
-| Konnwei KW902 | Classic BT | Clone ELM327 v1.5 Classic | ⚠️ Théorique |
-| Vgate iCar Pro | BLE | Variante BLE (la version WiFi n'est pas gérée ici) | ⚠️ Théorique |
-| Panlong WiFi | — | WiFi uniquement ; conservé pour étiqueter les entrées mal appairées | ⚠️ Théorique |
-| BAFX 34t5 | Classic BT | ELM327 v1.5 ancien, surtout vendu aux États-Unis | ⚠️ Théorique |
-| ELM327 générique (BLE) | BLE | Profil fourre-tout pour les clones BLE FFF0 inconnus | ⚠️ Théorique |
-| ELM327 générique (Classic) | Classic BT | Profil fourre-tout pour les clones SPP Classic inconnus | ⚠️ Théorique |
+| ieGeek Scanner | BLE | Clone BLE ELM327 v2.1 | ⚠️ Théorique |
+| vLinker BM+ | BLE | Variante BLE-only du vLinker BM | ⚠️ Théorique |
+| Konnwei KW902 | BT classique | Clone classique ELM327 v1.5 | ⚠️ Théorique |
+| Vgate iCar Pro | BLE | Variante BLE (la variante WiFi n'est pas prise en charge ici) | ⚠️ Théorique |
+| Panlong WiFi | — | WiFi-only ; inclus pour que le sélecteur étiquette les entrées mal appairées | ⚠️ Théorique |
+| BAFX 34t5 | BT classique | ELM327 v1.5 ancien, principalement vendu aux US | ⚠️ Théorique |
+| Generic ELM327 (BLE) | BLE | Fourre-tout pour les clones BLE FFF0 inconnus | ⚠️ Théorique |
+| Generic ELM327 (Classic) | BT classique | Fourre-tout pour les clones SPP classiques inconnus | ⚠️ Théorique |
 
-Si ton adaptateur n'est pas dans la liste, le profil ELM327 générique le prend automatiquement en charge. La plupart des clones ELM327 v1.5 / v2.1 fonctionnent ; les puces anciennes ou exotiques peuvent demander un délai d'initialisation plus long (voir *Problème de connexion* plus bas).
+Si votre adaptateur n'est pas dans la liste, le profil ELM327 générique le détecte automatiquement. La plupart des clones ELM327 v1.5 / v2.1 fonctionnent ; les puces plus anciennes ou exotiques peuvent nécessiter un délai d'init plus long (voir *Connexion difficile* dans [Dépannage](User-fr-Troubleshooting-FAQ#ladaptateur-obd2-refuse-de-se-connecter)).
 
 ### Appairer un adaptateur
 
-1. Tourne le contact sur la position « on » (moteur tournant ou clé en run).
-2. Branche l'adaptateur sur le port OBD2.
-3. Dans Tankstellen, va dans **Consommation → Ajouter un plein → Compteur via OBD2** (ou **Paramètres → OBD2 → Appairer**).
-4. Accorde les autorisations **Bluetooth Scan** et **Bluetooth Connect** à la demande (Android 12+). Sur Android plus ancien, tu accordes **Localisation** à la place — c'est une exigence de l'OS, pas un choix de pistage.
-5. Attends ~8 secondes pour le scan. La liste affiche tous les adaptateurs compatibles trouvés.
-6. Appuie sur ton adaptateur pour te connecter. L'application exécute la séquence d'initialisation ELM327 (ATZ, ATE0, ATL0, ATH0, ATSP0) et confirme.
+1. Tournez la clé de contact en position « marche » (moteur en route ou contact mis).
+2. Branchez l'adaptateur sur le port OBD2.
+3. Dans Tankstellen, allez dans **Consommation → Trajets → Démarrer**, ou dans **Paramètres → OBD2 → Appairer**.
+4. Accordez les permissions **Bluetooth Scan** et **Bluetooth Connect** quand on vous les demande (Android 12+). Sur Android plus ancien, vous accordez **Localisation** à la place — c'est une exigence de l'OS, pas un choix de pistage.
+5. Attendez ~8 secondes pour le scan. La liste affiche tous les adaptateurs compatibles trouvés.
+6. Touchez votre adaptateur pour vous connecter. L'application exécute la séquence d'init ELM327 (ATZ, ATE0, ATL0, ATH0, ATSP0) et confirme.
 
-### Ce que lit l'application
+### Ce que l'application lit
 
 Une fois connectée, l'application peut interroger :
 
-- **Compteur kilométrique** — essaie le PID standard A6, se rabat sur le PID 31 et le Mode 22 constructeur (basé sur le VIN) si ta voiture n'expose pas A6
-- **Vitesse** (km/h), **régime**, **charge moteur %**, **papillon %**
-- **Débit de carburant instantané** (L/h) — via le PID 5E, ou dérivé du MAF (débitmètre massique) s'il n'est pas disponible
+- **Odomètre** — essaie d'abord le PID standard A6, retombe sur PID 31 et le Mode 22 constructeur (basé sur le VIN) si votre voiture n'expose pas A6
+- **Vitesse** (km/h), **régime**, **charge moteur %**, **accélérateur %**
+- **Débit instantané de carburant** (L/h) — via le PID 5E, ou dérivé du MAF (débit massique d'air) si indisponible
 - **Niveau de carburant %**
-
-### Quand l'utiliser
-
-- **Enregistrer un plein** — appuie sur **Lire le compteur** pour éviter de regarder le tableau de bord
-- **Enregistrement de trajet** *(prévu)* — une session en direct qui enregistre vitesse/régime/débit de carburant pour construire un résumé détaillé du trajet
-
-### Problèmes de connexion
-
-Si le scan ne montre rien :
-
-- Contact voiture éteint → mets-le sur on.
-- Adaptateur non alimenté → la LED bleue doit être fixe. Rebranche-le.
-- Bluetooth éteint sur le téléphone → allume-le.
-- Vieux clone ELM327 a besoin d'un délai d'initialisation plus long → attends 30 s, réessaie.
-
-Si le scan trouve l'adaptateur mais la connexion échoue avec « **Ne répond pas** » : essaie un port différent (certaines voitures en ont deux), ou tourne la clé complètement sur « démarrage moteur » un instant.
-
-Voir [Dépannage](User-fr-Troubleshooting-FAQ) pour plus de corrections.
 
 ---
 
-**Suivant :** [Historique et prévisions de prix →](User-fr-Price-History-And-Predictions)
+**Voir aussi :** [Confidentialité, profils et synchronisation](User-fr-Privacy-Profiles-Sync) (consentement enregistrement automatique + surface de test de l'overlay d'approche) · [Dépannage](User-fr-Troubleshooting-FAQ)
+**Suivant :** [Historique des prix et prédictions →](User-fr-Price-History-And-Predictions)

@@ -62,23 +62,29 @@ If two widgets kick off the same fetch (e.g. map and list rebuilding concurrentl
 
 `lib/core/services/country_service_registry.dart:77–134`
 
-11 countries, each with a concrete `StationService`:
+17 countries, each with a concrete `StationService` under `lib/features/station_services/<country>/`:
 
 | Country | Service file | API base |
 |---|---|---|
-| DE | `tankerkoenig_station_service.dart` | creativecommons.tankerkoenig.de |
-| FR | `prix_carburants_station_service.dart` | data.gouv.fr |
-| AT | `e_control_station_service.dart` | e-control.at |
-| ES | `miteco_station_service.dart` | sedeaplicaciones.mineco.gob.es |
-| IT | `mise_station_service.dart` | dgsaie.mise.gov.it |
-| DK | `denmark_station_service.dart` | OK / Shell DK |
-| PT | `portugal_station_service.dart` | DGEG |
-| GB | `uk_station_service.dart` | UK open data |
-| AR | `argentina_station_service.dart` | Energia Argentina (HTTPS enforced — #731) |
-| AU | `australia_station_service.dart` | Government open data |
-| MX | `mexico_station_service.dart` | CRE |
+| DE | `germany/tankerkoenig_station_service.dart` | creativecommons.tankerkoenig.de |
+| FR | `france/prix_carburants_station_service.dart` | data.gouv.fr |
+| AT | `austria/econtrol_station_service.dart` | e-control.at |
+| ES | `spain/miteco_station_service.dart` | sedeaplicaciones.mineco.gob.es |
+| IT | `italy/mise_station_service.dart` | dgsaie.mise.gov.it |
+| DK | `denmark/denmark_station_service.dart` | OK / Shell DK |
+| PT | `portugal/portugal_station_service.dart` | DGEG |
+| LU | `luxembourg/luxembourg_station_service.dart` | gouvernement.lu open data |
+| SI | `slovenia/slovenia_station_service.dart` | Petrol / OMV SI open data |
+| GB | `uk/uk_station_service.dart` | UK open data |
+| AR | `argentina/argentina_station_service.dart` | Energia Argentina (HTTPS enforced — #731) |
+| AU | `australia/australia_station_service.dart` | Government open data |
+| MX | `mexico/mexico_station_service.dart` | CRE |
+| KR | `south_korea/south_korea_station_service.dart` | Opinet |
+| CL | `chile/chile_station_service.dart` | Bencina en Línea |
+| GR | `greece/greece_station_service.dart` | Government open data |
+| RO | `romania/romania_station_service.dart` | Government open data |
 
-Plus `DemoStationService` for fallback / UI preview.
+Plus `lib/core/services/impl/demo_station_service.dart` for fallback / UI preview.
 
 Resolve the right one with `stationServiceProvider` keyed on the active country:
 

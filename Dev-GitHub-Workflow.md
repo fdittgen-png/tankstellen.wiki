@@ -77,7 +77,9 @@ Closes #NN
 ## Merging
 
 - **Squash and merge only** (enforced in repo settings).
+- Use `gh pr merge --squash --auto <num>` to arm auto-merge once CI is green — the standing pattern for keeping the merge cycle hands-off. Never use `--auto` on a stacked PR whose base is a feature branch: the auto-merge fires the moment the base is unprotected and balloons the parent PR.
 - Auto-delete head branches is enabled.
+- One commit per closed issue, even when bundled into a single PR — the PR title summarises the bundle, the individual commits preserve per-issue rationale forever.
 - After merge: `git checkout master && git pull`.
 
 ## Releases

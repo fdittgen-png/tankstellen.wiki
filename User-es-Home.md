@@ -1,52 +1,54 @@
 # Tankstellen — Guía del usuario (Español)
 
-> *Surtidor inteligente. Conducción inteligente. Ahorra el doble.*
+> *Paga menos por litro. Quema menos por kilómetro. Visualiza con precisión lo que has gastado.*
 
-Tankstellen es una aplicación gratuita y de código abierto que te ayuda a:
+Tankstellen es una aplicación gratuita y de código abierto para **reducir el coste de uso de tu coche**. Actúa en tres frentes:
 
-- **Pagar menos en el surtidor** — compara precios de combustible en tiempo real en 11 países
-- **Quemar menos combustible al volante** — registra tus repostajes, consulta tu consumo y obtén una eco-score por depósito
-- **Planificar viajes inteligentes** — encuentra la parada de repostaje más barata en tu ruta
-- **Conducir también en eléctrico** — localiza estaciones de carga con conectores compatibles
+1. **Paga menos en el surtidor** — comparación de precios de combustible en directo en **17 países**, planificación de "mejores paradas" según ruta, alertas de bajadas e histórico de precios de 30 días.
+2. **Consume menos al volante** — registra trayectos solo con el GPS del móvil (sin hardware) o conecta cualquier adaptador OBD-II compatible con ELM327 para obtener coaching en vivo, puntuaciones por trayecto e identificar los momentos que han desperdiciado combustible.
+3. **Mira lo que has gastado realmente** — registro de repostajes (manual, OCR de tique, OCR de panel del surtidor o importación automática al desconectar el OBD-II), histórico completo de trayectos con coste por trayecto, panel de CO₂ y previsiones de presupuesto de combustible.
 
-Sin publicidad. Sin seguimiento. Sin Google Play Services. Sin Firebase. Tus datos se quedan en tu teléfono salvo que actives explícitamente la sincronización en la nube.
+Sin anuncios. Sin rastreo. Sin Google Play Services. Sin Firebase. Tus datos permanecen en tu móvil salvo que actives explícitamente la sincronización en la nube.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+  <img alt="Disponible en Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
 </a>
 
 ---
 
-## Qué contiene esta guía
+## Contenido de esta guía
 
-| Página | Qué aprenderás |
+| Página | Lo que aprenderás |
 |---|---|
-| [Primeros pasos](User-es-Getting-Started) | Instalar, elegir país y configurar la app en el primer arranque |
-| [Buscar estaciones](User-es-Finding-Stations) | Buscar por ciudad, GPS o radio, usar el mapa, filtrar por tipo de combustible |
-| [Favoritos y alertas](User-es-Favorites-And-Alerts) | Guardar estaciones, definir umbrales de precio y recibir notificaciones |
-| [Planificación de rutas](User-es-Route-Planning) | Encontrar la parada de repostaje más barata o mejor equilibrada en tu viaje |
-| [Carga EV](User-es-EV-Charging) | Buscar estaciones de carga y filtrar por conector y potencia |
-| [Consumo y OBD2](User-es-Consumption-And-OBD2) | Registrar repostajes, conectar un adaptador OBD2 y leer la eco-score |
-| [Histórico y predicciones de precios](User-es-Price-History-And-Predictions) | Gráficos de 30 días y recomendaciones del «mejor momento para repostar» |
-| [Privacidad, perfiles y sincronización](User-es-Privacy-Profiles-Sync) | Multi-perfil, sincronización en la nube y control de datos |
-| [Solución de problemas y FAQ](User-es-Troubleshooting-FAQ) | ¿No ves precios? ¿Errores de clave API? ¿El OBD2 no conecta? |
+| [Primeros pasos](User-es-Getting-Started) | Instalar, escoger país y configurar la app en el primer arranque |
+| [Buscar estaciones](User-es-Finding-Stations) | El FAB central de búsqueda, vista de mapa, filtros y widget de la pantalla de inicio |
+| [Favoritos y alertas](User-es-Favorites-And-Alerts) | Guardar estaciones, fijar umbrales de precio y disposición dividida en horizontal |
+| [Planificación de ruta](User-es-Route-Planning) | "Mejores paradas" en tu ruta y resultados parciales en streaming |
+| [Carga eléctrica](User-es-EV-Charging) | Encontrar puntos de carga y filtrar por conector y potencia |
+| [Consumo y OBD2](User-es-Consumption-And-OBD2) | Trayectos solo con GPS, registro de trayecto con OBD2, la superposición PiP, grabación automática y superposición de aproximación |
+| [Histórico y predicciones de precio](User-es-Price-History-And-Predictions) | Gráficos de 30 días y recomendaciones del "mejor momento para repostar" |
+| [Privacidad, perfiles y sincronización](User-es-Privacy-Profiles-Sync) | Multiperfil, consentimiento RGPD, TankSync (opcional) y exportación de datos |
+| [Solución de problemas y FAQ](User-es-Troubleshooting-FAQ) | ¿No aparecen precios? ¿Errores de clave API? ¿El OBD2 no conecta? |
 
 ---
 
-## Los 11 países admitidos
+## Los 17 países soportados
 
-🇩🇪 Alemania · 🇫🇷 Francia · 🇦🇹 Austria · 🇪🇸 España · 🇮🇹 Italia · 🇩🇰 Dinamarca · 🇵🇹 Portugal · 🇬🇧 Reino Unido · 🇦🇷 Argentina · 🇦🇺 Australia · 🇲🇽 México
+🇩🇪 Alemania · 🇫🇷 Francia · 🇦🇹 Austria · 🇪🇸 España · 🇮🇹 Italia · 🇩🇰 Dinamarca · 🇵🇹 Portugal · 🇱🇺 Luxemburgo · 🇸🇮 Eslovenia · 🇬🇧 Reino Unido · 🇦🇷 Argentina · 🇦🇺 Australia · 🇲🇽 México · 🇰🇷 Corea del Sur · 🇨🇱 Chile · 🇬🇷 Grecia · 🇷🇴 Rumanía
 
-Los precios se obtienen de la fuente oficial de datos abiertos del gobierno de cada país. Alemania requiere una clave API gratuita (de [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); el resto funciona sin configuración.
+Los precios se obtienen de la fuente oficial de datos abiertos del gobierno de cada país. Alemania necesita una clave API gratuita (desde [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); los demás funcionan sin configuración previa.
+
+La app también está traducida a **23 idiomas** — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — y elige el correcto automáticamente según la configuración regional del sistema.
 
 ---
 
-## ¿Primera vez? Empieza aquí
+## ¿Primera vez? Empieza por aquí
 
-1. Instala la app desde Play Store o mediante un APK directo.
-2. Acepta el consentimiento de RGPD / privacidad.
-3. Elige tu país (se detecta automáticamente desde el idioma del sistema).
+1. Instala la app desde la Play Store o desde un APK directo.
+2. Acepta el consentimiento RGPD / de privacidad (se muestra en el primer arranque).
+3. Escoge tu país (se autodetecta a partir del idioma del sistema).
 4. Introduce las claves API necesarias (Alemania).
-5. Pulsa **Búsqueda** para encontrar la estación más barata cerca de ti.
+5. Pulsa el **FAB central de búsqueda** en la barra inferior para encontrar la estación más barata cerca de ti.
+6. *(Opcional, pero donde el ahorro realmente se acumula)* — abre la pestaña **Consumo** y empieza a registrar trayectos. Solo necesitas un adaptador OBD2 en el perfil Completo; el perfil Medio registra trayectos únicamente con el GPS del móvil.
 
-Continúa en [Primeros pasos →](User-es-Getting-Started)
+Continúa con [Primeros pasos →](User-es-Getting-Started)

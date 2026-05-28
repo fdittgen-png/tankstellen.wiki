@@ -1,93 +1,129 @@
 # Fehlerbehebung & FAQ
 
-## „Keine Preise gefunden"
+## "Keine Preise gefunden"
 
-1. **Prüfe dein Land.** Einstellungen → Land. Ein für Deutschland gespeichertes Profil ruft die deutsche API auf; wenn du nach Frankreich reist, wechsle das Land.
-2. **Prüfe die Konnektivität.** Offline → keine Live-Preise. Die App fällt auf die zuletzt bekannten Preise zurück (rot als veraltet markiert).
-3. **Ausfall der Länder-API.** Regierungs-APIs fallen manchmal aus. Versuch es in ein paar Minuten erneut. Schau bei [Downdetector](https://downdetector.com) oder auf der Seite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) vorbei.
-4. **Cache-Aktualität.** Nach unten ziehen zum Aktualisieren oder auf die Aktualisieren-Schaltfläche tippen. Die App versucht die API erneut.
+1. **Land prüfen.** Einstellungen → Land. Ein für Deutschland gespeichertes Profil ruft die deutsche API auf; wenn du nach Frankreich reist, wechsle das Land. Die App unterstützt 17 Länder — stelle sicher, dass du das richtige gewählt hast.
+2. **Verbindung prüfen.** Offline → keine Live-Preise. Die App fällt auf die zwischengespeicherten letzten Preise zurück (rot als veraltet gekennzeichnet).
+3. **Länder-API-Ausfall.** Behörden-APIs sind manchmal nicht erreichbar. Versuche es in ein paar Minuten erneut. Prüfe [downdetector](https://downdetector.com) oder die Seite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
+4. **Cache veraltet.** Zum Aktualisieren nach unten ziehen oder die Aktualisieren-Schaltfläche antippen. Die App versucht die API erneut.
 
-## Deutschland: „API-Key fehlt" oder „Ungültiger API-Key"
+## Ich finde die Such-Schaltfläche nicht
 
-- Du benötigst einen **kostenlosen** API-Key von [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
+Die App hat einen einzelnen **zentralen FAB** in der unteren Navigationsleiste — er ist der einzige Suchauslöser über alle Tabs hinweg.
+
+- In jedem Tab → tippe ihn an, um in den Suchbereich zu springen.
+- In Suchergebnissen oder Kartenansicht → öffnet er das **Kriterien**-Blatt (Kraftstoff, Radius, Quelle).
+- Innerhalb des Kriterien-Blatts → ein erneutes Tippen **startet** die Suche.
+
+Die alten Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" innerhalb der Ergebnisliste wurden entfernt. Wenn der FAB ausgegraut aussieht, bist du meist im Routenmodus ohne eingetragenes Ziel.
+
+## Deutschland: "API-Key fehlt" oder "Ungültiger API-Key"
+
+- Du brauchst einen **kostenlosen** API-Key von [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
 - Das Key-Format ist eine UUID: `00000000-0000-0000-0000-000000000002`.
 - Füge ihn in **Einstellungen → API-Keys → Deutschland** ein.
-- Wenn es immer noch fehlschlägt, wurde der Key eventuell aufgrund intensiver Nutzung ratenbegrenzt. Der Dienst limitiert pro Key — teile Keys nicht öffentlich.
+- Wenn es weiter fehlschlägt, wurde der Key evtl. durch starke Nutzung ratenbegrenzt. Der Dienst begrenzt pro Key — teile Keys nicht öffentlich.
 
-## Standort ist „unbekannt" oder GPS fixt nie
+## Standort ist "unbekannt" oder GPS findet keinen Fix
 
-- Öffne Android-Einstellungen → Standort → einschalten. Gib der App die Berechtigung **Während der Nutzung**.
-- Drinnen? GPS kann drinnen nicht fixen. Geh nach draußen oder nutze stattdessen die Postleitzahlen-Suche.
-- Wenn die App *„Nur grober Standort"* sagt — aktiviere genauen Standort in den Systemeinstellungen.
+- Öffne die Android-Einstellungen → Standort → einschalten. Erteile der App die Berechtigung **Bei Nutzung**.
+- Drinnen? GPS kann drinnen keinen Fix bekommen. Geh nach draußen oder verwende die Postleitzahl-Suche.
+- Wenn die App sagt *"Nur grober Standort"* — aktiviere präzisen Standort in den Systemeinstellungen.
 
-## Routenplanung ist langsam oder schlägt fehl
+## Routing ist langsam oder schlägt fehl
 
 - Der Routing-Dienst (OSRM) ist öffentlich und manchmal langsam.
-- Erneut versuchen. Die App cached die Polylinie, sodass der zweite Versuch meist sofort geht.
-- Wenn du ständig Timeouts siehst, reiche ein Issue mit den verwendeten Start-/Zielpunkten ein.
+- Eine Mehrländer-Route kann **Teilergebnisse** streamen — das Banner oben zeigt, welche Länder noch antworten. Du kannst ein Ergebnis antippen, sobald es erscheint.
+- Erneut versuchen. Die App speichert die Polylinie zwischen, sodass der zweite Versuch meist sofort ist.
+- Wenn du dauerhaft Timeouts siehst, melde ein Issue mit Start/Ziel.
 
-## OBD2-Adapter verbindet sich nicht
+## OBD2-Adapter verbindet nicht
 
-**Nichts beim Scan gefunden:**
+**Beim Scannen wird nichts gefunden:**
 
-- Autozündung muss **an** sein (Zubehör oder Fahrstellung, nicht aus). Motor läuft ist in Ordnung.
-- Adapter-LED muss an und dauerhaft sein (bei den meisten Modellen blau). Wenn sie blinkt oder aus ist, erneut einstecken.
-- Bluetooth muss am Handy aktiviert sein.
-- Android 12+: hast du **Bluetooth-Scan** und **Bluetooth-Verbinden** erteilt? Öffne Android-Einstellungen → Apps → Tankstellen → Berechtigungen.
-- Android 11-: die App benötigt **Standort**-Berechtigung, um BLE-Geräte aufzulisten (eine OS-Eigenart — die App zeichnet hierfür nie deinen Standort auf).
+- Die Auto-Zündung muss **an** sein (Zubehör oder Run, nicht aus). Laufender Motor geht.
+- Die Adapter-LED muss an und konstant leuchten (bei den meisten Modellen blau). Wenn sie blinkt oder aus ist, neu einstecken.
+- Bluetooth muss am Telefon aktiviert sein.
+- Android 12+: Hast du **Bluetooth-Scan** und **Bluetooth-Verbindung** erteilt? Öffne Android-Einstellungen → Apps → Tankstellen → Berechtigungen.
+- Android 11-: Die App benötigt die Berechtigung **Standort**, um BLE-Geräte aufzuzählen (eine OS-Eigenheit — die App zeichnet dafür nie deinen Standort auf).
 
 **Adapter sichtbar, aber Verbindung schlägt fehl:**
 
-- Fehler *„Reagiert nicht"* — günstiger Klon. 30 s warten, erneut versuchen. Versuche, den Motor kurz vollständig zu starten.
-- Fehler *„Protokoll-Init fehlgeschlagen"* — gefälschter ELM327-Chip. Versuche ein anderes Adapter-Modell; vLinker FS ist eine zuverlässige, günstige Option.
-- Fehler *„Berechtigung verweigert"* — in den Systemeinstellungen erneut erteilen; manche Androids vergessen Bluetooth-Berechtigungen nach einem Neustart.
+- Fehler *"Reagiert nicht"* — billiger Klon. 30 s warten, erneut versuchen. Versuche, den Motor kurz vollständig zu starten.
+- Fehler *"Protokoll-Init fehlgeschlagen"* — gefälschter ELM327-Chip. Probiere ein anderes Adaptermodell; der vLinker FS ist eine zuverlässige günstige Option.
+- Fehler *"Berechtigung verweigert"* — in den Systemeinstellungen erneut erteilen; manche Android-Versionen vergessen Bluetooth-Berechtigungen nach einem Neustart.
 
-**Verbindet, aber der Kilometerstand zeigt 0 oder falsch:**
+**Verbindet, aber Kilometerstand zeigt 0 oder falsch:**
 
-- Dein Auto stellt eventuell PID A6 nicht bereit. Die App versucht es erneut mit PID 31 und Hersteller-Mode 22 (VIN-basiert).
-- Einige ältere europäische Autos (vor 2008) stellen Kilometerstand gar nicht über OBD2 bereit. Du musst ihn tippen.
+- Dein Auto stellt evtl. PID A6 nicht bereit. Die App versucht es mit PID 31 und herstellerspezifischem Mode 22 (VIN-basiert) erneut.
+- Manche älteren europäischen Autos (vor 2008) geben den Kilometerstand über OBD2 gar nicht heraus. Du musst ihn eintippen.
 
-## Benachrichtigungen für Preis-Alarme werden nicht ausgelöst
+## Auto-Aufzeichnung hat nicht ausgelöst
 
-- System-Benachrichtigungen aktiviert? Android-Einstellungen → Apps → Tankstellen → Benachrichtigungen → **Erlauben**.
-- Handy im Ultra-Energiesparmodus? Androids aggressive Energiesparer beenden WorkManager. Setze die App auf die Whitelist: Einstellungen → Akku → *nicht eingeschränkt*.
-- Handy war zum geplanten Prüfzeitpunkt offline. Die Prüfung läuft im nächsten Netzwerkfenster.
+Auto-Aufzeichnung erfordert:
+
+1. **Adapter mit einem Fahrzeug gekoppelt** — das erste manuelle Pairing erstellt die Zuordnung.
+2. **Auto-Aufzeichnung aktiviert** in Einstellungen → OBD2 → Auto-Aufzeichnung.
+3. **Telefon-Bluetooth an**, ohne dass die System-Akku-Optimierung die App killt.
+
+> **iOS:** Das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" ist noch in Arbeit (#1542). Bis dahin starten iOS-Nutzer Trajets manuell aus dem Tab Trajets. Android beherrscht heute den vollständigen freihändigen Ablauf.
+
+## Das PiP-Overlay zeigt das Preis-Layout nicht an
+
+Das Annäherungs-Overlay löst nur aus, während ein **Trajet aufzeichnet** *und* du innerhalb von `profile.approachRadiusKm` (Standard 1 km) einer Tankstelle bist. Wenn du verifizieren willst, dass die Oberfläche korrekt umschaltet, ohne zu fahren, öffne **Einstellungen → Datenschutz-Dashboard → Annäherungs-Overlay testen** — die Schaltfläche pusht einen synthetischen Im-Radius-Zustand für 30 s. Siehe [Verbrauch & OBD2 → Annäherungs-Overlay](User-de-Consumption-And-OBD2#approach-overlay) für die vollständige Einrichtung.
+
+## Benachrichtigungen für Preisalarme lösen nicht aus
+
+- Systembenachrichtigungen aktiviert? Android-Einstellungen → Apps → Tankstellen → Benachrichtigungen → **Zulassen**.
+- Telefon im Ultra-Energiesparmodus? Aggressive Android-Energiesparer killen den WorkManager. Whitelist die App: Einstellungen → Akku → *nicht eingeschränkt*.
+- Telefon war zum geplanten Prüfzeitpunkt offline. Die Prüfung läuft im nächsten Netzwerkfenster.
 - Der Preis ist tatsächlich noch nicht unter den Schwellenwert gefallen.
 
-## Startbildschirm-Widget aktualisiert sich nicht
+## Home-Screen-Widget aktualisiert sich nicht
 
-- Android begrenzt Widget-Aktualisierungen auf mindestens einmal alle 30 Min. Das ist eine Systemrichtlinie.
-- Das Widget nutzt denselben Cache wie die App. Öffne die App und ziehe nach unten, um eine Aktualisierung zu erzwingen.
+- Android begrenzt Widget-Aktualisierungen auf mindestens alle ~30 Min. Das ist Systemrichtlinie.
+- Das Widget nutzt denselben Cache wie die App. Tippe **am Widget selbst auf das Aktualisieren-Symbol** — das lädt Preise im Hintergrund neu, ohne die App zu öffnen.
+- Das Antippen des Widgets öffnet die richtige Tankstelle, ob die App per Kaltstart geöffnet wird oder bereits warm im Speicher liegt; wenn nicht, melde ein Issue mit deinem Telefonmodell und der Android-Version.
+
+## EV-Favoriten und -Alarme überlappen im Querformat
+
+Auf Querformat-Telefonen und Tablets (Breite ≥ 600 dp) zeigt der Favoriten-Bildschirm die Favoritenliste und die Alarme-Liste **nebeneinander** mit einer vertikalen Trennlinie. In diesem Layout gibt es keinen Tab-Umschalter, weil beide Bereiche gleichzeitig sichtbar sind. Drehe zurück ins Hochformat, falls du den Tab-Umschalter bevorzugst.
+
+## "Fehlerprotokoll speichern" schreibt die Datei nicht
+
+- Die Schaltfläche befindet sich in **Einstellungen → Datenschutz-Dashboard** (früher hieß sie "Kopieren" — jetzt "Speichern" und schreibt tatsächlich nach Downloads).
+- Prüfe, ob du beim ersten Speichern die Dateizugriffsberechtigung erteilt hast.
+- Falls das Speichern fehlschlägt, fällt die App auf das Kopieren in die Zwischenablage zurück, damit die Aktion nie still nichts tut.
 
 ## App stürzt beim Start ab
 
 - Prüfe **Einstellungen → Cache leeren** (über die Android-Systemeinstellungen).
-- Wenn der Absturz bestehen bleibt, reiche ein Issue ein mit: Android-Version, Handy-Modell, App-Version (aus Einstellungen → Info) und dem neuesten Absturzbericht (die App bietet beim nächsten Start **Melden** an).
+- Wenn der Absturz anhält, melde ein Issue mit: Android-Version, Telefonmodell, App-Version (aus Einstellungen → Über) und dem jüngsten Crash-Report (die App bietet beim nächsten Start **Speichern** an — die Datei liegt in Downloads).
 
 ## Wie sichere ich meine Daten?
 
-**Einstellungen → Daten → Alle Daten exportieren** → JSON-Datei. Speichere sie an einem sicheren Ort. Bei der Neuinstallation *Importieren* auf demselben Bildschirm.
+**Einstellungen → Daten → Alle Daten exportieren** → JSON-Datei, geschrieben in den öffentlichen **Downloads**-Ordner. Verwahre sie sicher. Bei einer Neuinstallation *Importieren* auf demselben Bildschirm.
 
-TankSync-Nutzer müssen das nicht tun — die Daten liegen auf deiner Supabase-Instanz.
+TankSync-Nutzer müssen das nicht tun — die Daten liegen auf deiner Supabase-Instanz. Beachte, dass Trajets nur synchronisieren, wenn du zusätzlich **Trajets synchronisieren** in den TankSync-Einstellungen aktiviert hast (es ist Opt-in).
 
 ## Die Karte zeigt graue / leere Kacheln
 
 - Passiert sporadisch bei schwachen Verbindungen.
-- Nach unten wischen, um die Karte zu aktualisieren.
-- Wenn es auch nach dem Schließen und erneuten Öffnen der App bleibt, begrenzen die OpenStreetMap-Kachelserver eventuell die Rate; versuche es einige Minuten später erneut.
+- Wische nach unten, um die Karte zu aktualisieren.
+- Wenn es nach Schließen und erneutem Öffnen der App weiterhin auftritt, ratenbegrenzen die OpenStreetMap-Kachelserver evtl. gerade; versuch es in ein paar Minuten erneut.
 
 ## Wie lösche ich alle meine Daten?
 
-**Einstellungen → Daten → App zurücksetzen**. Löscht jede lokale Hive-Box und leert den sicheren Speicher. Unumkehrbar. Wenn du TankSync nutzt, lösche zuerst dein Serverkonto: **Einstellungen → TankSync → Konto löschen**.
+**Einstellungen → Daten → App zurücksetzen**. Löscht jede lokale Hive-Box und räumt den sicheren Speicher. Irreversibel. Wenn du TankSync verwendest, lösche zuerst dein Serverkonto: **Einstellungen → TankSync → Konto löschen**, oder lösche nur die Fahrtzeilen mit **Alle synchronisierten Trajets vergessen**.
 
 ## Kann ich die App offline nutzen?
 
-Teilweise. Favoriten funktionieren offline (zuletzt bekannte Preise werden angezeigt). Suchen benötigen einen Netzwerkaufruf — ohne kannst du keine neuen Tankstellen entdecken. Karten cachen kürzlich angesehene Kacheln, sodass Gebiete, die du zuvor besucht hast, laden.
+Teilweise. Favoriten funktionieren offline (zuletzt bekannte Preise werden angezeigt). Suchen erfordern einen Netzwerkaufruf — neue Tankstellen kannst du ohne nicht entdecken. Karten cachen Kacheln, die du kürzlich angeschaut hast, sodass besuchte Gegenden laden.
 
 ---
 
 ## Weitere Hilfe
 
-- **Bug melden:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — verwende die Bug-Report-Vorlage.
-- **Feature anfragen:** Feature-Request-Vorlage, oder zuerst in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions) diskutieren.
-- **Datenschutzfragen:** siehe [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Bug melden:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — verwende die Bug-Report-Vorlage. Hänge das gespeicherte Fehlerprotokoll aus dem Datenschutz-Dashboard an.
+- **Feature anfragen:** Feature-Request-Vorlage oder zuerst in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions) diskutieren.
+- **Datenschutz-Fragen:** siehe [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).

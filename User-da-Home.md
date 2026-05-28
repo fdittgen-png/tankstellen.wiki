@@ -1,52 +1,54 @@
 # Tankstellen — Brugervejledning (Dansk)
 
-> *Smartere pumpe. Smartere kørsel. Spar dobbelt.*
+> *Betal mindre pr. liter. Brænd færre af dem pr. kilometer. Se præcis, hvad du brugte.*
 
-Tankstellen er en gratis open source-app, der hjælper dig med at:
+Tankstellen er en gratis open source-app, der **sænker driftsomkostningerne for din bil**. Den arbejder på tre fronter:
 
-- **Betale mindre ved pumpen** — sammenlign brændstofpriser i realtid på tværs af 11 lande
-- **Brænde mindre af bag rattet** — log tankninger, se dit forbrug og få en eko-score pr. tankfuld
-- **Planlægge smarte ture** — find det billigste tankstop langs din rute
-- **Køre elektrisk også** — find ladestationer med matchende stik
+1. **Betal mindre ved pumpen** — live-prissammenligning på brændstof i **17 lande**, rute-bevidst "Bedste stop"-planlægning, prisalarmer og 30-dages prishistorik.
+2. **Brænd mindre bag rattet** — optag ture med blot din telefons GPS (ingen hardware nødvendig), eller tilslut en hvilken som helst ELM327-kompatibel OBD-II-adapter for live-coaching, scorer pr. tur og de øjeblikke, der spildte brændstof.
+3. **Se hvad du faktisk brugte** — tankningslog (manuel, kvitterings-OCR, OCR af pumpedisplay eller automatisk import ved OBD-II-frakobling), fuld turhistorik med pris pr. tur, CO₂-oversigt og brændstofbudgetprognoser.
 
-Ingen reklamer. Ingen sporing. Ingen Google Play Services. Ingen Firebase. Dine data bliver på din telefon, medmindre du udtrykkeligt aktiverer cloud-synkronisering.
+Ingen reklamer. Ingen sporing. Ingen Google Play Services. Ingen Firebase. Dine data bliver på din telefon, medmindre du udtrykkeligt aktiverer cloudsynkronisering.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+  <img alt="Hent på Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
 </a>
 
 ---
 
-## Hvad indeholder denne brugervejledning
+## Hvad er der i denne brugervejledning
 
 | Side | Hvad du lærer |
 |---|---|
-| [Kom godt i gang](User-da-Getting-Started) | Installer, vælg land, konfigurer appen ved første start |
-| [Find tankstationer](User-da-Finding-Stations) | Søg efter by, GPS eller radius, brug kortet, filtrer efter brændstoftype |
-| [Favoritter og prisvarsler](User-da-Favorites-And-Alerts) | Gem tankstationer, sæt pristærskler, modtag notifikationer |
-| [Ruteplanlægning](User-da-Route-Planning) | Find det billigste eller bedst balancerede tankstop på din tur |
-| [EV-opladning](User-da-EV-Charging) | Find ladestationer, filtrer efter stik og effekt |
-| [Forbrug og OBD2](User-da-Consumption-And-OBD2) | Log tankninger, tilslut en OBD2-adapter, læs eko-score |
-| [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions) | 30-dages grafer, anbefalinger af "bedste tidspunkt at tanke" |
-| [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync) | Flere profiler, cloud-synkronisering, datakontrol |
-| [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Ingen priser vises? API-nøglefejl? OBD2 vil ikke forbinde? |
+| [Kom godt i gang](User-da-Getting-Started) | Installer, vælg dit land, konfigurer appen ved første start |
+| [Find tankstationer](User-da-Finding-Stations) | Den centrale søge-FAB, kortvisning, filtre, widget til startskærmen |
+| [Favoritter og alarmer](User-da-Favorites-And-Alerts) | Gem tankstationer, sæt prisgrænser, opdelt liggende layout |
+| [Ruteplanlægning](User-da-Route-Planning) | "Bedste stop" langs ruten, streaming af delresultater |
+| [EV-opladning](User-da-EV-Charging) | Find ladestandere, filtrer efter stik og effekt |
+| [Forbrug og OBD2](User-da-Consumption-And-OBD2) | GPS-baserede ture, OBD2-turoptagelse, PiP-overlay, automatisk optagelse, tilnærmelsesoverlay |
+| [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions) | 30-dages diagrammer, anbefalinger om "bedste tid at tanke" |
+| [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync) | Multi-profil, GDPR-samtykke, TankSync (tilvalg), dataeksport |
+| [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Ingen priser vises? Fejl i API-nøgle? OBD2 vil ikke forbinde? |
 
 ---
 
-## De 11 understøttede lande
+## De 17 understøttede lande
 
-🇩🇪 Tyskland · 🇫🇷 Frankrig · 🇦🇹 Østrig · 🇪🇸 Spanien · 🇮🇹 Italien · 🇩🇰 Danmark · 🇵🇹 Portugal · 🇬🇧 Storbritannien · 🇦🇷 Argentina · 🇦🇺 Australien · 🇲🇽 Mexico
+🇩🇪 Tyskland · 🇫🇷 Frankrig · 🇦🇹 Østrig · 🇪🇸 Spanien · 🇮🇹 Italien · 🇩🇰 Danmark · 🇵🇹 Portugal · 🇱🇺 Luxembourg · 🇸🇮 Slovenien · 🇬🇧 Storbritannien · 🇦🇷 Argentina · 🇦🇺 Australien · 🇲🇽 Mexico · 🇰🇷 Sydkorea · 🇨🇱 Chile · 🇬🇷 Grækenland · 🇷🇴 Rumænien
 
-Priser hentes fra hvert lands officielle offentlige datakilde. Tyskland kræver en gratis API-nøgle (fra [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); de øvrige virker uden konfiguration.
+Priserne hentes fra hvert lands officielle offentlige open data-kilde. Tyskland kræver en gratis API-nøgle (fra [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); de øvrige virker uden videre.
+
+Appen er også oversat til **23 sprog** — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — og vælger automatisk det rigtige ud fra dit systemsprog.
 
 ---
 
 ## Første gang? Start her
 
-1. Installer appen fra Play Store eller via direkte APK.
-2. Accepter GDPR-/privatlivssamtykket.
-3. Vælg dit land (registreres automatisk fra systemets sprog).
-4. Indtast eventuelle API-nøgler (Tyskland).
-5. Tryk på **Søgning** for at finde den billigste tankstation i nærheden.
+1. Installer appen fra Play Butik eller en direkte APK.
+2. Accepter GDPR-/privatlivssamtykket (vises ved første start).
+3. Vælg dit land (registreres automatisk fra systemsproget).
+4. Indtast de nødvendige API-nøgler (Tyskland).
+5. Tryk på den **centrale søge-FAB** i bundlinjen for at finde den billigste tankstation i nærheden.
+6. *(Valgfrit, men her vokser besparelserne for alvor)* — åbn fanen **Forbrug** og begynd at optage ture. Du behøver kun en OBD2-adapter på profilen Fuld; profilen Medium optager ture med blot telefonens GPS.
 
 Fortsæt med [Kom godt i gang →](User-da-Getting-Started)

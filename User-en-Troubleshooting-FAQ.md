@@ -2,10 +2,20 @@
 
 ## "No prices found"
 
-1. **Check your country.** Settings → Country. A profile saved for Germany will call the German API; if you're travelling to France, switch country.
+1. **Check your country.** Settings → Country. A profile saved for Germany will call the German API; if you're travelling to France, switch country. The app supports 17 countries — make sure you've picked the right one.
 2. **Check connectivity.** Offline → no live prices. The app falls back to the cached last-known prices (marked stale in red).
 3. **Country API outage.** Government APIs go down sometimes. Try again in a few minutes. Check [downdetector](https://downdetector.com) or the [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) page.
 4. **Cache staleness.** Pull-to-refresh or tap the refresh button. The app retries the API.
+
+## I can't find the search button
+
+The app has a single **central FAB** in the bottom navigation bar — it's the only search trigger across every tab.
+
+- On any tab → tap it to jump to the Search branch.
+- On the Search results or Map view → it opens the **Criteria** sheet (fuel, radius, source).
+- Inside the Criteria sheet → a re-tap **runs** the search.
+
+The old "Search nearby" and "Search along route" buttons inside the result list have been removed. If the FAB looks greyed out, it usually means you're in route mode without a destination filled in.
 
 ## Germany: "API key missing" or "Invalid API key"
 
@@ -23,6 +33,7 @@
 ## Routing is slow or fails
 
 - The routing service (OSRM) is public and sometimes slow.
+- A multi-country route may stream **partial results** — the banner at the top tells you which countries are still answering. You can tap a result the moment it appears.
 - Retry. The app caches the polyline so the second attempt is usually instant.
 - If you consistently see timeouts, file an issue with the route start/end you used.
 
@@ -47,6 +58,20 @@
 - Your car may not expose PID A6. The app retries with PID 31 and manufacturer Mode 22 (VIN-based).
 - Some older European cars (pre-2008) don't expose odometer at all over OBD2. You'll need to type it.
 
+## Auto-record didn't fire
+
+Auto-record requires:
+
+1. **Adapter paired to a vehicle** — the first manual pairing creates the association.
+2. **Auto-record enabled** in Settings → OBD2 → Auto-record.
+3. **Phone Bluetooth on**, with system battery optimisation not killing the app.
+
+> **iOS:** the OS-level background wake needed for "auto-connect when the adapter powers up" is still in progress (#1542). Until then, iOS users start trajets manually from the Trajets tab. Android handles the full hands-off flow today.
+
+## The PiP overlay isn't showing the price layout
+
+The approach overlay only fires while a **trajet is recording** *and* you're inside `profile.approachRadiusKm` (default 1 km) of a station. If you want to verify the UI flips correctly without driving, open **Settings → Privacy Dashboard → Test approach overlay** — the button pushes a synthetic in-radius state for 30 s. See [Consumption & OBD2 → Approach overlay](User-en-Consumption-And-OBD2#approach-overlay) for the full setup.
+
 ## Notifications don't fire for price alerts
 
 - System notifications enabled? Android Settings → Apps → Tankstellen → Notifications → **Allow**.
@@ -56,19 +81,30 @@
 
 ## Home-screen widget doesn't update
 
-- Android limits widget updates to once every 30 min minimum. This is a system policy.
-- The widget uses the same cache as the app. Open the app and pull-to-refresh to force an update.
+- Android limits widget updates to once every ~30 min minimum. This is a system policy.
+- The widget uses the same cache as the app. Tap the **refresh icon on the widget itself** — it re-pulls prices in the background without opening the app.
+- Tapping the widget opens the right station whether the app is cold-killed or already warm in memory; if it doesn't, file an issue with your phone model and Android version.
+
+## EV favorites and alerts overlap on landscape
+
+On landscape phones and on tablets (width ≥ 600 dp) the Favorites screen renders the favorites list and the alerts list **side-by-side** with a vertical divider. There's no tab switcher in that layout because both panes are visible at once. Rotate back to portrait if you prefer the tab switcher.
+
+## "Save error log" doesn't write the file
+
+- The button is in **Settings → Privacy Dashboard** (it used to say "Copy" — it's "Save" now and actually writes to Downloads).
+- Check that you've granted file-access permission on first save.
+- If the save fails, the app falls back to copying the log to the clipboard so the action never silently does nothing.
 
 ## App crashes on launch
 
 - Check **Settings → Clear cache** (via Android system settings).
-- If the crash persists, file an issue with: Android version, phone model, app version (from Settings → About), and the latest crash report (the app offers **Report** on next launch).
+- If the crash persists, file an issue with: Android version, phone model, app version (from Settings → About), and the latest crash report (the app offers **Save** on next launch — the file is in Downloads).
 
 ## How do I back up my data?
 
-**Settings → Data → Export all data** → JSON file. Store it somewhere safe. On reinstall, *Import* on the same screen.
+**Settings → Data → Export all data** → JSON file written to the public **Downloads** folder. Store it somewhere safe. On reinstall, *Import* on the same screen.
 
-TankSync users don't need to do this — data lives on your Supabase instance.
+TankSync users don't need to do this — data lives on your Supabase instance. Note that trajets only sync if you've also turned on **Sync trajets** in TankSync settings (it's opt-in).
 
 ## The map shows grey / blank tiles
 
@@ -78,7 +114,7 @@ TankSync users don't need to do this — data lives on your Supabase instance.
 
 ## How do I delete all my data?
 
-**Settings → Data → Reset app**. Wipes every local Hive box and clears secure storage. Irreversible. If you use TankSync, delete your server account first: **Settings → TankSync → Delete account**.
+**Settings → Data → Reset app**. Wipes every local Hive box and clears secure storage. Irreversible. If you use TankSync, delete your server account first: **Settings → TankSync → Delete account**, or scrub just the trip rows with **Forget all synced trajets**.
 
 ## Can I use the app offline?
 
@@ -88,6 +124,6 @@ Partially. Favorites work offline (last-known prices shown). Searches require a 
 
 ## More help
 
-- **Report a bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — use the Bug Report template.
+- **Report a bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — use the Bug Report template. Attach the saved error log from the Privacy Dashboard.
 - **Request a feature:** Feature Request template, or discuss first in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
 - **Privacy questions:** see [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).

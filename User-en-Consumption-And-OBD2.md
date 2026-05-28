@@ -2,9 +2,11 @@
 
 The "Smarter drive" half of the slogan. Every litre you don't burn is money saved and CO₂ avoided.
 
+This page covers the Consumption tab — manual fill-ups, GPS-only trajets, OBD2 trip recording, the Picture-in-Picture overlay, auto-record, and the approach overlay. Enable the tab from **Settings → Profile** (Medium or Full) or via the individual feature toggles.
+
 ## Fill-up log
 
-Under the **Consumption** tab (enable it in **Settings → Show consumption**), tap **➕ Add fill-up**. Enter:
+Under the **Consumption** tab, tap **➕ Add fill-up**. Enter:
 
 - **Date** (auto = now)
 - **Vehicle** — combustion or EV, from your Vehicle profile
@@ -23,7 +25,7 @@ The app computes:
 
 ## Eco-score per fill-up
 
-Starting with v5.0, each fill-up gets a badge comparing your **L/100 km** to a rolling average of your last three same-fuel fill-ups:
+Each fill-up gets a badge comparing your **L/100 km** to a rolling average of your last three same-fuel fill-ups:
 
 | Delta | Badge | Meaning |
 |---|---|---|
@@ -31,7 +33,7 @@ Starting with v5.0, each fill-up gets a badge comparing your **L/100 km** to a r
 | within ±3 % | ⚪ Stable | Roughly the same as usual |
 | ≥ 3 % **worse** | 🟠 Worsening | You used more — check tyre pressure, driving style, cold weather, roof box |
 
-**Learning phase**: the badge only shows after you have at least 4 fill-ups of the same fuel type, so the rolling average is meaningful.
+**Learning phase:** the badge only shows after you have at least 4 fill-ups of the same fuel type, so the rolling average is meaningful.
 
 ## OCR pump display
 
@@ -44,9 +46,61 @@ Instead of typing, tap the **📷 Scan** button and point the camera at the pump
 
 Works best with a stable phone, clear lighting, and horizontal framing. If any value looks wrong, tap to edit — the scan is a shortcut, not a lock.
 
+## Trajets — recording a trip
+
+OBD2 is **optional**, not required. There are two recording paths:
+
+### GPS-only (Medium profile)
+
+On the Medium profile the app records trajets with just the phone's GPS — no adapter, no Bluetooth pairing, no extra hardware. The Trajets tab shows the live distance, elapsed time, and a post-trip route map you can export as GPX.
+
+The L/100 km figure is **estimated**: the app calibrates a per-vehicle matrix from your recent fill-ups + GPS-derived trajet distance. After **3–8 fill-ups** the estimate converges to within a few percent of your real consumption. Until then, the trajet is shown but the L/100 km is flagged as preliminary.
+
+### OBD2-driven (Full profile)
+
+On the Full profile you pair an ELM327-compatible OBD2 adapter once, then start trajets directly from the Trajets tab. Live PID streams (RPM, speed, fuel-rate, engine load, throttle) feed the on-trip coaching and a much more accurate L/100 km — no calibration phase needed.
+
+## Auto-record
+
+When you've paired an adapter to a vehicle, the app can take recording fully hands-off:
+
+- **Auto-pair** — the first manual pairing remembers the adapter ↔ vehicle association.
+- **Auto-connect on BLE proximity** — when the OS sees the paired adapter advertise, the app reconnects in the background.
+- **Auto-start on movement** — once connected and moving, the trajet starts itself.
+- **Auto-save on disconnect** — when you turn the engine off and the adapter loses power, the trajet is finalised and saved.
+
+> **Platform note:** Auto-record is **verified on Android**. On iOS, the OS-level background wake required for "auto-connect when the adapter powers up" is still in progress (tracked by issue #1542). Until that ships, iOS users start trajets manually.
+
+## Picture-in-Picture overlay
+
+While a trajet is recording, you can shrink the app into a small floating tile (Android Picture-in-Picture). The tile is **context-adaptive** — it shows the most useful number for the current state, big enough to read at a glance:
+
+| Situation | Big number | Secondary row |
+|---|---|---|
+| **OBD2 connected** | Live **L/100 km** (or L/h at idle) | distance · elapsed |
+| **GPS-only, mid-trajet** (distance ≥ 0.1 km) | **Distance** so far | elapsed |
+| **Pre-roll** (GPS warming up, distance ≈ 0) | **Elapsed time** | — |
+
+The static "L/100 km" header from older versions is gone. Each layout picks the most useful figure for what's actually streaming, so the tile is never wasting space on a placeholder.
+
+### Approach overlay
+
+When a trajet is recording and you cross within **`profile.approachRadiusKm`** (default 1 km) of a station, the PiP tile flips to a huge **fuel-price** layout for that station. You see the price for your active fuel type, the brand, and the distance, all big enough to read at a glance.
+
+Which station is targeted depends on **Settings → Profile → Approach overlay**:
+
+- **Nearest** (default) — the first station whose radius you crossed.
+- **Cheapest in radius** — the cheapest station currently inside your radius.
+
+When you leave the radius, the price layout stays for a **5-second grace period** before switching back to the default tile — short detours through the radius don't flicker.
+
+### Try the approach overlay without driving
+
+You don't need to actually drive past a station to see the overlay work. Open **Settings → Privacy Dashboard → Test approach overlay**. The button pushes a **synthetic in-radius state** for 30 seconds — the PiP tile flips to the price layout immediately so you can verify it renders, then automatically clears.
+
 ## OBD2 adapter
 
-An **OBD2 adapter** is a small device that plugs into your car's diagnostic port (usually under the dashboard) and exposes real-time engine data over Bluetooth: RPM, speed, fuel flow rate, MAF, engine load, and the accurate **odometer**.
+An OBD2 adapter is a small device that plugs into your car's diagnostic port (usually under the dashboard) and exposes real-time engine data over Bluetooth: RPM, speed, fuel flow rate, MAF, engine load, and the accurate odometer.
 
 ### Supported adapters
 
@@ -75,13 +129,13 @@ Tankstellen recognises **16 adapter models** by Bluetooth advertisement name. Ea
 | Generic ELM327 (BLE) | BLE | Catch-all for unfamiliar BLE FFF0 clones | ⚠️ Theoretical |
 | Generic ELM327 (Classic) | Classic BT | Catch-all for unfamiliar Classic-SPP clones | ⚠️ Theoretical |
 
-If your adapter isn't in the list, the generic ELM327 profile picks it up automatically. Most ELM327 v1.5 / v2.1 clones work; older or exotic chips may need a longer init delay (see *Trouble connecting* below).
+If your adapter isn't in the list, the generic ELM327 profile picks it up automatically. Most ELM327 v1.5 / v2.1 clones work; older or exotic chips may need a longer init delay (see *Trouble connecting* in [Troubleshooting](User-en-Troubleshooting-FAQ#obd2-adapter-wont-connect)).
 
 ### Pairing an adapter
 
 1. Turn car ignition to the "on" position (engine running or key in run).
 2. Plug the adapter into the OBD2 port.
-3. In Tankstellen, go to **Consumption → Add fill-up → Odometer via OBD2** (or **Settings → OBD2 → Pair**).
+3. In Tankstellen, go to **Consumption → Trajets → Start**, or **Settings → OBD2 → Pair**.
 4. Grant **Bluetooth Scan** and **Bluetooth Connect** permissions when asked (Android 12+). On older Android you grant **Location** instead — this is the OS requirement, not a tracking choice.
 5. Wait ~8 seconds for the scan. The list shows every compatible adapter it finds.
 6. Tap your adapter to connect. The app runs the ELM327 init handshake (ATZ, ATE0, ATL0, ATH0, ATSP0) and confirms.
@@ -95,24 +149,7 @@ Once connected the app can query:
 - **Instantaneous fuel flow** (L/h) — via PID 5E, or derived from MAF (mass airflow) if unavailable
 - **Fuel level %**
 
-### When to use it
-
-- **Logging a fill-up** — tap **Read odometer** so you don't need to look at the dashboard
-- **Trip recording** *(planned)* — a live session that logs speed/RPM/fuel flow to build a detailed trip summary
-
-### Trouble connecting
-
-If the scan shows nothing:
-
-- Car ignition is off → turn it on.
-- Adapter isn't powered → the blue LED should be solid. Re-seat it.
-- Bluetooth is off on the phone → turn on.
-- Old clone ELM327 needs a longer init delay → wait 30 s, retry.
-
-If the scan finds the adapter but the connection fails with "**Unresponsive**": try a different fuel port (some cars have two), or turn the ignition fully to "engine start" for a moment.
-
-See [Troubleshooting](User-en-Troubleshooting-FAQ) for more fixes.
-
 ---
 
+**See also:** [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) (auto-record consent + approach test surface) · [Troubleshooting](User-en-Troubleshooting-FAQ)
 **Next:** [Price History & Predictions →](User-en-Price-History-And-Predictions)

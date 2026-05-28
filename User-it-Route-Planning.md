@@ -1,61 +1,71 @@
 # Pianificazione percorso
 
-Trova la giusta tappa di rifornimento per un viaggio pianificato — non solo "la più economica vicino a me", ma "la più economica lungo il tragitto".
+Trova la giusta sosta di rifornimento per un viaggio pianificato — non solo "la più economica vicino a me", ma "la più economica lungo il tragitto".
 
-## Avvia una ricerca percorso
+## Avvia una ricerca lungo percorso
 
-Dalla scheda **Ricerca**, scegli **Percorso**. Inserisci:
+Tocca il **FAB centrale di ricerca** e cambia la sorgente in **Percorso** nella scheda dei Criteri. Inserisci:
 
-- **Partenza** — la tua posizione GPS attuale, oppure digita una città/codice postale di partenza
+- **Partenza** — la tua posizione GPS attuale, oppure digita una città o codice postale di partenza
 - **Destinazione** — città, codice postale o coordinate
-- **Tipo di carburante** — il carburante che cerchi
-- **Lunghezza segmento** — a quale distanza devono trovarsi le stazioni candidate (da 50 a 1000 km)
+- **Tipo carburante** — il carburante che stai cercando
+- **Lunghezza segmento** — quanto devono essere distanti tra loro le stazioni candidate (da 50 a 1000 km)
 - **Strategia di ricerca** — vedi sotto
 
-L'app interroga il servizio di routing open-data (OSRM) per calcolare una polilinea, poi campiona le stazioni candidate vicino alla polilinea e recupera i loro prezzi.
+Il FAB resta disattivato finché non sono compilati destinazione e tipo carburante; un secondo tocco avvia poi la ricerca. L'app interroga il servizio di routing open-data (OSRM) per calcolare una polilinea, poi campiona stazioni candidate vicino alla polilinea e ne recupera i prezzi.
 
-## Le tre strategie
+## Arrivano risultati parziali in streaming
+
+Un percorso può attraversare diversi paesi, e una singola API di paese lenta non dovrebbe farti aspettare il resto. La ricerca lungo percorso ora trasmette **risultati parziali** — man mano che ogni paese risponde, le sue stazioni appaiono nell'elenco e un piccolo banner mostra quali sorgenti sono ancora in attesa. Puoi toccare un risultato economico nel momento in cui arriva senza aspettare che il paese più lento finisca.
+
+## Le strategie
+
+### 🏆 Migliori soste *(predefinito)*
+
+Mette in evidenza le **3–5 stazioni più economiche lungo il percorso** come chip ordinati in cima all'elenco risultati. Le deviazioni sono mantenute piccole, così i chip sono realisticamente raggiungibili. È ciò che la maggior parte dei guidatori vuole: una breve shortlist, ordinata per prezzo, pronta da toccare.
 
 ### 🎯 Più economica
 
-Sceglie l'unica stazione al prezzo più basso lungo l'intero percorso.
+Sceglie la singola stazione col prezzo più basso sull'intero percorso.
 
-Ideale per: viaggi lunghi in cui fai rifornimento una sola volta e vuoi il massimo risparmio.
+Adatta a: viaggi lunghi in cui rifornisci solo una volta e vuoi il massimo risparmio.
 
-### ⚖️ Bilanciata *(predefinita)*
+### ⚖️ Bilanciata
 
-Assegna un punteggio a ogni candidata combinando prezzo e vicinanza alla polilinea. Una stazione a 5 km fuori percorso ma 10 c/L più economica può vincere; una stazione a 50 km fuori percorso deve essere molto più economica per vincere.
+Assegna un punteggio a ogni candidata in base a un mix di prezzo e vicinanza alla polilinea. Una stazione 5 km fuori percorso ma 10 c/L più economica può vincere; una stazione a 50 km fuori percorso deve essere molto più economica per vincere.
 
-Ideale per: la maggior parte dei viaggi quotidiani in cui un piccolo detour è accettabile.
+Adatta a: viaggi di tutti i giorni in cui una piccola deviazione è accettabile.
 
 ### 📏 Uniforme
 
-Divide il percorso in segmenti uguali e suggerisce una tappa per segmento.
+Divide il percorso in segmenti uguali e suggerisce una sosta per segmento.
 
-Ideale per: lunghe percorrenze transfrontaliere in cui sai che farai rifornimento più volte.
+Adatta a: tragitti di lunga distanza transfrontalieri in cui sai che rifornirai più volte.
 
 ## Risultati
 
-L'elenco dei risultati mostra:
+L'elenco risultati mostra:
 
-- **Distanza dalla partenza** — quanto è lontana lungo il percorso ciascuna stazione
-- **Detour** — quanti km extra aggiungi rispetto al percorso diretto
+- **Distanza dalla partenza** — quanto è avanzata lungo il percorso ogni stazione
+- **Deviazione** — quanti km in più aggiungi rispetto al percorso diretto
 - **Prezzo**
-- **Risparmio vs. media** — rispetto alla media lungo il percorso
-- **Scorri a destra** — apri la stazione nella tua app di navigazione
+- **Risparmio vs media** — confrontato con la media sul percorso
+- **Swipe a destra** — apri la stazione nella tua app di navigazione
 
-Passa a **Tutte le stazioni** se vuoi vedere ogni stazione lungo il percorso, non solo le tappe migliori. La mappa mostra la polilinea e tutti i pin.
+Passa a **Tutte le stazioni** se vuoi vedere ogni stazione lungo il percorso, non solo le migliori soste. La mappa mostra la polilinea e tutti gli spilli.
 
-## Consigli
+## Suggerimenti
 
-- Imposta **Evita autostrade** nel tuo profilo se vuoi che il router preferisca strade secondarie.
-- Per percorsi molto lunghi (>500 km), concedi alla ricerca qualche secondo in più — campiona molte stazioni.
-- Se la partenza è "GPS automatico" e vai offline, la ricerca percorso ripiega sulle ultime coordinate fisse.
+- Imposta **Evita autostrade** nel tuo profilo se vuoi che il router preferisca le strade secondarie.
+- Per percorsi molto lunghi (>500 km), concedi alla ricerca qualche secondo in più — campiona molte stazioni per paese.
+- Se la partenza è "auto GPS" e vai offline, la ricerca percorso fa fallback sulle ultime coordinate fisse.
+- Un percorso che attraversa 3+ paesi si popolerà progressivamente — il banner dei risultati parziali ti dice quali API stanno ancora rispondendo.
 
 ## Itinerari salvati
 
-Tocca **Salva percorso** nella schermata dei risultati per conservare il percorso per dopo. Gli itinerari salvati compaiono in cima al modulo di ricerca Percorso; toccane uno per rieseguire la ricerca con prezzi aggiornati.
+Tocca **Salva percorso** nella schermata risultati per conservare il percorso per dopo. Gli itinerari salvati appaiono in cima al modulo di ricerca Percorso; tocca per rieseguire la ricerca con prezzi freschi.
 
 ---
 
-**Avanti:** [Ricarica EV →](User-it-EV-Charging)
+**Vedi anche:** [Trovare stazioni](User-it-Finding-Stations) · [Preferiti e avvisi](User-it-Favorites-And-Alerts)
+**Prossimo:** [Ricarica EV →](User-it-EV-Charging)

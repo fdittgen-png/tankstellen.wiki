@@ -1,27 +1,53 @@
-# Verbrauchsverfolgung & OBD2
+# Sprit, Fahrten & Fahrweise verfolgen
 
-Die "Smarter fahren"-Hälfte des Slogans. Jeder Liter, den du nicht verbrennst, ist gespartes Geld und vermiedenes CO₂.
+Hier hilft dir die App, **weniger zu verbrauchen und zu sehen, was du ausgegeben hast**. Jeder Liter, den du nicht verbrauchst, ist gespartes Geld und vermiedenes CO₂.
 
-Diese Seite behandelt den Tab Verbrauch — manuelle Tankvorgänge, GPS-Trajets, OBD2-Fahrtaufzeichnung, das Picture-in-Picture-Overlay, Auto-Aufzeichnung und das Annäherungs-Overlay. Aktiviere den Tab über **Einstellungen → Profil** (Mittel oder Voll) oder über die einzelnen Funktionsschalter.
+Das lebt in zwei Tabs am unteren Bildschirmrand:
 
-## Tankprotokoll
+- ⛽ **Sprit** — dein Tankfüllstand, dein echter Verbrauch und deine Kosten sowie dein Tankprotokoll. Aktiviere ihn, indem du unter Einstellungen → Nutzungsmodus **Mittel** oder **Voll** wählst.
+- 🛣️ **Fahrten** — dein Fahrtenbuch, das Eco-Coaching und dein Carbon-Dashboard. Das erscheint bei **Voll**.
 
-Tippe im Tab **Verbrauch** auf **➕ Tankvorgang hinzufügen**. Gib ein:
+Für das meiste davon brauchst du keine besondere Hardware — das GPS deines Telefons genügt. Ein einsteckbarer OBD2-Adapter macht die Werte nur präziser (weiter unten beschrieben).
 
-- **Datum** (Auto = jetzt)
-- **Fahrzeug** — Verbrenner oder EV, aus deinem Fahrzeugprofil
+## Der Sprit-Tab — Tankvorgänge, Tank und Statistik
+
+### Einen Tankvorgang hinzufügen
+
+Tippe im Tab **Sprit** auf **➕ Tankvorgang hinzufügen**. Gib ein:
+
+- **Datum** (Standard = jetzt)
+- **Fahrzeug** — Benziner/Diesel oder EV, aus deiner Fahrzeugliste
 - **Kraftstoffart**
 - **Liter / kWh**
 - **Gesamtkosten**
 - **Kilometerstand**
 - Optional: **Tankstelle**, **Notizen**
 
-Die App berechnet:
+Wenn du kürzlich eine Tankstelle gesucht hast, füllt die App Marke, Kraftstoffart und Preis für dich vor — kein erneutes Tippen.
 
-- **L/100 km** (oder MPG, je nach Einheiten)
-- **€/L**
-- **€/100 km**
-- **CO₂ pro Fahrt** (anhand des offiziellen Verbrennungsfaktors deines Kraftstoffs)
+![Tankstelle auswählen — das Formular füllt Marke, Sprit und Preis aus deiner letzten Suche vor](screenshots/consumption-pick-station.png)
+
+### Scannen statt tippen
+
+Zwei Kamera-Abkürzungen sparen dir das Tippen:
+
+- **Zapfsäulen-Display scannen** — richte die Kamera auf das Display der Zapfsäule, und die App liest Liter, Gesamtkosten und Preis.
+- **Quittung scannen** — fotografiere die gedruckte Quittung, und sie zieht dieselben Werte heraus.
+
+In beiden Fällen kannst du vor dem Speichern alles antippen und korrigieren — der Scan ist ein Vorsprung, keine Sperre.
+
+### Deine Verbrauchs-Statistik
+
+Sobald du ein paar Tankvorgänge erfasst hast, zeigt der **Sprit**-Tab eine Statistikkarte, die deine Tankvorgänge in die Zahlen verwandelt, auf die es ankommt:
+
+![Sprit-Tab — Tankfüllstand und Reichweite sowie die Verbrauchs-Statistikkarte](screenshots/consumption-tank-stats.png)
+
+- **Tankfüllstand und Reichweite** — wie voll du bist und wie weit dich das ungefähr bringt (live gemessen, wenn ein OBD2-Adapter steckt).
+- **Durchschnitt L/100 km** (oder MPG) — dein realer Verbrauch.
+- **Durchschnittliche Kosten pro km** und **Gesamtausgaben** — die laufenden Kosten deines Autos.
+- Eine **Genauigkeits**-Anzeige, die steigt, während die App dein Fahrzeug lernt, plus die kleinen **Korrekturen**, die sie anwendet, damit die Schätzung zwischen Tankvorgängen ehrlich bleibt.
+
+Tippe jederzeit auf **Export**, um alles als Datei zu speichern, die du in einer Tabellenkalkulation öffnen kannst.
 
 ## Eco-Score pro Tankvorgang
 
@@ -35,30 +61,38 @@ Jeder Tankvorgang erhält ein Abzeichen, das deinen **L/100 km**-Wert mit einem 
 
 **Lernphase:** Das Abzeichen erscheint erst, wenn du mindestens 4 Tankvorgänge derselben Kraftstoffart hast, damit der gleitende Durchschnitt aussagekräftig ist.
 
-## OCR Zapfsäulen-Display
+## Das Carbon-Dashboard
 
-Statt zu tippen, drücke die **📷 Scan**-Schaltfläche und richte die Kamera auf das Zapfsäulen-Display. Die App liest die 7-Segment-Ziffern und füllt vorab aus:
+Öffne es über den Tab **Fahrten**. Das Carbon-Dashboard verwandelt all deine Fahrten in zwei ehrliche Zahlen — **was es dich gekostet hat** und **wie viel CO₂ es erzeugt hat** — und schlüsselt sie dann auf, damit du siehst, wohin es geht:
 
-- Abgegebene Liter
-- Gesamtkosten
-- Preis pro Liter
-- Zapfsäulennummer (falls angezeigt)
+![Carbon-Dashboard — Kosten und CO₂, aufgeschlüsselt nach Fahrtlänge und nach Geschwindigkeitsband](screenshots/carbon-dashboard.png)
 
-Funktioniert am besten mit ruhig gehaltenem Telefon, klarer Beleuchtung und horizontalem Bildausschnitt. Wenn ein Wert falsch aussieht, tippe zum Bearbeiten — der Scan ist eine Abkürzung, keine Sperre.
+- **Nach Fahrtlänge** — kurze Strecken sind pro Kilometer oft am teuersten (ein kalter Motor schluckt Sprit); das Dashboard macht das sichtbar.
+- **Nach Geschwindigkeitsband** — sieh, wie viel deines Sprits (und CO₂) im Stadtverkehr verbrannt wird gegenüber dem Cruisen auf der Autobahn.
 
-## Trajets — eine Fahrt aufzeichnen
+Ein klares, schuldfreies Bild des Fußabdrucks deines Autos, vollständig aus Daten auf deinem eigenen Telefon erstellt.
 
-OBD2 ist **optional**, nicht erforderlich. Es gibt zwei Aufzeichnungspfade:
+## Das Fahrtenbuch
 
-### Nur GPS (Profil Mittel)
+Der Tab **Fahrten** ist ein automatisches Fahrtenbuch über alles, was du gefahren bist:
 
-Im Profil Mittel zeichnet die App Trajets nur mit dem GPS des Telefons auf — kein Adapter, kein Bluetooth-Pairing, keine zusätzliche Hardware. Der Tab Trajets zeigt die Live-Entfernung, die verstrichene Zeit und eine Routenkarte nach der Fahrt, die du als GPX exportieren kannst.
+![Fahrtenbuch — Monatsvergleich und eine Liste der jüngsten Fahrten](screenshots/trips-map.png)
 
-Der L/100 km-Wert ist **geschätzt**: Die App kalibriert eine fahrzeugspezifische Matrix aus deinen jüngsten Tankvorgängen + der GPS-ermittelten Trajet-Distanz. Nach **3–8 Tankvorgängen** konvergiert die Schätzung auf wenige Prozent deines tatsächlichen Verbrauchs. Bis dahin wird das Trajet angezeigt, aber der L/100 km-Wert als vorläufig gekennzeichnet.
+- **Dieser Monat vs. letzter Monat** ganz oben, damit du siehst, ob es auf- oder abwärts geht.
+- Eine **Liste der Fahrten**, neueste zuerst.
+- Eine **Alle-Fahrten-Karte**, die jede aufgezeichnete Route zeigt.
 
-### OBD2-gesteuert (Profil Voll)
+Du brauchst keine Hardware, um eine Fahrt aufzuzeichnen — es gibt zwei Wege.
 
-Im Profil Voll koppelst du einmal einen ELM327-kompatiblen OBD2-Adapter und startest Trajets dann direkt aus dem Tab Trajets. Live-PID-Streams (Drehzahl, Geschwindigkeit, Kraftstofffluss, Motorlast, Drosselklappe) speisen das Fahrt-Coaching und einen deutlich genaueren L/100 km — keine Kalibrierungsphase nötig.
+### Nur mit dem Telefon aufzeichnen (Mittel und höher)
+
+Die App zeichnet eine Fahrt allein mit dem GPS des Telefons auf — kein Adapter, kein Bluetooth, nichts zu kaufen. Du bekommst die Route, die Distanz und die Zeit sowie eine exportierbare Routenkarte.
+
+Der L/100 km-Wert ist hier eine sorgfältige **Schätzung**: Die App lernt dein Auto aus deinen jüngsten Tankvorgängen und den gefahrenen Distanzen. Nach einer Handvoll Tankvorgänge pegelt sie sich auf wenige Prozent deines realen Verbrauchs ein; bis dahin ist sie klar als vorläufig gekennzeichnet.
+
+### Mit einem OBD2-Adapter aufzeichnen (Voll)
+
+Wenn du einen günstigen OBD2-Adapter einsteckst (weiter unten beschrieben), zeichnen sich Fahrten mit Live-Motordaten selbst auf — für einen deutlich genaueren Verbrauchswert und das detaillierte Eco-Coaching, ohne Lernphase.
 
 ## Auto-Aufzeichnung
 
@@ -66,26 +100,26 @@ Sobald du einen Adapter mit einem Fahrzeug gekoppelt hast, kann die App die Aufz
 
 - **Auto-Pairing** — das erste manuelle Pairing merkt sich die Zuordnung Adapter ↔ Fahrzeug.
 - **Auto-Verbindung bei BLE-Nähe** — wenn das Betriebssystem den gekoppelten Adapter senden sieht, verbindet sich die App im Hintergrund neu.
-- **Auto-Start bei Bewegung** — sobald verbunden und in Bewegung, startet das Trajet von selbst.
-- **Auto-Speichern beim Trennen** — wenn du den Motor ausschaltest und der Adapter Strom verliert, wird das Trajet abgeschlossen und gespeichert.
+- **Auto-Start bei Bewegung** — sobald verbunden und in Bewegung, startet die Fahrt von selbst.
+- **Auto-Speichern beim Trennen** — wenn du den Motor ausschaltest und der Adapter Strom verliert, wird die Fahrt abgeschlossen und gespeichert.
 
-> **Plattform-Hinweis:** Auto-Aufzeichnung ist **auf Android verifiziert**. Auf iOS ist das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" noch in Arbeit (verfolgt durch Issue #1542). Bis das ausgeliefert ist, starten iOS-Nutzer Trajets manuell.
+> **Plattform-Hinweis:** Auto-Aufzeichnung ist **auf Android verifiziert**. Auf iOS ist das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" noch in Arbeit (verfolgt durch Issue #1542). Bis das ausgeliefert ist, starten iOS-Nutzer Fahrten manuell.
 
 ## Picture-in-Picture-Overlay
 
-Während ein Trajet aufzeichnet, kannst du die App auf eine kleine schwebende Kachel verkleinern (Android Picture-in-Picture). Die Kachel ist **kontextadaptiv** — sie zeigt die nützlichste Zahl für den aktuellen Zustand, groß genug, um sie auf einen Blick zu lesen:
+Während eine Fahrt aufzeichnet, kannst du die App auf eine kleine schwebende Kachel verkleinern (Android Picture-in-Picture). Die Kachel ist **kontextadaptiv** — sie zeigt die nützlichste Zahl für den aktuellen Zustand, groß genug, um sie auf einen Blick zu lesen:
 
 | Situation | Große Zahl | Sekundärzeile |
 |---|---|---|
 | **OBD2 verbunden** | Live **L/100 km** (oder L/h im Leerlauf) | Distanz · verstrichen |
-| **Nur GPS, Trajet läuft** (Distanz ≥ 0,1 km) | **Bisherige Distanz** | verstrichen |
+| **Nur GPS, Fahrt läuft** (Distanz ≥ 0,1 km) | **Bisherige Distanz** | verstrichen |
 | **Vorlauf** (GPS wärmt auf, Distanz ≈ 0) | **Verstrichene Zeit** | — |
 
 Der statische "L/100 km"-Header aus älteren Versionen ist weg. Jedes Layout wählt die nützlichste Zahl für das, was tatsächlich gestreamt wird, sodass die Kachel niemals Platz an einen Platzhalter verschwendet.
 
 ### Annäherungs-Overlay
 
-Wenn ein Trajet aufzeichnet und du innerhalb von **`profile.approachRadiusKm`** (Standard 1 km) an einer Tankstelle vorbeikommst, schaltet die PiP-Kachel auf ein riesiges **Spritpreis**-Layout für diese Tankstelle um. Du siehst den Preis für deine aktive Kraftstoffart, die Marke und die Distanz, alles groß genug, um sie auf einen Blick zu lesen.
+Wenn eine Fahrt aufzeichnet und du innerhalb von **`profile.approachRadiusKm`** (Standard 1 km) an einer Tankstelle vorbeikommst, schaltet die PiP-Kachel auf ein riesiges **Spritpreis**-Layout für diese Tankstelle um. Du siehst den Preis für deine aktive Kraftstoffart, die Marke und die Distanz, alles groß genug, um sie auf einen Blick zu lesen.
 
 Welche Tankstelle gewählt wird, hängt von **Einstellungen → Profil → Annäherungs-Overlay** ab:
 
@@ -98,13 +132,38 @@ Wenn du den Radius verlässt, bleibt das Preis-Layout für eine **5-Sekunden-Kar
 
 Du musst nicht tatsächlich an einer Tankstelle vorbeifahren, um das Overlay in Aktion zu sehen. Öffne **Einstellungen → Datenschutz-Dashboard → Annäherungs-Overlay testen**. Die Schaltfläche pusht einen **synthetischen Im-Radius-Zustand** für 30 Sekunden — die PiP-Kachel wechselt sofort zum Preis-Layout, sodass du verifizieren kannst, dass es rendert, und löscht sich anschließend automatisch.
 
+## Eine Fahrt im Detail lesen
+
+Tippe auf eine Fahrt in der Liste, um ihre Detailseite zu öffnen. Ganz oben steht eine verständliche **Zusammenfassung** der Fahrt:
+
+![Fahrt-Detail — Zusammenfassung mit Distanz, Dauer, Verbrauch, Kosten und Geschwindigkeiten über einer effizienz-eingefärbten Routenkarte](screenshots/trip-detail.png)
+
+- **Datum**, **Fahrzeug** und (falls genutzt) der **OBD2-Adapter**
+- **Distanz** und **Dauer**
+- **Durchschnittsverbrauch** und **verbrauchter Sprit**
+- **Spritkosten** für die Fahrt
+- **Durchschnitts-** und **Höchstgeschwindigkeit**
+
+Darunter wird deine **Route auf einer Karte gezeichnet und nach Effizienz eingefärbt** — grün, wo du sparsam unterwegs warst, gelb, wo es grenzwertig war, rot, wo du Sprit verschwendet hast. Ein sofortiges Bild davon, wo auf der Fahrt der Sprit hinging.
+
+## Eco-Coaching
+
+Bei **Voll** (mit Adapter) wird jede Fahrt bewertet und aufgeschlüsselt, damit du dich tatsächlich verbessern kannst:
+
+- Ein **Fahrstil-Score** für die Fahrt.
+- Eine **Aufschlüsselung verschwenderischer Verhaltensweisen** — starkes Beschleunigen, hartes Bremsen, langes Leerlaufen, zu schnelles Fahren — damit du siehst, welche Angewohnheit dich am meisten kostet.
+- **Drosselklappen- und Drehzahl-Histogramme**, die zeigen, wie viel Zeit du im effizienten Bereich gegenüber zu hohen Drehzahlen verbracht hast.
+- **GPS-Diagnose** für die technisch Neugierigen (Signalqualität, Anzahl der Messpunkte).
+
+Wenn du **Sprachansagen** aktiviert hast (Einstellungen → Profil), kann die App kurze Coaching-Tipps während der Fahrt vorlesen, sodass du nie auf den Bildschirm schauen musst.
+
 ## OBD2-Adapter
 
-Ein OBD2-Adapter ist ein kleines Gerät, das in den Diagnoseport deines Autos (meist unterhalb des Armaturenbretts) gesteckt wird und Motorlive-Daten über Bluetooth bereitstellt: Drehzahl, Geschwindigkeit, Kraftstofffluss, MAF, Motorlast und den genauen Kilometerstand.
+Ein OBD2-Adapter ist ein kleines Gerät, das in den Diagnoseport deines Autos (meist unterhalb des Armaturenbretts) gesteckt wird und Motorlive-Daten über Bluetooth bereitstellt: Drehzahl, Geschwindigkeit, Kraftstofffluss, MAF, Motorlast und den genauen Kilometerstand. **Er ist völlig optional** — alles oben funktioniert mit GPS allein; der Adapter macht nur die Werte und das Coaching präziser.
 
 ### Unterstützte Adapter
 
-Tankstellen erkennt **16 Adaptermodelle** am Bluetooth-Sendename. Jede Zeile trägt eine Kompatibilitätsstufe, damit du vor dem Kauf weißt, was zu erwarten ist:
+Sparkilo erkennt **16 Adaptermodelle** am Bluetooth-Sendename. Jede Zeile trägt eine Kompatibilitätsstufe, damit du vor dem Kauf weißt, was zu erwarten ist:
 
 - ✅ **Getestet** — der Maintainer hat bestätigt, dass er auf echter Hardware koppelt und Live-PID-Daten streamt. Sicherste Wahl, wenn du noch keinen besitzt.
 - 👤 **Nutzer-verifiziert** — mindestens ein Nutzer hat berichtet, dass er funktioniert.
@@ -135,7 +194,7 @@ Falls dein Adapter nicht in der Liste steht, übernimmt ihn das generische ELM32
 
 1. Drehe die Zündung in Stellung "An" (Motor läuft oder Schlüssel in Run).
 2. Stecke den Adapter in den OBD2-Port.
-3. Gehe in Tankstellen zu **Verbrauch → Trajets → Start** oder **Einstellungen → OBD2 → Koppeln**.
+3. Gehe in der App zu **Fahrten → Start** oder **Einstellungen → OBD2 → Koppeln**.
 4. Erteile die Berechtigungen **Bluetooth-Scan** und **Bluetooth-Verbindung**, wenn gefragt (Android 12+). Auf älterem Android erteilst du stattdessen **Standort** — das ist die OS-Anforderung, keine Tracking-Wahl.
 5. Warte ca. 8 Sekunden auf den Scan. Die Liste zeigt jeden kompatiblen Adapter, den sie findet.
 6. Tippe deinen Adapter zum Verbinden an. Die App führt den ELM327-Init-Handshake aus (ATZ, ATE0, ATL0, ATH0, ATSP0) und bestätigt.

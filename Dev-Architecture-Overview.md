@@ -24,13 +24,16 @@ Feature-first clean architecture with a small, strict `core/` at the centre. Eve
                            ▼
 ┌──────────────────────────────────────────────────────────────┐
 │ lib/app/shell_screen.dart — StatefulShellRoute.indexedStack  │
-│   Tabs: Search · Map · Favorites · Consumption · Settings   │
+│   Router branches: Search(0) Map(1) Favorites(2)            │
+│     Carburant/Fuel(3) Settings/profile(4) Trajets/Trips(5)  │
+│   Visual slot order puts Search in the centre, raised:      │
+│     Favorites · Map · [Search] · Fuel · Trips               │
 │   NavigationRail on ≥600dp / BottomNavBar on <600dp         │
 │   Central search FAB owns search across every tab (#2113)   │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-The bottom bar exposes one central **search FAB** that every tab funnels through. Surfaces that need a contextual action (Search criteria sheet wants the FAB to *run* the search instead of jumping to Search) register a `SearchFabAction` in `lib/app/shell/search_fab_action_provider.dart`; the FAB swaps its icon, tooltip and onTap accordingly.
+The bottom bar exposes one central **search FAB** that every tab funnels through. The *router* branch indices and the *visual* slot order differ on purpose: Search is branch 0 but sits in the centre slot, raised into a concave notch, flanked by the other destinations (see `lib/app/shell/shell_destinations.dart`). The Consumption surface is split into two destinations gated by `ConsoMode`: **Fuel** alone in fuel-only mode, **Fuel + Trips** in the full fuel-and-trips mode. **Settings is not a tab** — it lives in the top-right app-bar action (`SettingsAppBarAction`, router branch 4 `/profile`). Surfaces that need a contextual action (the Search criteria sheet wants the FAB to *run* the search instead of jumping to Search) register a `SearchFabAction` in `lib/app/shell/search_fab_action_provider.dart`; the FAB swaps its icon, tooltip and onTap accordingly.
 
 ## The three layers
 
@@ -98,8 +101,9 @@ SearchScreen
 ## Shell & navigation
 
 - `StatefulShellRoute.indexedStack` — every tab keeps its widget tree in memory; stack is not lost when you switch tabs
-- Five branches: Search, Map, Favorites, Consumption (opt-in), Settings
-- On compact screens (<600dp) the nav is at the bottom; on medium/expanded a `NavigationRail` on the left
+- Six router branches: Search(0), Map(1), Favorites(2), Carburant/Fuel(3), Settings/profile(4), Trajets/Trips(5). Settings is reached from the app-bar action, not a bottom-bar slot.
+- Visible destinations depend on the use mode: Basic shows `Favorites · [Search] · Map`; fuel-only adds `Fuel`; full adds `Trips`.
+- On compact screens (<600dp) the nav is at the bottom with the raised central Search FAB; on medium/expanded a `NavigationRail` on the left
 - Transitions: slide+fade with a subtle icon bounce on selection
 - Compact swipe gesture allows left/right tab switching
 

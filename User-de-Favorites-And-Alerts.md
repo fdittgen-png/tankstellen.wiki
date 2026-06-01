@@ -1,10 +1,20 @@
 # Favoriten & Preisalarme
 
+Der Tab **Favoriten** (das ⭐ links in der unteren Leiste) ist deine engere Auswahl — die Tankstellen, die du wirklich nutzt, plus die Alarme, die sie für dich überwachen.
+
 ## Favoriten
 
-Markiere jede beliebige Tankstelle als Favorit, indem du das ★-Symbol im Tankstellen-Detailbildschirm oder auf einer Suchergebniskarte antippst.
+Markiere jede beliebige Tankstelle als Favorit, indem du den ★ auf einer Ergebniskarte oder auf der Detailseite der Tankstelle antippst.
 
-Der Tab **Favoriten** zeigt alle deine gespeicherten Tankstellen mit Live-Preisen. Die Preise aktualisieren sich automatisch beim Öffnen des Tabs (unter Berücksichtigung des 5-Minuten-API-Caches).
+Der Tab **Favoriten** zeigt alle deine gespeicherten Tankstellen mit ihren neuesten Preisen. Die Preise aktualisieren sich beim Öffnen des Tabs.
+
+### EV-Ladepunkte in den Favoriten
+
+Du kannst auch Ladepunkte als Favorit speichern, und die Karte zeigt auf einen Blick, was ein EV-Fahrer braucht:
+
+- die **Leistung** jedes Anschlusses (kW),
+- wie viele **gerade verfügbar** sind (z. B. "2 / 4 verfügbar"),
+- und die **Steckertypen** (CCS, Typ 2, CHAdeMO …).
 
 ### Was gespeichert wird
 Jeder Favorit speichert die Tankstellen-ID, ihre vollständigen Daten (Adresse, Ausstattung, akzeptierte Zahlungsmittel usw.) und die neuesten Preise. So funktionieren Favoriten **offline** — die zuletzt bekannten Preise werden auch ohne Netzwerkverbindung angezeigt.
@@ -33,15 +43,27 @@ Wenn du **TankSync** aktivierst (siehe [Datenschutz, Profile & Sync](User-de-Pri
 
 ## Preisalarme
 
-Ein Alarm ist eine Regel wie "benachrichtige mich, wenn E10 an Tankstelle X unter 1,65 €/L fällt". Du kannst einen Alarm aus jeder Tankstellen-Detailseite erstellen.
+Ein Preisalarm sorgt dafür, dass dein Telefon dich anpingt, wenn Sprit günstig wird — so verpasst du nie einen guten Tag an der Zapfsäule. Es gibt zwei Arten.
 
-### Alarm erstellen
+![Preisalarme — ein Einzel-Tankstellen-Alarm mit Ein/Aus-Schalter](screenshots/price-alerts.png)
+
+### Einzel-Tankstellen-Alarm
+
+Eine Regel wie "pinge mich an, wenn E10 an dieser Tankstelle unter 1,65 €/L fällt". Erstelle einen aus jeder Tankstellen-Detailseite:
 
 1. Tippe im Tankstellen-Detail auf **Alarm einrichten**.
-2. Wähle **Kraftstoffart**.
-3. Lege den **Schwellenpreis** fest.
-4. Optional: **aktiv zwischen** Uhrzeiten (z. B. nur werktags 7–9).
+2. Wähle die **Kraftstoffart**.
+3. Lege deinen **Zielpreis** fest.
+4. Optional auf bestimmte **Uhrzeiten** begrenzen (z. B. nur werktags morgens).
 5. Speichern.
+
+### Umkreis-Alarm ("irgendwo in meiner Nähe")
+
+Keine Lust, eine Tankstelle auszuwählen? Ein **Umkreis-Alarm** überwacht *jede* Tankstelle innerhalb einer Distanz um einen von dir gewählten Punkt (dein Zuhause, dein Büro) und pingt dich an, sobald eine davon deinen Zielpreis für eine Kraftstoffart unterbietet. Ideal für "sag mir Bescheid, wenn Diesel irgendwo im Umkreis von 5 km um mein Zuhause unter 1,60 € fällt".
+
+### Alarm-Statistik
+
+Der Alarm-Bildschirm zeigt außerdem eine kleine **Statistik** — wie oft deine Alarme ausgelöst haben, den niedrigsten gefangenen Preis und wie viel du hättest sparen können — damit du siehst, dass sich die Funktion lohnt.
 
 ### Wie Alarme geprüft werden
 
@@ -65,7 +87,7 @@ Die Prüfung verursacht einige KB Netzwerkverkehr, läuft in einem vom Betriebss
 
 - **Alarme nutzen kein GPS** — nur die zwischengespeicherten Koordinaten der Tankstelle.
 - Schwellenwerte gelten pro **Kraftstoffart**. Eine einzelne Tankstelle kann mehrere Alarme haben (einer für E10, ein anderer für Diesel).
-- Wenn du Benachrichtigungen auf Systemebene deaktiviert hast, löst der In-App-Schalter nichts aus. Wieder aktivieren unter **Android-Einstellungen → Apps → Tankstellen → Benachrichtigungen**.
+- Wenn du Benachrichtigungen auf Systemebene deaktiviert hast, löst der In-App-Schalter nichts aus. Wieder aktivieren unter **Android-Einstellungen → Apps → Sparkilo → Benachrichtigungen**.
 
 ---
 

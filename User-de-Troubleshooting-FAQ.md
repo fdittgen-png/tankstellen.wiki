@@ -9,13 +9,13 @@
 
 ## Ich finde die Such-Schaltfläche nicht
 
-Die App hat einen einzelnen **zentralen FAB** in der unteren Navigationsleiste — er ist der einzige Suchauslöser über alle Tabs hinweg.
+Die App hat eine einzelne zentrale **Such**-Schaltfläche in der unteren Navigationsleiste — er ist der einzige Suchauslöser über alle Tabs hinweg.
 
 - In jedem Tab → tippe ihn an, um in den Suchbereich zu springen.
 - In Suchergebnissen oder Kartenansicht → öffnet er das **Kriterien**-Blatt (Kraftstoff, Radius, Quelle).
 - Innerhalb des Kriterien-Blatts → ein erneutes Tippen **startet** die Suche.
 
-Die alten Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" innerhalb der Ergebnisliste wurden entfernt. Wenn der FAB ausgegraut aussieht, bist du meist im Routenmodus ohne eingetragenes Ziel.
+Die alten Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" innerhalb der Ergebnisliste wurden entfernt. Wenn die Schaltfläche ausgegraut aussieht, bist du meist im Routenmodus ohne eingetragenes Ziel.
 
 ## Deutschland: "API-Key fehlt" oder "Ungültiger API-Key"
 
@@ -44,7 +44,7 @@ Die alten Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" in
 - Die Auto-Zündung muss **an** sein (Zubehör oder Run, nicht aus). Laufender Motor geht.
 - Die Adapter-LED muss an und konstant leuchten (bei den meisten Modellen blau). Wenn sie blinkt oder aus ist, neu einstecken.
 - Bluetooth muss am Telefon aktiviert sein.
-- Android 12+: Hast du **Bluetooth-Scan** und **Bluetooth-Verbindung** erteilt? Öffne Android-Einstellungen → Apps → Tankstellen → Berechtigungen.
+- Android 12+: Hast du **Bluetooth-Scan** und **Bluetooth-Verbindung** erteilt? Öffne Android-Einstellungen → Apps → Sparkilo → Berechtigungen.
 - Android 11-: Die App benötigt die Berechtigung **Standort**, um BLE-Geräte aufzuzählen (eine OS-Eigenheit — die App zeichnet dafür nie deinen Standort auf).
 
 **Adapter sichtbar, aber Verbindung schlägt fehl:**
@@ -74,7 +74,7 @@ Das Annäherungs-Overlay löst nur aus, während ein **Trajet aufzeichnet** *und
 
 ## Benachrichtigungen für Preisalarme lösen nicht aus
 
-- Systembenachrichtigungen aktiviert? Android-Einstellungen → Apps → Tankstellen → Benachrichtigungen → **Zulassen**.
+- Systembenachrichtigungen aktiviert? Android-Einstellungen → Apps → Sparkilo → Benachrichtigungen → **Zulassen**.
 - Telefon im Ultra-Energiesparmodus? Aggressive Android-Energiesparer killen den WorkManager. Whitelist die App: Einstellungen → Akku → *nicht eingeschränkt*.
 - Telefon war zum geplanten Prüfzeitpunkt offline. Die Prüfung läuft im nächsten Netzwerkfenster.
 - Der Preis ist tatsächlich noch nicht unter den Schwellenwert gefallen.

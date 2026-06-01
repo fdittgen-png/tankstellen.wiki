@@ -9,13 +9,13 @@
 
 ## I can't find the search button
 
-The app has a single **central FAB** in the bottom navigation bar — it's the only search trigger across every tab.
+The app has a single central **Search** button in the bottom navigation bar — it's the only search trigger across every tab.
 
 - On any tab → tap it to jump to the Search branch.
 - On the Search results or Map view → it opens the **Criteria** sheet (fuel, radius, source).
 - Inside the Criteria sheet → a re-tap **runs** the search.
 
-The old "Search nearby" and "Search along route" buttons inside the result list have been removed. If the FAB looks greyed out, it usually means you're in route mode without a destination filled in.
+The old "Search nearby" and "Search along route" buttons inside the result list have been removed. If the button looks greyed out, it usually means you're in route mode without a destination filled in.
 
 ## Germany: "API key missing" or "Invalid API key"
 
@@ -44,7 +44,7 @@ The old "Search nearby" and "Search along route" buttons inside the result list 
 - Car ignition must be **on** (accessory or run, not off). Engine running is fine.
 - Adapter LED must be on and solid (blue for most models). If blinking or off, re-seat it.
 - Bluetooth must be enabled on the phone.
-- Android 12+: did you grant **Bluetooth Scan** and **Bluetooth Connect**? Open Android Settings → Apps → Tankstellen → Permissions.
+- Android 12+: did you grant **Bluetooth Scan** and **Bluetooth Connect**? Open Android Settings → Apps → Sparkilo → Permissions.
 - Android 11-: the app needs **Location** permission to enumerate BLE devices (an OS quirk — the app never records your location for this).
 
 **Adapter visible but connection fails:**
@@ -74,7 +74,7 @@ The approach overlay only fires while a **trajet is recording** *and* you're ins
 
 ## Notifications don't fire for price alerts
 
-- System notifications enabled? Android Settings → Apps → Tankstellen → Notifications → **Allow**.
+- System notifications enabled? Android Settings → Apps → Sparkilo → Notifications → **Allow**.
 - Phone on ultra-battery-saver? Android's aggressive power savers kill WorkManager. Whitelist the app: Settings → Battery → *not restricted*.
 - Phone was offline at the scheduled check time. The check runs on the next network window.
 - Price hasn't actually dropped below the threshold yet.

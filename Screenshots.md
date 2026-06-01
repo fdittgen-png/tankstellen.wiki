@@ -1,27 +1,31 @@
 # Screenshots
 
-Live screenshots of the **Sparkilo** app captured on a Samsung Galaxy S20 (Android 14, French locale) against the live `Prix Carburants` (France) API. UI is fully localised — these are the French strings; English / German renders the same screens.
+Live screenshots of the **Sparkilo** app, French locale, against the live `Prix Carburants` (France) API. The UI is fully localised — these are the French strings; every other language renders the same screens.
 
-> If you want raw assets to embed elsewhere, every image below is a PNG in [`screenshots/`](https://github.com/fdittgen-png/tankstellen/wiki/screenshots) at original 1080×2316 resolution.
+The constant bottom bar is **Favoris · Carte · [Recherche] · Carburant · Trajets**, with the round green **Search** button raised in the centre notch. Settings lives in the top-right of each screen, not in the bar.
+
+> Note: some shots carry a phone status bar (notification chips). They're usable for documentation; clean recaptures with device frames are ideal for final store publishing.
+
+> If you want raw assets to embed elsewhere, every image below is in [`screenshots/`](https://github.com/fdittgen-png/tankstellen/wiki/screenshots) at original 1080×2316 resolution.
 
 ---
 
 ## Find fuel & EV charging
 
 ### Search results
-Real-time prices ranked by distance with brand 24h / amenity badges and a swipe-to-navigate hint. The bottom nav is constant: **Recherche · Carte · Favoris · Paramètres**.
+Real-time prices, sortable by Distance / Price / A–Z / 24h, with the official open-data source named at the top. Each card shows price, a trend arrow, a star rating, amenity badges, distance and freshness.
 
-![Search results — list of nearby stations with prices, distance, and 24h badges](screenshots/search-results.png)
+![Search results — nearby stations with prices, trend arrows, ratings and distance](screenshots/search-results.png)
 
 ### Search criteria
-Modal sheet for nearby vs along-route, fuel type (Super E5 / E10 / Super 98), radius slider, and 8 amenity filters (Boutique, Lavage, Air, WC, Resto, DAB, WiFi, Recharge).
+Modal sheet for nearby vs along-route, fuel type, radius slider, open-now / highway, and amenity filters (Shop, Car Wash, Air, WC, …).
 
 ![Search criteria modal — nearby vs along-route, fuel type, radius slider, amenity chips](screenshots/search-criteria.png)
 
 ### Map view
-Interactive map with green-to-red price markers and a one-tap driving-mode launcher (the blue car FAB). Range selector at the bottom (10 km in this shot).
+Interactive map with green-to-red price pins, the route corridor with per-stop price labels, the All-stations / Best-stops toggle, an EV toggle and a share button. The corridor summary (distance · time · station count) sits at the bottom.
 
-![Map view — color-coded price markers across Hérault with the bon-marché/cher legend](screenshots/map-view.png)
+![Map view — colour-coded price pins and route corridor with the cheap/expensive legend](screenshots/map-view.png)
 
 ### Map (EV)
 Same map, EV mode: charger filter chips (Type 2 / CCS / CHAdeMO) and connector availability. EV stations from the Open Charge Map integration.
@@ -42,12 +46,12 @@ Saved stations with multi-fuel pricing and swipe-to-navigate / swipe-to-remove g
 
 ![Favorites tab — saved stations with per-fuel pricing](screenshots/favorites.png)
 
-### Price alerts (list + create)
-Threshold-based price alerts; one toggle per station + fuel type. Background check fires every 30 minutes.
+### Price alerts (per-station + radius + stats)
+A stats row (Active / Today / This week) tops the screen. Below it: per-station threshold alerts and a **Radius alerts** section that watches every station within a distance of a chosen point. Background check fires every 30–60 minutes.
 
-| List | Create |
+| List (per-station + radius) | Create |
 | --- | --- |
-| ![Price alerts tab — single Diesel ≤ 2,200 € alert with on/off toggle](screenshots/price-alerts.png) | ![Create price alert dialog — pick fuel type, set target threshold in EUR/L](screenshots/price-alert-create.png) |
+| ![Price alerts — a per-station Diesel alert plus a radius alert (Super E10 ≤ 2,100 € · 10 km), each with an on/off toggle](screenshots/price-alerts.png) | ![Create price alert dialog — pick fuel type, set target threshold in EUR/L](screenshots/price-alert-create.png) |
 
 ---
 
@@ -66,9 +70,28 @@ Pre-fills brand, fuel type, and current price from the user's recent search resu
 ![Pick a station picker — auto-fills brand, fuel type, and price from the search history](screenshots/consumption-pick-station.png)
 
 ### Tank + stats
-Live tank level (OBD2-measured when an adapter is paired) plus L/100 km, cost/km, totals.
+Live tank level and range (OBD2-measured when an adapter is paired), plus the consumption stats card: accuracy (±%), η_v with sample count, avg L/100 km, avg cost/km, total litres, total spent, fill-up count and the running corrections. Fill-up history below shows per-entry % deltas.
 
-![Fuel consumption with data — tank level 30L / 429 km of range, consumption stats card](screenshots/consumption-tank-stats.png)
+![Fuel tab — tank level / range and the consumption stats card with accuracy, η_v, avg L/100 km, cost/km and totals](screenshots/consumption-tank-stats.png)
+
+---
+
+## Track trips & carbon (Full profile)
+
+### Carbon dashboard
+Total cost and total CO₂ up top, then consumption broken down **by trip length** (short / medium / long, with trend arrows) and **by speed band** (idle → motorway).
+
+![Carbon dashboard — total cost and CO₂, consumption by trip length and by speed band](screenshots/carbon-dashboard.png)
+
+### Trips on map
+Every recorded trip drawn on one map — the all-trips view.
+
+![All recorded trips drawn on a single map](screenshots/trips-map.png)
+
+### Trip detail
+A plain summary (date, vehicle, OBD2 adapter, distance, duration, avg consumption, fuel used, fuel cost, avg + max speed) over a GPS route coloured by efficiency (green = efficient, amber = borderline, red = wasteful).
+
+![Trip detail — summary card over an efficiency-coloured GPS route](screenshots/trip-detail.png)
 
 ---
 

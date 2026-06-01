@@ -4,7 +4,7 @@ Trouvez la bonne étape de ravitaillement pour un trajet planifié — pas seule
 
 ## Démarrer une recherche d'itinéraire
 
-Touchez le **FAB de recherche central** et basculez la source sur **Itinéraire** dans la feuille Critères de recherche. Saisissez :
+Touchez le bouton **Recherche** central et basculez la source sur **Itinéraire** dans la feuille Critères de recherche. Saisissez :
 
 - **Départ** — votre position GPS actuelle, ou saisissez une ville/un code postal de départ
 - **Destination** — ville, code postal ou coordonnées
@@ -12,7 +12,7 @@ Touchez le **FAB de recherche central** et basculez la source sur **Itinéraire*
 - **Longueur des segments** — l'écart entre les stations candidates (de 50 à 1000 km)
 - **Stratégie de recherche** — voir ci-dessous
 
-Le FAB reste grisé tant que la destination et un type de carburant ne sont pas tous deux renseignés ; un second touché lance ensuite la recherche. L'application interroge le service de routage open-data (OSRM) pour calculer un tracé, puis échantillonne les stations candidates près du tracé et récupère leurs prix.
+Le bouton reste grisé tant que la destination et un type de carburant ne sont pas tous deux renseignés ; un second touché lance ensuite la recherche. L'application interroge le service de routage open-data (OSRM) pour calculer un tracé, puis échantillonne les stations candidates près du tracé et récupère leurs prix.
 
 ## Les résultats partiels arrivent en flux
 

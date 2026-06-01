@@ -1,14 +1,14 @@
 # Finding Stations
 
-## The central search FAB
+## One big Search button
 
-Every tab in the bottom navigation bar wraps around one big **search FAB** in the middle. It's the single hit-target for finding stations across the whole app:
+The bottom bar has five spots, and the big round **Search** button sits in the middle, raised into a little notch so it's always the easiest thing to reach. It's the one button you use to find fuel or charging anywhere in the app:
 
-- **From any tab** → opens the Search branch.
-- **On the Search results or Map view** → opens the **Criteria** sheet (fuel type, radius, source, route mode).
-- **Inside the Criteria sheet** → a second tap **runs** the search.
+- **From any screen** → tap it to start a search.
+- **On the results list or map** → it opens a short **Criteria** sheet (fuel type, how far, nearby vs along a route).
+- **Inside that sheet** → tap **Search** again to run it.
 
-The button is context-aware: its icon and tooltip change to match what it'll do, and in route mode it's greyed out until you've entered a destination. The old inline "Search nearby" and "Search along route" buttons are gone — the FAB owns it all.
+The button is smart: its label changes to match what it'll do, and in route mode it waits until you've typed a destination. You never have to hunt for separate "search nearby" and "search along route" buttons — it's all the one button.
 
 ## Search modes
 
@@ -16,11 +16,24 @@ In the Criteria sheet you pick how the app looks for stations:
 
 ### Nearby (GPS)
 Uses your current location. Pick:
-- **Fuel type** — Diesel, E5, E10, Super 98, LPG, CNG, or EV charging (the list adapts to your country)
-- **Radius** — 1 to 50 km
-- **Sort** — by price (default) or by distance
+- **Fuel type** — E10 / E5 / Super 98, Diesel, LPG, CNG, E85, or EV charging (the list adapts to your country)
+- **Radius** — how far to look
+- **Open now**, **highway only**, and **amenities** (shop, car wash, air, WC) if you want to narrow it down
 
-Result list shows brand, address, opening status, freshness ("2 min ago"), and price.
+The results can be sorted by **Distance**, **Price**, **A–Z**, or **24 h** (always-open first). A small line tells you which official open-data source the prices came from.
+
+## Reading a station card
+
+Each result is a card you can read at a glance:
+
+![Search results — nearby stations with prices, trend arrows, ratings and distance](screenshots/search-results.png)
+
+- **Price** — the headline price for the fuel you searched for.
+- **Trend arrow** — ▲ / ▼ / ▬ next to the price tells you whether this station's price has been going up, down, or holding steady lately.
+- **Star rating** — the community rating (and your own, if you've rated it).
+- **Amenities** — little icons for shop, car wash, air, toilets, and so on.
+- **Distance** from you, and **how fresh** the price is ("2 min ago").
+- **★ favourite** — tap the star to save it.
 
 ### By postal code
 Type a postal code matching your active country's format (5 digits DE, 5 digits FR, 4 digits AT, etc.). Useful for checking prices before a trip.
@@ -53,15 +66,19 @@ If you see stale data, tap the refresh button at the top. The app will retry the
 
 ## Map view
 
-Switch to the **Map** tab. Every station in view is a pin:
+Switch to the **Map** tab. Every station in view is a coloured pin:
 
-- **Color** reflects price relative to the range in view (green = cheap, red = expensive)
-- **Cluster markers** appear when zoomed out; tap to zoom in
-- **Tap a pin** to see a compact info card with price and an action button
+![Map view — colour-coded price pins from cheap (green) to expensive (red)](screenshots/map-view.png)
 
-Long-press the map to drop a custom marker and search from that point.
+- **Colour** shows price at a glance — green is cheap, red is expensive (relative to what's on screen).
+- **Cluster markers** group pins when you zoom out; tap to zoom in.
+- **Tap a pin** for a compact card with the price and a button to go there.
+- An **EV toggle** flips the map to show charging points instead of fuel.
+- A **share** button lets you send the current view to a friend.
 
-The map uses OpenStreetMap — free, no Google dependency, fully privacy-respecting.
+Long-press anywhere on the map to drop your own marker and search from that spot.
+
+The map uses OpenStreetMap — free, no Google, fully privacy-respecting.
 
 ## Swipe actions on result cards
 
@@ -87,9 +104,19 @@ Tap a station to see:
 
 The AppBar at the top is intentionally minimal — back arrow + actions. The station name and the cheapest-price chip used to live up there but they doubled the brand header in the body, so they're gone. No more fly-in animation either; the page lands clean.
 
+## The fuel-cost calculator
+
+Want to know what a trip will cost before you set off? The built-in **fuel-cost calculator** does the sum for you. Give it three numbers:
+
+- **Distance** of the journey
+- Your car's **consumption** (L/100 km)
+- The **fuel price**
+
+…and it tells you the **litres** you'll burn, the **total cost**, and the **cost per kilometre**. It smart-fills the consumption and price from your own data when it can, so often you only type the distance. Handy for deciding whether a cheaper station a little further away is actually worth the detour.
+
 ## Home-screen widget
 
-Add the Tankstellen widget to your Android home screen for at-a-glance prices without opening the app.
+Add the Sparkilo widget to your home screen for at-a-glance prices without opening the app.
 
 - The widget shows your cheapest favorite (or the nearest station) and the current price.
 - Tap the widget — opens the station detail directly. The route is correct whether the app was cold-killed or already warm in memory.

@@ -1,27 +1,53 @@
-# Consumption Tracking & OBD2
+# Tracking Fuel, Trips & Driving
 
-The "Smarter drive" half of the slogan. Every litre you don't burn is money saved and CO₂ avoided.
+This is where the app helps you **burn less and see what you spent**. Every litre you don't use is money saved and CO₂ avoided.
 
-This page covers the Consumption tab — manual fill-ups, GPS-only trajets, OBD2 trip recording, the Picture-in-Picture overlay, auto-record, and the approach overlay. Enable the tab from **Settings → Profile** (Medium or Full) or via the individual feature toggles.
+It lives in two tabs at the bottom of the screen:
 
-## Fill-up log
+- ⛽ **Fuel** — your tank level, your real consumption and cost, and your fill-up history. Turn it on by picking **Medium** or **Full** in Settings → Use mode.
+- 🛣️ **Trips** — your trip logbook, the eco-coaching, and your Carbon dashboard. This appears on the **Full** mode.
 
-Under the **Consumption** tab, tap **➕ Add fill-up**. Enter:
+You don't need any special hardware for most of this — your phone's GPS is enough. A plug-in OBD2 adapter just makes the numbers more precise (covered lower down).
 
-- **Date** (auto = now)
-- **Vehicle** — combustion or EV, from your Vehicle profile
+## The Fuel tab — fill-ups, tank and stats
+
+### Adding a fill-up
+
+In the **Fuel** tab, tap **➕ Add fill-up**. Enter:
+
+- **Date** (defaults to now)
+- **Vehicle** — petrol/diesel or EV, from your vehicle list
 - **Fuel type**
 - **Litres / kWh**
 - **Total cost**
 - **Odometer reading**
 - Optional: **station**, **notes**
 
-The app computes:
+If you searched a station recently, the app pre-fills the brand, fuel type and price for you — no retyping.
 
-- **L/100 km** (or MPG, depending on your units)
-- **€/L**
-- **€/100 km**
-- **CO₂ per trip** (using the official combustion-factor for your fuel)
+![Pick a station — the fill-up form pre-fills brand, fuel and price from your recent search](screenshots/consumption-pick-station.png)
+
+### Scan instead of typing
+
+Two camera shortcuts save you from typing:
+
+- **Scan the pump display** — point the camera at the pump's screen and the app reads the litres, total and price.
+- **Scan the receipt** — snap the printed receipt and it pulls out the same figures.
+
+Either way you can tap to correct anything before saving — the scan is a head start, not a lock.
+
+### Your consumption stats
+
+Once you've logged a couple of fill-ups, the **Fuel** tab shows a stats card that turns your fill-ups into the numbers that matter:
+
+![Fuel tab — tank level and range, plus the consumption stats card](screenshots/consumption-tank-stats.png)
+
+- **Tank level and range** — how full you are and roughly how far that gets you (measured live when an OBD2 adapter is plugged in).
+- **Average L/100 km** (or MPG) — your real-world consumption.
+- **Average cost per km** and **total spent** — the running cost of your car.
+- An **accuracy** indicator that climbs as the app learns your vehicle, plus the small **corrections** it applies so the estimate stays honest between fill-ups.
+
+Tap **Export** any time to save all of this as a file you can open in a spreadsheet.
 
 ## Eco-score per fill-up
 
@@ -35,30 +61,38 @@ Each fill-up gets a badge comparing your **L/100 km** to a rolling average of yo
 
 **Learning phase:** the badge only shows after you have at least 4 fill-ups of the same fuel type, so the rolling average is meaningful.
 
-## OCR pump display
+## The Carbon dashboard
 
-Instead of typing, tap the **📷 Scan** button and point the camera at the pump display. The app reads the 7-segment digits and pre-fills:
+Open it from the **Trips** tab. The Carbon dashboard turns all your driving into two honest numbers — **what it cost you** and **how much CO₂ it produced** — and then breaks them down so you can see where it goes:
 
-- Litres dispensed
-- Total cost
-- Price per litre
-- Pump number (if shown)
+![Carbon dashboard — cost and CO₂, broken down by trip length and by speed band](screenshots/carbon-dashboard.png)
 
-Works best with a stable phone, clear lighting, and horizontal framing. If any value looks wrong, tap to edit — the scan is a shortcut, not a lock.
+- **By trip length** — short hops are often the most expensive per kilometre (a cold engine drinks fuel); the dashboard makes that visible.
+- **By speed band** — see how much of your fuel (and CO₂) is burned crawling in town versus cruising on the motorway.
 
-## Trajets — recording a trip
+It's a clear, guilt-free picture of your car's footprint, built entirely from data on your own phone.
 
-OBD2 is **optional**, not required. There are two recording paths:
+## The Trips logbook
 
-### GPS-only (Medium profile)
+The **Trips** tab is an automatic logbook of everywhere you've driven:
 
-On the Medium profile the app records trajets with just the phone's GPS — no adapter, no Bluetooth pairing, no extra hardware. The Trajets tab shows the live distance, elapsed time, and a post-trip route map you can export as GPX.
+![Trips logbook — month-vs-month totals and a list of recent trips](screenshots/trips-map.png)
 
-The L/100 km figure is **estimated**: the app calibrates a per-vehicle matrix from your recent fill-ups + GPS-derived trajet distance. After **3–8 fill-ups** the estimate converges to within a few percent of your real consumption. Until then, the trajet is shown but the L/100 km is flagged as preliminary.
+- **This month vs last month** at the top, so you can see if things are trending up or down.
+- A **list of trips**, newest first.
+- An **all-trips map** showing every route you've recorded.
 
-### OBD2-driven (Full profile)
+You don't need any hardware to record a trip — there are two ways.
 
-On the Full profile you pair an ELM327-compatible OBD2 adapter once, then start trajets directly from the Trajets tab. Live PID streams (RPM, speed, fuel-rate, engine load, throttle) feed the on-trip coaching and a much more accurate L/100 km — no calibration phase needed.
+### Record with just your phone (Medium and up)
+
+The app records a trip using your phone's GPS alone — no adapter, no Bluetooth, nothing to buy. You get the route, the distance and the time, plus a route map you can export.
+
+The L/100 km here is a careful **estimate**: the app learns your car from your recent fill-ups and the distances you drive. After a handful of fill-ups it settles to within a few percent of your real consumption; until then it's clearly marked as preliminary.
+
+### Record with an OBD2 adapter (Full)
+
+If you plug in an inexpensive OBD2 adapter (covered below), trips record themselves with live engine data — giving a far more accurate consumption figure and the detailed eco-coaching, with no learning period.
 
 ## Auto-record
 
@@ -66,26 +100,26 @@ When you've paired an adapter to a vehicle, the app can take recording fully han
 
 - **Auto-pair** — the first manual pairing remembers the adapter ↔ vehicle association.
 - **Auto-connect on BLE proximity** — when the OS sees the paired adapter advertise, the app reconnects in the background.
-- **Auto-start on movement** — once connected and moving, the trajet starts itself.
-- **Auto-save on disconnect** — when you turn the engine off and the adapter loses power, the trajet is finalised and saved.
+- **Auto-start on movement** — once connected and moving, the trip starts itself.
+- **Auto-save on disconnect** — when you turn the engine off and the adapter loses power, the trip is finalised and saved.
 
-> **Platform note:** Auto-record is **verified on Android**. On iOS, the OS-level background wake required for "auto-connect when the adapter powers up" is still in progress (tracked by issue #1542). Until that ships, iOS users start trajets manually.
+> **Platform note:** Auto-record is **verified on Android**. On iOS, the OS-level background wake required for "auto-connect when the adapter powers up" is still in progress (tracked by issue #1542). Until that ships, iOS users start trips manually.
 
 ## Picture-in-Picture overlay
 
-While a trajet is recording, you can shrink the app into a small floating tile (Android Picture-in-Picture). The tile is **context-adaptive** — it shows the most useful number for the current state, big enough to read at a glance:
+While a trip is recording, you can shrink the app into a small floating tile (Android Picture-in-Picture). The tile is **context-adaptive** — it shows the most useful number for the current state, big enough to read at a glance:
 
 | Situation | Big number | Secondary row |
 |---|---|---|
 | **OBD2 connected** | Live **L/100 km** (or L/h at idle) | distance · elapsed |
-| **GPS-only, mid-trajet** (distance ≥ 0.1 km) | **Distance** so far | elapsed |
+| **GPS-only, mid-trip** (distance ≥ 0.1 km) | **Distance** so far | elapsed |
 | **Pre-roll** (GPS warming up, distance ≈ 0) | **Elapsed time** | — |
 
 The static "L/100 km" header from older versions is gone. Each layout picks the most useful figure for what's actually streaming, so the tile is never wasting space on a placeholder.
 
 ### Approach overlay
 
-When a trajet is recording and you cross within **`profile.approachRadiusKm`** (default 1 km) of a station, the PiP tile flips to a huge **fuel-price** layout for that station. You see the price for your active fuel type, the brand, and the distance, all big enough to read at a glance.
+When a trip is recording and you cross within **`profile.approachRadiusKm`** (default 1 km) of a station, the PiP tile flips to a huge **fuel-price** layout for that station. You see the price for your active fuel type, the brand, and the distance, all big enough to read at a glance.
 
 Which station is targeted depends on **Settings → Profile → Approach overlay**:
 
@@ -98,13 +132,38 @@ When you leave the radius, the price layout stays for a **5-second grace period*
 
 You don't need to actually drive past a station to see the overlay work. Open **Settings → Privacy Dashboard → Test approach overlay**. The button pushes a **synthetic in-radius state** for 30 seconds — the PiP tile flips to the price layout immediately so you can verify it renders, then automatically clears.
 
+## Reading a trip's detail
+
+Tap any trip in the list to open its detail page. At the top is a plain-English **summary** of the drive:
+
+![Trip detail — summary card with distance, duration, consumption, cost and speeds, over a colour-coded route map](screenshots/trip-detail.png)
+
+- **Date**, **vehicle**, and (if used) the **OBD2 adapter**
+- **Distance** and **duration**
+- **Average consumption** and **fuel used**
+- **Fuel cost** for the trip
+- **Average** and **maximum speed**
+
+Below that, your **route is drawn on a map and coloured by efficiency** — green where you were sipping fuel, amber where it was borderline, red where you were wasting it. It's an instant picture of where on the drive the fuel went.
+
+## Eco-coaching
+
+On the **Full** mode (with an adapter), each trip is scored and broken down so you can actually improve:
+
+- A **driving-style score** for the trip.
+- A **wasteful-behaviour breakdown** — harsh acceleration, heavy braking, long idling, speeding — so you can see which habit is costing you the most.
+- **Throttle and RPM histograms** showing how much time you spent in the efficient band versus over-revving.
+- **GPS diagnostics** for the technically curious (signal quality, sample count).
+
+If you've turned on **voice announcements** (Settings → Profile), the app can read out short coaching tips while you drive, so you never have to look at the screen.
+
 ## OBD2 adapter
 
-An OBD2 adapter is a small device that plugs into your car's diagnostic port (usually under the dashboard) and exposes real-time engine data over Bluetooth: RPM, speed, fuel flow rate, MAF, engine load, and the accurate odometer.
+An OBD2 adapter is a small device that plugs into your car's diagnostic port (usually under the dashboard) and exposes real-time engine data over Bluetooth: RPM, speed, fuel flow rate, MAF, engine load, and the accurate odometer. **It's entirely optional** — everything above works with GPS alone; the adapter just makes the numbers and the coaching more precise.
 
 ### Supported adapters
 
-Tankstellen recognises **16 adapter models** by Bluetooth advertisement name. Each row carries a compatibility tier so you know what to expect before buying:
+Sparkilo recognises **16 adapter models** by Bluetooth advertisement name. Each row carries a compatibility tier so you know what to expect before buying:
 
 - ✅ **Tested** — the maintainer has confirmed it pairs and streams live PID data on real hardware. Safest pick if you don't already own one.
 - 👤 **User-verified** — at least one user has reported it working.
@@ -135,7 +194,7 @@ If your adapter isn't in the list, the generic ELM327 profile picks it up automa
 
 1. Turn car ignition to the "on" position (engine running or key in run).
 2. Plug the adapter into the OBD2 port.
-3. In Tankstellen, go to **Consumption → Trajets → Start**, or **Settings → OBD2 → Pair**.
+3. In the app, go to **Trips → Start**, or **Settings → OBD2 → Pair**.
 4. Grant **Bluetooth Scan** and **Bluetooth Connect** permissions when asked (Android 12+). On older Android you grant **Location** instead — this is the OS requirement, not a tracking choice.
 5. Wait ~8 seconds for the scan. The list shows every compatible adapter it finds.
 6. Tap your adapter to connect. The app runs the ELM327 init handshake (ATZ, ATE0, ATL0, ATH0, ATSP0) and confirms.

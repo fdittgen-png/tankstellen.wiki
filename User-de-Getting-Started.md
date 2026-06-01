@@ -2,7 +2,9 @@
 
 ## 1. Installieren
 
-Installiere Tankstellen aus dem [Google Play Store](https://play.google.com/store/apps/) oder lade ein Release-APK von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases) herunter. Der iPhone-Build befindet sich in der **TestFlight-Beta** — fordere eine Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) an, bis der App-Store-Eintrag live ist.
+Installiere Sparkilo aus dem [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) oder lade ein Release-APK von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases) herunter. Der iPhone-Build befindet sich in der **TestFlight-Beta** — fordere eine Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) an, bis der App-Store-Eintrag live ist.
+
+Kein Konto, keine Anmeldung, keine E-Mail — die App ist sofort nach der Installation voll nutzbar.
 
 **Mindest-Android:** 7.0 (API 24). **Zielversion:** Android 15.
 **Mindest-iOS:** 15.5. **Zielversion:** iOS 18.
@@ -26,19 +28,19 @@ Die App erkennt beides automatisch aus deiner Systemsprache. Wenn die Erkennung 
 
 Beim Wechsel des Landes werden zwischengespeicherte Tankstellendaten gelöscht, damit du frische Ergebnisse für das neue Land erhältst.
 
-## 4. Profil wählen (Basis / Mittel / Voll)
+## 4. Wähle, wie viel du willst (Basis / Mittel / Voll)
 
-Wähle unter **Einstellungen → Profil** eines von drei Presets — sie bündeln Funktionen, damit du nicht jeden Schalter einzeln umlegen musst:
+Die App kann so einfach oder so tief sein, wie du möchtest. Wähle unter **Einstellungen → Nutzungsmodus** eines von drei Presets — sie bündeln Funktionen, damit du nicht jeden Schalter einzeln umlegen musst:
 
-- **Basis** — Preissuche, Favoriten, Alarme, Routenplanung, EV-Laden. Keine Verbrauchsverfolgung.
-- **Mittel** — Basis plus den Tab **Verbrauch**. Manuelle Tankvorgänge *und* GPS-Trajet-Aufzeichnung (keine OBD2-Hardware nötig). Der geschätzte L/100 km-Wert konvergiert nach 3–8 Tankvorgängen über die fahrzeugspezifische Kalibrierungsmatrix.
-- **Voll** — Mittel plus OBD2-Fahrtaufzeichnung (Adapter erforderlich), Auto-Aufzeichnung, Gamification, Treuekarten und die haptischen/Glide-Eco-Coaches.
+- **Basis** — das Wesentliche: günstigen Sprit und EV-Laden finden, Favoriten, Preisalarme, Routenplanung. Die untere Leiste ist nur **Favoriten · Karte · Suche**. Wähle das, wenn du einfach nur günstiger tanken willst.
+- **Mittel** — alles aus Basis, plus einen **Sprit**-Tab, um Tankvorgänge zu erfassen und deinen echten Verbrauch und deine Kosten zu verfolgen. Fahrten lassen sich allein mit dem GPS des Telefons aufzeichnen — keine Zusatzhardware. Die untere Leiste ergänzt **Sprit**.
+- **Voll** — alles aus Mittel, plus ein **Fahrten**-Fahrtenbuch mit freihändiger Aufzeichnung und Eco-Coaching sowie Unterstützung für einen einsteckbaren OBD2-Adapter für die genauesten Werte. Die untere Leiste ergänzt **Fahrten**.
 
-Du kannst jederzeit das Profil wechseln oder einzelne Funktionen in **Einstellungen → Funktionen** für eine individuelle Kombination umlegen.
+Du kannst jederzeit wechseln, und **Benutzerdefiniert** lässt dich einzelne Funktionen unter **Einstellungen → Funktionen** für deine eigene Mischung umlegen.
 
-## 5. API-Keys (nur Deutschland)
+## 5. API-Keys (nur Deutschland — und kostenlos)
 
-Die meisten Länder funktionieren sofort. **Deutschland** benötigt einen kostenlosen API-Key, weil der Tankerkoenig-Dienst pro Nutzer ratenbegrenzt ist.
+Die meisten Länder funktionieren sofort beim Öffnen der App. **Deutschland** ist die einzige Ausnahme: Sein offizieller Preisdienst verlangt von jedem Nutzer einen kostenlosen Key.
 
 - Öffne [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
 - Klicke auf *API-Key beantragen* und fülle das (kurze) Formular aus
@@ -47,17 +49,30 @@ Die meisten Länder funktionieren sofort. **Deutschland** benötigt einen kosten
 
 Der Key wird unter Android im Android Keystore (hardwaregestützte Verschlüsselung) bzw. unter iPhone in der iOS-Keychain abgelegt und niemals irgendwohin gesendet außer an die Tankerkoenig-API.
 
-## 6. Deine erste Suche
+## 6. Die untere Leiste auf einen Blick
 
-Tippe auf den **zentralen FAB** in der unteren Navigationsleiste — er ist die einzige Such-Schaltfläche über alle Tabs hinweg und weiß je nach Standort, was zu tun ist:
+Die Leiste am unteren Bildschirmrand hat fünf Plätze. Die große runde **Such**-Schaltfläche sitzt in der Mitte, leicht erhöht in einer Kerbe, damit sie immer am leichtesten zu treffen ist:
 
-- Im Tab **Suchergebnisse** oder **Karte** → öffnet das **Kriterien**-Blatt, damit du Kraftstoffart, Radius und Quellort wählen kannst.
-- Innerhalb des **Kriterien**-Blatts → ein erneutes Tippen **startet** die Suche.
-- In jedem anderen Tab → springt in den Suchbereich.
+- ⭐ **Favoriten** — deine gespeicherten Tankstellen und Preisalarme
+- 🗺️ **Karte** — jede Tankstelle in der Nähe als farbiger Pin
+- 🔍 **Suche** *(die zentrale Schaltfläche)* — finde günstigen Sprit oder Strom in deiner Nähe oder entlang einer Route
+- ⛽ **Sprit** — dein Tank, dein Verbrauch und deine Tankvorgänge *(erscheint bei Mittel / Voll)*
+- 🛣️ **Fahrten** — dein Fahrtenbuch und das Eco-Coaching *(erscheint bei Voll)*
 
-Du erhältst eine nach Preis sortierte Tankstellenliste (günstigste zuerst). Tippe auf eine Tankstelle, um Details, Öffnungszeiten und akzeptierte Zahlungsmittel zu sehen und eine Route zu erhalten. Siehe [Tankstellen finden](User-de-Finding-Stations) für das gesamte Bild.
+Einstellungen sind kein Tab — tippe auf die **Zahnrad-/Profil-Schaltfläche oben rechts** auf jedem Bildschirm.
 
-## 7. Startbildschirm anpassen
+Auf einem Tablet oder einem quer gehaltenen Telefon teilt sich die App in zwei Spalten, sodass du Liste und Karte (oder Details) gleichzeitig siehst.
+
+## 7. Deine erste Suche
+
+Tippe auf die große **Such**-Schaltfläche in der Mitte der unteren Leiste. Sie weiß, was du brauchst:
+
+- Von den meisten Bildschirmen öffnet sie ein kurzes **Kriterien**-Blatt, in dem du Kraftstoffart, Suchradius und *in der Nähe* vs. *entlang einer Route* wählst.
+- Tippe in diesem Blatt erneut auf **Suche**, um sie zu starten.
+
+Du erhältst eine Liste mit der günstigsten Tankstelle zuerst. Tippe auf eine Tankstelle, um Preise, Öffnungszeiten, Ausstattung und eine Route zu sehen. Siehe [Tankstellen finden](User-de-Finding-Stations) für die ganze Tour.
+
+## 8. Startbildschirm anpassen
 
 Gehe zu **Einstellungen → Startbildschirm**. Du kannst festlegen, was beim Tippen auf das App-Icon geöffnet wird:
 
@@ -66,7 +81,7 @@ Gehe zu **Einstellungen → Startbildschirm**. Du kannst festlegen, was beim Tip
 - **Favoriten** — direkt zu deinen gespeicherten Tankstellen
 - **Karte** — Vollkarte mit Cluster-Markierungen
 
-## 8. Einheiten
+## 9. Einheiten
 
 Unter **Einstellungen → Einheiten** kannst du wählen, wie Entfernungen, Volumen und Preise angezeigt werden. Standard ist je Land: metrisch (km, L, €/L) in Kontinentaleuropa; imperial-ähnlich (mi für Entfernungsschilder im UK, c/L für AU usw.) wo angebracht.
 

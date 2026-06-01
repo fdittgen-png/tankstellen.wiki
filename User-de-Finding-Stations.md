@@ -1,14 +1,14 @@
 # Tankstellen finden
 
-## Der zentrale Such-FAB
+## Eine große Such-Schaltfläche
 
-Jeder Tab in der unteren Navigationsleiste umschließt einen großen **Such-FAB** in der Mitte. Er ist der einzige Trefferpunkt zum Finden von Tankstellen in der gesamten App:
+Die untere Leiste hat fünf Plätze, und die große runde **Such**-Schaltfläche sitzt in der Mitte, leicht erhöht in einer Kerbe, damit sie immer am leichtesten zu erreichen ist. Sie ist die eine Schaltfläche, mit der du überall in der App Sprit oder Strom findest:
 
-- **Aus jedem Tab** → öffnet den Suchbereich.
-- **In den Suchergebnissen oder der Kartenansicht** → öffnet das **Kriterien**-Blatt (Kraftstoffart, Radius, Quelle, Routenmodus).
-- **Innerhalb des Kriterien-Blatts** → ein zweites Tippen **startet** die Suche.
+- **Von jedem Bildschirm** → tippe darauf, um eine Suche zu starten.
+- **In der Ergebnisliste oder auf der Karte** → öffnet ein kurzes **Kriterien**-Blatt (Kraftstoffart, Reichweite, in der Nähe vs. entlang einer Route).
+- **In diesem Blatt** → tippe erneut auf **Suche**, um sie zu starten.
 
-Die Schaltfläche ist kontextsensitiv: Symbol und Tooltip ändern sich passend zu dem, was sie tun wird, und im Routenmodus ist sie ausgegraut, bis du ein Ziel eingegeben hast. Die alten Inline-Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" sind verschwunden — der FAB beherrscht alles.
+Die Schaltfläche ist clever: Ihre Beschriftung passt sich an, was sie tun wird, und im Routenmodus wartet sie, bis du ein Ziel eingegeben hast. Du musst nie nach getrennten Schaltflächen für "in der Nähe" und "entlang der Route" suchen — es ist alles die eine Schaltfläche.
 
 ## Suchmodi
 
@@ -16,11 +16,24 @@ Im Kriterien-Blatt legst du fest, wie die App nach Tankstellen sucht:
 
 ### In der Nähe (GPS)
 Nutzt deinen aktuellen Standort. Wähle:
-- **Kraftstoffart** — Diesel, E5, E10, Super 98, LPG, CNG oder EV-Laden (die Liste passt sich deinem Land an)
-- **Radius** — 1 bis 50 km
-- **Sortierung** — nach Preis (Standard) oder nach Entfernung
+- **Kraftstoffart** — E10 / E5 / Super 98, Diesel, LPG, CNG, E85 oder EV-Laden (die Liste passt sich deinem Land an)
+- **Radius** — wie weit gesucht werden soll
+- **Jetzt geöffnet**, **nur Autobahn** und **Ausstattung** (Shop, Waschanlage, Luft, WC), wenn du eingrenzen willst
 
-Die Ergebnisliste zeigt Marke, Adresse, Öffnungsstatus, Aktualität ("vor 2 Min.") und Preis.
+Die Ergebnisse lassen sich nach **Entfernung**, **Preis**, **A–Z** oder **24 h** (immer geöffnet zuerst) sortieren. Eine kleine Zeile nennt die offizielle Open-Data-Quelle der Preise.
+
+## Eine Tankstellenkarte lesen
+
+Jedes Ergebnis ist eine Karte, die du auf einen Blick erfassen kannst:
+
+![Suchergebnisse — Tankstellen in der Nähe mit Preisen, Trendpfeilen, Bewertungen und Entfernung](screenshots/search-results.png)
+
+- **Preis** — der Preis für die gesuchte Kraftstoffart.
+- **Trendpfeil** — ▲ / ▼ / ▬ neben dem Preis zeigt, ob er zuletzt gestiegen, gefallen oder stabil war.
+- **Sternebewertung** — die Community-Bewertung (und deine eigene, falls du bewertet hast).
+- **Ausstattung** — kleine Symbole für Shop, Waschanlage, Luft, WC usw.
+- **Entfernung** von dir und **wie aktuell** der Preis ist ("vor 2 Min.").
+- **★ Favorit** — tippe auf den Stern zum Speichern.
 
 ### Nach Postleitzahl
 Gib eine Postleitzahl im Format deines aktiven Landes ein (5-stellig DE, 5-stellig FR, 4-stellig AT usw.). Nützlich, um Preise vor einer Fahrt zu prüfen.
@@ -53,15 +66,19 @@ Wenn du veraltete Daten siehst, tippe oben auf die Aktualisieren-Schaltfläche. 
 
 ## Kartenansicht
 
-Wechsle in den Tab **Karte**. Jede Tankstelle im Sichtbereich ist ein Pin:
+Wechsle in den Tab **Karte**. Jede Tankstelle im Sichtbereich ist ein farbiger Pin:
 
-- **Farbe** spiegelt den Preis relativ zum sichtbaren Bereich wider (grün = günstig, rot = teuer)
-- **Cluster-Marker** erscheinen beim Herauszoomen; tippe zum Hineinzoomen
-- **Tippe auf einen Pin**, um eine kompakte Infokarte mit Preis und Aktionsschaltfläche zu sehen
+![Kartenansicht — farbcodierte Preis-Pins von günstig (grün) bis teuer (rot)](screenshots/map-view.png)
+
+- **Farbe** zeigt den Preis auf einen Blick — grün ist günstig, rot ist teuer (relativ zum sichtbaren Bereich).
+- **Cluster-Marker** bündeln Pins beim Herauszoomen; tippe zum Hineinzoomen.
+- **Tippe auf einen Pin** für eine kompakte Karte mit Preis und einer Schaltfläche, um dorthin zu fahren.
+- Ein **EV-Schalter** stellt die Karte auf Ladepunkte statt Sprit um.
+- Eine **Teilen**-Schaltfläche schickt die aktuelle Ansicht an Freunde.
 
 Halte die Karte lang gedrückt, um einen eigenen Marker abzusetzen und von dort aus zu suchen.
 
-Die Karte verwendet OpenStreetMap — kostenlos, ohne Google-Abhängigkeit, vollständig privatsphärenfreundlich.
+Die Karte verwendet OpenStreetMap — kostenlos, ohne Google, vollständig privatsphärenfreundlich.
 
 ## Wischaktionen auf Ergebniskarten
 
@@ -87,9 +104,19 @@ Tippe auf eine Tankstelle, um zu sehen:
 
 Die obere AppBar ist bewusst minimal — Zurück-Pfeil + Aktionen. Tankstellenname und Günstigster-Preis-Chip waren früher dort, doppelten aber die Markenüberschrift im Inhalt, also sind sie weg. Auch keine Fly-In-Animation mehr; die Seite landet sauber.
 
+## Der Fahrtkostenrechner
+
+Willst du wissen, was eine Fahrt kostet, bevor du losfährst? Der eingebaute **Fahrtkostenrechner** macht die Rechnung für dich. Gib drei Werte ein:
+
+- **Entfernung** der Fahrt
+- den **Verbrauch** deines Autos (L/100 km)
+- den **Spritpreis**
+
+…und er nennt dir die **Liter**, die du verbrauchst, die **Gesamtkosten** und die **Kosten pro Kilometer**. Verbrauch und Preis füllt er aus deinen eigenen Daten vor, wenn er kann — oft tippst du nur die Entfernung. Praktisch, um zu entscheiden, ob sich eine etwas weiter entfernte günstigere Tankstelle wirklich lohnt.
+
 ## Home-Screen-Widget
 
-Füge das Tankstellen-Widget zu deinem Android-Startbildschirm hinzu, um Preise auf einen Blick zu sehen, ohne die App zu öffnen.
+Füge das Sparkilo-Widget zu deinem Startbildschirm hinzu, um Preise auf einen Blick zu sehen, ohne die App zu öffnen.
 
 - Das Widget zeigt deinen günstigsten Favoriten (oder die nächstgelegene Tankstelle) und den aktuellen Preis.
 - Tippe auf das Widget — öffnet das Tankstellen-Detail direkt. Die Route ist korrekt, egal ob die App per Kaltstart geöffnet wird oder bereits warm im Speicher liegt.

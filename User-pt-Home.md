@@ -1,8 +1,10 @@
-# Tankstellen — Guia do Utilizador (Português)
+# Sparkilo — Guia do Utilizador (Português)
+
+> ℹ️ *Esta página pode estar atrasada em relação às versões totalmente atualizadas em inglês, alemão e francês. Ainda assim, os factos atuais aplicam-se também aqui: 17 países, 23 idiomas, o botão central de Pesquisa numa barra inferior com os separadores Favoritos · Mapa · Pesquisa · Combustível · Viagens, o painel de Carbono, a calculadora de custo de combustível e os alertas por raio.*
 
 > *Paga menos por litro. Queima menos por quilómetro. Vê exatamente o que gastaste.*
 
-Tankstellen é uma aplicação gratuita e de código aberto para **reduzir o custo de uso do teu carro**. Atua em três frentes:
+Sparkilo é uma aplicação gratuita e de código aberto para **reduzir o custo de uso do teu carro** — e sem qualquer conta. Atua em três frentes:
 
 1. **Pagar menos na bomba** — comparação de preços de combustível em tempo real em **17 países**, planeamento "melhores paragens" consciente da rota, alertas de descida e histórico de preços de 30 dias.
 2. **Queimar menos ao volante** — regista trajetos apenas com o GPS do telemóvel (sem hardware) ou liga qualquer adaptador OBD-II compatível com ELM327 para coaching em direto, pontuação por trajeto e os momentos que desperdiçaram combustível.

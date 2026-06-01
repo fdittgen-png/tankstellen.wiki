@@ -1,10 +1,20 @@
 # Favoris et alertes de prix
 
+L'onglet **Favoris** (l'⭐ à gauche de la barre du bas) est votre liste restreinte — les stations que vous utilisez vraiment, plus les alertes qui les surveillent pour vous.
+
 ## Favoris
 
-Marquez n'importe quelle station comme favorite en touchant l'icône ★ sur l'écran de détail ou sur une carte de résultat.
+Marquez n'importe quelle station comme favorite en touchant le ★ sur une carte de résultat ou sur l'écran de détail de la station.
 
-L'onglet **Favoris** affiche toutes vos stations sauvegardées avec les prix en direct. Les prix se rafraîchissent automatiquement à l'ouverture de l'onglet (en respectant le cache API de 5 minutes).
+L'onglet **Favoris** affiche toutes vos stations sauvegardées avec leurs derniers prix. Les prix se rafraîchissent à l'ouverture de l'onglet.
+
+### Bornes VE dans les favoris
+
+Vous pouvez aussi mettre des bornes de recharge en favori, et la carte montre d'un coup d'œil ce dont un conducteur VE a besoin :
+
+- la **puissance** de chaque connecteur (kW),
+- combien sont **disponibles à l'instant** (par ex. « 2 / 4 disponibles »),
+- et les **types de connecteurs** (CCS, Type 2, CHAdeMO…).
 
 ### Ce qui est enregistré
 Chaque favori stocke l'ID de la station, ses données complètes (adresse, équipements, moyens de paiement acceptés, etc.) et les derniers prix. Ainsi, les favoris fonctionnent **hors ligne** — les derniers prix connus sont affichés même sans connexion réseau.
@@ -33,15 +43,27 @@ Si vous activez **TankSync** (voir [Confidentialité, profils et synchronisation
 
 ## Alertes de prix
 
-Une alerte est une règle du type « préviens-moi quand le E10 à la station X passe sous 1,65 €/L ». Vous pouvez en créer une depuis n'importe quelle page de détail de station.
+Une alerte de prix demande à votre téléphone de vous prévenir quand le carburant devient pas cher — pour ne jamais rater un bon jour à la pompe. Il en existe deux types.
 
-### Créer une alerte
+![Alertes de prix — une alerte par station avec seuil et interrupteur on/off](screenshots/price-alerts.png)
+
+### Alerte par station
+
+Une règle du type « préviens-moi quand le E10 à cette station passe sous 1,65 €/L ». Créez-en une depuis n'importe quelle page de détail de station :
 
 1. Touchez **Définir une alerte** sur le détail de la station.
 2. Choisissez le **type de carburant**.
-3. Définissez le **prix seuil**.
-4. Optionnellement : **actif entre** certaines heures (par ex. uniquement en semaine de 7 h à 9 h).
+3. Définissez votre **prix cible**.
+4. Optionnellement, limitez-la à certaines **heures** (par ex. uniquement en semaine le matin).
 5. Enregistrez.
+
+### Alerte par rayon (« n'importe où près de moi »)
+
+Pas envie de choisir une station ? Une **alerte par rayon** surveille *toutes* les stations situées dans une distance autour d'un point que vous choisissez (votre domicile, votre bureau) et vous prévient dès que l'une d'elles passe sous votre prix cible pour un carburant. Idéal pour « préviens-moi dès que le Diesel passe sous 1,60 € dans un rayon de 5 km autour de chez moi ».
+
+### Statistiques des alertes
+
+L'écran des alertes affiche aussi un petit récapitulatif de **statistiques** — combien de fois vos alertes se sont déclenchées, le prix le plus bas capté et combien vous auriez pu économiser — pour voir la fonctionnalité gagner sa place.
 
 ### Comment les alertes sont vérifiées
 
@@ -65,7 +87,7 @@ Ouvrez **Paramètres → Alertes**, ou balayez vers la gauche sur la carte d'ale
 
 - **Les alertes n'utilisent pas le GPS** — seulement les coordonnées en cache de la station.
 - Les seuils se définissent par **type de carburant**. Une même station peut avoir plusieurs alertes (une pour E10, une autre pour Diesel).
-- Si vous avez désactivé les notifications au niveau système, l'interrupteur dans l'app ne déclenchera rien. Réactivez-les dans **Paramètres Android → Applications → Tankstellen → Notifications**.
+- Si vous avez désactivé les notifications au niveau système, l'interrupteur dans l'app ne déclenchera rien. Réactivez-les dans **Paramètres Android → Applications → Sparkilo → Notifications**.
 
 ---
 

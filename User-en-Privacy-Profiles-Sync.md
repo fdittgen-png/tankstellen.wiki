@@ -2,7 +2,9 @@
 
 ## Privacy by default
 
-Tankstellen is privacy-first. Concrete meaning:
+![Privacy Dashboard — your data belongs to you: see, export or delete everything the app stores](screenshots/privacy-dashboard.png)
+
+Sparkilo is privacy-first. Concrete meaning:
 
 - **No Google Play Services.** No Firebase. No Google Analytics.
 - **No third-party tracking SDKs.** Check `pubspec.yaml` in the source — zero analytics dependencies.

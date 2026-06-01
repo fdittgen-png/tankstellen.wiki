@@ -9,13 +9,13 @@
 
 ## Je ne trouve pas le bouton de recherche
 
-L'application a un seul **FAB central** dans la barre de navigation du bas — c'est le seul déclencheur de recherche sur tous les onglets.
+L'application a un seul bouton **Recherche** central dans la barre de navigation du bas — c'est le seul déclencheur de recherche sur tous les onglets.
 
 - Sur n'importe quel onglet → touchez-le pour basculer vers la branche Recherche.
 - Sur les résultats de recherche ou la vue Carte → il ouvre la feuille **Critères de recherche** (carburant, rayon, source).
 - À l'intérieur de la feuille Critères de recherche → un nouveau touché **lance** la recherche.
 
-Les anciens boutons « Rechercher à proximité » et « Rechercher sur l'itinéraire » dans la liste de résultats ont été supprimés. Si le FAB semble grisé, c'est généralement parce que vous êtes en mode itinéraire sans destination renseignée.
+Les anciens boutons « Rechercher à proximité » et « Rechercher sur l'itinéraire » dans la liste de résultats ont été supprimés. Si le bouton semble grisé, c'est généralement parce que vous êtes en mode itinéraire sans destination renseignée.
 
 ## Allemagne : « Clé API manquante » ou « Clé API invalide »
 
@@ -44,7 +44,7 @@ Les anciens boutons « Rechercher à proximité » et « Rechercher sur l'itiné
 - La clé de contact doit être en position **marche** (accessoire ou contact, pas coupée). Moteur en marche, c'est très bien.
 - La LED de l'adaptateur doit être allumée et fixe (bleue pour la plupart des modèles). Si elle clignote ou est éteinte, rebranchez-le.
 - Le Bluetooth doit être activé sur le téléphone.
-- Android 12+ : avez-vous accordé **Bluetooth Scan** et **Bluetooth Connect** ? Ouvrez Paramètres Android → Applications → Tankstellen → Autorisations.
+- Android 12+ : avez-vous accordé **Bluetooth Scan** et **Bluetooth Connect** ? Ouvrez Paramètres Android → Applications → Sparkilo → Autorisations.
 - Android 11- : l'application a besoin de la permission **Localisation** pour énumérer les appareils BLE (une bizarrerie de l'OS — l'application n'enregistre jamais votre position pour cela).
 
 **Adaptateur visible mais la connexion échoue :**
@@ -74,7 +74,7 @@ L'overlay d'approche ne se déclenche que lorsqu'un **trajet est en cours d'enre
 
 ## Les notifications ne se déclenchent pas pour les alertes de prix
 
-- Les notifications système sont-elles activées ? Paramètres Android → Applications → Tankstellen → Notifications → **Autoriser**.
+- Les notifications système sont-elles activées ? Paramètres Android → Applications → Sparkilo → Notifications → **Autoriser**.
 - Téléphone en mode ultra-économie d'énergie ? Les économiseurs agressifs d'Android tuent WorkManager. Mettez l'application en liste blanche : Paramètres → Batterie → *non restreint*.
 - Le téléphone était hors ligne au moment du contrôle programmé. Le contrôle s'exécute à la fenêtre réseau suivante.
 - Le prix n'est pas encore réellement passé sous le seuil.

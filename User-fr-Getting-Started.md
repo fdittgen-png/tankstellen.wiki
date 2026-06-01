@@ -2,7 +2,9 @@
 
 ## 1. Installation
 
-Installez Tankstellen depuis le [Google Play Store](https://play.google.com/store/apps/) ou téléchargez un APK de version depuis les [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La version iPhone est en **bêta TestFlight** — demandez une invitation via les [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) tant que la fiche App Store n'est pas en ligne.
+Installez Sparkilo depuis le [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) ou téléchargez un APK de version depuis les [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La version iPhone est en **bêta TestFlight** — demandez une invitation via les [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) tant que la fiche App Store n'est pas en ligne.
+
+Aucun compte, aucune inscription, aucun e-mail — l'application est pleinement utilisable dès l'installation.
 
 **Android minimum :** 7.0 (API 24). **Cible :** Android 15.
 **iOS minimum :** 15.5. **Cible :** iOS 18.
@@ -26,19 +28,19 @@ L'application détecte les deux automatiquement à partir de votre locale systè
 
 Changer de pays efface les données de stations en cache pour vous fournir des résultats frais pour le nouveau pays.
 
-## 4. Choisissez un profil (Basique / Moyen / Complet)
+## 4. Choisissez votre niveau (Basique / Moyen / Complet)
 
-Dans **Paramètres → Profil**, choisissez l'un des trois préréglages — ils regroupent les fonctionnalités pour vous éviter d'activer les options une à une :
+L'application peut être aussi simple ou aussi poussée que vous le souhaitez. Dans **Paramètres → Mode d'utilisation**, choisissez l'un des trois préréglages — ils regroupent les fonctionnalités pour vous éviter de fouiller dans les options :
 
-- **Basique** — recherche de prix, favoris, alertes, planification d'itinéraire, recharge VE. Pas de suivi de consommation.
-- **Moyen** — Basique plus l'onglet **Consommation**. Pleins manuels *et* enregistrement de trajets GPS seul (aucun matériel OBD2 requis). La L/100 km estimée converge après 3 à 8 pleins via la matrice de calibration par véhicule.
-- **Complet** — Moyen plus l'enregistrement de trajets OBD2 (adaptateur requis), l'enregistrement automatique, la gamification, les cartes de fidélité et les éco-coaches haptique/glide.
+- **Basique** — l'essentiel : trouver du carburant et de la recharge VE pas chers, favoris, alertes de prix, planification d'itinéraire. La barre du bas se limite à **Favoris · Carte · Recherche**. À choisir si vous voulez juste du carburant moins cher.
+- **Moyen** — tout le Basique, plus un onglet **Carburant** pour enregistrer vos pleins et suivre votre consommation et votre coût réels. Les trajets s'enregistrent avec le seul GPS du téléphone — aucun matériel. La barre du bas ajoute **Carburant**.
+- **Complet** — tout le Moyen, plus un carnet de **Trajets** avec enregistrement mains libres et éco-coaching, et la prise en charge d'un adaptateur OBD2 enfichable pour les valeurs les plus précises. La barre du bas ajoute **Trajets**.
 
-Vous pouvez changer de profil à tout moment, ou activer/désactiver les fonctionnalités une par une dans **Paramètres → Fonctionnalités** pour un mélange Personnalisé.
+Vous pouvez changer à tout moment, et **Personnalisé** vous laisse activer les fonctionnalités une par une dans **Paramètres → Fonctionnalités** pour votre propre mélange.
 
-## 5. Clés API (Allemagne uniquement)
+## 5. Clés API (Allemagne uniquement — et c'est gratuit)
 
-La plupart des pays fonctionnent immédiatement. **L'Allemagne** nécessite une clé API gratuite car le service Tankerkoenig est limité en débit par utilisateur.
+La plupart des pays fonctionnent dès l'ouverture de l'application. **L'Allemagne** est la seule exception : son service officiel de prix demande à chaque utilisateur une clé gratuite.
 
 - Ouvrez [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
 - Cliquez sur *Get an API key* et remplissez le (court) formulaire
@@ -47,17 +49,30 @@ La plupart des pays fonctionnent immédiatement. **L'Allemagne** nécessite une 
 
 La clé est stockée dans l'Android Keystore (chiffrement à base matérielle) sur Android, ou dans le Keychain iOS sur iPhone, et n'est jamais envoyée ailleurs qu'à l'API Tankerkoenig.
 
-## 6. Votre première recherche
+## 6. La barre du bas en un coup d'œil
 
-Touchez le **FAB central** dans la barre de navigation du bas — c'est l'unique bouton de recherche présent sur tous les onglets, et il sait quoi faire en fonction de l'endroit où vous êtes :
+La barre en bas de l'écran a cinq emplacements. Le grand bouton rond **Recherche** est au centre, surélevé dans une encoche pour rester toujours le plus facile à toucher :
 
-- Sur l'onglet **Résultats de recherche** ou **Carte** → ouvre la feuille **Critères de recherche** pour choisir le type de carburant, le rayon et la position de départ.
-- À l'intérieur de la feuille **Critères de recherche** → un nouveau touché **lance** la recherche.
-- Sur tout autre onglet → bascule vers la branche Recherche.
+- ⭐ **Favoris** — vos stations sauvegardées et vos alertes de prix
+- 🗺️ **Carte** — chaque station proche sous forme d'épingle colorée
+- 🔍 **Recherche** *(le bouton central)* — trouvez du carburant ou de la recharge pas chers près de vous, ou le long d'un itinéraire
+- ⛽ **Carburant** — votre réservoir, votre consommation et vos pleins *(apparaît en Moyen / Complet)*
+- 🛣️ **Trajets** — votre carnet de trajets et l'éco-coaching *(apparaît en Complet)*
 
-Vous obtenez une liste de stations triée par prix (la moins chère d'abord). Touchez une station pour voir les détails, les horaires d'ouverture, les moyens de paiement acceptés et obtenir un itinéraire. Voir [Trouver des stations](User-fr-Finding-Stations) pour la vue complète.
+Les Paramètres ne sont pas un onglet — touchez le **bouton engrenage / profil en haut à droite** de n'importe quel écran.
 
-## 7. Personnaliser l'écran d'accueil
+Sur une tablette ou un téléphone tenu à l'horizontale, l'application se divise en deux colonnes pour afficher une liste et la carte (ou les détails) en même temps.
+
+## 7. Votre première recherche
+
+Touchez le grand bouton **Recherche** au centre de la barre du bas. Il sait ce dont vous avez besoin :
+
+- Depuis la plupart des écrans, il ouvre une courte feuille **Critères** où vous choisissez le type de carburant, le rayon de recherche, et *à proximité* vs *le long d'un itinéraire*.
+- Touchez à nouveau **Recherche** dans cette feuille pour la lancer.
+
+Vous obtenez une liste avec la station la moins chère d'abord. Touchez une station pour voir ses prix, ses horaires, ses services et un bouton d'itinéraire. Voir [Trouver des stations](User-fr-Finding-Stations) pour la visite complète.
+
+## 8. Personnaliser l'écran d'accueil
 
 Allez dans **Paramètres → Écran d'arrivée**. Vous pouvez choisir ce qui s'ouvre lorsque vous touchez l'icône de l'app :
 
@@ -66,7 +81,7 @@ Allez dans **Paramètres → Écran d'arrivée**. Vous pouvez choisir ce qui s'o
 - **Favoris** — directement vers vos stations sauvegardées
 - **Carte** — carte complète avec marqueurs en grappes
 
-## 8. Unités
+## 9. Unités
 
 Sous **Paramètres → Unités**, vous pouvez choisir comment les distances, volumes et prix sont affichés. Les valeurs par défaut sont propres à chaque pays : métriques (km, L, €/L) en Europe continentale ; pseudo-impériales (mi pour les panneaux de distance au Royaume-Uni, c/L en AU, etc.) là où c'est pertinent.
 

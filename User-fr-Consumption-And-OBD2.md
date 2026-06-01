@@ -1,27 +1,53 @@
-# Suivi de consommation et OBD2
+# Carburant, trajets et conduite
 
-La moitié « Conduire plus malin » du slogan. Chaque litre que vous ne brûlez pas, c'est de l'argent économisé et du CO₂ évité.
+C'est ici que l'application vous aide à **brûler moins et voir ce que vous avez dépensé**. Chaque litre que vous ne consommez pas, c'est de l'argent économisé et du CO₂ évité.
 
-Cette page couvre l'onglet Consommation — pleins manuels, trajets GPS seul, enregistrement de trajets OBD2, overlay Picture-in-Picture, enregistrement automatique et overlay d'approche. Activez l'onglet depuis **Paramètres → Profil** (Moyen ou Complet) ou via les bascules individuelles de fonctionnalités.
+Cela vit dans deux onglets en bas de l'écran :
 
-## Journal des pleins
+- ⛽ **Carburant** — votre niveau de réservoir, votre consommation et votre coût réels, et votre historique de pleins. Activez-le en choisissant **Moyen** ou **Complet** dans Paramètres → Mode d'utilisation.
+- 🛣️ **Trajets** — votre carnet de trajets, l'éco-coaching et votre tableau de bord Carbone. Apparaît en **Complet**.
 
-Sous l'onglet **Consommation**, touchez **➕ Ajouter un plein**. Saisissez :
+Pour l'essentiel, aucun matériel spécial n'est requis — le GPS de votre téléphone suffit. Un adaptateur OBD2 enfichable ne fait que rendre les chiffres plus précis (voir plus bas).
 
-- **Date** (auto = maintenant)
-- **Véhicule** — thermique ou VE, depuis votre profil de véhicule
+## L'onglet Carburant — pleins, réservoir et statistiques
+
+### Ajouter un plein
+
+Sous l'onglet **Carburant**, touchez **➕ Ajouter un plein**. Saisissez :
+
+- **Date** (par défaut : maintenant)
+- **Véhicule** — essence/diesel ou VE, depuis votre liste de véhicules
 - **Type de carburant**
 - **Litres / kWh**
 - **Coût total**
 - **Relevé compteur**
 - Optionnel : **station**, **notes**
 
-L'application calcule :
+Si vous avez cherché une station récemment, l'application pré-remplit la marque, le carburant et le prix pour vous — pas de ressaisie.
 
-- **L/100 km** (ou MPG, selon vos unités)
-- **€/L**
-- **€/100 km**
-- **CO₂ par trajet** (en utilisant le facteur de combustion officiel de votre carburant)
+![Choisir une station — le formulaire pré-remplit la marque, le carburant et le prix depuis votre recherche récente](screenshots/consumption-pick-station.png)
+
+### Scanner au lieu de saisir
+
+Deux raccourcis appareil photo vous évitent la saisie :
+
+- **Scanner l'afficheur de pompe** — pointez l'appareil photo vers l'écran de la pompe, et l'application lit les litres, le total et le prix.
+- **Scanner le ticket** — photographiez le ticket imprimé, et elle en extrait les mêmes valeurs.
+
+Dans les deux cas, vous pouvez tout corriger avant d'enregistrer — le scan est une longueur d'avance, pas un verrou.
+
+### Vos statistiques de consommation
+
+Une fois quelques pleins enregistrés, l'onglet **Carburant** affiche une carte de statistiques qui transforme vos pleins en chiffres qui comptent :
+
+![Onglet Carburant — niveau de réservoir et autonomie, plus la carte de statistiques de consommation](screenshots/consumption-tank-stats.png)
+
+- **Niveau de réservoir et autonomie** — à quel point vous êtes plein et jusqu'où cela vous mène à peu près (mesuré en direct quand un adaptateur OBD2 est branché).
+- **Moyenne L/100 km** (ou MPG) — votre consommation réelle.
+- **Coût moyen par km** et **total dépensé** — le coût d'usage de votre voiture.
+- Un indicateur de **précision** qui grimpe à mesure que l'application apprend votre véhicule, plus les petites **corrections** qu'elle applique pour que l'estimation reste honnête entre les pleins.
+
+Touchez **Exporter** à tout moment pour enregistrer tout cela dans un fichier ouvrable dans un tableur.
 
 ## Éco-score par plein
 
@@ -35,30 +61,38 @@ Chaque plein reçoit un badge comparant votre **L/100 km** à une moyenne glissa
 
 **Phase d'apprentissage :** le badge n'apparaît qu'à partir de 4 pleins du même type de carburant, pour que la moyenne glissante soit significative.
 
-## OCR de l'afficheur de pompe
+## Le tableau de bord Carbone
 
-Au lieu de saisir, touchez le bouton **📷 Scanner** et pointez l'appareil photo vers l'afficheur de la pompe. L'application lit les chiffres à 7 segments et pré-remplit :
+Ouvrez-le depuis l'onglet **Trajets**. Le tableau de bord Carbone transforme toute votre conduite en deux chiffres honnêtes — **ce qu'elle vous a coûté** et **combien de CO₂ elle a produit** — puis les décompose pour montrer où ça part :
 
-- Litres distribués
-- Coût total
-- Prix par litre
-- Numéro de pompe (s'il est affiché)
+![Tableau de bord Carbone — coût et CO₂, décomposés par longueur de trajet et par tranche de vitesse](screenshots/carbon-dashboard.png)
 
-Fonctionne au mieux avec un téléphone stable, une lumière claire et un cadrage horizontal. Si une valeur semble incorrecte, touchez pour modifier — le scan est un raccourci, pas un verrou.
+- **Par longueur de trajet** — les courts trajets sont souvent les plus chers au kilomètre (un moteur froid boit du carburant) ; le tableau de bord le rend visible.
+- **Par tranche de vitesse** — voyez quelle part de votre carburant (et de votre CO₂) brûle dans les bouchons en ville par rapport au roulage sur autoroute.
 
-## Trajets — enregistrer un trajet
+Une image claire et sans culpabilité de l'empreinte de votre voiture, construite entièrement à partir des données de votre propre téléphone.
 
-L'OBD2 est **optionnel**, pas obligatoire. Il y a deux modes d'enregistrement :
+## Le carnet de trajets
 
-### GPS seul (profil Moyen)
+L'onglet **Trajets** est un carnet automatique de tout ce que vous avez conduit :
 
-Sur le profil Moyen, l'application enregistre les trajets avec le seul GPS du téléphone — sans adaptateur, sans appairage Bluetooth, sans matériel supplémentaire. L'onglet Trajets affiche en direct la distance, le temps écoulé, et une carte de l'itinéraire post-trajet que vous pouvez exporter en GPX.
+![Carnet de trajets — comparaison mois par mois et liste des trajets récents](screenshots/trips-map.png)
 
-La valeur L/100 km est **estimée** : l'application calibre une matrice par véhicule à partir de vos pleins récents + des distances de trajets dérivées du GPS. Après **3 à 8 pleins**, l'estimation converge à quelques pourcents près de votre consommation réelle. Jusque-là, le trajet est affiché mais la L/100 km est marquée comme préliminaire.
+- **Ce mois-ci vs le mois dernier** en haut, pour voir si la tendance monte ou descend.
+- Une **liste de trajets**, le plus récent d'abord.
+- Une **carte de tous les trajets** affichant chaque itinéraire enregistré.
 
-### Piloté par OBD2 (profil Complet)
+Aucun matériel n'est nécessaire pour enregistrer un trajet — il y a deux façons.
 
-Sur le profil Complet, vous appairez une fois un adaptateur OBD2 compatible ELM327, puis vous lancez les trajets directement depuis l'onglet Trajets. Les flux PID en direct (régime, vitesse, débit de carburant, charge moteur, accélérateur) alimentent le coaching en cours de trajet et une L/100 km bien plus précise — sans phase de calibration.
+### Enregistrer avec le seul téléphone (Moyen et plus)
+
+L'application enregistre un trajet avec le seul GPS du téléphone — sans adaptateur, sans Bluetooth, rien à acheter. Vous obtenez l'itinéraire, la distance et la durée, plus une carte d'itinéraire exportable.
+
+La L/100 km est ici une **estimation** soignée : l'application apprend votre voiture à partir de vos pleins récents et des distances parcourues. Après une poignée de pleins, elle se stabilise à quelques pourcents près de votre consommation réelle ; jusque-là, elle est clairement marquée comme préliminaire.
+
+### Enregistrer avec un adaptateur OBD2 (Complet)
+
+Si vous branchez un adaptateur OBD2 peu coûteux (voir plus bas), les trajets s'enregistrent tout seuls avec les données moteur en direct — pour une consommation bien plus précise et l'éco-coaching détaillé, sans période d'apprentissage.
 
 ## Enregistrement automatique
 
@@ -98,13 +132,38 @@ Quand vous quittez le rayon, la disposition prix reste affichée pendant un **d�
 
 Vous n'avez pas besoin de passer réellement devant une station pour voir l'overlay fonctionner. Ouvrez **Paramètres → Tableau de bord de confidentialité → Tester l'overlay d'approche**. Le bouton injecte un **état synthétique « dans le rayon »** pendant 30 secondes — la tuile PiP bascule immédiatement sur la disposition prix pour que vous puissiez vérifier qu'elle s'affiche, puis se réinitialise automatiquement.
 
+## Lire le détail d'un trajet
+
+Touchez un trajet dans la liste pour ouvrir sa page de détail. En haut se trouve un **résumé** en clair du trajet :
+
+![Détail d'un trajet — résumé avec distance, durée, consommation, coût et vitesses, sur une carte d'itinéraire colorée par efficacité](screenshots/trip-detail.png)
+
+- **Date**, **véhicule** et (s'il a été utilisé) l'**adaptateur OBD2**
+- **Distance** et **durée**
+- **Consommation moyenne** et **carburant utilisé**
+- **Coût du carburant** pour le trajet
+- **Vitesse moyenne** et **vitesse max**
+
+En dessous, votre **itinéraire est tracé sur une carte et coloré par efficacité** — vert là où vous économisiez du carburant, orange là où c'était limite, rouge là où vous en gaspilliez. Une image instantanée de l'endroit du trajet où le carburant est parti.
+
+## Éco-coaching
+
+En **Complet** (avec un adaptateur), chaque trajet est noté et décomposé pour vous permettre de vraiment progresser :
+
+- Un **score de style de conduite** pour le trajet.
+- Une **décomposition des comportements gaspilleurs** — accélérations brusques, freinages appuyés, ralenti prolongé, excès de vitesse — pour voir quelle habitude vous coûte le plus.
+- Des **histogrammes d'accélérateur et de régime** montrant le temps passé dans la plage efficace par rapport au sur-régime.
+- Des **diagnostics GPS** pour les curieux techniques (qualité du signal, nombre d'échantillons).
+
+Si vous avez activé les **annonces vocales** (Paramètres → Profil), l'application peut lire à voix haute de courts conseils de conduite, pour ne jamais avoir à regarder l'écran.
+
 ## Adaptateur OBD2
 
-Un adaptateur OBD2 est un petit boîtier qui se branche sur le port de diagnostic de votre voiture (généralement sous le tableau de bord) et expose en temps réel les données moteur via Bluetooth : régime, vitesse, débit carburant, MAF, charge moteur et l'odomètre précis.
+Un adaptateur OBD2 est un petit boîtier qui se branche sur le port de diagnostic de votre voiture (généralement sous le tableau de bord) et expose en temps réel les données moteur via Bluetooth : régime, vitesse, débit carburant, MAF, charge moteur et l'odomètre précis. **Il est totalement optionnel** — tout ce qui précède fonctionne avec le seul GPS ; l'adaptateur ne fait que rendre les chiffres et le coaching plus précis.
 
 ### Adaptateurs pris en charge
 
-Tankstellen reconnaît **16 modèles d'adaptateurs** par leur nom d'annonce Bluetooth. Chaque ligne porte un niveau de compatibilité pour que vous sachiez à quoi vous attendre avant d'acheter :
+Sparkilo reconnaît **16 modèles d'adaptateurs** par leur nom d'annonce Bluetooth. Chaque ligne porte un niveau de compatibilité pour que vous sachiez à quoi vous attendre avant d'acheter :
 
 - ✅ **Testé** — le mainteneur a confirmé qu'il s'appaire et diffuse les données PID en direct sur du matériel réel. Le choix le plus sûr si vous n'en possédez pas déjà un.
 - 👤 **Vérifié par utilisateur** — au moins un utilisateur a signalé qu'il fonctionne.
@@ -135,7 +194,7 @@ Si votre adaptateur n'est pas dans la liste, le profil ELM327 générique le dé
 
 1. Tournez la clé de contact en position « marche » (moteur en route ou contact mis).
 2. Branchez l'adaptateur sur le port OBD2.
-3. Dans Tankstellen, allez dans **Consommation → Trajets → Démarrer**, ou dans **Paramètres → OBD2 → Appairer**.
+3. Dans l'application, allez dans **Trajets → Démarrer**, ou dans **Paramètres → OBD2 → Appairer**.
 4. Accordez les permissions **Bluetooth Scan** et **Bluetooth Connect** quand on vous les demande (Android 12+). Sur Android plus ancien, vous accordez **Localisation** à la place — c'est une exigence de l'OS, pas un choix de pistage.
 5. Attendez ~8 secondes pour le scan. La liste affiche tous les adaptateurs compatibles trouvés.
 6. Touchez votre adaptateur pour vous connecter. L'application exécute la séquence d'init ELM327 (ATZ, ATE0, ATL0, ATH0, ATSP0) et confirme.

@@ -1,8 +1,10 @@
-# Tankstellen — Guida Utente (Italiano)
+# Sparkilo — Guida Utente (Italiano)
+
+> ℹ️ *Questa pagina potrebbe essere indietro rispetto alle versioni pienamente aggiornate in inglese, tedesco e francese. I dati attuali valgono comunque anche qui: 17 paesi, 23 lingue, il pulsante centrale di Ricerca in una barra inferiore con le schede Preferiti · Mappa · Ricerca · Carburante · Viaggi, la dashboard Carbonio, il calcolatore del costo del carburante e gli avvisi per raggio.*
 
 > *Paga meno al litro. Bruciane di meno al chilometro. Vedi esattamente quanto hai speso.*
 
-Tankstellen è un'app gratuita e open-source per **ridurre il costo di gestione della tua auto**. Lavora su tre fronti:
+Sparkilo è un'app gratuita e open-source per **ridurre il costo di gestione della tua auto** — e senza alcun account. Lavora su tre fronti:
 
 1. **Paga meno alla pompa** — confronto in tempo reale dei prezzi del carburante in **17 paesi**, pianificazione "migliori soste" consapevole del percorso, avvisi di calo prezzo e storico prezzi a 30 giorni.
 2. **Brucia meno al volante** — registra i viaggi solo con il GPS del telefono (nessun hardware richiesto) oppure collega un qualsiasi adattatore OBD-II compatibile ELM327 per coaching in tempo reale, punteggi per tragitto e i momenti che hanno sprecato carburante.

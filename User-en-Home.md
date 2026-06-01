@@ -1,14 +1,14 @@
-# Tankstellen — User Guide (English)
+# Sparkilo — User Guide (English)
 
 > *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
-Tankstellen is a free, open-source app for **cutting the running cost of your car**. It works on three fronts:
+Sparkilo is a free, open-source app for **cutting the running cost of your car** — and you don't even need an account to use it. It works on three fronts:
 
-1. **Pay less at the pump** — live fuel-price comparison across **17 countries**, route-aware "best stops" planning, drop alerts, and 30-day price history.
+1. **Pay less at the pump** — live fuel-price comparison across **17 countries**, EV charging too, route-aware "best stops" planning, drop alerts, and a 30-day price history.
 2. **Burn less behind the wheel** — record trips with just your phone's GPS (no hardware needed) or plug in any ELM327-compatible OBD-II adapter for live coaching, per-trip scores, and the moments that wasted fuel.
-3. **See what you actually spent** — fill-up log (manual, receipt-OCR, pump-display OCR, or auto-import on OBD-II disconnect), full trip history with cost per trip, CO₂ dashboard, fuel-budget projections.
+3. **See what you actually spent** — a fill-up log (type it, scan the pump display, or scan the receipt), consumption and cost stats, a full trip logbook, and a Carbon dashboard for cost and CO₂.
 
-No ads. No tracking. No Google Play Services. No Firebase. Your data stays on your phone unless you explicitly enable cloud sync.
+No ads. No tracking. No Google Play Services. No Firebase. No sign-up. Your data stays on your phone unless you explicitly turn on cloud sync.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -20,14 +20,14 @@ No ads. No tracking. No Google Play Services. No Firebase. Your data stays on yo
 
 | Page | What you'll learn |
 |---|---|
-| [Getting Started](User-en-Getting-Started) | Install, pick your country, configure the app on first launch |
-| [Finding Stations](User-en-Finding-Stations) | The central search FAB, map view, filters, home-screen widget |
-| [Favorites & Alerts](User-en-Favorites-And-Alerts) | Save stations, set price thresholds, landscape split layout |
+| [Getting Started](User-en-Getting-Started) | Install (no account), pick your country, the bottom bar, your first search, the calculator |
+| [Finding Stations](User-en-Finding-Stations) | The central Search button, reading a station card, the map, filters, the fuel-cost calculator, the home-screen widget |
+| [Favorites & Alerts](User-en-Favorites-And-Alerts) | Save stations and EV chargers, per-station and radius alerts, alert stats |
 | [Route Planning](User-en-Route-Planning) | "Best stops" along your route, partial-results streaming |
-| [EV Charging](User-en-EV-Charging) | Find charging stations, filter by connector and power |
-| [Consumption & OBD2](User-en-Consumption-And-OBD2) | GPS-only trajets, OBD2 trip recording, the PiP overlay, auto-record, approach overlay |
+| [EV Charging](User-en-EV-Charging) | Find charging points, filter by connector (CCS / Type 2) and power |
+| [Consumption & OBD2](User-en-Consumption-And-OBD2) | The Fuel tab, fill-ups + OCR, the Carbon dashboard, the Trips logbook, eco-coaching, OBD2 + GPS-only recording |
 | [Price History & Predictions](User-en-Price-History-And-Predictions) | 30-day charts, "best time to fill" recommendations |
-| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Multi-profile, GDPR consent, TankSync (opt-in), data export |
+| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Profiles, Basic/Medium/Full presets, the Privacy Dashboard, TankSync (opt-in), export/delete |
 | [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | No prices showing? API-key errors? OBD2 won't connect? |
 
 ---
@@ -44,11 +44,11 @@ The app is also translated into **23 languages** — bg, cs, da, de, el, en, es,
 
 ## First time? Start here
 
-1. Install the app from the Play Store or a direct APK.
-2. Accept the GDPR / privacy consent (shown on first launch).
-3. Pick your country (auto-detected from system locale).
-4. Enter any API keys needed (Germany).
-5. Tap the **central search FAB** in the bottom bar to find the cheapest station near you.
-6. *(Optional, but where the savings really compound)* — open the **Consumption** tab and start recording trajets. You only need an OBD2 adapter on the Full profile; the Medium profile records trips with just your phone GPS.
+1. Install the app from the Play Store or a direct APK — no account, no email.
+2. Accept the privacy consent (shown on first launch).
+3. Pick your country (auto-detected from your phone's language).
+4. Enter the free key for Germany if that's your country (every other country just works).
+5. Tap the big **Search** button in the middle of the bottom bar to find the cheapest station near you.
+6. *(Optional, but where the savings really compound)* — switch to **Medium** or **Full** in Settings → Use mode and start logging fill-ups and recording trips. You only need an OBD2 adapter on Full; Medium records trips with just your phone's GPS.
 
 Continue with [Getting Started →](User-en-Getting-Started)

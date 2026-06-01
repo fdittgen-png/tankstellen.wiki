@@ -1,14 +1,14 @@
 # Trouver des stations
 
-## Le FAB de recherche central
+## Un grand bouton Recherche
 
-Chaque onglet de la barre de navigation du bas s'organise autour d'un grand **FAB de recherche** placé au milieu. C'est l'unique cible de touché pour trouver des stations dans toute l'application :
+La barre du bas a cinq emplacements, et le grand bouton rond **Recherche** est au centre, surélevé dans une encoche pour rester toujours le plus facile à atteindre. C'est l'unique bouton pour trouver du carburant ou de la recharge partout dans l'application :
 
-- **Depuis n'importe quel onglet** → ouvre la branche Recherche.
-- **Sur les résultats de recherche ou la vue Carte** → ouvre la feuille **Critères de recherche** (type de carburant, rayon, source, mode itinéraire).
-- **À l'intérieur de la feuille Critères de recherche** → un second touché **lance** la recherche.
+- **Depuis n'importe quel écran** → touchez-le pour lancer une recherche.
+- **Sur la liste de résultats ou la carte** → il ouvre une courte feuille **Critères** (type de carburant, rayon, à proximité vs le long d'un itinéraire).
+- **Dans cette feuille** → touchez à nouveau **Recherche** pour la lancer.
 
-Le bouton est contextuel : son icône et son info-bulle changent en fonction de ce qu'il va faire, et en mode itinéraire il est grisé tant que vous n'avez pas saisi de destination. Les anciens boutons inline « Rechercher à proximité » et « Rechercher sur l'itinéraire » ont disparu — le FAB s'occupe de tout.
+Le bouton est malin : son libellé s'adapte à ce qu'il va faire, et en mode itinéraire il attend que vous ayez saisi une destination. Vous n'avez jamais à chercher des boutons séparés « à proximité » et « sur l'itinéraire » — tout passe par ce seul bouton.
 
 ## Modes de recherche
 
@@ -16,11 +16,24 @@ Dans la feuille Critères de recherche, vous choisissez la façon dont l'applica
 
 ### À proximité (GPS)
 Utilise votre position actuelle. Choisissez :
-- **Type de carburant** — Diesel, E5, E10, Super 98, LPG, CNG ou recharge VE (la liste s'adapte à votre pays)
-- **Rayon** — de 1 à 50 km
-- **Tri** — par prix (par défaut) ou par distance
+- **Type de carburant** — E10 / E5 / Super 98, Diesel, GPL, GNV, E85 ou recharge VE (la liste s'adapte à votre pays)
+- **Rayon** — jusqu'où chercher
+- **Ouvertes maintenant**, **autoroute uniquement** et **équipements** (boutique, lavage, gonflage, WC) si vous voulez affiner
 
-La liste de résultats affiche la marque, l'adresse, le statut d'ouverture, la fraîcheur (« il y a 2 min ») et le prix.
+Les résultats se trient par **Distance**, **Prix**, **A–Z** ou **24 h** (toujours ouvertes d'abord). Une petite ligne indique la source officielle d'open-data des prix.
+
+## Lire une carte de station
+
+Chaque résultat est une carte lisible d'un coup d'œil :
+
+![Résultats de recherche — stations à proximité avec prix, flèches de tendance, notes et distance](screenshots/search-results.png)
+
+- **Prix** — le prix du carburant que vous avez recherché.
+- **Flèche de tendance** — ▲ / ▼ / ▬ à côté du prix indique s'il monte, baisse ou reste stable ces derniers temps.
+- **Note en étoiles** — la note de la communauté (et la vôtre, si vous avez noté).
+- **Équipements** — petites icônes pour boutique, lavage, gonflage, WC, etc.
+- **Distance** depuis vous, et **la fraîcheur** du prix (« il y a 2 min »).
+- **★ favori** — touchez l'étoile pour la sauvegarder.
 
 ### Par code postal
 Saisissez un code postal au format de votre pays actif (5 chiffres DE, 5 chiffres FR, 4 chiffres AT, etc.). Utile pour vérifier les prix avant un trajet.
@@ -53,15 +66,19 @@ Si vous voyez des données obsolètes, touchez le bouton de rafraîchissement en
 
 ## Vue Carte
 
-Basculez sur l'onglet **Carte**. Chaque station visible est une épingle :
+Basculez sur l'onglet **Carte**. Chaque station visible est une épingle colorée :
 
-- La **couleur** reflète le prix par rapport à la plage visible (vert = pas cher, rouge = cher)
-- Des **marqueurs de grappe** apparaissent au dézoom ; touchez pour zoomer
-- **Touchez une épingle** pour voir une carte d'info compacte avec le prix et un bouton d'action
+![Vue Carte — épingles de prix colorées du moins cher (vert) au plus cher (rouge)](screenshots/map-view.png)
+
+- La **couleur** montre le prix d'un coup d'œil — vert pas cher, rouge cher (par rapport à ce qui est à l'écran).
+- Des **marqueurs de grappe** regroupent les épingles au dézoom ; touchez pour zoomer.
+- **Touchez une épingle** pour une carte compacte avec le prix et un bouton pour y aller.
+- Un **bouton VE** bascule la carte vers les bornes de recharge au lieu du carburant.
+- Un **bouton de partage** permet d'envoyer la vue actuelle à un proche.
 
 Maintenez la carte enfoncée pour déposer un marqueur personnalisé et rechercher depuis ce point.
 
-La carte utilise OpenStreetMap — gratuit, sans dépendance Google, pleinement respectueux de la vie privée.
+La carte utilise OpenStreetMap — gratuit, sans Google, pleinement respectueux de la vie privée.
 
 ## Actions par balayage sur les cartes de résultat
 
@@ -87,9 +104,19 @@ Touchez une station pour voir :
 
 L'AppBar en haut est volontairement minimale — flèche retour + actions. Le nom de la station et la pastille du prix le moins cher se trouvaient autrefois en haut mais ils doublonnaient l'en-tête de marque dans le corps, ils ont donc disparu. Plus d'animation d'arrivée non plus ; la page se pose proprement.
 
+## Le calculateur de coût de trajet
+
+Vous voulez savoir ce que coûtera un trajet avant de partir ? Le **calculateur de coût de carburant** intégré fait le calcul pour vous. Donnez-lui trois nombres :
+
+- la **distance** du trajet
+- la **consommation** de votre voiture (L/100 km)
+- le **prix du carburant**
+
+…et il vous indique les **litres** que vous brûlerez, le **coût total** et le **coût par kilomètre**. Il pré-remplit la consommation et le prix à partir de vos propres données quand il le peut, donc souvent vous ne saisissez que la distance. Pratique pour décider si une station moins chère un peu plus loin vaut vraiment le détour.
+
 ## Widget d'écran d'accueil
 
-Ajoutez le widget Tankstellen à votre écran d'accueil Android pour voir les prix d'un coup d'œil sans ouvrir l'application.
+Ajoutez le widget Sparkilo à votre écran d'accueil pour voir les prix d'un coup d'œil sans ouvrir l'application.
 
 - Le widget affiche votre favori le moins cher (ou la station la plus proche) et le prix actuel.
 - Touchez le widget — ouvre directement le détail de la station. La navigation est correcte que l'application ait été tuée à froid ou soit déjà ouverte en mémoire.

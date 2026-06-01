@@ -4,7 +4,7 @@ Find the right refuel stop for a planned trip — not just "cheapest near me", b
 
 ## Start a route search
 
-Tap the **central search FAB** and switch the source to **Route** in the Criteria sheet. Enter:
+Tap the central **Search** button and switch the source to **Route** in the Criteria sheet. Enter:
 
 - **Start** — your current GPS location, or type a start city/postal code
 - **Destination** — city, postal code, or coordinates
@@ -12,7 +12,7 @@ Tap the **central search FAB** and switch the source to **Route** in the Criteri
 - **Segment length** — how far apart candidate stations should be (50 to 1000 km)
 - **Search strategy** — see below
 
-The FAB stays greyed-out until both the destination and a fuel type are filled in; a second tap then runs the search. The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
+The button stays greyed-out until both the destination and a fuel type are filled in; a second tap then runs the search. The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
 
 ## Partial results stream in
 

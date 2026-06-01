@@ -28,9 +28,9 @@ Every feature in the app ladders up to the same goal — **reduce what your car 
 
 | Layer | What it does | Pays out |
 |---|---|---|
-| **1. Buy cheaper** | Live cross-country price comparison; one central FAB owns search across every tab; route-aware "cheapest stop" planning with partial-results streaming; drop alerts; 30-day price history with a "best time to fill" model. | Every fill-up |
-| **2. Burn less** | OBD-II coaching (live haptic + visual eco-coach), per-trip driving score, hard-accel and idling insights, gear-coaching, throttle/RPM histogram, maintenance analyzer, GPS-only trajet recorder (OBD2 optional). The PiP overlay's **approach mode** flips to a huge-price layout when you cross a station's radius — testable in-app from the Privacy Dashboard. | Every kilometre |
-| **3. See what you spent** | Fill-up log (manual / receipt-OCR / pump-OCR / OBD-II auto-import), trip history with cost detail, CO₂ dashboard, fuel-budget projections, service reminders. | Every month |
+| **1. Buy cheaper** | Live cross-country price + EV-charging comparison; one central **Search** button (raised in the bottom-bar notch) owns search across every tab; route-aware "best stops" planning with partial-results streaming; per-station **and** radius drop alerts with stats; a fuel-cost calculator; 30-day price history with a "best time to fill" model. | Every fill-up |
+| **2. Burn less** | OBD-II + GPS-only trip recording (adapter optional), per-trip driving score, eco-coaching (wasteful-behaviour breakdown, throttle/RPM histograms), GPS diagnostics. The PiP overlay's **approach mode** flips to a huge-price layout when you cross a station's radius — testable in-app from the Privacy Dashboard. | Every kilometre |
+| **3. See what you spent** | Fill-up log (manual / pump-OCR / receipt-OCR), consumption + cost stats, the Trips logbook, the **Carbon dashboard** (cost + CO₂ by trip length and speed band). | Every month |
 
 Cheap fuel is the easiest win. Lean driving pays out forever. Transparency is what stops you fooling yourself.
 

@@ -2,7 +2,9 @@
 
 ## Datenschutz als Voreinstellung
 
-Tankstellen ist privacy-first. Konkret bedeutet das:
+![Datenschutz-Dashboard — deine Daten gehören dir: alles, was die App speichert, einsehen, exportieren oder löschen](screenshots/privacy-dashboard.png)
+
+Sparkilo ist privacy-first. Konkret bedeutet das:
 
 - **Keine Google Play Services.** Kein Firebase. Kein Google Analytics.
 - **Keine Drittanbieter-Tracking-SDKs.** Prüfe `pubspec.yaml` im Quellcode — null Analytics-Abhängigkeiten.

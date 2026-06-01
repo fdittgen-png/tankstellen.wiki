@@ -4,7 +4,7 @@ Finde den passenden Tankstopp für eine geplante Fahrt — nicht nur "am günsti
 
 ## Eine Routensuche starten
 
-Tippe auf den **zentralen Such-FAB** und stelle im Kriterien-Blatt die Quelle auf **Route**. Gib ein:
+Tippe auf die zentrale **Such**-Schaltfläche und stelle im Kriterien-Blatt die Quelle auf **Route**. Gib ein:
 
 - **Start** — dein aktueller GPS-Standort oder gib eine Startstadt/Postleitzahl ein
 - **Ziel** — Stadt, Postleitzahl oder Koordinaten
@@ -12,7 +12,7 @@ Tippe auf den **zentralen Such-FAB** und stelle im Kriterien-Blatt die Quelle au
 - **Segmentlänge** — wie weit Kandidatentankstellen auseinander liegen sollen (50 bis 1000 km)
 - **Suchstrategie** — siehe unten
 
-Der FAB bleibt ausgegraut, bis sowohl Ziel als auch Kraftstoffart ausgefüllt sind; ein zweites Tippen startet dann die Suche. Die App fragt den Open-Data-Routingdienst (OSRM) ab, um eine Polylinie zu berechnen, sucht dann Kandidatentankstellen in der Nähe der Polylinie und lädt deren Preise.
+Die Schaltfläche bleibt ausgegraut, bis sowohl Ziel als auch Kraftstoffart ausgefüllt sind; ein zweites Tippen startet dann die Suche. Die App fragt den Open-Data-Routingdienst (OSRM) ab, um eine Polylinie zu berechnen, sucht dann Kandidatentankstellen in der Nähe der Polylinie und lädt deren Preise.
 
 ## Teilergebnisse strömen ein
 

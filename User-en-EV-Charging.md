@@ -1,6 +1,6 @@
 # EV Charging
 
-Tankstellen isn't only for fuel — it integrates EV charging station data worldwide via [OpenChargeMap](https://openchargemap.org).
+Sparkilo isn't only for fuel — it integrates EV charging station data worldwide via [OpenChargeMap](https://openchargemap.org).
 
 ## Enable EV
 
@@ -27,7 +27,7 @@ The key is stored securely on-device (same vault as the Germany key).
 
 ## Search
 
-Tap the central **search FAB**, pick the **EV** fuel type in the Criteria sheet, and run the search. You can also use:
+Tap the central **Search** button, pick the **EV** fuel type in the Criteria sheet, and run the search. You can also use:
 
 - **Radius search** — same as fuel, but returns charging stations
 - **Filters**: connector types, minimum kW, only stations currently available (real-time status when reported)

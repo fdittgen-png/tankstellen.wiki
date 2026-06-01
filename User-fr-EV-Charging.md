@@ -1,6 +1,6 @@
 # Recharge VE
 
-Tankstellen n'est pas réservé au carburant — il intègre les données de bornes de recharge VE dans le monde entier via [OpenChargeMap](https://openchargemap.org).
+Sparkilo n'est pas réservé au carburant — il intègre les données de bornes de recharge VE dans le monde entier via [OpenChargeMap](https://openchargemap.org).
 
 ## Activer le VE
 
@@ -27,7 +27,7 @@ La clé est stockée de façon sécurisée sur l'appareil (même coffre que la c
 
 ## Recherche
 
-Touchez le **FAB de recherche** central, sélectionnez le type de carburant **VE** dans la feuille Critères de recherche, et lancez la recherche. Vous pouvez aussi utiliser :
+Touchez le bouton **Recherche** central, sélectionnez le type de carburant **VE** dans la feuille Critères de recherche, et lancez la recherche. Vous pouvez aussi utiliser :
 
 - **Recherche par rayon** — comme pour le carburant, mais elle renvoie des bornes de recharge
 - **Filtres** : types de connecteur, kW minimum, uniquement les stations actuellement disponibles (statut temps réel quand il est reporté)

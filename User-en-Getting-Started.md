@@ -2,7 +2,9 @@
 
 ## 1. Install
 
-Install Tankstellen from the [Google Play Store](https://play.google.com/store/apps/) or download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). The iPhone build is in **TestFlight beta** — request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
+Install Sparkilo from the [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) or download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). The iPhone build is in **TestFlight beta** — request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
+
+No account, no sign-up, no email — the app works fully the moment it's installed.
 
 **Minimum Android:** 7.0 (API 24). **Target:** Android 15.
 **Minimum iOS:** 15.5. **Target:** iOS 18.
@@ -26,38 +28,51 @@ The app auto-detects both from your system locale. If detection is wrong:
 
 Switching country clears cached station data so you get fresh results for the new country.
 
-## 4. Pick a profile (Basic / Medium / Full)
+## 4. Pick how much you want (Basic / Medium / Full)
 
-In **Settings → Profile**, choose one of three presets — they bundle features so you don't have to flip flags individually:
+The app can be as simple or as deep as you like. In **Settings → Use mode** you pick one of three presets — each one just bundles features so you don't have to hunt through toggles:
 
-- **Basic** — price search, favorites, alerts, route planning, EV charging. No consumption tracking.
-- **Medium** — Basic plus the **Consumption** tab. Manual fill-ups *and* GPS-only trajet recording (no OBD2 hardware needed). Estimated L/100 km converges after 3–8 fill-ups via the per-vehicle calibration matrix.
-- **Full** — Medium plus OBD2 trip recording (adapter required), auto-record, gamification, loyalty cards, and the haptic/glide eco-coaches.
+- **Basic** — the essentials: find cheap fuel and EV charging, favourites, price alerts, route planning. The bottom bar is just **Favourites · Map · Search**. Pick this if all you want is cheaper fuel.
+- **Medium** — everything in Basic, plus a **Fuel** tab so you can log your fill-ups and track your real consumption and cost. Trips can be recorded with your phone's GPS alone — no extra hardware. The bottom bar adds **Fuel**.
+- **Full** — everything in Medium, plus a **Trips** logbook with hands-free recording and eco-coaching, and support for a plug-in OBD2 adapter for the most accurate numbers. The bottom bar adds **Trips**.
 
-You can switch profiles anytime, or flip individual features in **Settings → Features** for a custom mix.
+You can switch any time, and **Custom** lets you flip individual features in **Settings → Features** for your own mix.
 
-## 5. API keys (Germany only)
+## 5. API keys (Germany only — and it's free)
 
-Most countries work out of the box. **Germany** requires a free API key because the Tankerkoenig service is rate-limited per user.
+Most countries work the instant you open the app. **Germany** is the one exception: its official price service asks each user for a free key.
 
 - Open [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
-- Click *Get an API key* and fill the (short) form
+- Click *Get an API key* and fill in the (short) form
 - Copy the key — it looks like `00000000-0000-0000-0000-000000000002`
 - In the app: **Settings → API keys → Germany** → paste → *Save*
 
-The key is stored in the Android Keystore (hardware-backed encryption) on Android, or the iOS Keychain on iPhone, and is never sent anywhere except to the Tankerkoenig API.
+The key is stored in a hardware-protected vault on your phone (Android Keystore / iOS Keychain) and is only ever sent to the German price service — never to us.
 
-## 6. Your first search
+## 6. The bottom bar at a glance
 
-Tap the **central FAB** in the bottom navigation bar — it's the only search button across every tab and it knows what to do based on where you are:
+The bar across the bottom of the screen has five spots. The big round **Search** button sits in the middle, raised into a little notch so it's always the easiest thing to tap:
 
-- On the **Search results** or **Map** tab → opens the **Criteria** sheet so you can pick fuel type, radius and source location.
-- Inside the **Criteria** sheet → a re-tap **runs** the search.
-- On any other tab → jumps to the Search branch.
+- ⭐ **Favourites** — your saved stations and price alerts
+- 🗺️ **Map** — every nearby station as a coloured pin
+- 🔍 **Search** *(the central button)* — find the cheapest fuel or charging near you, or along a route
+- ⛽ **Fuel** — your tank, your consumption and your fill-ups *(appears on Medium / Full)*
+- 🛣️ **Trips** — your trip logbook and eco-coaching *(appears on Full)*
 
-You get a list of stations sorted by price (cheapest first). Tap any station to see details, opening hours, accepted payments and get directions. See [Finding Stations](User-en-Finding-Stations) for the full picture.
+Settings isn't a tab — tap the **gear / profile button in the top-right corner** of any screen to reach it.
 
-## 7. Customize the home screen
+On a tablet or a phone held sideways, the app splits into two columns so you see a list and the map (or details) at the same time.
+
+## 7. Your first search
+
+Tap the big **Search** button in the middle of the bottom bar. It's smart about what you need:
+
+- From most screens, it opens a short **Criteria** sheet where you choose your fuel type, how far to look, and whether to search *nearby* or *along a route*.
+- Tap **Search** again inside that sheet to run it.
+
+You get a list of stations with the cheapest first. Tap any station to see its prices, opening hours, amenities and a button to get directions. See [Finding Stations](User-en-Finding-Stations) for the full tour.
+
+## 8. Customise the home screen
 
 Go to **Settings → Landing screen**. You can choose what opens when you tap the app icon:
 
@@ -66,7 +81,7 @@ Go to **Settings → Landing screen**. You can choose what opens when you tap th
 - **Favorites** — straight to your saved stations
 - **Map** — full map with cluster markers
 
-## 8. Units
+## 9. Units
 
 Under **Settings → Units** you can pick how distances, volumes and prices are shown. Defaults are per country: metric (km, L, €/L) in continental Europe; imperial-ish (mi for distance signs in the UK, c/L for AU, etc.) where appropriate.
 

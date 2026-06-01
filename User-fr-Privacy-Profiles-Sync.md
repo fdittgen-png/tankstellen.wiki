@@ -2,7 +2,9 @@
 
 ## Confidentialité par défaut
 
-Tankstellen est privacy-first. Concrètement :
+![Tableau de bord Confidentialité — vos données vous appartiennent : voir, exporter ou supprimer tout ce que l'app stocke](screenshots/privacy-dashboard.png)
+
+Sparkilo est privacy-first. Concrètement :
 
 - **Pas de Google Play Services.** Pas de Firebase. Pas de Google Analytics.
 - **Pas de SDK de pistage tiers.** Vérifiez `pubspec.yaml` dans le code source — zéro dépendance d'analyse.

@@ -1,8 +1,10 @@
-# Tankstellen — Brugervejledning (Dansk)
+# Sparkilo — Brugervejledning (Dansk)
+
+> ℹ️ *Denne side kan halte lidt bagefter de fuldt opdaterede engelske, tyske og franske versioner. De aktuelle facts gælder dog også her: 17 lande, 23 sprog, den centrale Søg-knap i en bundlinje med fanerne Favoritter · Kort · Søg · Brændstof · Ture, Carbon-dashboardet, brændstofomkostningsberegneren og radius-alarmer.*
 
 > *Betal mindre pr. liter. Brænd færre af dem pr. kilometer. Se præcis, hvad du brugte.*
 
-Tankstellen er en gratis open source-app, der **sænker driftsomkostningerne for din bil**. Den arbejder på tre fronter:
+Sparkilo er en gratis open source-app, der **sænker driftsomkostningerne for din bil** — helt uden konto. Den arbejder på tre fronter:
 
 1. **Betal mindre ved pumpen** — live-prissammenligning på brændstof i **17 lande**, rute-bevidst "Bedste stop"-planlægning, prisalarmer og 30-dages prishistorik.
 2. **Brænd mindre bag rattet** — optag ture med blot din telefons GPS (ingen hardware nødvendig), eller tilslut en hvilken som helst ELM327-kompatibel OBD-II-adapter for live-coaching, scorer pr. tur og de øjeblikke, der spildte brændstof.

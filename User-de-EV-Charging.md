@@ -1,6 +1,6 @@
 # EV-Laden
 
-Tankstellen ist nicht nur für Kraftstoff — es integriert weltweit EV-Ladestationen-Daten über [OpenChargeMap](https://openchargemap.org).
+Sparkilo ist nicht nur für Kraftstoff — es integriert weltweit EV-Ladestationen-Daten über [OpenChargeMap](https://openchargemap.org).
 
 ## EV aktivieren
 
@@ -27,7 +27,7 @@ Der Key wird sicher auf dem Gerät gespeichert (gleicher Tresor wie der Deutschl
 
 ## Suchen
 
-Tippe auf den zentralen **Such-FAB**, wähle im Kriterien-Blatt die Kraftstoffart **EV** und starte die Suche. Du kannst außerdem nutzen:
+Tippe auf die zentrale **Such**-Schaltfläche, wähle im Kriterien-Blatt die Kraftstoffart **EV** und starte die Suche. Du kannst außerdem nutzen:
 
 - **Radius-Suche** — wie für Kraftstoff, liefert aber Ladestationen
 - **Filter**: Steckertypen, Mindest-kW, nur aktuell verfügbare Stationen (Echtzeit-Status, sofern gemeldet)

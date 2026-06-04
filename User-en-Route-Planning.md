@@ -14,6 +14,16 @@ Tap the central **Search** button and switch the source to **Route** in the Crit
 
 The button stays greyed-out until both the destination and a fuel type are filled in; a second tap then runs the search. The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
 
+## Cross-border routes
+
+When a route crosses a national border, the app queries **every country the corridor passes through** — using each country's own official open-data provider and the fuel grade from that country's profile. The result header credits all contributing sources, for example:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Because each country's provider tracks different fuel grades, a cross-border result may show E85 stations for the French leg and Gasolina 95/E5 for the Spanish leg — they're priced correctly for each country, not averaged. A station that appears as `--` on one side of the border means the provider for that country doesn't report that grade; the station on the other side is fine because its provider does.
+
+To get results for both countries in a cross-border route, you need a **profile for each country** with the correct preferred fuel. See [Finding Stations — One profile per country](User-en-Finding-Stations#one-profile-per-country) for setup.
+
 ## Partial results stream in
 
 A route can cross several countries, and one slow country API shouldn't make you wait for the rest. The route search now streams **partial results** — as each country answers, its stations appear in the list and a small banner shows which sources are still pending. You can tap a cheap result the moment it arrives without waiting for the slowest country to finish.

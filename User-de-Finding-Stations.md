@@ -53,6 +53,45 @@ Tippe im Kriterien-Blatt auf die Filterzeile, um einzugrenzen:
 - **Akzeptierte Zahlungsmittel** — Apple Pay, Google Pay, kontaktlos, Marken-Apps usw.
 - **Ignorierte Tankstellen** — zuvor ausgeblendete Tankstellen bleiben über alle Suchen hinweg ausgeblendet
 
+## Kraftstoffstationen-Radar
+
+Der **Kraftstoffstationen-Radar** ist ein Eintipp-Live-Scan rund um deinen aktuellen GPS-Standort. Er unterscheidet sich von einer normalen Suche dadurch, dass er deinen Standort aktiv aktualisiert und einen weiten 60-km-Korridor mit nahe gelegenen Tankstellen abfragt, dann eine In-Radius-Abfrage einbezieht, damit das Ergebnis stets alles enthält, was eine normale Suche finden würde.
+
+**So nutzt du ihn:**
+
+1. Führe eine normale Suche in der Nähe durch, um eine erste Ergebnisliste zu erhalten.
+2. Am unteren rechten Rand der Ergebnisliste erscheint ein schwebendes **Radar starten**-Schaltflächen-Chip.
+3. Tippe darauf — die App aktualisiert dein GPS, lädt Stationsstandorte und wechselt die Liste in den *Fuel Station Radar-Ergebnis*-Modus.
+4. Ergebnisse sind nach Entfernung sortiert, mit Preisen für deinen bevorzugten Kraftstoff.
+5. Tippe auf **Radar stoppen** (derselbe Chip, jetzt mit Stop-Symbol), um den Radar zu beenden und zur normalen Liste zurückzukehren.
+
+Der Radar hält den Netzwerkverkehr gering: Stationsstandorte sind stabil (Tankstellen bewegen sich nicht), werden bis zu einer Stunde zwischengespeichert und bei weiteren Tippen wiederverwendet. Nur der *Preis* einer direkt bevorstehenden Tankstelle wird bei Bedarf in Echtzeit abgerufen.
+
+**Während der Fahrtenaufzeichnung** läuft der Radar kontinuierlich und heftet eine **Nächste Tankstelle**-Karte oben an den Aufzeichnungsbildschirm. Sie zeigt:
+- Tankstellenname und Preis für deinen bevorzugten Kraftstoff
+- Entfernung, mit einem Annäherungs-Füllbalken, der sich auf 100 % füllt, wenn du die Tankstelle erreichst
+- Links/rechts wischen, um durch die Kandidatenliste zu blättern
+
+Wenn du den konfigurierten Annäherungsradius erreichst, sperrt die Karte auf diese Tankstelle und das PiP-Overlay wechselt zur großen Preisanzeige.
+
+## Datenquellen — ein Anbieter pro Land
+
+Jedes Land wird durch seine eigene offizielle Regierungs-Open-Data-Quelle bedient. Sparkilo nutzt keinen zentralen Aggregator. Die Ergebniskopfzeile nennt stets die aktive Quelle (z. B. *France — Prix-Carburants (gouv.fr)*, *España — Geoportal Gasolineras (MITECO)*, *Deutschland — Tankerkönig*). Das bedeutet:
+
+- **Kraftstoffsorten** unterscheiden sich je nach Land — Spanien verkauft E5, E10 ist selten; Frankreich listet SP95-E10 prominent; Deutschland veröffentlicht E5, E10 und Diesel.
+- **Preisaktualisierungsintervall** unterscheidet sich — Deutschland aktualisiert alle ~5 Minuten über Tankerkönig, während Italien und Spanien eine tägliche Bulk-Datei veröffentlichen, die lokal gefiltert wird (kein Netzwerkaufruf pro Suche nötig).
+- **Stationsdichte** unterscheidet sich — ein dicht gemeldetes Land wie Deutschland kann 30 Ergebnisse in einem kleinen Radius liefern; ein Land mit dünnerer Datenbasis liefert möglicherweise weniger.
+
+Deshalb sehen dieselben Suchanfragen auf beiden Seiten einer Grenze unterschiedlich aus — es wird eine völlig andere Quelle abgefragt.
+
+## Ein Profil pro Land
+
+Jedes Sparkilo-Profil ist mit einem Land und einem bevorzugten Kraftstoff verknüpft. Die App aktiviert den passenden Datenanbieter, wenn du zwischen Profilen wechselst. Wenn du regelmäßig in zwei Ländern fährst:
+
+1. Gehe zu **Einstellungen → Profile** und füge ein Profil pro Land hinzu.
+2. Stelle für jedes Profil den bevorzugten Kraftstoff ein (z. B. SP95-E5 für Frankreich, Super E10 für Deutschland).
+3. Wechsle bei Grenzübertritt das Profil — oder lass die Routensuche für jede Etappe automatisch den richtigen Kraftstoff auswählen.
+
 ## Aktualitätsanzeige
 
 Jedes Ergebnis zeigt, wann der Preis zuletzt aktualisiert wurde. Farben:

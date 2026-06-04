@@ -14,6 +14,16 @@ Tippe auf die zentrale **Such**-Schaltfläche und stelle im Kriterien-Blatt die 
 
 Die Schaltfläche bleibt ausgegraut, bis sowohl Ziel als auch Kraftstoffart ausgefüllt sind; ein zweites Tippen startet dann die Suche. Die App fragt den Open-Data-Routingdienst (OSRM) ab, um eine Polylinie zu berechnen, sucht dann Kandidatentankstellen in der Nähe der Polylinie und lädt deren Preise.
 
+## Grenzüberschreitende Routen
+
+Wenn eine Route eine Landesgrenze überschreitet, fragt die App **jedes Land, das der Korridor durchquert**, ab — jeweils mit dessen eigenem offiziellen Open-Data-Anbieter und dem Kraftstoff aus dem Profil des jeweiligen Landes. Die Ergebniskopfzeile nennt alle beteiligten Quellen, zum Beispiel:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Da jedes Land andere Kraftstoffsorten erfasst, können grenzüberschreitende Ergebnisse E85-Tankstellen für die französische Etappe und Gasolina 95/E5 für die spanische Etappe zeigen — jeweils korrekt nach Landesanbieter bepreist. Eine Tankstelle, die auf einer Seite der Grenze „--" anzeigt, bedeutet, dass der dortige Anbieter diese Sorte nicht meldet; auf der anderen Seite ist es in Ordnung, weil der dortige Anbieter sie führt.
+
+Um Ergebnisse für beide Länder bei einer grenzüberschreitenden Route zu erhalten, benötigst du ein **Profil für jedes Land** mit dem richtigen bevorzugten Kraftstoff. Siehe [Tankstellen finden — Ein Profil pro Land](User-de-Finding-Stations#ein-profil-pro-land) für die Einrichtung.
+
 ## Teilergebnisse strömen ein
 
 Eine Route kann mehrere Länder durchqueren, und eine langsame Länder-API sollte dich nicht auf die übrigen warten lassen. Die Routensuche streamt jetzt **Teilergebnisse** — sobald jedes Land antwortet, erscheinen seine Tankstellen in der Liste und ein kleines Banner zeigt, welche Quellen noch ausstehen. Du kannst auf ein günstiges Ergebnis tippen, sobald es eintrifft, ohne auf das langsamste Land warten zu müssen.

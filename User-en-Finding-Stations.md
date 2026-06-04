@@ -53,6 +53,45 @@ Inside the Criteria sheet, tap the filter row to narrow down:
 - **Accepted payment methods** — Apple Pay, Google Pay, contactless, brand apps, etc.
 - **Ignored stations** — previously hidden stations stay hidden across all searches
 
+## Fuel Station Radar
+
+The **Fuel Station Radar** is a one-tap live scan centered on your current GPS position. It differs from a regular search in that it actively refreshes your location fix and queries a wide 60 km corridor of nearby stations, then merges a direct in-radius fetch so the result always includes everything a regular search would find.
+
+**How to use it:**
+
+1. Run a normal nearby search to get a first result list.
+2. A floating **Start fuel station radar** pill appears bottom-right in the results.
+3. Tap it — the app refreshes your GPS, fetches and caches station locations, and switches the list to *Fuel Station Radar result* mode.
+4. Results are sorted by distance, with prices for your preferred fuel type.
+5. Tap **Stop radar** (the same pill, now with a stop icon) to dismiss and return to the regular list.
+
+The radar keeps network traffic low: station *locations* are stable (forecourts don't move), so they are cached for up to an hour and reused across taps. Only the *price* for a station you're about to approach is fetched just-in-time.
+
+**During trip recording**, the radar runs continuously and pins a **Closest station** card to the top of the recording screen. It shows:
+- Station name and price for your preferred fuel
+- Distance away, with a proximity fill-bar that fills to 100 % as you reach the station
+- Swipe left/right to page through the ranked candidate list
+
+When you drive inside the configured approach radius the card locks onto that station and the PiP overlay flips to a large price display.
+
+## Data sources — one provider per country
+
+Each country is served by its own official government open-data source. Sparkilo does not use a single aggregator. The result header always names the active source (e.g. *France — Prix-Carburants (gouv.fr)*, *España — Geoportal Gasolineras (MITECO)*, *Deutschland — Tankerkönig*). This means:
+
+- **Fuel grades** differ by country — Spain sells E5 and E10 is rare; France lists SP95-E10 prominently; Germany publishes E5, E10, and Diesel.
+- **Price cadence** differs — Germany updates every ~5 minutes via Tankerkönig, while Italy and Spain publish a daily bulk file that is locally filtered (no per-search network call needed).
+- **Station density** differs — a densely-reported country like Germany may return 30 results in a small radius; a country with a thin dataset may return fewer.
+
+This is why the same search query produces different-looking results on each side of a border — it's pulling from a completely different source.
+
+## One profile per country
+
+Each Sparkilo profile is linked to a country and a preferred fuel grade. The app activates the matching data provider when you switch profiles. If you regularly drive in two countries:
+
+1. Go to **Settings → Profiles** and add one profile per country.
+2. Set the preferred fuel for each (e.g. SP95-E5 for France, Super E10 for Germany).
+3. Switch profiles when you cross the border — or let a route search pick the right fuel automatically for each leg.
+
 ## Freshness indicator
 
 Every result shows when the price was last updated. Colors:

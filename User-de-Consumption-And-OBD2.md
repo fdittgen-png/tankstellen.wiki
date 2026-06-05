@@ -36,6 +36,8 @@ Zwei Kamera-Abkürzungen sparen dir das Tippen:
 
 In beiden Fällen kannst du vor dem Speichern alles antippen und korrigieren — der Scan ist ein Vorsprung, keine Sperre.
 
+> **Hinweis zum F-Droid-Build:** Die Kamera-Scan-Abkürzungen nutzen eine On-Device-Texterkennung, die nur in den Google-Play- / App-Store-Builds enthalten ist. Der vollständig GMS-freie **F-Droid**-Build hat kein Scannen — dort gibst du Tankvorgänge von Hand ein. Alles andere auf dieser Seite funktioniert identisch.
+
 ### Deine Verbrauchs-Statistik
 
 Sobald du ein paar Tankvorgänge erfasst hast, zeigt der **Sprit**-Tab eine Statistikkarte, die deine Tankvorgänge in die Zahlen verwandelt, auf die es ankommt:
@@ -48,6 +50,23 @@ Sobald du ein paar Tankvorgänge erfasst hast, zeigt der **Sprit**-Tab eine Stat
 - Eine **Genauigkeits**-Anzeige, die steigt, während die App dein Fahrzeug lernt, plus die kleinen **Korrekturen**, die sie anwendet, damit die Schätzung zwischen Tankvorgängen ehrlich bleibt.
 
 Tippe jederzeit auf **Export**, um alles als Datei zu speichern, die du in einer Tabellenkalkulation öffnen kannst.
+
+### Mit welchem Sprit das Fahren wirklich am günstigsten ist (Flex-Fuel-Autos)
+
+Wenn dein Auto mit mehr als einer Kraftstoffart fahren kann — etwa ein E10/E85-Flex-Fuel-Motor — sagt der Literpreis an der Zapfsäule nichts darüber aus, mit welcher das *Fahren* günstiger ist. E85 ist pro Liter billiger, aber du verbrauchst mehr davon, daher ist der einzige ehrliche Vergleich die **Kosten pro Kilometer**.
+
+Um ihn freizuschalten, öffne **Einstellungen → Fahrzeuge → (dein Auto) → Verbrenner** und aktiviere **„Ich tanke evtl. unterschiedliche Kraftstoffarten."** Wenn du dann einen Tankvorgang erfasst, erinnert dich das Formular daran, genau den tatsächlich getankten Kraftstoff einzutragen — das hält den Vergleich ehrlich.
+
+Sobald du mindestens **zwei volle Tankfüllungen pro Kraftstoff** erfasst hast, wächst im Sprit-Tab eine Karte **„Kosten pro Kilometer nach Kraftstoff"**:
+
+<!-- TODO screenshot: die Pro-Sprit-Effizienzkarte im Sprit-Tab — Gewinner-Chip „Günstigster pro km: E85 (0,086 €/km)" plus eine Tabelle pro Kraftstoff (L/100km, Kosten/km, Gesamtausgaben, Tankanzahl) -->
+
+- Ein **Gewinner-Chip** krönt den Kraftstoff mit den niedrigsten verifizierten Kosten pro Kilometer (z. B. *Günstigster pro km: E85 (0,086 €/km)*).
+- Eine Zeile pro Kraftstoff zeigt seinen realen **L/100 km**-Wert, **Kosten/km**, **Gesamtausgaben** und die Anzahl der dahinterstehenden Tankvorgänge.
+- Eine Transparenz-Fußnote weist etwaige **gemischte Tankfüllungen** aus (mehr als ein Kraftstoff in einem Tank) — jede wird vollständig ihrem dominanten Kraftstoff zugeordnet.
+- Bis jeder Kraftstoff zwei abgeschlossene Tank-zu-Tank-Intervalle hat, zeigt die Karte *„Erfasse mindestens zwei volle Tankfüllungen pro Kraftstoff, um den günstigsten zu krönen"* statt eines Gewinners.
+
+Das ist die Antwort auf die eigentliche Frage des Flex-Fuel-Fahrers: nicht „welcher Sprit ist an der Zapfsäule billiger?", sondern „welcher Sprit kostet mich für dieselbe Fahrt weniger?"
 
 ## Eco-Score pro Tankvorgang
 
@@ -105,9 +124,22 @@ Sobald du einen Adapter mit einem Fahrzeug gekoppelt hast, kann die App die Aufz
 
 > **Plattform-Hinweis:** Auto-Aufzeichnung ist **auf Android verifiziert**. Auf iOS ist das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" noch in Arbeit (verfolgt durch Issue #1542). Bis das ausgeliefert ist, starten iOS-Nutzer Fahrten manuell.
 
+## Freihändiger Aufzeichnungs-Bildschirm im Querformat
+
+Wenn du das Telefon **während einer laufenden Aufzeichnung quer drehst**, wechselt der Aufzeichnungs-Bildschirm zu einem eigens gestalteten **berührungsfreien, auf einen Blick erfassbaren Layout** für jemanden, der tatsächlich fährt — alles ist gleichzeitig sichtbar, in großer, kontrastreicher Schrift, **ohne Scrollen und ohne kleine Buttons, die man suchen muss**. Das Hochformat behält die vertraute scrollende Liste; das Querformat ist die Im-Auto-Ansicht.
+
+<!-- TODO screenshot: Aufzeichnungs-Bildschirm im Querformat — linke Zone mit großem Momentanverbrauch L/100 km + Eco-Coaching-Hinweisen + großer Geschwindigkeit, rechte Zone mit der Nächste-Tankstelle-Radarkarte oben und einem 2×2-Raster Distanz / Durchschnitt / Verstrichen / Verbrauchter Sprit -->
+
+Es teilt den Bildschirm in zwei Zonen:
+
+- **Links — Live-Fahrfeedback** (der zeitkritischste Blick): die große **Momentanverbrauchs**-Zahl mit den Eco-Coaching-Hinweisen (*vom Gas* / *vorausschauend* / *sanft beschleunigen* bei reinem GPS, oder *hochschalten* / *runterschalten* / *Pedal lösen* bei OBD2) und darunter eine große **Geschwindigkeits**-Anzeige.
+- **Rechts — Fahrt & Radar**: die **Nächste-Tankstelle-Radarkarte** (Preis, Tankstelle und der Annäherungs-Balken) oben, dann ein **2×2-Raster** großer Kacheln — **Distanz · Durchschnitt · Verstrichen · Verbrauchter Sprit**.
+
+Das Aufzeichnungs-Statusbanner bleibt oben angeheftet („Aufzeichnung mit GPS — OBD2 verbindet erneut…"), und die Pause- / Stopp-Steuerung bleibt groß und erreichbar. Steck das Telefon in eine Halterung, blick kurz hin und fahr — den Bildschirm musst du nie berühren.
+
 ## Picture-in-Picture-Overlay
 
-Während eine Fahrt aufzeichnet, kannst du die App auf eine kleine schwebende Kachel verkleinern (Android Picture-in-Picture). Die Kachel ist **kontextadaptiv** — sie zeigt die nützlichste Zahl für den aktuellen Zustand, groß genug, um sie auf einen Blick zu lesen:
+Während eine Fahrt aufzeichnet, kannst du die App auch auf eine kleine schwebende Kachel verkleinern (Android Picture-in-Picture) und deine Karten-App darüber behalten. Die Kachel ist **kontextadaptiv** — sie zeigt die nützlichste Zahl für den aktuellen Zustand, groß genug, um sie auf einen Blick zu lesen:
 
 | Situation | Große Zahl | Sekundärzeile |
 |---|---|---|

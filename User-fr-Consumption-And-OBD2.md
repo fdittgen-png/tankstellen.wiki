@@ -36,6 +36,8 @@ Deux raccourcis appareil photo vous évitent la saisie :
 
 Dans les deux cas, vous pouvez tout corriger avant d'enregistrer — le scan est une longueur d'avance, pas un verrou.
 
+> **Note sur la build F-Droid :** les raccourcis de scan par appareil photo reposent sur une reconnaissance de texte sur l'appareil qui n'est livrée que dans les builds Google Play / App Store. La build **F-Droid**, entièrement sans GMS, n'a pas de scan — saisissez-y les pleins à la main. Tout le reste de cette page fonctionne à l'identique.
+
 ### Vos statistiques de consommation
 
 Une fois quelques pleins enregistrés, l'onglet **Carburant** affiche une carte de statistiques qui transforme vos pleins en chiffres qui comptent :
@@ -48,6 +50,23 @@ Une fois quelques pleins enregistrés, l'onglet **Carburant** affiche une carte 
 - Un indicateur de **précision** qui grimpe à mesure que l'application apprend votre véhicule, plus les petites **corrections** qu'elle applique pour que l'estimation reste honnête entre les pleins.
 
 Touchez **Exporter** à tout moment pour enregistrer tout cela dans un fichier ouvrable dans un tableur.
+
+### Quel carburant revient vraiment le moins cher au volant (voitures flex-fuel)
+
+Si votre voiture peut rouler avec plus d'un carburant — un moteur flex-fuel E10/E85, par exemple — le prix au litre à la pompe ne dit pas avec lequel il est le moins cher de *rouler*. L'E85 est moins cher au litre mais vous en consommez davantage : la seule comparaison honnête est donc le **coût au kilomètre**.
+
+Pour le débloquer, ouvrez **Paramètres → Véhicules → (votre voiture) → Thermique** et activez **« Je peux faire le plein avec différents types de carburant ».** Ensuite, à chaque plein, le formulaire vous rappelle de noter exactement le carburant réellement mis — c'est ce qui garde la comparaison honnête.
+
+Une fois enregistrés au moins **deux pleins complets par carburant**, l'onglet Carburant fait pousser une carte **« Coût au kilomètre par carburant »** :
+
+<!-- TODO screenshot: la carte d'efficacité par carburant dans l'onglet Carburant — chip vainqueur « Le moins cher au km : E85 (0,086 €/km) » plus un tableau par carburant (L/100km, Coût/km, Total dépensé, nombre de pleins) -->
+
+- Un **chip vainqueur** couronne le carburant au coût au kilomètre vérifié le plus bas (p. ex. *Le moins cher au km : E85 (0,086 €/km)*).
+- Une ligne par carburant affiche sa **L/100 km** réelle, son **coût/km**, son **total dépensé** et le nombre de pleins derrière le chiffre.
+- Une note de transparence indique les éventuels **pleins mixtes** (plus d'un carburant dans un réservoir) — chacun est attribué en entier à son carburant dominant.
+- Tant que chaque carburant n'a pas deux intervalles plein-à-plein clos, la carte affiche *« Enregistrez au moins deux pleins complets par carburant pour couronner le moins cher »* au lieu d'un vainqueur.
+
+C'est la réponse à la vraie question du conducteur flex-fuel : non pas « quel carburant est le moins cher à la pompe ? », mais « quel carburant me coûte le moins pour le même trajet ? »
 
 ## Éco-score par plein
 
@@ -105,9 +124,22 @@ Une fois qu'un adaptateur est appairé à un véhicule, l'application peut prend
 
 > **Note plateforme :** l'enregistrement automatique est **vérifié sur Android**. Sur iOS, le réveil en arrière-plan au niveau de l'OS nécessaire à « l'auto-connexion à la mise sous tension de l'adaptateur » est encore en chantier (suivi par l'issue #1542). Tant qu'il n'est pas livré, les utilisateurs iOS démarrent les trajets manuellement.
 
+## Écran d'enregistrement mains libres en paysage
+
+Quand vous tournez le téléphone **à l'horizontale pendant un enregistrement en cours**, l'écran d'enregistrement bascule vers une **disposition sans contact, lisible d'un coup d'œil**, conçue pour quelqu'un qui conduit réellement — tout est visible en même temps, en gros caractères à fort contraste, **sans défilement et sans petits boutons à chercher**. Le portrait conserve la liste défilante familière ; le paysage est la vue en voiture.
+
+<!-- TODO screenshot: écran d'enregistrement en paysage — zone gauche avec la grande consommation instantanée L/100 km + les conseils d'éco-coaching + une grande Vitesse, zone droite avec la carte radar Station la plus proche en haut et une grille 2×2 Distance / Moyenne / Écoulé / Carburant consommé -->
+
+Il divise l'écran en deux zones :
+
+- **Gauche — retour de conduite en direct** (le coup d'œil le plus critique en temps) : le grand chiffre de **consommation instantanée** avec les conseils d'éco-coaching (*lever le pied* / *anticiper* / *accélérer en douceur* en GPS seul, ou *passer la supérieure* / *rétrograder* / *relâcher la pédale* en OBD2), et en dessous un grand affichage de **Vitesse**.
+- **Droite — trajet et radar** : la **carte radar Station la plus proche** (prix, station et la barre de proximité) en haut, puis une **grille 2×2** de grandes tuiles — **Distance · Moyenne · Écoulé · Carburant consommé**.
+
+La bannière de statut d'enregistrement reste épinglée en haut (« Enregistrement avec GPS — reconnexion OBD2… »), et les commandes Pause / Stop restent grandes et accessibles. Calez le téléphone dans un support, jetez un coup d'œil et conduisez — vous n'avez jamais besoin de toucher l'écran.
+
 ## Overlay Picture-in-Picture
 
-Pendant qu'un trajet s'enregistre, vous pouvez réduire l'application en une petite tuile flottante (Picture-in-Picture Android). La tuile est **adaptative au contexte** — elle affiche le chiffre le plus utile pour l'état courant, suffisamment gros pour être lu d'un coup d'œil :
+Pendant qu'un trajet s'enregistre, vous pouvez aussi réduire l'application en une petite tuile flottante (Picture-in-Picture Android) et garder votre appli de cartes par-dessus. La tuile est **adaptative au contexte** — elle affiche le chiffre le plus utile pour l'état courant, suffisamment gros pour être lu d'un coup d'œil :
 
 | Situation | Grand chiffre | Ligne secondaire |
 |---|---|---|

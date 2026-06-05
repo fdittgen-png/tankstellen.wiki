@@ -36,6 +36,8 @@ Two camera shortcuts save you from typing:
 
 Either way you can tap to correct anything before saving — the scan is a head start, not a lock.
 
+> **F-Droid build note:** the camera-scan shortcuts rely on on-device text recognition that ships only in the Google Play / App Store builds. The fully GMS-free **F-Droid** build has no scanning — enter fill-ups by hand there. Everything else on this page works identically.
+
 ### Your consumption stats
 
 Once you've logged a couple of fill-ups, the **Fuel** tab shows a stats card that turns your fill-ups into the numbers that matter:
@@ -48,6 +50,23 @@ Once you've logged a couple of fill-ups, the **Fuel** tab shows a stats card tha
 - An **accuracy** indicator that climbs as the app learns your vehicle, plus the small **corrections** it applies so the estimate stays honest between fill-ups.
 
 Tap **Export** any time to save all of this as a file you can open in a spreadsheet.
+
+### Which fuel is actually cheapest to drive on (flex-fuel cars)
+
+If your car can run on more than one fuel — an E10/E85 flex-fuel engine, for example — the per-litre price at the pump doesn't tell you which one is cheaper to *drive on*. E85 is cheaper per litre but you burn more of it, so the only honest comparison is **cost per kilometre**.
+
+To unlock it, open **Settings → Vehicles → (your car) → Combustion** and turn on **"I may fill up with different fuel types."** Then, whenever you log a fill-up, the form reminds you to record the exact fuel you actually pumped — that's what keeps the comparison honest.
+
+Once you've logged at least **two full tanks per fuel**, the Fuel tab grows a **"Cost per kilometre by fuel"** card:
+
+<!-- TODO screenshot: the per-fuel efficiency card on the Fuel tab — winner chip "Cheapest per km: E85 (0,086 €/km)" plus a per-fuel table (L/100km, Cost/km, Total spent, fill count) -->
+
+- A **winner chip** crowns the fuel with the lowest verified cost per kilometre (e.g. *Cheapest per km: E85 (0,086 €/km)*).
+- A row per fuel shows its real **L/100 km**, **cost/km**, **total spent**, and the number of fills behind the figure.
+- A transparency footnote discloses any **mixed tanks** (more than one fuel in a tank) — each is attributed whole to its dominant fuel.
+- Until each fuel has two closed tank-to-tank intervals, the card shows *"Log at least two full tanks per fuel to crown the cheapest"* instead of a winner.
+
+This is the answer to the flex-fuel driver's real question: not "which fuel is cheaper at the pump?" but "which fuel costs me less for the same drive?"
 
 ## Eco-score per fill-up
 
@@ -105,9 +124,22 @@ When you've paired an adapter to a vehicle, the app can take recording fully han
 
 > **Platform note:** Auto-record is **verified on Android**. On iOS, the OS-level background wake required for "auto-connect when the adapter powers up" is still in progress (tracked by issue #1542). Until that ships, iOS users start trips manually.
 
+## Hands-free recording screen in landscape
+
+When you turn the phone **sideways while a trip is recording**, the recording screen switches to a dedicated **zero-touch, glanceable layout** built for someone who is actually driving — everything is visible at once, in large high-contrast type, with **no scrolling and no small buttons to hunt for**. Portrait keeps the familiar scrolling list; landscape is the in-car view.
+
+<!-- TODO screenshot: trip recording screen held in landscape — left zone with the big instant L/100 km + eco-coaching cues + large Speed, right zone with the Closest-station radar card on top and a 2×2 Distance / Avg / Elapsed / Fuel-used grid -->
+
+It splits the screen into two zones:
+
+- **Left — live driving feedback** (the most time-critical glance): the big **instant consumption** number with the eco-coaching cues (*lift-off* / *anticipate* / *smooth accel* on GPS-only, or *shift up* / *shift down* / *ease pedal* on OBD2), and a large **Speed** read-out underneath.
+- **Right — trip & radar**: the **Closest-station radar card** (price, station, and the proximity fill-bar) on top, then a **2×2 grid** of large tiles — **Distance · Avg · Elapsed · Fuel used**.
+
+The recording status banner stays pinned at the top ("Recording with GPS — OBD2 reconnecting…"), and the Pause / Stop controls remain large and reachable. Prop the phone in a dash mount, glance, and drive — you never need to touch the screen.
+
 ## Picture-in-Picture overlay
 
-While a trip is recording, you can shrink the app into a small floating tile (Android Picture-in-Picture). The tile is **context-adaptive** — it shows the most useful number for the current state, big enough to read at a glance:
+While a trip is recording, you can also shrink the app into a small floating tile (Android Picture-in-Picture) and keep your map app on top. The tile is **context-adaptive** — it shows the most useful number for the current state, big enough to read at a glance:
 
 | Situation | Big number | Secondary row |
 |---|---|---|

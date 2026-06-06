@@ -46,6 +46,25 @@ I stedet for at skrive trykker du på **📷 Skan**-knappen og peger kameraet mo
 
 Virker bedst med en stabil telefon, god belysning og vandret billedudsnit. Hvis en værdi ser forkert ud, så tryk for at redigere — skanningen er en genvej, ikke en lås.
 
+> **Bemærkning om F-Droid-build:** Kamera-skanningen bygger på en tekstgenkendelse på selve enheden, der kun følger med Google Play- / App Store-buildene. Det fuldstændig GMS-frie **F-Droid**-build har ingen skanning — der indtaster du tankninger i hånden. Alt andet på denne side fungerer identisk.
+
+## Hvilket brændstof er reelt billigst at køre på (flex-fuel-biler)
+
+Hvis din bil kan køre på mere end ét brændstof — fx en E10/E85-flex-fuel-motor — fortæller literprisen ved standeren ikke, hvilket der er billigst at *køre* på. E85 er billigere pr. liter, men du bruger mere af det, så den eneste ærlige sammenligning er **omkostning pr. kilometer**.
+
+For at låse den op skal du åbne **Indstillinger → Køretøjer → (din bil) → Forbrændingsmotor** og slå **"Jeg tanker muligvis forskellige brændstoftyper" til.** Når du derefter registrerer en tankning, minder formularen dig om at notere præcis det brændstof, du faktisk tankede — det er det, der holder sammenligningen ærlig.
+
+Når du har registreret mindst **to fulde tanke pr. brændstof**, vokser et kort frem på Forbrug-fanen med titlen **"Omkostning pr. kilometer efter brændstof"**:
+
+<!-- TODO screenshot: pr.-brændstof-effektivitetskortet på Forbrug-fanen — vinder-chip "Billigst pr. km: E85 (0,086 €/km)" plus en tabel pr. brændstof (L/100km, Omkostning/km, Samlede udgifter, antal tankninger) -->
+
+- En **vinder-chip** kårer det brændstof med den laveste verificerede omkostning pr. kilometer (fx *Billigst pr. km: E85 (0,086 €/km)*).
+- En række pr. brændstof viser dets reelle **L/100 km**, **omkostning/km**, **samlede udgifter** og antallet af tankninger bag tallet.
+- En transparens-fodnote oplyser eventuelle **blandede tanke** (mere end ét brændstof i én tank) — hver tilskrives helt til sit dominerende brændstof.
+- Indtil hvert brændstof har to afsluttede tank-til-tank-intervaller, viser kortet *"Registrér mindst to fulde tanke pr. brændstof for at kåre den billigste"* i stedet for en vinder.
+
+Det er svaret på flex-fuel-førerens egentlige spørgsmål: ikke "hvilket brændstof er billigst ved standeren?", men "hvilket brændstof koster mig mindre for den samme tur?"
+
 ## Ture — optagelse af en tur
 
 OBD2 er **valgfrit**, ikke påkrævet. Der er to optagelsesveje:
@@ -71,9 +90,22 @@ Når du har parret en adapter med et køretøj, kan appen overtage optagelsen he
 
 > **Platformsnote:** Automatisk optagelse er **verificeret på Android**. På iOS er den baggrundsopvågning på OS-niveau, der kræves for "automatisk forbindelse, når adapteren tændes", stadig i gang (sporet af issue #1542). Indtil det er sendt, starter iOS-brugere ture manuelt.
 
+## Håndfri optagelsesskærm i liggende format
+
+Når du drejer telefonen **på siden, mens en tur optages**, skifter optagelsesskærmen til et dedikeret **berøringsfrit layout, der kan aflæses med et blik**, bygget til en, der faktisk kører — alt er synligt på én gang, i stor, kontrastrig skrift, **uden scrolling og uden små knapper at lede efter**. Stående format beholder den velkendte rullende liste; liggende format er i-bilen-visningen.
+
+<!-- TODO screenshot: optagelsesskærmen holdt i liggende format — venstre zone med det store øjeblikkelige L/100 km + eco-coaching-hints + stor Hastighed, højre zone med Nærmeste-tankstation-radarkortet øverst og et 2×2-gitter Distance / Gennemsnit / Forløbet / Brugt brændstof -->
+
+Den deler skærmen i to zoner:
+
+- **Venstre — live-kørefeedback** (det mest tidskritiske blik): det store **øjeblikkelige forbrugs**-tal med eco-coaching-hints (*slip speederen* / *forudse* / *blød acceleration* ved kun GPS, eller *gear op* / *gear ned* / *let på pedalen* ved OBD2) og en stor **Hastigheds**-aflæsning nedenunder.
+- **Højre — tur og radar**: **Nærmeste-tankstation-radarkortet** (pris, tankstation og nærheds-bjælken) øverst, derefter et **2×2-gitter** af store fliser — **Distance · Gennemsnit · Forløbet · Brugt brændstof**.
+
+Optagelsens statusbanner forbliver fastgjort øverst ("Optager med GPS — OBD2 genforbinder…"), og Pause- / Stop-knapperne forbliver store og inden for rækkevidde. Sæt telefonen i en holder, kig kort og kør — du behøver aldrig at røre skærmen.
+
 ## Picture-in-Picture-overlay
 
-Mens en tur optages, kan du krympe appen til en lille flydende flise (Android Picture-in-Picture). Flisen er **kontekstadaptiv** — den viser det mest brugbare tal for den aktuelle tilstand, stort nok til at læse med et blik:
+Mens en tur optages, kan du også krympe appen til en lille flydende flise (Android Picture-in-Picture) og beholde din kort-app ovenpå. Flisen er **kontekstadaptiv** — den viser det mest brugbare tal for den aktuelle tilstand, stort nok til at læse med et blik:
 
 | Situation | Stort tal | Sekundær række |
 |---|---|---|

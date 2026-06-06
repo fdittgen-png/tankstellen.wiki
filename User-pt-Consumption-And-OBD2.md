@@ -46,6 +46,25 @@ Em vez de escreveres, toca no botão **📷 Digitalizar** e aponta a câmara ao 
 
 Funciona melhor com o telemóvel estável, boa iluminação e enquadramento horizontal. Se algum valor parecer errado, toca para editar — a digitalização é um atalho, não um bloqueio.
 
+> **Nota sobre a build F-Droid:** os atalhos de digitalização pela câmara assentam num reconhecimento de texto no próprio dispositivo que só vem nas builds Google Play / App Store. A build **F-Droid**, totalmente sem GMS, não tem digitalização — aí introduzes os abastecimentos à mão. Tudo o resto desta página funciona de forma idêntica.
+
+## Que combustível compensa mesmo para conduzir (carros flex-fuel)
+
+Se o teu carro pode andar com mais de um combustível — um motor flex-fuel E10/E85, por exemplo — o preço por litro na bomba não diz com qual é mais barato *conduzir*. O E85 é mais barato por litro mas gastas mais, por isso a única comparação honesta é o **custo por quilómetro**.
+
+Para a desbloqueares, abre **Definições → Veículos → (o teu carro) → Térmico** e ativa **«Posso abastecer com diferentes tipos de combustível».** Depois, sempre que registas um abastecimento, o formulário lembra-te de anotar exatamente o combustível que meteste — é isso que mantém a comparação honesta.
+
+Assim que registares pelo menos **dois depósitos cheios por combustível**, o separador Consumo faz crescer um cartão **«Custo por quilómetro por combustível»**:
+
+<!-- TODO screenshot: o cartão de eficiência por combustível no separador Consumo — chip vencedor «Mais barato por km: E85 (0,086 €/km)» mais uma tabela por combustível (L/100km, Custo/km, Total gasto, número de abastecimentos) -->
+
+- Um **chip vencedor** coroa o combustível com o menor custo por quilómetro verificado (p. ex. *Mais barato por km: E85 (0,086 €/km)*).
+- Uma linha por combustível mostra os seus **L/100 km** reais, o **custo/km**, o **total gasto** e o número de abastecimentos por trás do valor.
+- Uma nota de transparência revela eventuais **depósitos mistos** (mais de um combustível num depósito) — cada um é atribuído por inteiro ao seu combustível dominante.
+- Até cada combustível ter dois intervalos depósito-a-depósito fechados, o cartão mostra *«Regista pelo menos dois depósitos cheios por combustível para coroar o mais barato»* em vez de um vencedor.
+
+Esta é a resposta à verdadeira pergunta do condutor flex-fuel: não «que combustível é mais barato na bomba?», mas «que combustível me custa menos para o mesmo trajeto?».
+
 ## Trajetos — gravar uma viagem
 
 O OBD2 é **opcional**, não obrigatório. Há dois caminhos de gravação:
@@ -71,9 +90,22 @@ Quando emparelhaste um adaptador a um veículo, a aplicação pode tornar a grav
 
 > **Nota de plataforma:** A gravação automática está **verificada em Android**. Em iOS, o acordar em segundo plano ao nível do SO necessário para "ligar automaticamente quando o adaptador é alimentado" ainda está em curso (acompanhado pela issue #1542). Até isso chegar, os utilizadores iOS começam os trajetos manualmente.
 
+## Ecrã de gravação mãos-livres em paisagem
+
+Quando viras o telemóvel **de lado enquanto um trajeto está a ser gravado**, o ecrã de gravação muda para uma **disposição sem toque, legível de relance**, pensada para quem está mesmo a conduzir — tudo é visível ao mesmo tempo, em letra grande e de alto contraste, **sem deslocamento e sem botões pequenos para procurar**. O modo vertical mantém a lista deslizável habitual; o horizontal é a vista no carro.
+
+<!-- TODO screenshot: ecrã de gravação em paisagem — zona esquerda com o grande consumo instantâneo L/100 km + as dicas de eco-coaching + uma Velocidade grande, zona direita com o cartão radar Estação mais próxima no topo e uma grelha 2×2 Distância / Média / Decorrido / Combustível usado -->
+
+Divide o ecrã em duas zonas:
+
+- **Esquerda — feedback de condução em direto** (o olhar mais crítico no tempo): o grande número de **consumo instantâneo** com as dicas de eco-coaching (*tira o pé* / *antecipa* / *acelera com suavidade* só com GPS, ou *muda para cima* / *muda para baixo* / *alivia o pedal* com OBD2), e por baixo uma grande leitura de **Velocidade**.
+- **Direita — trajeto e radar**: o **cartão radar Estação mais próxima** (preço, estação e a barra de proximidade) no topo, depois uma **grelha 2×2** de mosaicos grandes — **Distância · Média · Decorrido · Combustível usado**.
+
+A faixa de estado da gravação fica fixada no topo («A gravar com GPS — a religar OBD2…»), e os controlos Pausa / Parar continuam grandes e ao alcance. Encaixa o telemóvel num suporte, dá uma olhada e conduz — nunca precisas de tocar no ecrã.
+
 ## Sobreposição Picture-in-Picture
 
-Enquanto um trajeto está a ser gravado, podes encolher a aplicação para uma pequena janela flutuante (Picture-in-Picture do Android). A janela é **adaptativa ao contexto** — mostra o número mais útil para o estado atual, suficientemente grande para ler de relance:
+Enquanto um trajeto está a ser gravado, também podes encolher a aplicação para uma pequena janela flutuante (Picture-in-Picture do Android) e manter a tua app de mapas por cima. A janela é **adaptativa ao contexto** — mostra o número mais útil para o estado atual, suficientemente grande para ler de relance:
 
 | Situação | Número grande | Linha secundária |
 |---|---|---|

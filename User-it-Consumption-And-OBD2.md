@@ -46,6 +46,25 @@ Invece di digitare, tocca il pulsante **📷 Scansiona** e punta la fotocamera a
 
 Funziona meglio con telefono stabile, luce chiara e inquadratura orizzontale. Se un valore sembra sbagliato, tocca per modificare — la scansione è una scorciatoia, non un blocco.
 
+> **Nota sulla build F-Droid:** le scorciatoie di scansione con la fotocamera si basano su un riconoscimento del testo sul dispositivo presente solo nelle build Google Play / App Store. La build **F-Droid**, totalmente priva di GMS, non ha la scansione — lì inserisci i rifornimenti a mano. Tutto il resto di questa pagina funziona in modo identico.
+
+## Quale carburante conviene davvero per guidare (auto flex-fuel)
+
+Se la tua auto può andare con più di un carburante — un motore flex-fuel E10/E85, per esempio — il prezzo al litro alla pompa non dice con quale è più economico *guidare*. L'E85 costa meno al litro ma ne consumi di più, quindi l'unico confronto onesto è il **costo al chilometro**.
+
+Per sbloccarlo, apri **Impostazioni → Veicoli → (la tua auto) → Termico** e attiva **«Potrei fare rifornimento con tipi di carburante diversi».** Poi, ogni volta che registri un rifornimento, il modulo ti ricorda di annotare esattamente il carburante che hai effettivamente messo — è ciò che mantiene onesto il confronto.
+
+Una volta registrati almeno **due pieni per carburante**, la scheda Consumi fa crescere una scheda **«Costo al chilometro per carburante»**:
+
+<!-- TODO screenshot: la scheda di efficienza per carburante nella scheda Consumi — chip vincitore «Più economico al km: E85 (0,086 €/km)» più una tabella per carburante (L/100km, Costo/km, Totale speso, numero di rifornimenti) -->
+
+- Un **chip vincitore** incorona il carburante con il costo al chilometro verificato più basso (es. *Più economico al km: E85 (0,086 €/km)*).
+- Una riga per carburante mostra i suoi **L/100 km** reali, il **costo/km**, il **totale speso** e il numero di rifornimenti dietro al dato.
+- Una nota di trasparenza segnala eventuali **pieni misti** (più di un carburante in un serbatoio) — ciascuno è attribuito per intero al suo carburante dominante.
+- Finché ogni carburante non ha due intervalli pieno-a-pieno chiusi, la scheda mostra *«Registra almeno due pieni per carburante per incoronare il più economico»* invece di un vincitore.
+
+Questa è la risposta alla vera domanda del guidatore flex-fuel: non «quale carburante costa meno alla pompa?», ma «quale carburante mi costa meno per lo stesso tragitto?».
+
 ## Tragitti — registrare un viaggio
 
 OBD2 è **opzionale**, non richiesto. Ci sono due percorsi di registrazione:
@@ -71,9 +90,22 @@ Quando hai associato un adattatore a un veicolo, l'app può rendere la registraz
 
 > **Nota piattaforma:** La registrazione automatica è **verificata su Android**. Su iOS, il wake-up a livello OS in background necessario per "auto-connessione quando l'adattatore si accende" è ancora in lavorazione (tracciato dall'issue #1542). Finché non sarà rilasciato, gli utenti iOS avviano i tragitti manualmente.
 
+## Schermata di registrazione a mani libere in orizzontale
+
+Quando ruoti il telefono **di lato mentre un tragitto è in registrazione**, la schermata di registrazione passa a un **layout senza tocco, leggibile a colpo d'occhio**, pensato per chi sta davvero guidando — tutto è visibile in una volta, in caratteri grandi ad alto contrasto, **senza scorrimento e senza piccoli pulsanti da cercare**. Il verticale mantiene la familiare lista scorrevole; l'orizzontale è la vista in auto.
+
+<!-- TODO screenshot: schermata di registrazione in orizzontale — zona sinistra con il grande consumo istantaneo L/100 km + i suggerimenti di eco-coaching + una grande Velocità, zona destra con la scheda radar Stazione più vicina in alto e una griglia 2×2 Distanza / Media / Trascorso / Carburante usato -->
+
+Divide lo schermo in due zone:
+
+- **Sinistra — feedback di guida in tempo reale** (lo sguardo più critico nel tempo): il grande numero del **consumo istantaneo** con i suggerimenti di eco-coaching (*togli il piede* / *anticipa* / *accelera dolcemente* con solo GPS, oppure *cambia su* / *cambia giù* / *allenta il pedale* con OBD2), e sotto una grande lettura della **Velocità**.
+- **Destra — tragitto e radar**: la **scheda radar Stazione più vicina** (prezzo, stazione e la barra di prossimità) in alto, poi una **griglia 2×2** di grandi riquadri — **Distanza · Media · Trascorso · Carburante usato**.
+
+Il banner di stato della registrazione resta fissato in alto («Registrazione con GPS — OBD2 in riconnessione…»), e i comandi Pausa / Stop restano grandi e raggiungibili. Sistema il telefono in un supporto, dai un'occhiata e guida — non devi mai toccare lo schermo.
+
 ## Overlay Picture-in-Picture
 
-Mentre un tragitto è in registrazione, puoi ridurre l'app in un piccolo riquadro flottante (Picture-in-Picture di Android). Il riquadro è **adattivo al contesto** — mostra il numero più utile per lo stato attuale, abbastanza grande da leggere a colpo d'occhio:
+Mentre un tragitto è in registrazione, puoi anche ridurre l'app in un piccolo riquadro flottante (Picture-in-Picture di Android) e tenere sopra la tua app di mappe. Il riquadro è **adattivo al contesto** — mostra il numero più utile per lo stato attuale, abbastanza grande da leggere a colpo d'occhio:
 
 | Situazione | Numero grande | Riga secondaria |
 |---|---|---|

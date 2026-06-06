@@ -21,7 +21,7 @@ No ads. No tracking. No Google Play Services. No Firebase. No sign-up. Your data
 | Page | What you'll learn |
 |---|---|
 | [Getting Started](User-en-Getting-Started) | Install (no account), pick your country, the bottom bar, your first search, the calculator |
-| [Finding Stations](User-en-Finding-Stations) | The central Search button, reading a station card, the map, filters, the fuel-cost calculator, the home-screen widget |
+| [Finding Stations](User-en-Finding-Stations) | The central Search button, reading a station card, the map, filters, the fuel-cost calculator, the home-screen widget, Android Auto |
 | [Favorites & Alerts](User-en-Favorites-And-Alerts) | Save stations and EV chargers, per-station and radius alerts, alert stats |
 | [Route Planning](User-en-Route-Planning) | "Best stops" along your route, partial-results streaming |
 | [EV Charging](User-en-EV-Charging) | Find charging points, filter by connector (CCS / Type 2) and power |

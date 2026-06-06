@@ -164,6 +164,17 @@ Add the Sparkilo widget to your home screen for at-a-glance prices without openi
 
 If the widget shows stale data and the refresh icon doesn't help, see [Troubleshooting](User-en-Troubleshooting-FAQ#home-screen-widget-doesnt-update).
 
+## Android Auto
+
+When your phone is connected to an Android Auto head unit, Sparkilo shows a driver-safe car version with two screens:
+
+- **Search** — the stations from the last search you ran in the phone app, as a scrollable list with prices.
+- **Radar** — the cheapest stations around your current route.
+
+Run the search (or start the radar) in the phone app first; the result list then mirrors to the car display, where you can browse it hands-free. Each car list entry shows the station name, your fuel's price, and distance. If a screen is empty, open the app, run a search or start the radar, and it will appear in the car.
+
+Android Auto is read-only on the car side by design — there is no on-screen keyboard for typing a search while driving. It is an Android-only surface; CarPlay is not provided.
+
 ---
 
 **See also:** [Favorites & Alerts](User-en-Favorites-And-Alerts) · [Route Planning](User-en-Route-Planning)

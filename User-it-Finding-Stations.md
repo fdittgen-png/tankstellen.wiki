@@ -40,6 +40,31 @@ Dentro la scheda dei Criteri, tocca la riga dei filtri per restringere:
 - **Metodi di pagamento accettati** — Apple Pay, Google Pay, contactless, app di brand, ecc.
 - **Stazioni ignorate** — le stazioni nascoste in precedenza restano nascoste in tutte le ricerche
 
+## Radar stazioni
+
+Il **Radar stazioni** è una scansione live con un solo tocco, centrata sulla tua posizione GPS attuale. Si distingue da una ricerca normale perché aggiorna attivamente la tua posizione e interroga un ampio corridoio di 60 km di stazioni nei dintorni, poi unisce un recupero diretto nel raggio così che il risultato includa sempre tutto ciò che troverebbe una ricerca normale.
+
+![Radar stazioni — il pulsante Avvia radar stazioni nella vista a schermo diviso con elenco risultati e mappa](screenshots/radar-start.png)
+
+**Come usarlo:**
+
+1. Lancia una normale ricerca nei dintorni per ottenere un primo elenco risultati.
+2. In basso a destra nei risultati appare un pulsante fluttuante **Avvia radar stazioni**.
+3. Toccalo — l'app aggiorna il GPS, recupera e mette in cache le posizioni delle stazioni e passa l'elenco alla modalità *risultato Radar stazioni*.
+4. I risultati sono ordinati per distanza, con i prezzi per il tuo tipo di carburante preferito.
+5. Tocca **Ferma radar** (lo stesso pulsante, ora con un'icona di stop) per chiudere e tornare all'elenco normale.
+
+Il radar mantiene basso il traffico di rete: le *posizioni* delle stazioni sono stabili (i piazzali non si spostano), quindi restano in cache fino a un'ora e vengono riusate tra un tocco e l'altro. Solo il *prezzo* di una stazione a cui ti stai per avvicinare viene recuperato al momento giusto.
+
+![Radar stazioni in funzione — spilli di prezzo live colorati sulla mappa, risultati ordinati per distanza con una barra di riempimento di prossimità, e il pulsante Ferma radar](screenshots/radar-active.png)
+
+**Durante la registrazione di un viaggio**, il radar funziona in continuo e fissa una scheda **Stazione più vicina** in cima alla schermata di registrazione. Mostra:
+- Nome della stazione e prezzo per il tuo carburante preferito
+- Distanza, con una barra di riempimento di prossimità che si riempie al 100 % man mano che raggiungi la stazione
+- Swipe a sinistra/destra per scorrere l'elenco ordinato dei candidati
+
+Quando guidi entro il raggio di avvicinamento configurato, la scheda si aggancia a quella stazione e l'overlay PiP passa a un grande display del prezzo.
+
 ## Indicatore di freschezza
 
 Ogni risultato mostra quando il prezzo è stato aggiornato l'ultima volta. Colori:

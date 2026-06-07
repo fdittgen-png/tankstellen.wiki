@@ -40,6 +40,31 @@ Inde i Kriterier-arket trykker du på filterrækken for at indsnævre:
 - **Accepterede betalingsmetoder** — Apple Pay, Google Pay, kontaktløst, brandapps osv.
 - **Ignorerede tankstationer** — tidligere skjulte tankstationer bliver skjult i alle søgninger
 
+## Tankstationradar
+
+**Tankstationradar** er en live-scanning med ét tryk, centreret om din aktuelle GPS-position. Den adskiller sig fra en almindelig søgning ved aktivt at opdatere din lokationsbestemmelse og forespørge en bred korridor på 60 km af nærliggende tankstationer, hvorefter den fletter en direkte hentning inden for radius ind, så resultatet altid indeholder alt, hvad en almindelig søgning ville finde.
+
+![Tankstationradar — pillen Start tankstationradar på den delte visning med resultater og kort](screenshots/radar-start.png)
+
+**Sådan bruger du den:**
+
+1. Kør en almindelig søgning i nærheden for at få en første resultatliste.
+2. En flydende **Start tankstationradar**-pille dukker op nederst til højre i resultaterne.
+3. Tryk på den — appen opdaterer din GPS, henter og cachelagrer tankstationernes lokationer og skifter listen til tilstanden *Tankstationradar-resultat*.
+4. Resultaterne sorteres efter afstand, med priser for din foretrukne brændstoftype.
+5. Tryk på **Stop radar** (den samme pille, nu med et stop-ikon) for at lukke og vende tilbage til den almindelige liste.
+
+Radaren holder netværkstrafikken lav: tankstationernes *lokationer* er stabile (forpladser flytter sig ikke), så de cachelagres i op til en time og genbruges på tværs af tryk. Kun *prisen* for en tankstation, du er ved at nærme dig, hentes præcis, når der er brug for den.
+
+![Tankstationradar i gang — farvekodede prispins live på kortet, resultater sorteret efter afstand med en nærheds-udfyldningsbjælke, og pillen Stop radar](screenshots/radar-active.png)
+
+**Under turoptagelse** kører radaren kontinuerligt og fastgør et **Nærmeste tankstation**-kort øverst på optagelsesskærmen. Det viser:
+- Tankstationens navn og pris for dit foretrukne brændstof
+- Afstanden væk, med en nærheds-udfyldningsbjælke, der fyldes til 100 %, efterhånden som du når frem til tankstationen
+- Stryg til venstre/højre for at bladre gennem den rangordnede liste over kandidater
+
+Når du kører ind i den konfigurerede indflyvningsradius, låser kortet sig fast på den tankstation, og PiP-overlejringen skifter til en stor prisvisning.
+
 ## Friskhedsindikator
 
 Hvert resultat viser, hvornår prisen sidst blev opdateret. Farver:

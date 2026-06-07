@@ -57,6 +57,8 @@ Tippe im Kriterien-Blatt auf die Filterzeile, um einzugrenzen:
 
 Der **Kraftstoffstationen-Radar** ist ein Eintipp-Live-Scan rund um deinen aktuellen GPS-Standort. Er unterscheidet sich von einer normalen Suche dadurch, dass er deinen Standort aktiv aktualisiert und einen weiten 60-km-Korridor mit nahe gelegenen Tankstellen abfragt, dann eine In-Radius-Abfrage einbezieht, damit das Ergebnis stets alles enthält, was eine normale Suche finden würde.
 
+![Kraftstoffstationen-Radar — der Chip „Radar starten" auf der geteilten Ansicht aus Ergebnisliste und Karte](screenshots/radar-start.png)
+
 **So nutzt du ihn:**
 
 1. Führe eine normale Suche in der Nähe durch, um eine erste Ergebnisliste zu erhalten.
@@ -66,6 +68,8 @@ Der **Kraftstoffstationen-Radar** ist ein Eintipp-Live-Scan rund um deinen aktue
 5. Tippe auf **Radar stoppen** (derselbe Chip, jetzt mit Stop-Symbol), um den Radar zu beenden und zur normalen Liste zurückzukehren.
 
 Der Radar hält den Netzwerkverkehr gering: Stationsstandorte sind stabil (Tankstellen bewegen sich nicht), werden bis zu einer Stunde zwischengespeichert und bei weiteren Tippen wiederverwendet. Nur der *Preis* einer direkt bevorstehenden Tankstelle wird bei Bedarf in Echtzeit abgerufen.
+
+![Kraftstoffstationen-Radar in Betrieb — farbcodierte Live-Preis-Pins (günstig→teuer) auf der Karte, die Ergebnisliste nach Entfernung sortiert mit Annäherungs-Füllbalken und der Chip „Radar stoppen"](screenshots/radar-active.png)
 
 **Während der Fahrtenaufzeichnung** läuft der Radar kontinuierlich und heftet eine **Nächste Tankstelle**-Karte oben an den Aufzeichnungsbildschirm. Sie zeigt:
 - Tankstellenname und Preis für deinen bevorzugten Kraftstoff

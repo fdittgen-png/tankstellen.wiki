@@ -40,6 +40,31 @@ Dentro da folha de critérios, toca na linha de filtros para refinar:
 - **Métodos de pagamento aceites** — Apple Pay, Google Pay, contactless, apps de marca, etc.
 - **Estações ignoradas** — estações previamente ocultadas mantêm-se ocultas em todas as pesquisas
 
+## Radar de estações
+
+O **Radar de estações** é uma varredura ao vivo, com um só toque, centrada na tua posição GPS atual. Difere de uma pesquisa normal por atualizar ativamente a tua localização e consultar um amplo corredor de 60 km de estações próximas, juntando depois uma procura direta no raio para que o resultado inclua sempre tudo o que uma pesquisa normal encontraria.
+
+![Radar de estações — a pílula Iniciar radar de estações na vista dividida de resultados e mapa](screenshots/radar-start.png)
+
+**Como usar:**
+
+1. Faz uma pesquisa normal Perto para obteres uma primeira lista de resultados.
+2. Surge uma **pílula flutuante Iniciar radar de estações** no canto inferior direito dos resultados.
+3. Toca nela — a aplicação atualiza o teu GPS, obtém e guarda em cache as localizações das estações e muda a lista para o modo *resultado do Radar de estações*.
+4. Os resultados ficam ordenados por distância, com os preços do teu tipo de combustível preferido.
+5. Toca em **Parar radar** (a mesma pílula, agora com um ícone de paragem) para o fechares e voltares à lista normal.
+
+O radar mantém o tráfego de rede baixo: as *localizações* das estações são estáveis (os postos não se movem), por isso ficam em cache até uma hora e são reutilizadas entre toques. Apenas o *preço* de uma estação de que te estás a aproximar é obtido no momento.
+
+![Radar de estações a funcionar — pins de preço ao vivo no mapa com código de cores (de barato a caro), resultados ordenados por distância com uma barra de proximidade, e a pílula Parar radar](screenshots/radar-active.png)
+
+**Durante a gravação de um trajeto**, o radar corre continuamente e fixa um cartão **Estação mais próxima** no topo do ecrã de gravação. Mostra:
+- Nome da estação e preço do teu combustível preferido
+- Distância, com uma barra de proximidade que enche até 100 % à medida que chegas à estação
+- Desliza para a esquerda/direita para percorrer a lista ordenada de candidatos
+
+Quando conduzes dentro do raio de aproximação configurado, o cartão fixa-se nessa estação e a sobreposição PiP muda para uma grande exibição de preço.
+
 ## Indicador de frescura
 
 Cada resultado mostra quando o preço foi atualizado pela última vez. Cores:

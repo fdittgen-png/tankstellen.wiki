@@ -57,6 +57,8 @@ Inside the Criteria sheet, tap the filter row to narrow down:
 
 The **Fuel Station Radar** is a one-tap live scan centered on your current GPS position. It differs from a regular search in that it actively refreshes your location fix and queries a wide 60 km corridor of nearby stations, then merges a direct in-radius fetch so the result always includes everything a regular search would find.
 
+![Fuel Station Radar — the Start fuel station radar pill on the split-screen results and map view](screenshots/radar-start.png)
+
 **How to use it:**
 
 1. Run a normal nearby search to get a first result list.
@@ -66,6 +68,8 @@ The **Fuel Station Radar** is a one-tap live scan centered on your current GPS p
 5. Tap **Stop radar** (the same pill, now with a stop icon) to dismiss and return to the regular list.
 
 The radar keeps network traffic low: station *locations* are stable (forecourts don't move), so they are cached for up to an hour and reused across taps. Only the *price* for a station you're about to approach is fetched just-in-time.
+
+![Fuel Station Radar running — colour-coded live price pins on the map (cheap to expensive), results sorted by distance with a proximity fill-bar, and the Stop radar pill](screenshots/radar-active.png)
 
 **During trip recording**, the radar runs continuously and pins a **Closest station** card to the top of the recording screen. It shows:
 - Station name and price for your preferred fuel

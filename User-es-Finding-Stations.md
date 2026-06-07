@@ -40,6 +40,31 @@ Dentro de la hoja de criterios, pulsa la fila de filtros para acotar:
 - **Métodos de pago aceptados** — Apple Pay, Google Pay, contactless, apps de marca, etc.
 - **Estaciones ignoradas** — las estaciones ocultadas previamente siguen ocultas en todas las búsquedas
 
+## Radar de estaciones de servicio
+
+El **Radar de estaciones de servicio** es un escaneo en vivo de un solo toque centrado en tu ubicación actual por GPS. Se diferencia de una búsqueda normal en que actualiza activamente tu posición y consulta un amplio corredor de 60 km de estaciones cercanas, fusionando después una consulta directa dentro del radio para que el resultado incluya siempre todo lo que encontraría una búsqueda normal.
+
+![Radar de estaciones de servicio — la pastilla Iniciar radar de estaciones de servicio sobre la vista dividida de lista de resultados y mapa](screenshots/radar-start.png)
+
+**Cómo usarlo:**
+
+1. Lanza una búsqueda cercana normal para obtener una primera lista de resultados.
+2. Aparece una pastilla flotante **Iniciar radar de estaciones de servicio** abajo a la derecha en los resultados.
+3. Púlsala — la app actualiza tu GPS, obtiene y cachea las ubicaciones de las estaciones, y cambia la lista al modo *resultado del Radar de estaciones de servicio*.
+4. Los resultados se ordenan por distancia, con los precios de tu tipo de combustible preferido.
+5. Pulsa **Detener radar** (la misma pastilla, ahora con un icono de detener) para descartarlo y volver a la lista normal.
+
+El radar mantiene bajo el tráfico de red: las *ubicaciones* de las estaciones son estables (los surtidores no se mueven), así que se cachean hasta una hora y se reutilizan entre toques. Solo se obtiene en el momento el *precio* de una estación a la que estás a punto de acercarte.
+
+![Radar de estaciones de servicio en marcha — pines de precio con código de color en vivo en el mapa, resultados ordenados por distancia con una barra de proximidad, y la pastilla Detener radar](screenshots/radar-active.png)
+
+**Durante la grabación de un trayecto**, el radar funciona de forma continua y fija una tarjeta de **Estación más cercana** en la parte superior de la pantalla de grabación. Muestra:
+- Nombre de la estación y precio de tu combustible preferido
+- Distancia, con una barra de proximidad que se llena al 100 % a medida que alcanzas la estación
+- Desliza a izquierda/derecha para recorrer la lista ordenada de candidatas
+
+Cuando conduces dentro del radio de aproximación configurado, la tarjeta se fija en esa estación y la superposición PiP cambia a una pantalla de precio grande.
+
 ## Indicador de frescura
 
 Cada resultado muestra cuándo se actualizó el precio. Colores:

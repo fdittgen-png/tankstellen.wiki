@@ -53,6 +53,31 @@ Dans la feuille Critères de recherche, touchez la rangée des filtres pour affi
 - **Moyens de paiement acceptés** — Apple Pay, Google Pay, sans contact, applis de marque, etc.
 - **Stations ignorées** — les stations précédemment masquées restent masquées dans toutes les recherches
 
+## Radar des stations
+
+Le **Radar des stations** est un scan en direct en une touche, centré sur votre position GPS actuelle. Il diffère d'une recherche classique en ce qu'il rafraîchit activement votre position et interroge un large couloir de 60 km de stations à proximité, puis fusionne une requête directe dans le rayon afin que le résultat contienne toujours tout ce qu'une recherche classique trouverait.
+
+![Radar des stations — la pastille Lancer le radar des stations sur la vue scindée résultats et carte](screenshots/radar-start.png)
+
+**Comment l'utiliser :**
+
+1. Lancez une recherche à proximité normale pour obtenir une première liste de résultats.
+2. Une pastille flottante **Lancer le radar des stations** apparaît en bas à droite des résultats.
+3. Touchez-la — l'application rafraîchit votre GPS, récupère et met en cache les emplacements des stations, puis bascule la liste en mode *résultat du radar des stations*.
+4. Les résultats se trient par distance, avec les prix de votre type de carburant préféré.
+5. Touchez **Arrêter le radar** (la même pastille, désormais avec une icône d'arrêt) pour le fermer et revenir à la liste normale.
+
+Le radar maintient un trafic réseau faible : les *emplacements* des stations sont stables (les stations ne se déplacent pas), ils sont donc mis en cache pendant jusqu'à une heure et réutilisés d'une touche à l'autre. Seul le *prix* d'une station dont vous approchez est récupéré juste à temps.
+
+![Radar des stations en marche — épingles de prix colorées en direct sur la carte (du moins cher au plus cher), résultats triés par distance avec une barre de remplissage de proximité, et la pastille Arrêter le radar](screenshots/radar-active.png)
+
+**Pendant l'enregistrement d'un trajet**, le radar tourne en continu et épingle une carte **Station la plus proche** en haut de l'écran d'enregistrement. Elle indique :
+- Le nom de la station et le prix de votre carburant préféré
+- La distance, avec une barre de remplissage de proximité qui se remplit jusqu'à 100 % à mesure que vous atteignez la station
+- Balayer vers la gauche/droite pour parcourir la liste classée des candidates
+
+Lorsque vous roulez dans le rayon d'approche configuré, la carte se verrouille sur cette station et l'incrustation PiP bascule vers un grand affichage du prix.
+
 ## Indicateur de fraîcheur
 
 Chaque résultat indique la dernière mise à jour du prix. Couleurs :

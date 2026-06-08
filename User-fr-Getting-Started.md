@@ -2,7 +2,31 @@
 
 ## 1. Installation
 
-Installez Sparkilo depuis le [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) ou téléchargez un APK de version depuis les [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La version iPhone est en **bêta TestFlight** — demandez une invitation via les [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) tant que la fiche App Store n'est pas en ligne.
+### Google Play (Android)
+
+Installez Sparkilo depuis le **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — la version de production publique.
+
+> **Vous venez de la bêta ?** Si vous avez rejoint le programme de test ouvert (Open Testing / bêta), Google Play continue de vous proposer des versions bêta — la fiche affiche le nom de l'application avec une mention *(beta)* et une note « Vous êtes un testeur bêta ». Pour basculer vers la version **de production publique** :
+>
+> 1. Ouvrez la [fiche Play](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → sous **« Vous êtes un testeur bêta »**, touchez **Quitter le programme**.
+> 2. **Désinstallez** la version bêta, puis réinstallez-la depuis Play.
+>
+> **Vous voulez les nouvelles fonctionnalités en premier ?** Restez plutôt dans le programme bêta — les nouvelles versions arrivent sur le **canal bêta avant la production**, les testeurs reçoivent donc chaque mise à jour plus tôt.
+
+### F-Droid (Android, sans Google)
+
+Sparkilo propose aussi une version entièrement **sans GMS** via son propre dépôt F-Droid (cartes OpenStreetMap, aucun service Google, aucun pistage). Dans l'application F-Droid, ouvrez **Paramètres → Dépôts → +** et ajoutez :
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Recherchez ensuite **Sparkilo** et installez. (Si la version Play est déjà installée, désinstallez-la d'abord — la version F-Droid est signée avec une clé différente et ne peut donc pas se mettre à jour par-dessus la version Play.)
+
+### Autres moyens de l'obtenir
+
+- **APK** — téléchargez un APK de version depuis les [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — la version iOS est en **bêta TestFlight** ; demandez une invitation via les [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) tant que la fiche App Store n'est pas en ligne.
 
 Aucun compte, aucune inscription, aucun e-mail — l'application est pleinement utilisable dès l'installation.
 

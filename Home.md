@@ -16,9 +16,13 @@ A car loses you money in three places: at the pump, on the road, and in everythi
   <a href="https://apps.apple.com/app/id6766543414">
     <img alt="Download on the App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="64"/>
   </a>
+  &nbsp;
+  <a href="https://fdittgen-png.github.io/tankstellen/fdroid/repo">
+    <img alt="Get it on F-Droid" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="64"/>
+  </a>
 </p>
 
-> **iPhone:** currently in TestFlight beta — the App Store page will populate once Apple's first-build review clears.
+> **Google Play** is the public **production** release. Already a beta tester? Open Testing keeps serving beta builds (shown with a *(beta)* tag) — leave the programme and reinstall to switch to production, or stay in beta to get new features first. **F-Droid:** add `https://fdittgen-png.github.io/tankstellen/fdroid/repo` for the Google-free build. **iPhone:** in TestFlight beta until Apple's first-build review clears. See [Getting Started](User-en-Getting-Started) for the full install guide.
 
 ---
 

@@ -2,7 +2,33 @@
 
 ## 1. Instalación
 
-Instala Tankstellen desde la [Google Play Store](https://play.google.com/store/apps/) o descarga un APK de versión desde las [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La compilación para iPhone está en **beta de TestFlight** — solicita una invitación en [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) hasta que la ficha de la App Store esté publicada.
+### Google Play (Android)
+
+Instala Sparkilo desde la **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — la versión de producción pública.
+
+> **¿Vienes de la beta?** Si te uniste al programa Open Testing (beta), Google Play te sigue sirviendo compilaciones beta — la ficha muestra el nombre de la app con una etiqueta *(beta)* y una nota de "Eres un tester de la versión beta". Para cambiar a la versión de **producción pública**:
+>
+> 1. Abre la [ficha de Play](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → en **"Eres un tester de la versión beta"**, pulsa **Salir del programa**.
+> 2. **Desinstala** la compilación beta y luego vuelve a instalarla desde Play.
+>
+> **¿Quieres las novedades primero?** Quédate en el programa beta — las nuevas compilaciones llegan al **canal beta antes que a producción**, así que los testers reciben cada actualización antes.
+
+### F-Droid (Android, sin Google)
+
+Sparkilo también ofrece una compilación totalmente **sin GMS** a través de su propio repositorio F-Droid (mapas de OpenStreetMap, sin servicios de Google, sin rastreo). En la app F-Droid abre **Ajustes → Repositorios → +** y añade:
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Luego busca **Sparkilo** e instálala. (Si ya tienes instalada la compilación de Play, desinstálala primero — la compilación de F-Droid está firmada con una clave distinta, por lo que no puede actualizar sobre la versión de Play.)
+
+### Otras formas de obtenerla
+
+- **APK** — descarga un APK de versión desde las [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — la compilación para iOS está en **beta de TestFlight**; solicita una invitación en [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) hasta que la ficha de la App Store esté publicada.
+
+Sin cuenta, sin registro, sin correo — la app funciona plenamente en cuanto se instala.
 
 **Mínimo Android:** 7.0 (API 24). **Objetivo:** Android 15.
 **Mínimo iOS:** 15.5. **Objetivo:** iOS 18.

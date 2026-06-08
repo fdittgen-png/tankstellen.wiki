@@ -2,7 +2,31 @@
 
 ## 1. Install
 
-Install Sparkilo from the [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) or download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). The iPhone build is in **TestFlight beta** — request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
+### Google Play (Android)
+
+Install Sparkilo from the **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — the public production release.
+
+> **Coming from the beta?** If you joined the Open Testing (beta) programme, Google Play keeps serving you beta builds — the listing shows the app name with a *(beta)* tag and a "You're a beta tester" note. To switch to the **public production** version:
+>
+> 1. Open the [Play listing](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → under **"You're a beta tester"**, tap **Leave the programme**.
+> 2. **Uninstall** the beta build, then reinstall it from Play.
+>
+> **Want new features first?** Stay in the beta programme instead — new builds roll out to the **beta channel before production**, so testers get every update earlier.
+
+### F-Droid (Android, Google-free)
+
+Sparkilo also ships a fully **GMS-free** build through its own F-Droid repository (OpenStreetMap maps, no Google services, no tracking). In the F-Droid app open **Settings → Repositories → +** and add:
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Then search for **Sparkilo** and install. (If you already have the Play build installed, uninstall it first — the F-Droid build is signed with a different key, so it cannot update over the Play version.)
+
+### Other ways to get it
+
+- **APK** — download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — the iOS build is in **TestFlight beta**; request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
 
 No account, no sign-up, no email — the app works fully the moment it's installed.
 

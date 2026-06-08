@@ -2,7 +2,31 @@
 
 ## 1. Installieren
 
-Installiere Sparkilo aus dem [Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) oder lade ein Release-APK von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases) herunter. Der iPhone-Build befindet sich in der **TestFlight-Beta** — fordere eine Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) an, bis der App-Store-Eintrag live ist.
+### Google Play (Android)
+
+Installiere Sparkilo aus dem **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — die öffentliche Produktivversion.
+
+> **Kommst du aus der Beta?** Wenn du am Open-Testing-Programm (Beta) teilgenommen hast, liefert dir Google Play weiterhin Beta-Builds — im Eintrag erscheint der App-Name mit einem *(beta)*-Hinweis und dem Vermerk „Du bist Betatester". So wechselst du zur **öffentlichen Produktivversion**:
+>
+> 1. Öffne den [Play-Eintrag](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → tippe unter **„Du bist Betatester"** auf **Programm verlassen**.
+> 2. **Deinstalliere** den Beta-Build und installiere ihn anschließend neu aus dem Play Store.
+>
+> **Möchtest du neue Funktionen zuerst?** Dann bleib stattdessen im Beta-Programm — neue Builds werden im **Beta-Kanal vor der Produktivversion** ausgerollt, sodass Tester jedes Update früher erhalten.
+
+### F-Droid (Android, ohne Google)
+
+Sparkilo bietet über sein eigenes F-Droid-Repository außerdem einen vollständig **GMS-freien** Build (OpenStreetMap-Karten, keine Google-Dienste, kein Tracking). Öffne in der F-Droid-App **Einstellungen → Repositories → +** und füge hinzu:
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Suche dann nach **Sparkilo** und installiere die App. (Falls du den Play-Build bereits installiert hast, deinstalliere ihn zuerst — der F-Droid-Build ist mit einem anderen Schlüssel signiert und kann daher nicht über die Play-Version aktualisieren.)
+
+### Weitere Bezugswege
+
+- **APK** — lade ein Release-APK von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases) herunter.
+- **iPhone** — der iOS-Build befindet sich in der **TestFlight-Beta**; fordere eine Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) an, bis der App-Store-Eintrag live ist.
 
 Kein Konto, keine Anmeldung, keine E-Mail — die App ist sofort nach der Installation voll nutzbar.
 

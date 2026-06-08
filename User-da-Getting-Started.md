@@ -2,7 +2,33 @@
 
 ## 1. Installer
 
-Installer Tankstellen fra [Google Play Butik](https://play.google.com/store/apps/) eller download en udgivelses-APK fra [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). iPhone-versionen er i **TestFlight-beta** — bed om en invitation via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues), indtil App Store-listen er live.
+### Google Play (Android)
+
+Installer Sparkilo fra **[Google Play Butik](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — den offentlige produktionsudgivelse.
+
+> **Kommer du fra betaen?** Hvis du tilmeldte dig Open Testing-programmet (beta), bliver Google Play ved med at servere dig beta-builds — listen viser appnavnet med et *(beta)*-mærke og en note om "Du er betatester". Sådan skifter du til den **offentlige produktionsversion**:
+>
+> 1. Åbn [Play-listen](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → tryk under **"Du er betatester"** på **Forlad programmet**.
+> 2. **Afinstaller** beta-buildet, og geninstaller det derefter fra Play.
+>
+> **Vil du have nye funktioner først?** Bliv hellere i beta-programmet — nye builds rulles ud til **beta-kanalen før produktion**, så testere får hver opdatering tidligere.
+
+### F-Droid (Android, Google-frit)
+
+Sparkilo udgiver også et fuldstændig **GMS-frit** build via sit eget F-Droid-arkiv (OpenStreetMap-kort, ingen Google-tjenester, ingen sporing). I F-Droid-appen åbner du **Indstillinger → Arkiver → +** og tilføjer:
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Søg derefter efter **Sparkilo**, og installer. (Hvis du allerede har Play-buildet installeret, skal du afinstallere det først — F-Droid-buildet er signeret med en anden nøgle, så det kan ikke opdatere oven på Play-versionen.)
+
+### Andre måder at få den på
+
+- **APK** — download en udgivelses-APK fra [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — iOS-versionen er i **TestFlight-beta**; bed om en invitation via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues), indtil App Store-listen er live.
+
+Ingen konto, ingen tilmelding, ingen e-mail — appen virker fuldt ud, så snart den er installeret.
 
 **Minimum Android:** 7.0 (API 24). **Mål:** Android 15.
 **Minimum iOS:** 15.5. **Mål:** iOS 18.

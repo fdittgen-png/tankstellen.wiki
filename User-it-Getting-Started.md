@@ -2,7 +2,33 @@
 
 ## 1. Installa
 
-Installa Tankstellen dal [Google Play Store](https://play.google.com/store/apps/) o scarica un APK di release da [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases). La build per iPhone è in **beta TestFlight** — richiedi un invito tramite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) finché la scheda App Store non sarà online.
+### Google Play (Android)
+
+Installa Sparkilo dal **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — la release pubblica di produzione.
+
+> **Vieni dalla beta?** Se ti sei iscritto al programma Open Testing (beta), Google Play continua a fornirti le build beta — la scheda mostra il nome dell'app con l'etichetta *(beta)* e la nota "Sei un beta tester". Per passare alla versione **pubblica di produzione**:
+>
+> 1. Apri la [scheda su Play](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → sotto **"Sei un beta tester"**, tocca **Abbandona il programma**.
+> 2. **Disinstalla** la build beta, poi reinstallala da Play.
+>
+> **Vuoi le nuove funzionalità per primo?** Rimani invece nel programma beta — le nuove build vengono distribuite al **canale beta prima della produzione**, così i tester ricevono ogni aggiornamento in anticipo.
+
+### F-Droid (Android, senza Google)
+
+Sparkilo offre anche una build completamente **senza GMS** tramite il suo repository F-Droid dedicato (mappe OpenStreetMap, nessun servizio Google, nessun tracciamento). Nell'app F-Droid apri **Impostazioni → Repository → +** e aggiungi:
+
+```
+https://fdittgen-png.github.io/tankstellen/fdroid/repo
+```
+
+Poi cerca **Sparkilo** e installalo. (Se hai già installato la build di Play, disinstallala prima — la build F-Droid è firmata con una chiave diversa, quindi non può aggiornare la versione di Play.)
+
+### Altri modi per ottenerlo
+
+- **APK** — scarica un APK di release da [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — la build per iOS è in **beta TestFlight**; richiedi un invito tramite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) finché la scheda App Store non sarà online.
+
+Nessun account, nessuna registrazione, nessuna email — l'app funziona pienamente nel momento in cui è installata.
 
 **Android minimo:** 7.0 (API 24). **Target:** Android 15.
 **iOS minimo:** 15.5. **Target:** iOS 18.

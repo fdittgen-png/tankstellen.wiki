@@ -15,15 +15,34 @@ Un profil de véhicule VE comporte :
 
 Lorsque vous lancez une recherche, l'application filtre les stations pour ne garder que celles compatibles avec les connecteurs de votre véhicule.
 
-## Clé API OpenChargeMap *(optionnelle)*
+## OpenChargeMap
 
-OpenChargeMap fonctionne sans clé à un débit limité. Pour des résultats plus rapides, obtenez une clé gratuite :
+Toutes les données de recharge VE de Sparkilo proviennent d'[OpenChargeMap](https://openchargemap.org) (OCM) — le plus grand registre ouvert de bornes de recharge au monde, maintenu par sa communauté.
 
-- Créez un compte sur [openchargemap.org](https://openchargemap.org).
-- **My Profile → My Apps → New API key**.
-- Collez dans **Paramètres → Clés API → OpenChargeMap**.
+### Comment Sparkilo l'utilise
 
-La clé est stockée de façon sécurisée sur l'appareil (même coffre que la clé Allemagne).
+Sparkilo interroge l'API POI d'OCM en direct pour la zone que vous regardez :
+
+- **Superposition carte** — avec **Afficher les VE sur la carte** activé, les bornes autour du centre de la carte sont récupérées et dessinées en épingles bleues.
+- **Recherche VE** — choisir le type **VE** dans la feuille Critères lance une recherche par rayon sur OpenChargeMap.
+
+Les stations récupérées sont mises en cache sur l'appareil : les derniers résultats restent visibles hors ligne. Si OpenChargeMap est injoignable, l'application bascule sur un petit **jeu de données de démonstration** intégré plutôt que sur une carte vide — si vous voyez partout la même poignée de stations génériques, c'est ce repli qui vous signale que la récupération en direct a échoué (vérifiez la connexion ou la clé API).
+
+### Demander votre propre clé API gratuite
+
+Sparkilo embarque une clé OpenChargeMap partagée : **les données VE fonctionnent d'emblée, sans aucune configuration**. Vous pouvez néanmoins utiliser une clé personnelle : vous obtenez votre propre limite de débit (la clé partagée est limitée pour l'ensemble des utilisateurs) et OpenChargeMap voit l'usage réel de ses données. La clé est gratuite :
+
+1. Créez un compte sur [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
+2. Une fois connecté, ouvrez **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
+3. Choisissez **Register an Application**, saisissez une courte description (p. ex. « usage personnel dans Sparkilo ») et validez. Votre **clé API** (un UUID du type `123e4567-…`) est générée immédiatement.
+
+### Configurer la clé dans l'application
+
+Copiez la clé et collez-la dans **Paramètres → Clés API → OpenChargeMap**. Elle est rangée dans le stockage sécurisé de l'appareil (le même coffre que la clé Allemagne), ne quitte jamais votre appareil et n'est envoyée qu'à OpenChargeMap. Videz le champ pour revenir à la clé partagée intégrée.
+
+### Contribuer en retour
+
+OpenChargeMap, ce sont des données ouvertes maintenues par leur communauté. Si une borne manque ou est erronée, connectez-vous sur [openchargemap.org](https://openchargemap.org) et ajoutez-la ou corrigez-la — Sparkilo récupère la correction au prochain chargement, comme toutes les autres applications basées sur OCM.
 
 ## Recherche
 

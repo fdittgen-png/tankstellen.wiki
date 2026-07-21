@@ -15,15 +15,34 @@ Un perfil de vehículo eléctrico contiene:
 
 Cuando buscas, la app filtra las estaciones para mostrar solo las compatibles con los conectores de tu vehículo.
 
-## Clave API de OpenChargeMap *(opcional)*
+## OpenChargeMap
 
-OpenChargeMap funciona sin clave con un límite de frecuencia bajo. Para resultados más ágiles obtén una clave gratuita:
+Todos los datos de carga EV de la app provienen de [OpenChargeMap](https://openchargemap.org) (OCM) — el mayor registro abierto de estaciones de carga del mundo, mantenido por su comunidad.
 
-- Crea una cuenta en [openchargemap.org](https://openchargemap.org).
-- **My Profile → My Apps → New API key**.
-- Pégala en **Ajustes → Claves API → OpenChargeMap**.
+### Cómo lo usa la app
 
-La clave se guarda de forma segura en el dispositivo (la misma caja fuerte que la clave de Alemania).
+La app consulta la API POI de OCM en directo para la zona que estás mirando:
+
+- **Superposición del mapa** — con **Mostrar EV en el mapa** activado, se recuperan los cargadores alrededor del centro del mapa y se dibujan como pines azules.
+- **Búsqueda EV** — elegir el tipo **EV** en la hoja de criterios lanza una búsqueda por radio contra OpenChargeMap.
+
+Las estaciones recuperadas se guardan en caché en el dispositivo, así que los últimos resultados siguen visibles sin conexión. Si OpenChargeMap no responde, la app recurre a un pequeño **conjunto de datos de demostración** integrado en lugar de un mapa vacío — si ves el mismo puñado de estaciones genéricas por todas partes, es ese respaldo avisándote de que la carga en directo falló (revisa la conexión o la clave API).
+
+### Solicitar tu propia clave API gratuita
+
+La app incluye una clave OpenChargeMap compartida integrada, así que **los datos EV funcionan desde el primer momento, sin configuración**. Aun así puedes usar una clave personal: obtienes tu propio límite de peticiones (la clave compartida se limita entre todos los usuarios) y OpenChargeMap ve el uso real de sus datos. La clave es gratuita:
+
+1. Crea una cuenta en [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
+2. Con la sesión iniciada, abre **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
+3. Elige **Register an Application**, escribe una breve descripción (p. ej. «uso personal») y envía. Tu **clave API** (un UUID como `123e4567-…`) se genera al instante.
+
+### Configurar la clave en la app
+
+Copia la clave y pégala en **Ajustes → Claves API → OpenChargeMap**. Se guarda en el almacenamiento seguro del dispositivo (la misma caja fuerte que la clave de Alemania), nunca sale de tu dispositivo y solo se envía al propio OpenChargeMap. Vacía el campo para volver a la clave compartida integrada.
+
+### Contribuir
+
+OpenChargeMap son datos abiertos mantenidos por su comunidad. Si falta un cargador o hay un error, inicia sesión en [openchargemap.org](https://openchargemap.org) y añádelo o corrígelo allí — la app recoge la corrección en la siguiente carga, igual que cualquier otra app basada en OCM.
 
 ## Búsqueda
 

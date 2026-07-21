@@ -15,15 +15,34 @@ En EV-køretøjsprofil har:
 
 Når du søger, filtrerer appen tankstationerne ned til dem, der er kompatible med dit køretøjs stik.
 
-## OpenChargeMap API-nøgle *(valgfri)*
+## OpenChargeMap
 
-OpenChargeMap virker uden nøgle ved en langsom rate limit. For hurtigere resultater kan du få en gratis nøgle:
+Alle EV-ladedata i appen kommer fra [OpenChargeMap](https://openchargemap.org) (OCM) — verdens største åbne, community-vedligeholdte register over ladestationer.
 
-- Opret en konto på [openchargemap.org](https://openchargemap.org).
-- **Min profil → Mine apps → Ny API-nøgle**.
-- Indsæt under **Indstillinger → API-nøgler → OpenChargeMap**.
+### Sådan bruger appen OCM
 
-Nøglen gemmes sikkert på enheden (samme vault som Tysklands-nøglen).
+Appen forespørger OCM's POI-API live for det område, du kigger på:
+
+- **Kort-overlay** — med **Vis EV på kort** slået til hentes ladere omkring kortets centrum og tegnes som blå nåle.
+- **EV-søgning** — vælger du typen **EV** i kriterie-arket, køres en radius-søgning mod OpenChargeMap.
+
+Hentede stationer caches på enheden, så de seneste resultater forbliver synlige offline. Kan OpenChargeMap ikke nås, falder appen tilbage på et lille indbygget **demo-datasæt** i stedet for et tomt kort — ser du den samme håndfuld generiske stationer overalt, er det fallback'en, der fortæller dig, at live-hentningen fejlede (tjek forbindelsen eller API-nøglen).
+
+### Anmod om din egen gratis API-nøgle
+
+Appen leveres med en indbygget, delt OpenChargeMap-nøgle, så **EV-data virker fra start — ingen opsætning nødvendig**. Du kan alligevel bruge en personlig nøgle: Du får dit eget rate limit (den delte nøgle drosles på tværs af alle brugere), og OpenChargeMap ser den reelle brug af sine data. Nøglen er gratis:
+
+1. Opret en konto på [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
+2. Åbn som logget ind **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
+3. Vælg **Register an Application**, skriv en kort beskrivelse (f.eks. "personlig brug") og indsend. Din **API-nøgle** (en UUID som `123e4567-…`) genereres med det samme.
+
+### Indtast nøglen i appen
+
+Kopiér nøglen og indsæt den under **Indstillinger → API-nøgler → OpenChargeMap**. Den gemmes i enhedens sikre lager (samme vault som Tysklands-nøglen), forlader aldrig din enhed og sendes kun til OpenChargeMap selv. Ryd feltet for at vende tilbage til den indbyggede delte nøgle.
+
+### Giv tilbage
+
+OpenChargeMap er åbne data vedligeholdt af fællesskabet. Mangler en lader, eller er noget forkert, så log ind på [openchargemap.org](https://openchargemap.org) og tilføj eller ret den dér — appen henter rettelsen ved næste opdatering, og det gør alle andre OCM-baserede apps også.
 
 ## Søgning
 

@@ -15,15 +15,34 @@ Ein EV-Fahrzeugprofil hat:
 
 Bei der Suche filtert die App Stationen auf jene, die mit den Steckern deines Fahrzeugs kompatibel sind.
 
-## OpenChargeMap-API-Key *(optional)*
+## OpenChargeMap
 
-OpenChargeMap funktioniert ohne Key mit einer langsamen Ratenbegrenzung. Für flottere Ergebnisse hol dir einen kostenlosen Key:
+Alle EV-Ladedaten in Sparkilo stammen von [OpenChargeMap](https://openchargemap.org) (OCM) — dem weltweit größten offenen, von der Community gepflegten Verzeichnis von Ladestationen.
 
-- Erstelle ein Konto unter [openchargemap.org](https://openchargemap.org).
-- **My Profile → My Apps → New API key**.
-- Füge ihn in **Einstellungen → API-Keys → OpenChargeMap** ein.
+### Wie Sparkilo OCM nutzt
 
-Der Key wird sicher auf dem Gerät gespeichert (gleicher Tresor wie der Deutschland-Key).
+Sparkilo fragt die OCM-POI-API live für den Bereich ab, den du gerade betrachtest:
+
+- **Karten-Overlay** — mit aktiviertem **EV auf Karte anzeigen** werden Ladesäulen rund um die Kartenmitte geladen und als blaue Pins gezeichnet.
+- **EV-Suche** — die Auswahl des Typs **EV** im Kriterien-Sheet startet eine Umkreissuche gegen OpenChargeMap.
+
+Geladene Stationen werden auf dem Gerät gecacht, die letzten Ergebnisse bleiben also offline sichtbar. Ist OpenChargeMap nicht erreichbar, fällt die App auf einen kleinen eingebauten **Demo-Datensatz** zurück statt auf eine leere Karte — wenn du überall dieselbe Handvoll generischer Stationen siehst, ist das der Fallback und der Live-Abruf ist fehlgeschlagen (Verbindung bzw. API-Key prüfen).
+
+### Einen eigenen kostenlosen API-Key beantragen
+
+Sparkilo bringt einen eingebauten, geteilten OpenChargeMap-Key mit — **EV-Daten funktionieren also sofort, ohne Einrichtung**. Du kannst trotzdem einen persönlichen Key verwenden: Du bekommst ein eigenes Rate-Limit (der geteilte Key wird über alle Nutzer gedrosselt) und OpenChargeMap sieht die reale Nutzung seiner Daten. Ein Key ist kostenlos:
+
+1. Erstelle ein Konto auf [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
+2. Öffne angemeldet **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
+3. Wähle **Register an Application**, gib eine kurze Beschreibung ein (z. B. „persönliche Nutzung in Sparkilo") und sende ab. Dein **API-Key** (eine UUID wie `123e4567-…`) wird sofort erzeugt.
+
+### Den Key in der App eintragen
+
+Kopiere den Key und füge ihn unter **Einstellungen → API-Keys → OpenChargeMap** ein. Er wird im sicheren Speicher des Geräts abgelegt (derselbe Tresor wie der Deutschland-Key), verlässt dein Gerät nie und wird ausschließlich an OpenChargeMap selbst gesendet. Feld leeren = zurück zum eingebauten geteilten Key.
+
+### Etwas zurückgeben
+
+OpenChargeMap ist offene, von der Community gepflegte Daten. Fehlt eine Ladesäule oder stimmt etwas nicht, melde dich auf [openchargemap.org](https://openchargemap.org) an und ergänze oder korrigiere sie dort — Sparkilo übernimmt die Korrektur beim nächsten Abruf, genau wie jede andere OCM-basierte App.
 
 ## Suchen
 

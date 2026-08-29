@@ -102,7 +102,7 @@ On landscape phones and on tablets (width ≥ 600 dp) the Favorites screen rende
 
 ## How do I back up my data?
 
-**Settings → Data → Export all data** → JSON file written to the public **Downloads** folder. Store it somewhere safe. On reinstall, *Import* on the same screen.
+**Settings → Privacy Dashboard → Export all my data** → one ZIP (a JSON per category, plus a GPX per trip) written to the public **Downloads** folder. Store it somewhere safe. On reinstall, *Import* on the same screen.
 
 TankSync users don't need to do this — data lives on your Supabase instance. Note that trajets only sync if you've also turned on **Sync trajets** in TankSync settings (it's opt-in).
 
@@ -112,9 +112,17 @@ TankSync users don't need to do this — data lives on your Supabase instance. N
 - Swipe down to refresh the map.
 - If it persists after closing and reopening the app, the OpenStreetMap tile servers may be rate-limiting; try a few minutes later.
 
-## How do I delete all my data?
+## How do I exercise my GDPR rights / delete everything?
 
-**Settings → Data → Reset app**. Wipes every local Hive box and clears secure storage. Irreversible. If you use TankSync, delete your server account first: **Settings → TankSync → Delete account**, or scrub just the trip rows with **Forget all synced trajets**.
+Everything is in the app — no support request needed. **Settings → Privacy Dashboard** is the starting point:
+
+- **See** every category the app stores (and every server row when TankSync is connected).
+- **Export all my data** → one ZIP with every category (favorites, alerts, profiles, itineraries, price history, vehicles, fill-ups, trips + GPX, baselines, service reminders, charging logs, consent record) plus every server table.
+- **Delete all data** → wipes **everything** on the device — including trips, baselines, caches, error traces, API keys and tokens — and returns the app to its first-launch state. Irreversible.
+- If you use TankSync, delete the server side **first**: **TankSync → Data transparency → Delete account** removes every row you own in one transaction, including the account itself and any linked e-mail, and tells you if any table could not be erased. **Forget all synced trajets** scrubs only the trip rows.
+- **Withdraw a consent** at any time in **Settings → Privacy & data** — the app stops that processing immediately.
+
+Full details, including the right to complain to a supervisory authority: [Privacy, Profiles & Sync → Your rights under GDPR](User-en-Privacy-Profiles-Sync#your-rights-under-gdpr) and the [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/).
 
 ## Can I use the app offline?
 
@@ -126,4 +134,4 @@ Partially. Favorites work offline (last-known prices shown). Searches require a 
 
 - **Report a bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — use the Bug Report template. Attach the saved error log from the Privacy Dashboard.
 - **Request a feature:** Feature Request template, or discuss first in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Privacy questions:** see [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Privacy questions:** see the [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/) or e-mail the developer at fdittgen@gmail.com.

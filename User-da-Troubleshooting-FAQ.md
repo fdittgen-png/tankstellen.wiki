@@ -102,7 +102,7 @@ På liggende telefoner og på tablets (bredde ≥ 600 dp) gengiver favoritskærm
 
 ## Hvordan sikkerhedskopierer jeg mine data?
 
-**Indstillinger → Data → Eksportér alle data** → JSON-fil skrevet til den offentlige **Downloads**-mappe. Opbevar den et sikkert sted. Ved geninstallation: *Importér* på samme skærm.
+**Indstillinger → Privatlivsoversigt → Eksportér alle mine data** → én ZIP (en JSON pr. kategori plus en GPX pr. tur) skrevet til den offentlige **Downloads**-mappe. Opbevar den et sikkert sted. Ved geninstallation: *Importér* på samme skærm.
 
 TankSync-brugere behøver ikke at gøre dette — data ligger på din Supabase-instans. Bemærk, at ture kun synkroniseres, hvis du også har slået **Synk. ture** til i TankSync-indstillingerne (det er tilvalg).
 
@@ -112,9 +112,17 @@ TankSync-brugere behøver ikke at gøre dette — data ligger på din Supabase-i
 - Stryg ned for at opdatere kortet.
 - Hvis det fortsætter efter at have lukket og åbnet appen igen, kan OpenStreetMap-flise-serverne være rate-limitende; prøv igen om et par minutter.
 
-## Hvordan sletter jeg alle mine data?
+## Hvordan udøver jeg mine GDPR-rettigheder / sletter alt?
 
-**Indstillinger → Data → Nulstil app**. Sletter hver lokal Hive-box og rydder sikker lagring. Uigenkaldelig. Hvis du bruger TankSync, så slet din serverkonto først: **Indstillinger → TankSync → Slet konto**, eller skrub kun tur-rækkerne med **Glem alle synkroniserede ture**.
+Alt sker i appen — ingen supporthenvendelse nødvendig. Udgangspunktet er **Indstillinger → Privatlivsoversigt**:
+
+- **Se** hver kategori, appen gemmer (og hver serverrække, når TankSync er forbundet).
+- **Eksportér alle mine data** → én ZIP med hver kategori (favoritter, alarmer, profiler, ruter, prishistorik, køretøjer, tankninger, ture + GPX, baselines, servicepåmindelser, opladningslogs, samtykkehistorik) plus hver servertabel.
+- **Slet alle data** → sletter **alt** på enheden — inklusive ture, baselines, caches, fejlspor, API-nøgler og tokens — og sætter appen tilbage til førstestart-tilstanden. Uigenkaldelig.
+- Hvis du bruger TankSync, så slet serversiden **først**: **TankSync → Datagennemsigtighed → Slet konto** fjerner hver række, du ejer, i én transaktion — inklusive selve kontoen og enhver tilknyttet e-mail — og fortæller dig, hvis en tabel ikke kunne slettes. **Glem alle synkroniserede ture** skrubber kun tur-rækkerne.
+- **Tilbagekald et samtykke** når som helst under **Indstillinger → Privatliv og data** — appen stopper den behandling med det samme.
+
+Alle detaljer, inklusive retten til at klage til en tilsynsmyndighed: [Privatliv, profiler og synkronisering → Dine rettigheder under GDPR](User-da-Privacy-Profiles-Sync#dine-rettigheder-under-gdpr) og [Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/da/).
 
 ## Kan jeg bruge appen offline?
 
@@ -126,4 +134,4 @@ Delvist. Favoritter virker offline (senest kendte priser vises). Søgninger kræ
 
 - **Rapportér en fejl:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — brug Bug Report-skabelonen. Vedhæft den gemte fejllog fra Privatlivsoversigten.
 - **Anmod om en funktion:** Feature Request-skabelonen, eller diskuter først i [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Privatlivsspørgsmål:** se [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Privatlivsspørgsmål:** se [Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/da/), eller skriv til udvikleren på fdittgen@gmail.com.

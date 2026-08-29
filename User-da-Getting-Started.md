@@ -39,7 +39,9 @@ Ved den allerførste start viser appen en dedikeret **GDPR-samtykkeskærm** før
 
 - **Lokationstilladelse** — kræves for at finde tankstationer i nærheden af dig. Vælg *Mens appen bruges*. Du kan i stedet bruge et postnummer, hvis du foretrækker aldrig at dele GPS.
 - **Notifikationer** — kræves kun, hvis du vil have prisalarmer.
-- **Diagnostik** — valgfrit. Intet sendes, medmindre du udtrykkeligt trykker *Rapportér problem*.
+- **Diagnostik** — valgfrit og **slået fra som standard**. Nedbrudsrapporter sendes kun til Sentry, hvis du slår *Fejlrapportering* til; ellers sendes intet, og du kan stadig selv *gemme* fejlloggen og vedhæfte den til et GitHub-issue.
+
+Appen viser desuden sin egen korte forklaring **før** systemets dialog for kamera, Bluetooth og notifikationer, så du ved, hvorfor hver tilladelse bedes om. Hvert samtykke er bagefter listet under **Indstillinger → Privatliv og data**, hvor du til enhver tid kan tilbagekalde det. Fuld politik: [Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/da/).
 
 Hvis du afviser lokation, kan du stadig søge via postnummer eller ved at vælge en by på kortet.
 

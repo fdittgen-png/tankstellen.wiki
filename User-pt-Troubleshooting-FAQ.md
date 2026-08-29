@@ -102,7 +102,7 @@ Em telemóveis em paisagem e em tablets (largura ≥ 600 dp) o ecrã Favoritos r
 
 ## Como faço cópia de segurança dos meus dados?
 
-**Definições → Dados → Exportar todos os dados** → ficheiro JSON escrito na pasta pública **Transferências**. Guarda-o em local seguro. Na reinstalação, *Importar* no mesmo ecrã.
+**Definições → Painel de privacidade → Exportar todos os meus dados** → um único ZIP (um JSON por categoria, mais um GPX por viagem) escrito na pasta pública **Transferências**. Guarda-o em local seguro. Na reinstalação, *Importar* no mesmo ecrã.
 
 Os utilizadores de TankSync não precisam de fazer isto — os dados vivem na tua instância Supabase. Nota que os trajetos só sincronizam se também tiveres ligado **Sincronizar trajetos** nas definições do TankSync (é opt-in).
 
@@ -112,9 +112,17 @@ Os utilizadores de TankSync não precisam de fazer isto — os dados vivem na tu
 - Desliza para baixo para atualizar o mapa.
 - Se persistir depois de fechar e reabrir a aplicação, os servidores de mosaicos do OpenStreetMap podem estar a limitar; tenta alguns minutos depois.
 
-## Como elimino todos os meus dados?
+## Como exerço os meus direitos RGPD / apago tudo?
 
-**Definições → Dados → Repor aplicação**. Apaga todas as boxes Hive locais e limpa o armazenamento seguro. Irreversível. Se usas o TankSync, elimina primeiro a tua conta de servidor: **Definições → TankSync → Eliminar conta**, ou limpa só as linhas de viagens com **Esquecer todos os trajetos sincronizados**.
+Tudo se faz dentro da aplicação — sem necessidade de pedido ao suporte. O ponto de partida é **Definições → Painel de privacidade**:
+
+- **Ver** cada categoria que a aplicação guarda (e cada linha do servidor se o TankSync estiver ligado).
+- **Exportar todos os meus dados** → um único ZIP com cada categoria (favoritos, alertas, perfis, itinerários, histórico de preços, veículos, abastecimentos, viagens + GPX, linhas base, lembretes de manutenção, registos de carregamento, registo de consentimentos) mais cada tabela do servidor.
+- **Eliminar todos os dados** → apaga **tudo** no dispositivo — incluindo viagens, linhas base, caches, rastreios de erros, chaves API e tokens — e devolve a aplicação ao estado do primeiro arranque. Irreversível.
+- Se usas o TankSync, elimina **primeiro** o lado do servidor: **TankSync → Transparência de dados → Eliminar conta** remove cada linha que te pertence numa única transação — incluindo a própria conta e qualquer email associado — e avisa-te se alguma tabela não pôde ser apagada. **Esquecer todos os trajetos sincronizados** limpa apenas as linhas de viagens.
+- **Retirar um consentimento** a qualquer momento em **Definições → Privacidade e dados** — a aplicação para de imediato esse tratamento.
+
+Todos os detalhes, incluindo o direito de reclamação junto de uma autoridade de controlo: [Privacidade, perfis e sincronização → Os teus direitos sob o RGPD](User-pt-Privacy-Profiles-Sync#os-teus-direitos-sob-o-rgpd) e a [Política de privacidade v3, 29 de agosto de 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/pt/).
 
 ## Posso usar a aplicação offline?
 
@@ -126,4 +134,4 @@ Parcialmente. Os favoritos funcionam offline (são mostrados os últimos preços
 
 - **Reportar um bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa o template Bug Report. Anexa o registo de erros guardado a partir do Painel de privacidade.
 - **Pedir uma funcionalidade:** template Feature Request, ou discute primeiro em [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Questões de privacidade:** vê [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Questões de privacidade:** vê a [Política de privacidade v3, 29 de agosto de 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/pt/) ou escreve ao programador para fdittgen@gmail.com.

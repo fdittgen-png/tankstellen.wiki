@@ -39,7 +39,9 @@ En el primerísimo arranque la app muestra una **pantalla de consentimiento RGPD
 
 - **Permiso de ubicación** — necesario para encontrar estaciones cercanas. Elige *Mientras se usa la app*. Si prefieres no compartir el GPS nunca, puedes usar el código postal.
 - **Notificaciones** — solo si quieres recibir alertas de precio.
-- **Diagnóstico** — opcional. No se envía nada salvo que pulses explícitamente *Reportar problema*.
+- **Diagnóstico** — opcional y **desactivado por defecto**. Los informes de fallos solo van a Sentry si activas *Informe de errores*; si no, no se envía nada, y siempre puedes *guardar* el registro de errores tú mismo y adjuntarlo a una issue de GitHub.
+
+La app también muestra su propia explicación breve **antes** del aviso del sistema para cámara, Bluetooth y notificaciones, para que sepas por qué se pide cada permiso. Cada consentimiento aparece después en **Ajustes → Privacidad y datos**, donde puedes retirarlo en cualquier momento. Política completa: [Política de privacidad v3, 29 de agosto de 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/es/).
 
 Si rechazas la ubicación, sigues pudiendo buscar por código postal o eligiendo una ciudad en el mapa.
 

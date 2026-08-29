@@ -10,7 +10,7 @@ Sparkilo er en gratis open source-app, der **sænker driftsomkostningerne for di
 2. **Brænd mindre bag rattet** — optag ture med blot din telefons GPS (ingen hardware nødvendig), eller tilslut en hvilken som helst ELM327-kompatibel OBD-II-adapter for live-coaching, scorer pr. tur og de øjeblikke, der spildte brændstof.
 3. **Se hvad du faktisk brugte** — tankningslog (manuel, kvitterings-OCR, OCR af pumpedisplay eller automatisk import ved OBD-II-frakobling), fuld turhistorik med pris pr. tur, CO₂-oversigt og brændstofbudgetprognoser.
 
-Ingen reklamer. Ingen sporing. Ingen Google Play Services. Ingen Firebase. Dine data bliver på din telefon, medmindre du udtrykkeligt aktiverer cloudsynkronisering.
+Privacy-first, GDPR-kompatibel, ingen reklamer, ingen trackere. Ingen Google Play Services. Ingen Firebase. Dine data ligger på din telefon — en søgning sender kun sine koordinater til landets priskilde, kortet henter fliser, og alt andet (cloudsynkronisering, diagnostik) er tilvalg. Du kan eksportere og slette alt direkte i appen.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Hent på Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -29,7 +29,7 @@ Ingen reklamer. Ingen sporing. Ingen Google Play Services. Ingen Firebase. Dine 
 | [EV-opladning](User-da-EV-Charging) | Find ladestandere, filtrer efter stik og effekt |
 | [Forbrug og OBD2](User-da-Consumption-And-OBD2) | GPS-baserede ture, OBD2-turoptagelse, PiP-overlay, automatisk optagelse, tilnærmelsesoverlay |
 | [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions) | 30-dages diagrammer, anbefalinger om "bedste tid at tanke" |
-| [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync) | Multi-profil, GDPR-samtykke, TankSync (tilvalg), dataeksport |
+| [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync) | Multi-profil, GDPR-samtykke, TankSync (tilvalg), GDPR-rettigheder: eksportér og slet alt direkte i appen |
 | [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Ingen priser vises? Fejl i API-nøgle? OBD2 vil ikke forbinde? |
 
 ---

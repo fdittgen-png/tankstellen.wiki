@@ -102,7 +102,7 @@ Auf Querformat-Telefonen und Tablets (Breite ≥ 600 dp) zeigt der Favoriten-Bil
 
 ## Wie sichere ich meine Daten?
 
-**Einstellungen → Daten → Alle Daten exportieren** → JSON-Datei, geschrieben in den öffentlichen **Downloads**-Ordner. Verwahre sie sicher. Bei einer Neuinstallation *Importieren* auf demselben Bildschirm.
+**Einstellungen → Datenschutz-Dashboard → Alle meine Daten exportieren** → ein ZIP (eine JSON pro Kategorie plus eine GPX pro Fahrt), geschrieben in den öffentlichen **Downloads**-Ordner. Verwahre es sicher. Bei einer Neuinstallation *Importieren* auf demselben Bildschirm.
 
 TankSync-Nutzer müssen das nicht tun — die Daten liegen auf deiner Supabase-Instanz. Beachte, dass Trajets nur synchronisieren, wenn du zusätzlich **Trajets synchronisieren** in den TankSync-Einstellungen aktiviert hast (es ist Opt-in).
 
@@ -112,9 +112,17 @@ TankSync-Nutzer müssen das nicht tun — die Daten liegen auf deiner Supabase-I
 - Wische nach unten, um die Karte zu aktualisieren.
 - Wenn es nach Schließen und erneutem Öffnen der App weiterhin auftritt, ratenbegrenzen die OpenStreetMap-Kachelserver evtl. gerade; versuch es in ein paar Minuten erneut.
 
-## Wie lösche ich alle meine Daten?
+## Wie übe ich meine DSGVO-Rechte aus / lösche alles?
 
-**Einstellungen → Daten → App zurücksetzen**. Löscht jede lokale Hive-Box und räumt den sicheren Speicher. Irreversibel. Wenn du TankSync verwendest, lösche zuerst dein Serverkonto: **Einstellungen → TankSync → Konto löschen**, oder lösche nur die Fahrtzeilen mit **Alle synchronisierten Trajets vergessen**.
+Alles geht direkt in der App — keine Support-Anfrage nötig. Ausgangspunkt ist **Einstellungen → Datenschutz-Dashboard**:
+
+- **Einsehen** jeder Kategorie, die die App speichert (und jeder Server-Zeile, wenn TankSync verbunden ist).
+- **Alle meine Daten exportieren** → ein ZIP mit jeder Kategorie (Favoriten, Alarme, Profile, Routen, Preisverlauf, Fahrzeuge, Tankvorgänge, Fahrten + GPX, Baselines, Service-Erinnerungen, Ladeprotokolle, Einwilligungsprotokoll) plus jeder Server-Tabelle.
+- **Alle Daten löschen** → löscht **alles** auf dem Gerät — einschließlich Fahrten, Baselines, Caches, Fehler-Traces, API-Keys und Tokens — und versetzt die App in den Zustand des ersten Starts zurück. Irreversibel.
+- Wenn du TankSync verwendest, lösche **zuerst** die Serverseite: **TankSync → Datentransparenz → Konto löschen** entfernt jede Zeile, die dir gehört, in einer Transaktion — einschließlich des Kontos selbst und einer verknüpften E-Mail — und sagt dir, falls eine Tabelle nicht gelöscht werden konnte. **Alle synchronisierten Trajets vergessen** säubert nur die Fahrtzeilen.
+- **Einwilligung widerrufen** jederzeit in **Einstellungen → Datenschutz & Daten** — die App beendet die Verarbeitung sofort.
+
+Alle Details, einschließlich des Beschwerderechts bei einer Aufsichtsbehörde: [Datenschutz, Profile & Sync → Deine Rechte nach DSGVO](User-de-Privacy-Profiles-Sync#deine-rechte-nach-dsgvo) und die [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/).
 
 ## Kann ich die App offline nutzen?
 
@@ -126,4 +134,4 @@ Teilweise. Favoriten funktionieren offline (zuletzt bekannte Preise werden angez
 
 - **Bug melden:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — verwende die Bug-Report-Vorlage. Hänge das gespeicherte Fehlerprotokoll aus dem Datenschutz-Dashboard an.
 - **Feature anfragen:** Feature-Request-Vorlage oder zuerst in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions) diskutieren.
-- **Datenschutz-Fragen:** siehe [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Datenschutz-Fragen:** siehe die [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/) oder schreibe dem Entwickler an fdittgen@gmail.com.

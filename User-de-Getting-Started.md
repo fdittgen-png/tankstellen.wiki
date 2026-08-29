@@ -39,7 +39,9 @@ Beim allerersten Start zeigt die App vor jeder anderen Oberfläche einen eigenen
 
 - **Standortberechtigung** — erforderlich, um Tankstellen in deiner Nähe zu finden. Wähle *Bei Nutzung der App*. Du kannst stattdessen eine Postleitzahl verwenden, falls du nie GPS teilen möchtest.
 - **Benachrichtigungen** — nur nötig, wenn du Preisalarme möchtest.
-- **Diagnose** — optional. Es wird nichts gesendet, sofern du nicht ausdrücklich *Problem melden* antippst.
+- **Diagnose** — optional und **standardmäßig aus**. Absturzberichte gehen nur dann an Sentry, wenn du *Fehlerberichte* einschaltest; andernfalls wird nichts gesendet, und du kannst das Fehlerprotokoll trotzdem selbst *speichern* und an ein GitHub-Issue anhängen.
+
+Die App zeigt außerdem **vor** der Systemabfrage für Kamera, Bluetooth und Benachrichtigungen eine eigene kurze Erklärung, damit du weißt, wofür jede Berechtigung gebraucht wird. Jede Einwilligung ist später in **Einstellungen → Datenschutz & Daten** aufgelistet, wo du sie jederzeit widerrufen kannst. Vollständige Erklärung: [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/).
 
 Wenn du den Standort ablehnst, kannst du trotzdem nach Postleitzahl suchen oder eine Stadt auf der Karte auswählen.
 

@@ -1,6 +1,6 @@
 # Sparkilo — a cheaper kilometre
 
-**A free, open-source companion app for cutting the running cost of your car** — 17 countries, 23 languages, privacy-first, no ads, no tracking.
+**A free, open-source companion app for cutting the running cost of your car** — 17 countries, 23 languages, privacy-first, GDPR-compliant, no ads, no trackers.
 
 > *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
@@ -64,7 +64,7 @@ Every language version includes the same 10 pages:
 6. **EV Charging** — connectors, power levels, OpenChargeMap
 7. **Consumption & OBD2** — fill-up log, trip recording, eco-coach, driving score, adapter pairing, learning phase
 8. **Price History & Predictions** — 30-day charts, "best time to fill"
-9. **Privacy, Profiles & Sync** — local-first data, optional TankSync, GDPR
+9. **Privacy, Profiles & Sync** — local-first, optional TankSync, your GDPR rights in-app
 10. **Troubleshooting & FAQ** — common issues, no prices, API key errors, adapter won't connect
 
 ---

@@ -102,7 +102,7 @@ Sui telefoni in orizzontale e sui tablet (larghezza ≥ 600 dp) la schermata Pre
 
 ## Come faccio il backup dei miei dati?
 
-**Impostazioni → Dati → Esporta tutti i dati** → file JSON scritto nella cartella pubblica **Download**. Conservalo al sicuro. Alla reinstallazione, *Importa* dalla stessa schermata.
+**Impostazioni → Dashboard Privacy → Esporta tutti i miei dati** → un unico ZIP (un JSON per categoria, più un GPX per viaggio) scritto nella cartella pubblica **Download**. Conservalo al sicuro. Alla reinstallazione, *Importa* dalla stessa schermata.
 
 Gli utenti TankSync non devono fare questo — i dati vivono sulla tua istanza Supabase. Nota che i tragitti si sincronizzano solo se hai attivato anche **Sincronizza tragitti** nelle impostazioni TankSync (è opt-in).
 
@@ -112,9 +112,17 @@ Gli utenti TankSync non devono fare questo — i dati vivono sulla tua istanza S
 - Swipe verso il basso per aggiornare la mappa.
 - Se persiste dopo aver chiuso e riaperto l'app, i server tile di OpenStreetMap potrebbero essere rate-limiting; riprova tra qualche minuto.
 
-## Come elimino tutti i miei dati?
+## Come esercito i miei diritti GDPR / elimino tutto?
 
-**Impostazioni → Dati → Resetta app**. Cancella ogni box Hive locale e pulisce lo storage sicuro. Irreversibile. Se usi TankSync, elimina prima il tuo account server: **Impostazioni → TankSync → Elimina account**, oppure ripulisci solo le righe dei viaggi con **Dimentica tutti i tragitti sincronizzati**.
+Tutto si fa nell'app — nessuna richiesta al supporto necessaria. Il punto di partenza è **Impostazioni → Dashboard Privacy**:
+
+- **Vedi** ogni categoria che l'app conserva (e ogni riga server se TankSync è connesso).
+- **Esporta tutti i miei dati** → un unico ZIP con ogni categoria (preferiti, avvisi, profili, itinerari, storico prezzi, veicoli, rifornimenti, viaggi + GPX, baseline, promemoria di manutenzione, log di ricarica, registro dei consensi) più ogni tabella server.
+- **Elimina tutti i dati** → cancella **tutto** sul dispositivo — inclusi viaggi, baseline, cache, tracce di errore, API key e token — e riporta l'app allo stato del primo avvio. Irreversibile.
+- Se usi TankSync, elimina **prima** il lato server: **TankSync → Trasparenza dati → Elimina account** rimuove ogni riga che ti appartiene in un'unica transazione — incluso l'account stesso e qualsiasi email collegata — e ti dice se una tabella non è stata cancellata. **Dimentica tutti i tragitti sincronizzati** ripulisce solo le righe dei viaggi.
+- **Revoca un consenso** in qualsiasi momento in **Impostazioni → Privacy e dati** — l'app interrompe subito quel trattamento.
+
+Tutti i dettagli, incluso il diritto di reclamo a un'autorità di controllo: [Privacy, profili e sincronizzazione → I tuoi diritti sotto il GDPR](User-it-Privacy-Profiles-Sync#i-tuoi-diritti-sotto-il-gdpr) e la [Privacy policy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/it/).
 
 ## Posso usare l'app offline?
 
@@ -126,4 +134,4 @@ Parzialmente. I preferiti funzionano offline (mostrati gli ultimi prezzi conosci
 
 - **Segnala un bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa il template Bug Report. Allega l'error log salvato dalla Dashboard Privacy.
 - **Richiedi una funzionalità:** template Feature Request, o discutine prima in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Domande sulla privacy:** vedi [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Domande sulla privacy:** vedi la [Privacy policy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/it/) o scrivi allo sviluppatore a fdittgen@gmail.com.

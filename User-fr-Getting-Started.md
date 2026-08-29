@@ -39,7 +39,9 @@ Au tout premier lancement, l'application affiche un **écran dédié au consente
 
 - **Permission de localisation** — nécessaire pour trouver les stations près de vous. Choisissez *Pendant l'utilisation de l'app*. Vous pouvez utiliser un code postal à la place si vous préférez ne jamais partager votre GPS.
 - **Notifications** — uniquement nécessaires si vous souhaitez recevoir des alertes de prix.
-- **Diagnostics** — optionnel. Rien n'est envoyé tant que vous ne touchez pas explicitement *Signaler un problème*.
+- **Diagnostics** — optionnel et **désactivé par défaut**. Les rapports de plantage ne partent vers Sentry que si vous activez *Rapport d'erreurs* ; sinon rien n'est envoyé, et vous pouvez toujours *enregistrer* le journal d'erreurs vous-même et le joindre à une issue GitHub.
+
+L'application affiche aussi sa propre courte explication **avant** la demande système pour l'appareil photo, le Bluetooth et les notifications, pour que vous sachiez pourquoi chaque permission est demandée. Chaque consentement est ensuite listé dans **Paramètres → Confidentialité et données**, où vous pouvez le retirer à tout moment. Politique complète : [Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/).
 
 Si vous refusez la localisation, vous pouvez toujours rechercher par code postal ou en sélectionnant une ville sur la carte.
 

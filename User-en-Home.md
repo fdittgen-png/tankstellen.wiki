@@ -8,7 +8,7 @@ Sparkilo is a free, open-source app for **cutting the running cost of your car**
 2. **Burn less behind the wheel** — record trips with just your phone's GPS (no hardware needed) or plug in any ELM327-compatible OBD-II adapter for live coaching, per-trip scores, and the moments that wasted fuel.
 3. **See what you actually spent** — a fill-up log (type it, scan the pump display, or scan the receipt), consumption and cost stats, a full trip logbook, and a Carbon dashboard for cost and CO₂.
 
-No ads. No tracking. No Google Play Services. No Firebase. No sign-up. Your data stays on your phone unless you explicitly turn on cloud sync.
+Privacy-first, GDPR-compliant, no ads, no trackers. No Google Play Services. No Firebase. No sign-up. Your data lives on your phone — a search sends only its coordinates to the country's price source, the map fetches tiles, and everything else (cloud sync, diagnostics) is opt-in. You can export and delete everything from inside the app.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -27,7 +27,7 @@ No ads. No tracking. No Google Play Services. No Firebase. No sign-up. Your data
 | [EV Charging](User-en-EV-Charging) | Find charging points, filter by connector (CCS / Type 2) and power |
 | [Consumption & OBD2](User-en-Consumption-And-OBD2) | The Fuel tab, fill-ups + OCR, the Carbon dashboard, the Trips logbook, eco-coaching, OBD2 + GPS-only recording |
 | [Price History & Predictions](User-en-Price-History-And-Predictions) | 30-day charts, "best time to fill" recommendations |
-| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Profiles, Basic/Medium/Full presets, the Privacy Dashboard, TankSync (opt-in), export/delete |
+| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Profiles, Basic/Medium/Full presets, the Privacy Dashboard, TankSync (opt-in), GDPR rights: export and delete everything in-app |
 | [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | No prices showing? API-key errors? OBD2 won't connect? |
 
 ---

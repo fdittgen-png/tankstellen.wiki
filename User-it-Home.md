@@ -10,7 +10,7 @@ Sparkilo è un'app gratuita e open-source per **ridurre il costo di gestione del
 2. **Brucia meno al volante** — registra i viaggi solo con il GPS del telefono (nessun hardware richiesto) oppure collega un qualsiasi adattatore OBD-II compatibile ELM327 per coaching in tempo reale, punteggi per tragitto e i momenti che hanno sprecato carburante.
 3. **Vedi quanto hai davvero speso** — registro rifornimenti (manuale, OCR dello scontrino, OCR del display della pompa o importazione automatica alla disconnessione OBD-II), storico completo dei viaggi con costo per tragitto, dashboard CO₂, proiezioni del budget carburante.
 
-Niente pubblicità. Niente tracciamento. Niente Google Play Services. Niente Firebase. I tuoi dati restano sul telefono finché non abiliti esplicitamente la sincronizzazione cloud.
+Privacy-first, conforme al GDPR, niente pubblicità, niente tracker. Niente Google Play Services. Niente Firebase. I tuoi dati vivono sul telefono — una ricerca invia solo le sue coordinate alla fonte prezzi del paese, la mappa carica le tile, e tutto il resto (sync cloud, diagnostica) è opt-in. Puoi esportare ed eliminare tutto dall'app.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -29,7 +29,7 @@ Niente pubblicità. Niente tracciamento. Niente Google Play Services. Niente Fir
 | [Ricarica EV](User-it-EV-Charging) | Trova colonnine di ricarica, filtra per connettore e potenza |
 | [Consumi e OBD2](User-it-Consumption-And-OBD2) | Viaggi solo GPS, registrazione OBD2, overlay PiP, registrazione automatica, overlay di avvicinamento |
 | [Storico prezzi e previsioni](User-it-Price-History-And-Predictions) | Grafici a 30 giorni, consigli "miglior momento per rifornire" |
-| [Privacy, profili e sync](User-it-Privacy-Profiles-Sync) | Multi-profilo, consenso GDPR, TankSync (opt-in), export dati |
+| [Privacy, profili e sync](User-it-Privacy-Profiles-Sync) | Multi-profilo, consenso GDPR, TankSync (opt-in), diritti GDPR: esporta ed elimina tutto dall'app |
 | [Risoluzione problemi e FAQ](User-it-Troubleshooting-FAQ) | Nessun prezzo visualizzato? Errori API key? OBD2 non si connette? |
 
 ---

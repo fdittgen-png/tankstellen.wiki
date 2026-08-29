@@ -10,7 +10,7 @@ Sparkilo é uma aplicação gratuita e de código aberto para **reduzir o custo 
 2. **Queimar menos ao volante** — regista trajetos apenas com o GPS do telemóvel (sem hardware) ou liga qualquer adaptador OBD-II compatível com ELM327 para coaching em direto, pontuação por trajeto e os momentos que desperdiçaram combustível.
 3. **Ver o que gastaste mesmo** — registo de abastecimentos (manual, OCR de recibo, OCR do mostrador da bomba ou importação automática ao desligar do OBD-II), histórico completo de trajetos com custo por trajeto, painel de CO₂ e projeções de orçamento de combustível.
 
-Sem anúncios. Sem rastreio. Sem Google Play Services. Sem Firebase. Os teus dados ficam no teu telemóvel a menos que ativem explicitamente a sincronização na nuvem.
+Privacidade em primeiro lugar, conforme ao RGPD, sem anúncios, sem rastreadores. Sem Google Play Services. Sem Firebase. Os teus dados vivem no teu telemóvel — uma pesquisa envia apenas as suas coordenadas à fonte de preços do país, o mapa carrega mosaicos, e tudo o resto (sincronização na nuvem, diagnósticos) é opt-in. Podes exportar e apagar tudo a partir da própria aplicação.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Disponível no Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -29,7 +29,7 @@ Sem anúncios. Sem rastreio. Sem Google Play Services. Sem Firebase. Os teus dad
 | [Carregamento EV](User-pt-EV-Charging) | Encontrar estações de carregamento, filtrar por conector e potência |
 | [Consumo e OBD2](User-pt-Consumption-And-OBD2) | Trajetos apenas com GPS, gravação de trajetos OBD2, sobreposição PiP, gravação automática, sobreposição de aproximação |
 | [Histórico de preços e previsões](User-pt-Price-History-And-Predictions) | Gráficos de 30 dias, recomendações "melhor hora para abastecer" |
-| [Privacidade, perfis e sincronização](User-pt-Privacy-Profiles-Sync) | Multi-perfil, consentimento RGPD, TankSync (opt-in), exportação de dados |
+| [Privacidade, perfis e sincronização](User-pt-Privacy-Profiles-Sync) | Multi-perfil, consentimento RGPD, TankSync (opt-in), direitos RGPD: exporta e apaga tudo na aplicação |
 | [Resolução de problemas e FAQ](User-pt-Troubleshooting-FAQ) | Sem preços visíveis? Erros de chave API? OBD2 não liga? |
 
 ---

@@ -39,7 +39,9 @@ On the very first launch the app shows a dedicated **GDPR consent screen** befor
 
 - **Location permission** — required to find stations near you. Choose *While using the app*. You can use a postal code instead if you prefer never to share GPS.
 - **Notifications** — needed only if you want price alerts.
-- **Diagnostics** — optional. Nothing is sent unless you explicitly tap *Report issue*.
+- **Diagnostics** — optional and **off by default**. Crash reports go to Sentry only if you switch on *Error reporting*; otherwise nothing is sent, and you can still *Save* the error log yourself and attach it to a GitHub issue.
+
+The app also shows its own short explanation **before** the system prompt for camera, Bluetooth and notifications, so you know why each permission is asked for. Every consent is listed later in **Settings → Privacy & data**, where you can withdraw it at any time. Full policy: [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/).
 
 If you deny location, you can still search by postal code or by picking a city on the map.
 

@@ -8,7 +8,7 @@ Sparkilo ist eine kostenlose Open-Source-App, mit der du die **laufenden Kosten 
 2. **Weniger hinter dem Steuer verbrauchen** — Fahrten allein per GPS deines Telefons aufzeichnen (keine Hardware nötig) oder einen beliebigen ELM327-kompatiblen OBD-II-Adapter einstecken für Live-Coaching, Bewertungen pro Fahrt und die Momente, die Sprit verschwendet haben.
 3. **Sehen, was du wirklich ausgegeben hast** — ein Tankprotokoll (eintippen, Zapfsäulen-Display scannen oder die Quittung scannen), Verbrauchs- und Kosten-Statistiken, ein vollständiges Fahrtenbuch und ein Carbon-Dashboard für Kosten und CO₂.
 
-Keine Werbung. Kein Tracking. Keine Google Play Services. Kein Firebase. Kein Konto. Deine Daten bleiben auf deinem Telefon, sofern du nicht ausdrücklich die Cloud-Synchronisation aktivierst.
+Privacy-first, DSGVO-konform, keine Werbung, keine Tracker. Keine Google Play Services. Kein Firebase. Kein Konto. Deine Daten liegen auf deinem Telefon — eine Suche sendet nur ihre Koordinaten an die Preisquelle des Landes, die Karte lädt Kacheln, und alles andere (Cloud-Sync, Diagnose) ist Opt-in. Du kannst alles direkt in der App exportieren und löschen.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Bei Google Play laden" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -27,7 +27,7 @@ Keine Werbung. Kein Tracking. Keine Google Play Services. Kein Firebase. Kein Ko
 | [EV-Laden](User-de-EV-Charging) | Ladepunkte finden, nach Stecker (CCS / Typ 2) und Leistung filtern |
 | [Verbrauch & OBD2](User-de-Consumption-And-OBD2) | Der Sprit-Tab, Tankvorgänge + OCR, das Carbon-Dashboard, das Fahrtenbuch, Eco-Coaching, OBD2- und GPS-Aufzeichnung |
 | [Preisverlauf & Vorhersagen](User-de-Price-History-And-Predictions) | 30-Tage-Diagramme, "beste Tankzeit"-Empfehlungen |
-| [Datenschutz, Profile & Sync](User-de-Privacy-Profiles-Sync) | Profile, Presets Basis/Mittel/Voll, das Datenschutz-Dashboard, TankSync (Opt-in), Export/Löschen |
+| [Datenschutz, Profile & Sync](User-de-Privacy-Profiles-Sync) | Profile, Presets Basis/Mittel/Voll, das Datenschutz-Dashboard, TankSync (Opt-in), DSGVO-Rechte: alles direkt in der App exportieren und löschen |
 | [Fehlerbehebung & FAQ](User-de-Troubleshooting-FAQ) | Keine Preise sichtbar? API-Key-Fehler? OBD2 verbindet nicht? |
 
 ---

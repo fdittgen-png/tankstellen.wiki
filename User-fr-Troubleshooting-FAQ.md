@@ -102,7 +102,7 @@ Sur les téléphones en paysage et sur les tablettes (largeur ≥ 600 dp), l'éc
 
 ## Comment sauvegarder mes données ?
 
-**Paramètres → Données → Exporter toutes les données** → fichier JSON écrit dans le dossier public **Downloads**. Stockez-le en lieu sûr. À la réinstallation, *Importer* dans le même écran.
+**Paramètres → Tableau de bord de confidentialité → Exporter toutes mes données** → un ZIP (un JSON par catégorie, plus un GPX par trajet) écrit dans le dossier public **Downloads**. Stockez-le en lieu sûr. À la réinstallation, *Importer* dans le même écran.
 
 Les utilisateurs de TankSync n'ont pas besoin de le faire — les données vivent sur votre instance Supabase. Notez que les trajets ne se synchronisent que si vous avez aussi activé **Synchroniser les trajets** dans les paramètres TankSync (c'est opt-in).
 
@@ -112,9 +112,17 @@ Les utilisateurs de TankSync n'ont pas besoin de le faire — les données viven
 - Balayez vers le bas pour rafraîchir la carte.
 - Si cela persiste après fermeture et réouverture de l'application, les serveurs de tuiles OpenStreetMap limitent peut-être le débit ; réessayez quelques minutes plus tard.
 
-## Comment supprimer toutes mes données ?
+## Comment exercer mes droits RGPD / tout supprimer ?
 
-**Paramètres → Données → Réinitialiser l'application**. Efface toutes les box Hive locales et vide le stockage sécurisé. Irréversible. Si vous utilisez TankSync, supprimez d'abord votre compte serveur : **Paramètres → TankSync → Supprimer le compte**, ou effacez uniquement les lignes de trajets avec **Oublier tous les trajets synchronisés**.
+Tout se fait dans l'application — aucune demande au support n'est nécessaire. Le point de départ est **Paramètres → Tableau de bord de confidentialité** :
+
+- **Voir** chaque catégorie que l'application stocke (et chaque ligne serveur si TankSync est connecté).
+- **Exporter toutes mes données** → un ZIP avec chaque catégorie (favoris, alertes, profils, itinéraires, historique des prix, véhicules, pleins, trajets + GPX, références, rappels d'entretien, journaux de recharge, registre de consentement) plus chaque table serveur.
+- **Supprimer toutes les données** → efface **tout** sur l'appareil — y compris trajets, références, caches, traces d'erreur, clés API et jetons — et ramène l'application à l'état du premier lancement. Irréversible.
+- Si vous utilisez TankSync, supprimez **d'abord** le côté serveur : **TankSync → Transparence des données → Supprimer le compte** retire chaque ligne qui vous appartient en une seule transaction — y compris le compte lui-même et tout e-mail associé — et vous indique si une table n'a pas pu être effacée. **Oublier tous les trajets synchronisés** n'efface que les lignes de trajets.
+- **Retirer un consentement** à tout moment dans **Paramètres → Confidentialité et données** — l'application arrête immédiatement ce traitement.
+
+Tous les détails, y compris le droit de réclamation auprès d'une autorité de contrôle : [Confidentialité, profils et synchronisation → Vos droits sous le RGPD](User-fr-Privacy-Profiles-Sync#vos-droits-sous-le-rgpd) et la [Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/).
 
 ## Puis-je utiliser l'application hors ligne ?
 
@@ -126,4 +134,4 @@ Partiellement. Les favoris fonctionnent hors ligne (derniers prix connus affich�
 
 - **Signaler un bug :** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — utilisez le template Bug Report. Joignez le journal d'erreurs enregistré depuis le Tableau de bord de confidentialité.
 - **Demander une fonctionnalité :** template Feature Request, ou discutez d'abord dans les [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Questions de confidentialité :** voir [PRIVACY.md](https://github.com/fdittgen-png/tankstellen/blob/master/PRIVACY.md).
+- **Questions de confidentialité :** voir la [Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/) ou écrivez au développeur à fdittgen@gmail.com.

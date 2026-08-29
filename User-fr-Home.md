@@ -8,7 +8,7 @@ Sparkilo est une application gratuite et open-source pour **réduire le coût d'
 2. **Brûler moins au volant** — enregistrez vos trajets avec le simple GPS du téléphone (aucun matériel requis) ou branchez n'importe quel adaptateur OBD-II compatible ELM327 pour un coaching en direct, des scores par trajet et la mise en évidence des moments qui ont gaspillé du carburant.
 3. **Voir ce que vous avez réellement dépensé** — un journal des pleins (saisie, scan de l'afficheur de pompe, ou scan du ticket), des statistiques de consommation et de coût, un carnet de trajets complet et un tableau de bord Carbone pour le coût et le CO₂.
 
-Pas de publicité. Pas de pistage. Pas de Google Play Services. Pas de Firebase. Pas de compte. Vos données restent sur votre téléphone tant que vous n'activez pas explicitement la synchronisation dans le cloud.
+Privacy-first, conforme au RGPD, sans publicité, sans traceurs. Pas de Google Play Services. Pas de Firebase. Pas de compte. Vos données vivent sur votre téléphone — une recherche n'envoie que ses coordonnées à la source de prix du pays, la carte charge des tuiles, et tout le reste (synchronisation cloud, diagnostics) est opt-in. Vous pouvez tout exporter et tout supprimer depuis l'application.
 
 <a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
   <img alt="Disponible sur Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
@@ -27,7 +27,7 @@ Pas de publicité. Pas de pistage. Pas de Google Play Services. Pas de Firebase.
 | [Recharge VE](User-fr-EV-Charging) | Trouver des bornes, filtrer par connecteur (CCS / Type 2) et puissance |
 | [Consommation et OBD2](User-fr-Consumption-And-OBD2) | L'onglet Carburant, pleins + OCR, le tableau de bord Carbone, le carnet de trajets, l'éco-coaching, enregistrement OBD2 et GPS seul |
 | [Historique des prix et prédictions](User-fr-Price-History-And-Predictions) | Graphiques sur 30 jours, recommandations « meilleur moment pour faire le plein » |
-| [Confidentialité, profils et synchronisation](User-fr-Privacy-Profiles-Sync) | Profils, préréglages Basique/Moyen/Complet, le Tableau de bord Confidentialité, TankSync (opt-in), export/suppression |
+| [Confidentialité, profils et synchronisation](User-fr-Privacy-Profiles-Sync) | Profils, préréglages Basique/Moyen/Complet, le Tableau de bord Confidentialité, TankSync (opt-in), droits RGPD : tout exporter et tout supprimer depuis l'app |
 | [Dépannage et FAQ](User-fr-Troubleshooting-FAQ) | Pas de prix affichés ? Erreur de clé API ? OBD2 qui refuse de se connecter ? |
 
 ---

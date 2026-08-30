@@ -96,8 +96,13 @@ Gå til **Indstillinger → Landingsskærm**. Du kan vælge, hvad der åbnes, n�
 
 ## 8. Enheder
 
-Under **Indstillinger → Enheder** kan du vælge, hvordan afstande, mængder og priser vises. Standarderne varierer pr. land: metrisk (km, L, €/L) i det kontinentale Europa; semi-imperial (mi for afstandsskilte i UK, c/L for AU osv.) hvor det giver mening.
+Under **Indstillinger → Enheder** kan du vælge, hvordan afstande, mængder og priser vises. Standarderne varierer pr. land: metrisk (km, L, €/L) i det kontinentale Europa; semi-imperial (mi for afstandsskilte i UK, c/L for AU osv.) hvor det giver mening. Forbrugsenheden (L/100 km, km/L, mpg) er sin egen indstilling under **Enheder & visning**.
 
+## 9. Indstillingerne i et overblik
+
+Indstillingerne er et **træ i to niveauer**: en rod med emnefliser — **Profiler & region · Køretøjer & OBD2 · Kørsel & forbrug · Priser & advarsler · Enheder & visning · Funktioner & brugstilstand · Datakilder & placering · Synkronisering & konto · Privatliv & data · Sikkerhedskopi & gendannelse · Avanceret & udvikler · Om** — og én skærm pr. emne. Et **søgefelt** øverst filtrerer fliserne efter nøgleord (prøv „radius“, „OBD2“, „tema“). Hver parameter har præcis **ét hjem**, og hver flise bærer en rækkeviddemærkat — *denne profil*, *alle profiler* eller *dette køretøj* — så du ved, hvad en ændring påvirker.
+
+To indstillinger, der er værd at kende fra dag ét: **Enheder & visning → Forbrugsenhed** (automatisk efter land — mpg i UK/USA, ellers L/100 km — eller dit eget valg: L/100 km, km/L, mpg) og **Kørsel & forbrug → Vindue for live-forbrug** (tallet „Seneste 5 s“ på optagelsesskærmen; 3, 5, 10 eller 30 s).
 ---
 
 **Næste:** [Find tankstationer →](User-da-Finding-Stations)

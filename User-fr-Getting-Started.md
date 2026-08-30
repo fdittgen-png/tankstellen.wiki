@@ -109,8 +109,13 @@ Allez dans **Paramètres → Écran d'arrivée**. Vous pouvez choisir ce qui s'o
 
 ## 9. Unités
 
-Sous **Paramètres → Unités**, vous pouvez choisir comment les distances, volumes et prix sont affichés. Les valeurs par défaut sont propres à chaque pays : métriques (km, L, €/L) en Europe continentale ; pseudo-impériales (mi pour les panneaux de distance au Royaume-Uni, c/L en AU, etc.) là où c'est pertinent.
+Sous **Paramètres → Unités**, vous pouvez choisir comment les distances, volumes et prix sont affichés. Les valeurs par défaut sont propres à chaque pays : métriques (km, L, €/L) en Europe continentale ; pseudo-impériales (mi pour les panneaux de distance au Royaume-Uni, c/L en AU, etc.) là où c'est pertinent. L'unité de consommation (L/100 km, km/L, mpg) est un réglage à part sous **Unités et affichage**.
 
+## 10. Les réglages en un coup d'œil
+
+Les réglages forment un **arbre à deux niveaux** : une racine de tuiles thématiques — **Profils et région · Véhicules et OBD2 · Conduite et consommation · Prix et alertes · Unités et affichage · Fonctions et mode d'utilisation · Sources de données et position · Synchronisation et compte · Confidentialité et données · Sauvegarde et restauration · Avancé et développeur · À propos** — et un écran par thème. Un **champ de recherche** en haut filtre les tuiles par mot-clé (essayez « rayon », « OBD2 », « thème »). Chaque paramètre a exactement **un seul emplacement**, et chaque tuile porte une étiquette de portée — *ce profil*, *tous les profils* ou *ce véhicule* — pour savoir ce qu'un changement affecte.
+
+Deux réglages à connaître dès le début : **Unités et affichage → Unité de consommation** (automatique selon le pays — mpg au Royaume-Uni/États-Unis, L/100 km ailleurs — ou votre choix : L/100 km, km/L, mpg) et **Conduite et consommation → Fenêtre de consommation en direct** (la valeur « 5 dernières s » sur l'écran d'enregistrement ; 3, 5, 10 ou 30 s).
 ---
 
 **Suivant :** [Trouver des stations →](User-fr-Finding-Stations)

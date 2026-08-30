@@ -96,8 +96,13 @@ Vai in **Impostazioni → Schermata iniziale**. Puoi scegliere cosa si apre quan
 
 ## 8. Unità
 
-In **Impostazioni → Unità** puoi scegliere come mostrare distanze, volumi e prezzi. I valori predefiniti dipendono dal paese: metrico (km, L, €/L) nell'Europa continentale; imperiale-style (mi per i cartelli stradali nel Regno Unito, c/L per AU, ecc.) dove appropriato.
+In **Impostazioni → Unità** puoi scegliere come mostrare distanze, volumi e prezzi. I valori predefiniti dipendono dal paese: metrico (km, L, €/L) nell'Europa continentale; imperiale-style (mi per i cartelli stradali nel Regno Unito, c/L per AU, ecc.) dove appropriato. L'unità di consumo (L/100 km, km/L, mpg) è un'impostazione a sé in **Unità e visualizzazione**.
 
+## 9. Le impostazioni in breve
+
+Le impostazioni sono un **albero a due livelli**: una radice di riquadri per argomento — **Profili e regione · Veicoli e OBD2 · Guida e consumo · Prezzi e avvisi · Unità e visualizzazione · Funzioni e modalità d'uso · Fonti dati e posizione · Sincronizzazione e account · Privacy e dati · Backup e ripristino · Avanzate e sviluppatore · Informazioni** — e una schermata per argomento. Un **campo di ricerca** in alto filtra i riquadri per parola chiave (prova «raggio», «OBD2», «tema»). Ogni parametro ha esattamente **una sola casa**, e ogni riquadro porta un'etichetta di ambito — *questo profilo*, *tutti i profili* o *questo veicolo* — così sai cosa influenza una modifica.
+
+Due impostazioni da conoscere fin dal primo giorno: **Unità e visualizzazione → Unità di consumo** (automatica per paese — mpg in Regno Unito/USA, L/100 km altrove — o a tua scelta: L/100 km, km/L, mpg) e **Guida e consumo → Finestra del consumo in tempo reale** (il valore «Ultimi 5 s» nella schermata di registrazione; 3, 5, 10 o 30 s).
 ---
 
 **Prossimo:** [Trovare stazioni →](User-it-Finding-Stations)

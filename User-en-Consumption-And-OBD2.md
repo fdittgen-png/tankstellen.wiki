@@ -124,6 +124,10 @@ When you've paired an adapter to a vehicle, the app can take recording fully han
 
 > **Platform note:** Auto-record is **verified on Android**. On iOS, the OS-level background wake required for "auto-connect when the adapter powers up" is still in progress (tracked by issue #1542). Until that ships, iOS users start trips manually.
 
+## The live consumption figure
+
+While a trip is recording, the headline number is your **average over the last 5 seconds** (fuel burned ÷ distance covered — what a dashboard trip computer shows), labelled **"Last 5 s"**; at a standstill it switches to **L/h**. Change the window under **Settings → Driving & consumption → Live consumption window** (3 / 5 / 10 / 30 s) and the unit under **Units & display → Consumption unit** — the same unit is used on the banner, the PiP tile, the Live Activity and the trip average.
+
 ## Hands-free recording screen in landscape
 
 When you turn the phone **sideways while a trip is recording**, the recording screen switches to a dedicated **zero-touch, glanceable layout** built for someone who is actually driving — everything is visible at once, in large high-contrast type, with **no scrolling and no small buttons to hunt for**. Portrait keeps the familiar scrolling list; landscape is the in-car view.

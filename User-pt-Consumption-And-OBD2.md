@@ -90,6 +90,10 @@ Quando emparelhaste um adaptador a um veículo, a aplicação pode tornar a grav
 
 > **Nota de plataforma:** A gravação automática está **verificada em Android**. Em iOS, o acordar em segundo plano ao nível do SO necessário para "ligar automaticamente quando o adaptador é alimentado" ainda está em curso (acompanhado pela issue #1542). Até isso chegar, os utilizadores iOS começam os trajetos manualmente.
 
+## O valor de consumo em direto
+
+Enquanto uma viagem está a ser gravada, o número principal é a tua **média dos últimos 5 segundos** (combustível queimado ÷ distância percorrida — o que o computador de bordo mostra), com a etiqueta **«Últimos 5 s»**; parado muda para **L/h**. Muda a janela em **Definições → Condução e consumo → Janela de consumo em direto** (3 / 5 / 10 / 30 s) e a unidade em **Unidades e apresentação → Unidade de consumo** — a mesma unidade é usada na faixa, no mosaico PiP, na Live Activity e na média da viagem.
+
 ## Ecrã de gravação mãos-livres em paisagem
 
 Quando viras o telemóvel **de lado enquanto um trajeto está a ser gravado**, o ecrã de gravação muda para uma **disposição sem toque, legível de relance**, pensada para quem está mesmo a conduzir — tudo é visível ao mesmo tempo, em letra grande e de alto contraste, **sem deslocamento e sem botões pequenos para procurar**. O modo vertical mantém a lista deslizável habitual; o horizontal é a vista no carro.

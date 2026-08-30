@@ -90,6 +90,10 @@ Når du har parret en adapter med et køretøj, kan appen overtage optagelsen he
 
 > **Platformsnote:** Automatisk optagelse er **verificeret på Android**. På iOS er den baggrundsopvågning på OS-niveau, der kræves for "automatisk forbindelse, når adapteren tændes", stadig i gang (sporet af issue #1542). Indtil det er sendt, starter iOS-brugere ture manuelt.
 
+## Live-forbrugstallet
+
+Mens en tur optages, er det store tal dit **gennemsnit over de seneste 5 sekunder** (brændt brændstof ÷ kørt distance — det, bilens kørecomputer viser), mærket **„Seneste 5 s“**; i stilstand skifter det til **L/h**. Skift vinduet under **Indstillinger → Kørsel & forbrug → Vindue for live-forbrug** (3 / 5 / 10 / 30 s) og enheden under **Enheder & visning → Forbrugsenhed** — samme enhed bruges i banneret, PiP-flisen, Live Activity og turgennemsnittet.
+
 ## Håndfri optagelsesskærm i liggende format
 
 Når du drejer telefonen **på siden, mens en tur optages**, skifter optagelsesskærmen til et dedikeret **berøringsfrit layout, der kan aflæses med et blik**, bygget til en, der faktisk kører — alt er synligt på én gang, i stor, kontrastrig skrift, **uden scrolling og uden små knapper at lede efter**. Stående format beholder den velkendte rullende liste; liggende format er i-bilen-visningen.

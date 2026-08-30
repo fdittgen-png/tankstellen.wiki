@@ -90,6 +90,10 @@ Cuando has emparejado un adaptador con un vehículo, la app puede dejar el regis
 
 > **Nota de plataforma:** la grabación automática está **verificada en Android**. En iOS, la activación en segundo plano a nivel del sistema operativo necesaria para "auto-conectar cuando el adaptador se enciende" está aún en curso (issue #1542). Hasta que llegue, los usuarios de iOS inician los trayectos manualmente.
 
+## La cifra de consumo en directo
+
+Mientras se graba un viaje, el número principal es tu **promedio de los últimos 5 segundos** (combustible quemado ÷ distancia recorrida — lo que muestra el ordenador de a bordo), etiquetado **«Últimos 5 s»**; parado cambia a **L/h**. Cambia la ventana en **Ajustes → Conducción y consumo → Ventana de consumo en directo** (3 / 5 / 10 / 30 s) y la unidad en **Unidades y visualización → Unidad de consumo** — la misma unidad se usa en la barra, el mosaico PiP, la Live Activity y el promedio del viaje.
+
 ## Pantalla de grabación manos libres en horizontal
 
 Cuando giras el móvil **de lado mientras un trayecto se está grabando**, la pantalla de grabación cambia a una **disposición sin contacto y legible de un vistazo** pensada para alguien que de verdad está conduciendo — todo se ve a la vez, en letra grande y de alto contraste, **sin desplazamiento y sin botones pequeños que buscar**. El modo vertical conserva la lista deslizable de siempre; el horizontal es la vista en el coche.

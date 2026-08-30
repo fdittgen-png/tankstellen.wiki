@@ -124,6 +124,10 @@ Sobald du einen Adapter mit einem Fahrzeug gekoppelt hast, kann die App die Aufz
 
 > **Plattform-Hinweis:** Auto-Aufzeichnung ist **auf Android verifiziert**. Auf iOS ist das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" noch in Arbeit (verfolgt durch Issue #1542). Bis das ausgeliefert ist, starten iOS-Nutzer Fahrten manuell.
 
+## Der Live-Verbrauchswert
+
+Während einer Aufzeichnung ist die große Zahl dein **Durchschnitt der letzten 5 Sekunden** (verbrannter Kraftstoff ÷ gefahrene Strecke — wie der Bordcomputer), beschriftet mit **„Letzte 5 s“**; im Stand wechselt sie auf **L/h**. Das Fenster änderst du unter **Einstellungen → Fahren & Verbrauch → Live-Verbrauchsfenster** (3 / 5 / 10 / 30 s), die Einheit unter **Einheiten & Darstellung → Verbrauchseinheit** — dieselbe Einheit gilt für Banner, PiP-Kachel, Live Activity und den Fahrtdurchschnitt.
+
 ## Freihändiger Aufzeichnungs-Bildschirm im Querformat
 
 Wenn du das Telefon **während einer laufenden Aufzeichnung quer drehst**, wechselt der Aufzeichnungs-Bildschirm zu einem eigens gestalteten **berührungsfreien, auf einen Blick erfassbaren Layout** für jemanden, der tatsächlich fährt — alles ist gleichzeitig sichtbar, in großer, kontrastreicher Schrift, **ohne Scrollen und ohne kleine Buttons, die man suchen muss**. Das Hochformat behält die vertraute scrollende Liste; das Querformat ist die Im-Auto-Ansicht.

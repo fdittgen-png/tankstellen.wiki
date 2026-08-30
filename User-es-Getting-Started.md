@@ -96,8 +96,13 @@ Ve a **Ajustes → Pantalla de inicio**. Puedes elegir qué se abre cuando pulsa
 
 ## 8. Unidades
 
-En **Ajustes → Unidades** puedes elegir cómo se muestran las distancias, volúmenes y precios. Los valores por defecto son por país: métrico (km, L, €/L) en Europa continental; tipo imperial (mi para señales de distancia en el Reino Unido, c/L para AU, etc.) donde corresponda.
+En **Ajustes → Unidades** puedes elegir cómo se muestran las distancias, volúmenes y precios. Los valores por defecto son por país: métrico (km, L, €/L) en Europa continental; tipo imperial (mi para señales de distancia en el Reino Unido, c/L para AU, etc.) donde corresponda. La unidad de consumo (L/100 km, km/L, mpg) es un ajuste propio en **Unidades y visualización**.
 
+## 9. Los ajustes de un vistazo
+
+Los ajustes son un **árbol de dos niveles**: una raíz de tarjetas por tema — **Perfiles y región · Vehículos y OBD2 · Conducción y consumo · Precios y alertas · Unidades y visualización · Funciones y modo de uso · Fuentes de datos y ubicación · Sincronización y cuenta · Privacidad y datos · Copia de seguridad y restauración · Avanzado y desarrollador · Acerca de** — y una pantalla por tema. Un **campo de búsqueda** arriba filtra las tarjetas por palabra clave (prueba «radio», «OBD2», «tema»). Cada parámetro tiene exactamente **un solo lugar**, y cada tarjeta lleva una etiqueta de alcance — *este perfil*, *todos los perfiles* o *este vehículo* — para saber a qué afecta un cambio.
+
+Dos ajustes que conviene conocer desde el primer día: **Unidades y visualización → Unidad de consumo** (automática por país — mpg en Reino Unido/EE. UU., L/100 km en el resto — o tu elección: L/100 km, km/L, mpg) y **Conducción y consumo → Ventana de consumo en directo** (la cifra «Últimos 5 s» de la pantalla de grabación; 3, 5, 10 o 30 s).
 ---
 
 **Siguiente:** [Buscar estaciones →](User-es-Finding-Stations)

@@ -90,6 +90,10 @@ Quando hai associato un adattatore a un veicolo, l'app può rendere la registraz
 
 > **Nota piattaforma:** La registrazione automatica è **verificata su Android**. Su iOS, il wake-up a livello OS in background necessario per "auto-connessione quando l'adattatore si accende" è ancora in lavorazione (tracciato dall'issue #1542). Finché non sarà rilasciato, gli utenti iOS avviano i tragitti manualmente.
 
+## Il consumo in tempo reale
+
+Durante la registrazione di un viaggio, il numero principale è la tua **media degli ultimi 5 secondi** (carburante bruciato ÷ distanza percorsa — ciò che mostra il computer di bordo), etichettata **«Ultimi 5 s»**; da fermo passa a **L/h**. Cambia la finestra in **Impostazioni → Guida e consumo → Finestra del consumo in tempo reale** (3 / 5 / 10 / 30 s) e l'unità in **Unità e visualizzazione → Unità di consumo** — la stessa unità è usata nel banner, nel riquadro PiP, nella Live Activity e nella media del viaggio.
+
 ## Schermata di registrazione a mani libere in orizzontale
 
 Quando ruoti il telefono **di lato mentre un tragitto è in registrazione**, la schermata di registrazione passa a un **layout senza tocco, leggibile a colpo d'occhio**, pensato per chi sta davvero guidando — tutto è visibile in una volta, in caratteri grandi ad alto contrasto, **senza scorrimento e senza piccoli pulsanti da cercare**. Il verticale mantiene la familiare lista scorrevole; l'orizzontale è la vista in auto.

@@ -96,8 +96,13 @@ Vai a **Definições → Ecrã inicial**. Podes escolher o que abre quando tocas
 
 ## 8. Unidades
 
-Em **Definições → Unidades** podes escolher como as distâncias, volumes e preços são mostrados. As predefinições variam por país: métrico (km, L, €/L) na Europa continental; tipo imperial (mi para distância no Reino Unido, c/L para AU, etc.) onde apropriado.
+Em **Definições → Unidades** podes escolher como as distâncias, volumes e preços são mostrados. As predefinições variam por país: métrico (km, L, €/L) na Europa continental; tipo imperial (mi para distância no Reino Unido, c/L para AU, etc.) onde apropriado. A unidade de consumo (L/100 km, km/L, mpg) é uma definição própria em **Unidades e apresentação**.
 
+## 9. As definições num relance
+
+As definições são uma **árvore de dois níveis**: uma raiz de mosaicos por tema — **Perfis e região · Veículos e OBD2 · Condução e consumo · Preços e alertas · Unidades e apresentação · Funcionalidades e modo de utilização · Fontes de dados e localização · Sincronização e conta · Privacidade e dados · Cópia de segurança e restauro · Avançado e programador · Acerca** — e um ecrã por tema. Um **campo de pesquisa** no topo filtra os mosaicos por palavra-chave (experimenta «raio», «OBD2», «tema»). Cada parâmetro tem exatamente **um só lugar**, e cada mosaico traz uma etiqueta de âmbito — *este perfil*, *todos os perfis* ou *este veículo* — para saberes o que uma alteração afeta.
+
+Duas definições a conhecer desde o primeiro dia: **Unidades e apresentação → Unidade de consumo** (automática por país — mpg no Reino Unido/EUA, L/100 km no resto — ou à tua escolha: L/100 km, km/L, mpg) e **Condução e consumo → Janela de consumo em direto** (o valor «Últimos 5 s» no ecrã de gravação; 3, 5, 10 ou 30 s).
 ---
 
 **Seguinte:** [Encontrar estações →](User-pt-Finding-Stations)

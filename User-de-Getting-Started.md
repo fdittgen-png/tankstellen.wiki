@@ -109,8 +109,13 @@ Gehe zu **Einstellungen → Startbildschirm**. Du kannst festlegen, was beim Tip
 
 ## 9. Einheiten
 
-Unter **Einstellungen → Einheiten** kannst du wählen, wie Entfernungen, Volumen und Preise angezeigt werden. Standard ist je Land: metrisch (km, L, €/L) in Kontinentaleuropa; imperial-ähnlich (mi für Entfernungsschilder im UK, c/L für AU usw.) wo angebracht.
+Unter **Einstellungen → Einheiten** kannst du wählen, wie Entfernungen, Volumen und Preise angezeigt werden. Standard ist je Land: metrisch (km, L, €/L) in Kontinentaleuropa; imperial-ähnlich (mi für Entfernungsschilder im UK, c/L für AU usw.) wo angebracht. Die Verbrauchseinheit (L/100 km, km/L, mpg) ist eine eigene Einstellung unter **Einheiten & Darstellung**.
 
+## 10. Die Einstellungen im Überblick
+
+Die Einstellungen sind ein **zweistufiger Baum**: eine Startseite mit Themen-Kacheln — **Profile & Region · Fahrzeuge & OBD2 · Fahren & Verbrauch · Preise & Alarme · Einheiten & Darstellung · Funktionen & Nutzungsmodus · Datenquellen & Standort · Synchronisierung & Konto · Datenschutz & Daten · Sicherung & Wiederherstellung · Erweitert & Entwickler · Über** — und ein Bildschirm pro Thema. Ein **Suchfeld** oben filtert die Kacheln nach Stichwort (z. B. „Radius“, „OBD2“, „Design“). Jeder Parameter hat genau **ein Zuhause**, und jede Kachel trägt eine Geltungsangabe — *dieses Profil*, *alle Profile* oder *dieses Fahrzeug* — damit klar ist, was eine Änderung betrifft.
+
+Zwei Einstellungen, die man von Anfang an kennen sollte: **Einheiten & Darstellung → Verbrauchseinheit** (automatisch nach Land — mpg in GB/US, sonst L/100 km — oder eigene Wahl: L/100 km, km/L, mpg) und **Fahren & Verbrauch → Live-Verbrauchsfenster** (der Wert „Letzte 5 s“ auf dem Aufzeichnungsbildschirm; 3, 5, 10 oder 30 s).
 ---
 
 **Weiter:** [Tankstellen finden →](User-de-Finding-Stations)

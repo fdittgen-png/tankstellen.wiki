@@ -124,6 +124,10 @@ Une fois qu'un adaptateur est appairé à un véhicule, l'application peut prend
 
 > **Note plateforme :** l'enregistrement automatique est **vérifié sur Android**. Sur iOS, le réveil en arrière-plan au niveau de l'OS nécessaire à « l'auto-connexion à la mise sous tension de l'adaptateur » est encore en chantier (suivi par l'issue #1542). Tant qu'il n'est pas livré, les utilisateurs iOS démarrent les trajets manuellement.
 
+## La consommation en direct
+
+Pendant l'enregistrement d'un trajet, le grand chiffre est votre **moyenne sur les 5 dernières secondes** (carburant brûlé ÷ distance parcourue — ce qu'affiche l'ordinateur de bord), étiqueté **« 5 dernières s »** ; à l'arrêt il passe en **L/h**. Changez la fenêtre sous **Réglages → Conduite et consommation → Fenêtre de consommation en direct** (3 / 5 / 10 / 30 s) et l'unité sous **Unités et affichage → Unité de consommation** — la même unité est utilisée sur le bandeau, la tuile PiP, la Live Activity et la moyenne du trajet.
+
 ## Écran d'enregistrement mains libres en paysage
 
 Quand vous tournez le téléphone **à l'horizontale pendant un enregistrement en cours**, l'écran d'enregistrement bascule vers une **disposition sans contact, lisible d'un coup d'œil**, conçue pour quelqu'un qui conduit réellement — tout est visible en même temps, en gros caractères à fort contraste, **sans défilement et sans petits boutons à chercher**. Le portrait conserve la liste défilante familière ; le paysage est la vue en voiture.

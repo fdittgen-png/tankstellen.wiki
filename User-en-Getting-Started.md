@@ -109,8 +109,13 @@ Go to **Settings → Landing screen**. You can choose what opens when you tap th
 
 ## 9. Units
 
-Under **Settings → Units** you can pick how distances, volumes and prices are shown. Defaults are per country: metric (km, L, €/L) in continental Europe; imperial-ish (mi for distance signs in the UK, c/L for AU, etc.) where appropriate.
+Under **Settings → Units** you can pick how distances, volumes and prices are shown. Defaults are per country: metric (km, L, €/L) in continental Europe; imperial-ish (mi for distance signs in the UK, c/L for AU, etc.) where appropriate. The consumption unit (L/100 km, km/L, mpg) is its own setting under **Units & display**.
 
+## 10. Settings at a glance
+
+Settings is a **two-level tree**: a root of topic tiles — **Profiles & region · Vehicles & OBD2 · Driving & consumption · Prices & alerts · Units & display · Features & use mode · Data sources & location · Sync & account · Privacy & data · Backup & restore · Advanced & developer · About** — and one screen per topic. A **search field** at the top filters the tiles by keyword (try "radius", "OBD2", "theme"). Every parameter has exactly **one home**, and each tile carries a scope label — *this profile*, *all profiles* or *this vehicle* — so you know what a change affects.
+
+Two settings worth knowing from day one: **Units & display → Consumption unit** (automatic by country — mpg in the UK/US, L/100 km elsewhere — or your own pick of L/100 km, km/L, mpg) and **Driving & consumption → Live consumption window** (the "Last 5 s" figure on the recording screen; choose 3, 5, 10 or 30 s).
 ---
 
 **Next:** [Finding Stations →](User-en-Finding-Stations)

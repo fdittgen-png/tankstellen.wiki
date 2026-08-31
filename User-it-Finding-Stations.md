@@ -1,129 +1,168 @@
 # Trovare stazioni
 
-## Il FAB centrale di ricerca
-
-Ogni scheda della barra di navigazione in basso si avvolge attorno a un grande **FAB di ricerca** centrale. È l'unico bersaglio per trovare stazioni in tutta l'app:
-
-- **Da qualsiasi scheda** → apre il ramo Ricerca.
-- **Nei risultati di ricerca o nella vista Mappa** → apre la scheda dei **Criteri** (tipo carburante, raggio, sorgente, modalità percorso).
-- **Dentro la scheda dei Criteri** → un secondo tocco **avvia** la ricerca.
-
-Il pulsante è consapevole del contesto: la sua icona e il suo tooltip cambiano per riflettere cosa farà, e in modalità percorso è disattivato finché non hai inserito una destinazione. I vecchi pulsanti inline "Cerca nei dintorni" e "Cerca lungo il percorso" sono spariti — ora pensa a tutto il FAB.
-
-## Modalità di ricerca
-
-Nella scheda dei Criteri scegli come l'app cerca le stazioni:
-
-### Vicine (GPS)
-Usa la tua posizione attuale. Scegli:
-- **Tipo carburante** — Diesel, E5, E10, Super 98, LPG, CNG o ricarica EV (l'elenco si adatta al tuo paese)
-- **Raggio** — da 1 a 50 km
-- **Ordinamento** — per prezzo (predefinito) o per distanza
-
-L'elenco risultati mostra brand, indirizzo, stato di apertura, freschezza ("2 min fa") e prezzo.
-
-### Per codice postale
-Digita un codice postale che corrisponda al formato del tuo paese attivo (5 cifre DE, 5 cifre FR, 4 cifre AT, ecc.). Utile per controllare i prezzi prima di un viaggio.
-
-### Per città
-Digita il nome di una città. L'app usa OpenStreetMap Nominatim per il geocoding. I risultati restano in cache per 24 ore.
-
-### Lungo un percorso
-Cambia la sorgente in **Percorso** e inserisci una destinazione — vedi [Pianificazione percorso](User-it-Route-Planning) per il flusso completo, inclusa la modalità "Migliori soste".
-
-## Filtri
-
-Dentro la scheda dei Criteri, tocca la riga dei filtri per restringere:
-
-- **Aperto ora** — esclude le stazioni chiuse
-- **Servizi** — autolavaggio, negozio, bagni, aria, idropulitrice (quando segnalati dalla fonte dati)
-- **Metodi di pagamento accettati** — Apple Pay, Google Pay, contactless, app di brand, ecc.
-- **Stazioni ignorate** — le stazioni nascoste in precedenza restano nascoste in tutte le ricerche
-
-## Radar stazioni
-
-Il **Radar stazioni** è una scansione live con un solo tocco, centrata sulla tua posizione GPS attuale. Si distingue da una ricerca normale perché aggiorna attivamente la tua posizione e interroga un ampio corridoio di 60 km di stazioni nei dintorni, poi unisce un recupero diretto nel raggio così che il risultato includa sempre tutto ciò che troverebbe una ricerca normale.
-
-![Radar stazioni — il pulsante Avvia radar stazioni nella vista a schermo diviso con elenco risultati e mappa](screenshots/radar-start.png)
-
-**Come usarlo:**
-
-1. Lancia una normale ricerca nei dintorni per ottenere un primo elenco risultati.
-2. In basso a destra nei risultati appare un pulsante fluttuante **Avvia radar stazioni**.
-3. Toccalo — l'app aggiorna il GPS, recupera e mette in cache le posizioni delle stazioni e passa l'elenco alla modalità *risultato Radar stazioni*.
-4. I risultati sono ordinati per distanza, con i prezzi per il tuo tipo di carburante preferito.
-5. Tocca **Ferma radar** (lo stesso pulsante, ora con un'icona di stop) per chiudere e tornare all'elenco normale.
-
-Il radar mantiene basso il traffico di rete: le *posizioni* delle stazioni sono stabili (i piazzali non si spostano), quindi restano in cache fino a un'ora e vengono riusate tra un tocco e l'altro. Solo il *prezzo* di una stazione a cui ti stai per avvicinare viene recuperato al momento giusto.
-
-![Radar stazioni in funzione — spilli di prezzo live colorati sulla mappa, risultati ordinati per distanza con una barra di riempimento di prossimità, e il pulsante Ferma radar](screenshots/radar-active.png)
-
-**Durante la registrazione di un viaggio**, il radar funziona in continuo e fissa una scheda **Stazione più vicina** in cima alla schermata di registrazione. Mostra:
-- Nome della stazione e prezzo per il tuo carburante preferito
-- Distanza, con una barra di riempimento di prossimità che si riempie al 100 % man mano che raggiungi la stazione
-- Swipe a sinistra/destra per scorrere l'elenco ordinato dei candidati
-
-Quando guidi entro il raggio di avvicinamento configurato, la scheda si aggancia a quella stazione e l'overlay PiP passa a un grande display del prezzo.
-
-## Indicatore di freschezza
-
-Ogni risultato mostra quando il prezzo è stato aggiornato l'ultima volta. Colori:
-
-- **Verde** — meno di 5 minuti
-- **Giallo** — da 5 a 30 minuti
-- **Arancione** — fino a qualche ora (offline o cache vecchia)
-- **Bordo rosso** — chiaramente vecchio, oltre un giorno
-
-Se vedi dati vecchi, tocca il pulsante di aggiornamento in alto. L'app riprova con l'API live.
-
-## Vista mappa
-
-Passa alla scheda **Mappa**. Ogni stazione visibile è uno spillo:
-
-- Il **colore** riflette il prezzo rispetto al range visibile (verde = economico, rosso = caro)
-- **Marker a cluster** appaiono quando si fa zoom-out; tocca per ingrandire
-- **Tocca uno spillo** per vedere una scheda info compatta con prezzo e un pulsante azione
-
-Premi a lungo sulla mappa per inserire un marker personalizzato e cercare da quel punto.
-
-La mappa usa OpenStreetMap — gratuito, nessuna dipendenza Google, pienamente rispettoso della privacy.
-
-## Azioni swipe sulle schede risultato
-
-Su qualsiasi scheda stazione nell'elenco:
-
-- **Swipe a destra** — apre nell'app di navigazione predefinita (Google Maps, Waze, OsmAnd, Organic Maps)
-- **Swipe a sinistra** — nasconde la stazione dai risultati (puoi ripristinarla in **Impostazioni → Stazioni ignorate**)
-
-## Dettaglio stazione
-
-Tocca una stazione per vedere:
-
-- Un **header brand** prominente in cima — fa fallback su brand → nome → strada, così un Intermarché con campo brand vuoto mostra comunque "Intermarché" in grande invece dell'indirizzo.
-- Indirizzo completo + orari di apertura
-- Tutti i tipi di carburante + prezzi (se segnalati) in una sezione prezzi dedicata
-- Metodi di pagamento accettati (e una scorciatoia per lanciare l'app di pagamento)
-- Programmi fedeltà del brand accettati
-- Storico prezzi (ultimi 30 giorni, se il telefono ne ha registrato qualcuno)
-- Consiglio "miglior momento per rifornire" (dopo la fase di apprendimento — vedi [Storico prezzi](User-it-Price-History-And-Predictions))
-- Valuta la stazione (★ 1–5) — privata, privata-con-sync o condivisa
-- Aggiungi ai preferiti
-- Imposta un avviso di prezzo
-
-L'AppBar in cima è volutamente minimale — freccia indietro + azioni. Il nome della stazione e il chip del prezzo più basso che stavano lassù duplicavano l'header del brand nel corpo, quindi sono spariti. Niente più animazione di entrata: la pagina atterra pulita.
-
-## Widget home
-
-Aggiungi il widget Tankstellen alla tua home Android per vedere i prezzi a colpo d'occhio senza aprire l'app.
-
-- Il widget mostra il tuo preferito più economico (o la stazione più vicina) e il prezzo attuale.
-- Tocca il widget — apre il dettaglio della stazione direttamente. Il routing è corretto sia che l'app sia stata chiusa a freddo sia che fosse già attiva in memoria.
-- Tocca l'**icona di aggiornamento** — recupera i prezzi in tempo reale in background senza aprire l'app.
-- I prezzi di background si aggiornano automaticamente ogni 30 min (in carica) o 1 h (altrimenti), nel rispetto della modalità Doze.
-
-Se il widget mostra dati vecchi e l'icona di aggiornamento non aiuta, vedi [Risoluzione problemi](User-it-Troubleshooting-FAQ#il-widget-della-home-non-si-aggiorna).
+Livello 1 dei [tre livelli di risparmio](User-it-How-It-Works#i-tre-livelli-di-risparmio): pagare meno al litro.
 
 ---
 
-**Vedi anche:** [Preferiti e avvisi](User-it-Favorites-And-Alerts) · [Pianificazione percorso](User-it-Route-Planning)
-**Prossimo:** [Preferiti e avvisi →](User-it-Favorites-And-Alerts)
+## Un pulsante, un modello mentale
+
+La barra inferiore ha un solo attivatore di ricerca — il pulsante verde rialzato al centro. È contestuale, non modale:
+
+- **Da qualsiasi scheda** → apre il foglio dei criteri.
+- **Dai risultati o dalla mappa** → riapre il foglio con i tuoi ultimi valori.
+- **Dentro il foglio** → esegue la ricerca.
+
+L'etichetta dice cosa farà, e in modalità itinerario resta disattivato finché non c'è una destinazione. Non esistono di proposito pulsanti separati per « cerca vicino » e « cerca lungo il percorso ».
+
+---
+
+## Impostare i criteri
+
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Criteri: vicinanze o itinerario, indirizzo, chip carburante, raggio, solo aperte, servizi, marche">
+
+*Il foglio si apre precompilato dal profilo attivo — di solito cambi una sola cosa.*
+
+| Comando | Cosa fa | Impatto operativo |
+|---|---|---|
+| **Nelle vicinanze / Lungo l'itinerario** | Cambia l'intera modalità di ricerca | La modalità itinerario richiede una destinazione e interroga ogni paese del corridoio |
+| **Indirizzo, CAP o città** | Cerca in un luogo anziché alla tua posizione GPS | Nulla sulla tua posizione lascia il telefono; il nome del luogo è geocodificato con OpenStreetMap Nominatim e messo in cache 24 h |
+| **Chip di carburante** | La qualità per cui vedi i prezzi | L'elenco si adatta a ciò che il fornitore del tuo paese pubblica davvero |
+| **Raggio** | Quanto lontano cercare | Un raggio ampio in un paese denso restituisce molte stazioni e rallenta la ricerca |
+| **Solo aperte** | Nasconde le stazioni chiuse | Dipende dal fornitore che pubblica gli orari — alcuni non lo fanno |
+| **Servizi** | Negozio, autolavaggio, aria, WC… | Filtra solo su dati dichiarati; una stazione con campo vuoto sparisce |
+| **Marche** | Limita a certe catene | Contate sull'insieme corrente di risultati, quindi l'elenco cambia col raggio |
+| **Salva come valori predefiniti** | Scrive questi criteri nel profilo | Ogni ricerca futura parte da qui |
+
+### Come funziona davvero
+
+Una ricerca nelle vicinanze invia **le tue coordinate (o un codice di regione) e un raggio** al fornitore ufficiale del tuo paese — mai la tua identità. I paesi che pubblicano un file giornaliero (Spagna, Italia) sono filtrati sul dispositivo: quelle ricerche non richiedono alcuna chiamata di rete una volta messo in cache il file.
+
+---
+
+## Leggere una scheda di risultato
+
+<img src="guide/search-results.jpg" width="340" alt="Elenco risultati con prezzo, freccia di tendenza, freschezza, servizi, distanza e stella">
+
+*Tutto ciò che serve per decidere, senza aprire nulla.*
+
+- **Prezzo** — per il carburante cercato, nella convenzione del tuo paese (nota il decimo di centesimo in apice).
+- **Freccia di tendenza** ▲▼▬ — dove sta andando il prezzo di questa stazione, dal *tuo* storico locale.
+- **★** — tocca per aggiungere ai preferiti; piena = già salvata.
+- **Chip dei servizi** — negozio, autolavaggio, aria, bancomat, come dichiarati.
+- **Distanza** — in linea d'aria dalla tua posizione.
+- **« Aggiornato 31/08 00:01 »** — il timbro di freschezza. **Leggilo prima del prezzo.**
+- **Riga di ordinamento** — Distanza / Prezzo / A–Z / 24 h, più un chip di avviso quando il prezzo più recente dell'elenco supera l'ora.
+
+### La freschezza, più importante del prezzo
+
+| Badge | Età | Cosa fare |
+|---|---|---|
+| Verde | < 5 min | Fidati |
+| Giallo | 5–30 min | Va bene per decidere |
+| Arancione | ore | Plausibile; il fornitore potrebbe pubblicare lentamente |
+| Bordo rosso | > 1 giorno | Trattalo come indicativo — aggiorna prima di deviare |
+
+La freschezza è una proprietà del **fornitore del paese**, non dell'app. Un prezzo spagnolo di 14 ore non è un bug: quel paese pubblica una volta al giorno. Vedi [Come funziona Sparkilo → Una fonte per paese](User-it-How-It-Works#una-fonte-dati-per-paese).
+
+### Gesti di scorrimento
+
+- **Scorri a destra** — apri nella tua app di navigazione (Google Maps, Waze, OsmAnd, Organic Maps).
+- **Scorri a sinistra** — nascondi la stazione da tutti i risultati futuri. Si ripristina dall'elenco delle stazioni ignorate nel cruscotto privacy.
+
+---
+
+## Dettaglio di una stazione
+
+<img src="guide/station-detail-1.jpg" width="340" alt="Dettaglio stazione: tabella prezzi per carburante, aggiungi rifornimento, orari, zona">
+
+*Tocca una scheda. L'intestazione ripiega da marca a nome a via, così un Intermarché senza campo marca mostra comunque « Intermarché ».*
+
+Il blocco superiore è la **tabella completa dei prezzi** — ogni qualità che il fornitore pubblica per quella stazione, con `--` dove non ne pubblica. È il modo più rapido di vedere se la stazione E85 conveniente regge anche sul diesel.
+
+**Aggiungi rifornimento** precompila stazione, carburante e prezzo nel modulo — il maggior risparmio di tempo dell'app se registri i tuoi rifornimenti.
+
+<img src="guide/station-detail-2.jpg" width="340" alt="Segue il dettaglio: zona, servizi, metodi di pagamento, la tua valutazione, storico prezzi">
+
+*Più in basso: servizi, metodi di pagamento accettati, la tua valutazione privata a stelle, e lo storico locale dei prezzi a 30 giorni.*
+
+Le azioni della barra superiore sono, da sinistra a destra: **creare un avviso di prezzo**, **scansionare un QR di pagamento**, **segnalare un prezzo errato** e **aggiungere ai preferiti**.
+
+---
+
+## La mappa
+
+<img src="guide/map-view.jpg" width="340" alt="Mappa con segnaposto colorati per prezzo, cerchio del raggio e legenda economico/caro">
+
+*Il colore è relativo a ciò che è a schermo: verde la più economica visibile, rosso la più cara. Il piè di pagina indica numero di stazioni, raggio ed età dei dati.*
+
+- **I cluster** raggruppano i segnaposto allo zoom indietro; un tocco ingrandisce.
+- **Pressione prolungata** ovunque per lasciare un marcatore e cercare da lì.
+- Il **selettore EV** in alto a destra passa alle colonnine — vedi [Ricarica elettrica](User-it-EV-Charging).
+- **Condividi** invia la vista corrente a qualcuno.
+
+Le tessere vengono da OpenStreetMap. Per impostazione predefinita passano dal proxy UE dello sviluppatore così che OpenStreetMap non veda mai il tuo IP; puoi disattivare il proxy in Impostazioni → Privacy e dati e caricare direttamente. La build F-Droid non usa mai il proxy.
+
+---
+
+## Il radar stazioni di servizio
+
+Una scansione in tempo reale attorno alla tua posizione, pensata per **guidare**.
+
+<img src="screenshots/radar-start.png" width="340" alt="La pillola « Avvia il radar stazioni » nella schermata dei risultati">
+
+*Dopo ogni ricerca nelle vicinanze appare una pillola flottante in basso a destra. Un tocco avvia il radar.*
+
+### Come funziona davvero
+
+Il radar aggiorna la posizione GPS, recupera le **posizioni** delle stazioni su un ampio corridoio di 60 km e fonde una richiesta diretta nel raggio: non può quindi mai mostrare meno di una ricerca normale. Le stazioni non si spostano, perciò quelle posizioni restano in cache fino a un'ora e vengono riusate; solo il **prezzo** di una stazione a cui ti stai avvicinando viene recuperato al momento giusto. È questo che rende un radar sempre acceso poco costoso in dati e batteria.
+
+<img src="screenshots/radar-active.png" width="340" alt="Radar attivo: segnaposto di prezzo in tempo reale ed elenco ordinato per distanza con barre di prossimità">
+
+*Attivo: risultati ordinati per distanza, ciascuno con una barra che si riempie all'avvicinarsi.*
+
+### Durante la registrazione di un viaggio
+
+Il radar fissa una scheda **Stazione più vicina** in cima alla schermata di registrazione — nome, prezzo per il tuo carburante, distanza, e una barra che arriva al 100 % all'arrivo. Scorri a destra/sinistra per sfogliare le candidate. Entrando nel raggio di avvicinamento configurato, la miniatura in sovrimpressione passa a una grande visualizzazione del prezzo; vedi [Viaggi ed eco-coaching → L'overlay di avvicinamento](User-it-Trips-And-Coaching#loverlay-di-avvicinamento).
+
+### Impostazioni che ne cambiano il comportamento
+
+Tutte in **Impostazioni → Guida e consumo**: il **raggio** a cui l'overlay si ingrandisce, se mostra la stazione **più vicina** o la **più economica del raggio**, l'**intervallo minimo di aggiornamento** (un limite inferiore, non una cadenza fissa — interroga più spesso ad alta velocità ma mai più stretto di così) e il **fissaggio automatico**, che tiene lo schermo acceso e nasconde le barre di sistema per un supporto da cruscotto, a costo di batteria.
+
+---
+
+## Il calcolatore del costo del carburante
+
+Tre numeri in entrata — distanza, il tuo consumo, il prezzo — e in uscita litri bruciati, costo totale e costo al chilometro. Precompila consumo e prezzo dai tuoi dati, così spesso digiti solo la distanza.
+
+Risponde onestamente a una sola domanda: *la stazione 12 km più lontana è davvero più economica una volta arrivato?*
+
+---
+
+## Widget nella schermata Home
+
+- Mostra il tuo preferito più economico (o la stazione più vicina) e il suo prezzo.
+- **Tocca il widget** → apre il dettaglio di quella stazione, che l'app fosse viva o chiusa.
+- **Tocca l'icona di aggiornamento** → ricarica i prezzi in background senza aprire l'app.
+- Aggiornamento di fondo ogni 30 min in carica, ogni ora altrimenti, rispettando la modalità Doze.
+
+Aspetto e variante di contenuto (*prezzo attuale* o *predittivo: momento migliore per il pieno*) si impostano per profilo in **Impostazioni → Unità e visualizzazione → Widget schermata Home**.
+
+---
+
+## Android Auto
+
+Collegata a un'unità Android Auto, l'app offre due schermate sicure alla guida: **Cerca** (le stazioni dell'ultima ricerca fatta sul telefono) e **Radar** (le più economiche lungo il percorso). Avvia prima la ricerca sul telefono — il lato auto è di proposito in sola lettura, perché non esiste modo sicuro di digitare mentre si guida. Solo Android; non c'è una versione CarPlay.
+
+---
+
+<details>
+<summary>Vista d'insieme — dettaglio stazione, pagina intera</summary>
+
+<img src="guide/full/station-detail.jpg" width="420" alt="Pagina completa del dettaglio stazione assemblata da due catture">
+
+</details>
+
+---
+
+**Vedi anche:** [Pianificazione itinerario](User-it-Route-Planning) · [Preferiti e avvisi](User-it-Favorites-And-Alerts) · [Storico prezzi](User-it-Price-History-And-Predictions)
+**Avanti:** [Pianificazione itinerario →](User-it-Route-Planning)

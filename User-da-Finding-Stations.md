@@ -1,129 +1,168 @@
 # Find tankstationer
 
-## Den centrale søge-FAB
-
-Hver fane i bundlinjen omslutter én stor **søge-FAB** i midten. Det er det eneste tryk-mål til at finde tankstationer overalt i appen:
-
-- **Fra en hvilken som helst fane** → åbner Søgning-grenen.
-- **På søgeresultater eller kortvisningen** → åbner **Kriterier**-arket (brændstoftype, radius, udgangspunkt, rutetilstand).
-- **Inde i Kriterier-arket** → endnu et tryk **kører** søgningen.
-
-Knappen er kontekstbevidst: dens ikon og værktøjstip ændrer sig, så de matcher det, den vil gøre, og i rutetilstand er den nedtonet, indtil du har indtastet en destination. De gamle indlejrede "Søg i nærheden" og "Søg langs rute"-knapper er væk — FAB'en ejer det hele.
-
-## Søgemetoder
-
-I Kriterier-arket vælger du, hvordan appen leder efter tankstationer:
-
-### I nærheden (GPS)
-Bruger din aktuelle lokation. Vælg:
-- **Brændstoftype** — Diesel, E5, E10, Super 98, LPG, CNG eller EV-opladning (listen tilpasses dit land)
-- **Radius** — 1 til 50 km
-- **Sortér** — efter pris (standard) eller efter afstand
-
-Resultatlisten viser brand, adresse, åbningstatus, friskhed ("2 min siden") og pris.
-
-### Efter postnummer
-Skriv et postnummer i dit aktive lands format (5 cifre DE, 5 cifre FR, 4 cifre AT osv.). Nyttigt til at tjekke priser inden en tur.
-
-### Efter by
-Skriv et bynavn. Appen bruger OpenStreetMap Nominatim til geokodning. Resultaterne cachelagres i 24 timer.
-
-### Langs en rute
-Skift udgangspunktet til **Rute**, og indtast en destination — se [Ruteplanlægning](User-da-Route-Planning) for hele flowet, inklusive "Bedste stop"-tilstand.
-
-## Filtre
-
-Inde i Kriterier-arket trykker du på filterrækken for at indsnævre:
-
-- **Åben nu** — udelad lukkede tankstationer
-- **Faciliteter** — bilvask, butik, toilet, luft, jetvask (når datakilden rapporterer det)
-- **Accepterede betalingsmetoder** — Apple Pay, Google Pay, kontaktløst, brandapps osv.
-- **Ignorerede tankstationer** — tidligere skjulte tankstationer bliver skjult i alle søgninger
-
-## Tankstationradar
-
-**Tankstationradar** er en live-scanning med ét tryk, centreret om din aktuelle GPS-position. Den adskiller sig fra en almindelig søgning ved aktivt at opdatere din lokationsbestemmelse og forespørge en bred korridor på 60 km af nærliggende tankstationer, hvorefter den fletter en direkte hentning inden for radius ind, så resultatet altid indeholder alt, hvad en almindelig søgning ville finde.
-
-![Tankstationradar — pillen Start tankstationradar på den delte visning med resultater og kort](screenshots/radar-start.png)
-
-**Sådan bruger du den:**
-
-1. Kør en almindelig søgning i nærheden for at få en første resultatliste.
-2. En flydende **Start tankstationradar**-pille dukker op nederst til højre i resultaterne.
-3. Tryk på den — appen opdaterer din GPS, henter og cachelagrer tankstationernes lokationer og skifter listen til tilstanden *Tankstationradar-resultat*.
-4. Resultaterne sorteres efter afstand, med priser for din foretrukne brændstoftype.
-5. Tryk på **Stop radar** (den samme pille, nu med et stop-ikon) for at lukke og vende tilbage til den almindelige liste.
-
-Radaren holder netværkstrafikken lav: tankstationernes *lokationer* er stabile (forpladser flytter sig ikke), så de cachelagres i op til en time og genbruges på tværs af tryk. Kun *prisen* for en tankstation, du er ved at nærme dig, hentes præcis, når der er brug for den.
-
-![Tankstationradar i gang — farvekodede prispins live på kortet, resultater sorteret efter afstand med en nærheds-udfyldningsbjælke, og pillen Stop radar](screenshots/radar-active.png)
-
-**Under turoptagelse** kører radaren kontinuerligt og fastgør et **Nærmeste tankstation**-kort øverst på optagelsesskærmen. Det viser:
-- Tankstationens navn og pris for dit foretrukne brændstof
-- Afstanden væk, med en nærheds-udfyldningsbjælke, der fyldes til 100 %, efterhånden som du når frem til tankstationen
-- Stryg til venstre/højre for at bladre gennem den rangordnede liste over kandidater
-
-Når du kører ind i den konfigurerede indflyvningsradius, låser kortet sig fast på den tankstation, og PiP-overlejringen skifter til en stor prisvisning.
-
-## Friskhedsindikator
-
-Hvert resultat viser, hvornår prisen sidst blev opdateret. Farver:
-
-- **Grøn** — under 5 minutter gammel
-- **Gul** — 5-30 minutter gammel
-- **Orange** — op til nogle få timer gammel (offline eller forældet cache)
-- **Rød kontur** — tydeligt forældet, mere end en dag gammel
-
-Hvis du ser forældede data, så tryk på opdateringsknappen øverst. Appen prøver det live API igen.
-
-## Kortvisning
-
-Skift til fanen **Kort**. Hver tankstation i synsfeltet er en pin:
-
-- **Farven** afspejler prisen i forhold til intervallet i synsfeltet (grøn = billig, rød = dyr)
-- **Klyngemarkører** vises, når du zoomer ud; tryk for at zoome ind
-- **Tryk på en pin** for at se et kompakt infokort med pris og en handlingsknap
-
-Tryk længe på kortet for at sætte en brugerdefineret markør og søge fra det punkt.
-
-Kortet bruger OpenStreetMap — gratis, ingen Google-afhængighed, fuldt privatlivsrespekterende.
-
-## Strygehandlinger på resultatkort
-
-På et hvilket som helst stationkort i listen:
-
-- **Stryg til højre** — åbn i din standard-navigationsapp (Google Maps, Waze, OsmAnd, Organic Maps)
-- **Stryg til venstre** — skjul tankstationen fra resultaterne (du kan ophæve under **Indstillinger → Ignorerede tankstationer**)
-
-## Stationsdetaljer
-
-Tryk på en tankstation for at se:
-
-- En fremtrædende **brand-overskrift** øverst — falder tilbage gennem brand → navn → gade, så et Intermarché med et tomt brandfelt stadig viser "Intermarché" stort i stedet for gadeadressen.
-- Fuld adresse + åbningstider
-- Alle brændstoftyper + priser (hvis rapporteret) i et dedikeret prisafsnit
-- Accepterede betalingsmetoder (og en genvej til at starte betalingsappen)
-- Accepterede brand-loyalitetsprogrammer
-- Prishistorik (sidste 30 dage, hvis din telefon har optaget noget)
-- Anbefaling om "bedste tid at tanke" (efter indlæringsfasen — se [Prishistorik](User-da-Price-History-And-Predictions))
-- Bedøm tankstationen (★ 1-5) — privat, privat med synkronisering eller delt
-- Føj til favoritter
-- Opret en prisalarm
-
-AppBar'en øverst er bevidst minimal — tilbage-pil + handlinger. Tankstationens navn og chippen med den billigste pris lå tidligere deroppe, men de duplikerede brand-overskriften i indholdet, så de er fjernet. Heller ingen indflyvningsanimation længere; siden lander rent.
-
-## Widget til startskærmen
-
-Tilføj Tankstellen-widgetten til din Android-startskærm for at få priser med et blik uden at åbne appen.
-
-- Widgetten viser din billigste favorit (eller den nærmeste tankstation) og den aktuelle pris.
-- Tryk på widgetten — åbner stationdetaljerne direkte. Ruten er korrekt, uanset om appen var koldstartet eller allerede varm i hukommelsen.
-- Tryk på **opdateringsikonet** — henter live-priser i baggrunden uden at åbne appen overhovedet.
-- Baggrundspriser opdateres automatisk hver 30. min (under opladning) eller hver time (ellers) under hensyntagen til Doze.
-
-Hvis widgetten viser forældede data, og opdateringsikonet ikke hjælper, så se [Fejlfinding](User-da-Troubleshooting-FAQ#widget-på-startskærmen-opdateres-ikke).
+Niveau 1 af de [tre spareniveauer](User-da-How-It-Works#de-tre-spareniveauer): betal mindre pr. liter.
 
 ---
 
-**Se også:** [Favoritter og alarmer](User-da-Favorites-And-Alerts) · [Ruteplanlægning](User-da-Route-Planning)
-**Næste:** [Favoritter og alarmer →](User-da-Favorites-And-Alerts)
+## Én knap, én mental model
+
+Den nederste bjælke har én søgeudløser — den hævede grønne knap i midten. Den er kontekstafhængig frem for modal:
+
+- **Fra enhver fane** → åbner kriteriearket.
+- **Fra resultaterne eller kortet** → genåbner arket med dine seneste værdier.
+- **Inde i arket** → udfører søgningen.
+
+Etiketten fortæller hvad den vil gøre, og i rutetilstand er den slået fra, indtil der er en destination. Der findes bevidst ikke separate knapper til « søg i nærheden » og « søg langs ruten ».
+
+---
+
+## Sæt kriterierne
+
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Kriterier: nærhed eller rute, adresse, brændstofchips, radius, kun åbne, faciliteter, mærker">
+
+*Arket åbner forudfyldt fra din aktive profil — normalt ændrer du kun én ting.*
+
+| Kontrol | Hvad den gør | Driftsmæssig konsekvens |
+|---|---|---|
+| **I nærheden / Langs ruten** | Skifter hele søgetilstanden | Rutetilstand kræver en destination og forespørger hvert land i korridoren |
+| **Adresse, postnummer eller by** | Søger et sted i stedet for din GPS-position | Intet om din placering forlader telefonen; stednavnet geokodes via OpenStreetMap Nominatim og caches i 24 t |
+| **Brændstofchips** | Den kvalitet priserne gælder | Listen tilpasser sig det, dit lands leverandør faktisk udgiver |
+| **Radius** | Hvor langt der søges | En stor radius i et tæt land giver mange stationer og en langsommere søgning |
+| **Kun åbne** | Skjuler lukkede stationer | Kræver at leverandøren udgiver åbningstider — nogle gør ikke |
+| **Faciliteter** | Butik, vask, luft, toilet… | Filtrerer kun på oplyste data; en station med tomt felt forsvinder |
+| **Mærker** | Begræns til bestemte kæder | Tælles på det aktuelle resultatsæt, så listen skifter med radius |
+| **Gem som standardværdier** | Skriver disse kriterier ind i profilen | Enhver fremtidig søgning starter her |
+
+### Sådan virker det i praksis
+
+En søgning i nærheden sender **dine koordinater (eller en regionskode) og en radius** til dit lands officielle leverandør — aldrig din identitet. Lande med en daglig samlefil (Spanien, Italien) filtreres på enheden; de søgninger kræver slet ingen netværkskald, når filen er cachet.
+
+---
+
+## At læse et resultatkort
+
+<img src="guide/search-results.jpg" width="340" alt="Resultatliste med pris, tendenspil, friskhed, faciliteter, afstand og stjerne">
+
+*Alt hvad en beslutning kræver, uden at åbne noget.*
+
+- **Pris** — for det søgte brændstof, i dit lands konvention (bemærk tiendedels-øren hævet).
+- **Tendenspil** ▲▼▬ — hvor stationens pris har bevæget sig for nylig, ud fra *din egen* lokale historik.
+- **★** — tryk for at gøre til favorit; udfyldt = allerede gemt.
+- **Facilitetschips** — butik, vask, luft, hæveautomat, som oplyst.
+- **Afstand** — i fugleflugt fra din position.
+- **« Opdateret 31/08 00:01 »** — friskhedsstemplet. **Læs det før prisen.**
+- **Sorteringsrække** — Afstand / Pris / A–Å / 24 t, plus et advarselschip når den nyeste pris i listen er over en time gammel.
+
+### Friskhed — vigtigere end prisen
+
+| Mærke | Alder | Hvad du gør |
+|---|---|---|
+| Grøn | < 5 min | Stol på den |
+| Gul | 5–30 min | Fint til en beslutning |
+| Orange | timer | Plausibelt; leverandøren udgiver måske langsomt |
+| Rød ramme | > 1 dag | Betragt som vejledende — opdatér før du kører en omvej |
+
+Friskhed er en egenskab ved **landets leverandør**, ikke ved appen. En spansk pris på 14 timer er ikke en fejl: det land udgiver én gang dagligt. Se [Sådan fungerer Sparkilo → Én kilde pr. land](User-da-How-It-Works#én-datakilde-pr-land).
+
+### Strygebevægelser
+
+- **Stryg til højre** — åbn i din navigationsapp (Google Maps, Waze, OsmAnd, Organic Maps).
+- **Stryg til venstre** — skjul stationen fra alle fremtidige resultater. Den vises igen fra listen over ignorerede stationer i privatlivsoversigten.
+
+---
+
+## Stationsdetaljer
+
+<img src="guide/station-detail-1.jpg" width="340" alt="Stationsdetalje: pristabel pr. brændstof, tilføj tankning, åbningstider, zone">
+
+*Tryk på et kort. Overskriften falder tilbage fra mærke til navn til vej, så et Intermarché med tomt mærkefelt stadig står som « Intermarché ».*
+
+Den øverste blok er den **fulde pristabel** — hver kvalitet leverandøren oplyser for stationen, med `--` hvor den ikke oplyser nogen. Det er den hurtigste måde at se, om den billige E85-station også holder på diesel.
+
+**Tilføj tankning** forudfylder station, brændstof og pris i formularen — appens største tidsbesparelse, hvis du registrerer dine tankninger.
+
+<img src="guide/station-detail-2.jpg" width="340" alt="Fortsat detalje: zone, faciliteter, betalingsmidler, din bedømmelse, prishistorik">
+
+*Længere nede: tjenester, accepterede betalingsmidler, din egen private stjernebedømmelse, og den lokale 30-dages prishistorik.*
+
+Handlingerne i topbjælken er, fra venstre mod højre: **opret en prisadvarsel**, **scan en betalings-QR**, **rapportér en forkert pris** og **gør til favorit**.
+
+---
+
+## Kortet
+
+<img src="guide/map-view.jpg" width="340" alt="Kort med prisfarvede nåle, radiuscirkel og billig/dyr-signatur">
+
+*Farven er relativ til det, der er på skærmen: grøn er den billigste synlige, rød den dyreste. Bundlinjen angiver antal stationer, radius og datas alder.*
+
+- **Klyngemarkører** samler nåle ved udzoom; et tryk zoomer ind.
+- **Langt tryk** hvor som helst for at sætte din egen markør og søge derfra.
+- **EV-knappen** øverst til højre skifter kortet til ladepunkter — se [Elopladning](User-da-EV-Charging).
+- **Del** sender det aktuelle udsnit til en anden.
+
+Fliserne kommer fra OpenStreetMap. Som standard går de gennem udviklerens EU-proxy, så OpenStreetMap aldrig ser din IP; du kan slå proxyen fra i Indstillinger → Privatliv og data og hente direkte. F-Droid-versionen bruger aldrig proxyen.
+
+---
+
+## Tankstationsradaren
+
+En live-scanning omkring din position, bygget til brug **under kørsel**.
+
+<img src="screenshots/radar-start.png" width="340" alt="Pillen « Start tankstationsradar » på resultatskærmen">
+
+*Efter enhver søgning i nærheden dukker en flydende pille op nederst til højre. Ét tryk starter radaren.*
+
+### Sådan virker det i praksis
+
+Radaren opdaterer din GPS-position, henter stationernes **placeringer** i en bred 60 km-korridor og fletter en direkte forespørgsel i radius ind — den kan derfor aldrig vise mindre end en almindelig søgning. Stationer flytter sig ikke, så de placeringer caches i op til en time og genbruges; kun **prisen** på en station du nærmer dig, hentes lige når det gælder. Det er dét, der gør en kontinuerligt kørende radar billig i både data og batteri.
+
+<img src="screenshots/radar-active.png" width="340" alt="Radar i drift: live-prisnåle og afstandssorteret liste med nærhedsbjælker">
+
+*I drift: resultater sorteret efter afstand, hver med en bjælke der fyldes, jo tættere du kommer.*
+
+### Under en turoptagelse
+
+Radaren fastgør et **Nærmeste station**-kort øverst på optageskærmen — navn, pris for dit brændstof, afstand, og en bjælke der når 100 % ved ankomst. Stryg til side for at bladre gennem kandidaterne. Kører du ind i den indstillede indflyvningsradius, skifter billede-i-billede-feltet til en stor prisvisning; se [Ture og øko-coaching → Indflyvningsoverlayet](User-da-Trips-And-Coaching#indflyvningsoverlayet).
+
+### Indstillinger der ændrer opførslen
+
+Alle under **Indstillinger → Kørsel & forbrug**: den **radius** hvor overlayet forstørres, om det viser **nærmeste** station eller den **billigste i radius**, det **mindste opdateringsinterval** (et gulv, ikke en fast kadence — der forespørges hurtigere ved høj fart, men aldrig tættere end det) og **automatisk fastgørelse**, der holder skærmen tændt og skjuler systembjælkerne til brug i en instrumentbrætholder, på bekostning af batteri.
+
+---
+
+## Brændstofprisberegneren
+
+Tre tal ind — afstand, dit forbrug, prisen — og ud kommer forbrugte liter, samlet pris og pris pr. kilometer. Den forudfylder forbrug og pris fra dine egne data, så ofte skriver du kun afstanden.
+
+Den besvarer ærligt ét spørgsmål: *er stationen 12 km længere væk reelt billigere, når jeg er kørt derhen?*
+
+---
+
+## Widget på startskærmen
+
+- Viser din billigste favorit (eller nærmeste station) og dens pris.
+- **Tryk på widgetten** → åbner den stations detalje, uanset om appen var varm eller lukket.
+- **Tryk på opdateringsikonet** → henter priser i baggrunden uden at åbne appen.
+- Baggrundsopdatering hvert 30. minut under opladning, ellers hver time, med respekt for Doze.
+
+Udseende og indholdsvariant (*aktuel pris* eller *forudsigende: bedste tidspunkt at tanke*) sættes pr. profil under **Indstillinger → Enheder & visning → Widget på startskærmen**.
+
+---
+
+## Android Auto
+
+Tilsluttet en Android Auto-skærm tilbyder appen to køresikre skærme: **Søg** (stationerne fra din seneste søgning på telefonen) og **Radar** (de billigste omkring din rute). Kør søgningen på telefonen først — bilsiden er bevidst skrivebeskyttet, fordi der ikke findes en sikker måde at skrive på under kørsel. Kun Android; der findes ingen CarPlay-version.
+
+---
+
+<details>
+<summary>Helskærmsopslag — stationsdetalje, hele siden</summary>
+
+<img src="guide/full/station-detail.jpg" width="420" alt="Fuld stationsdetaljeside sammensat af to optagelser">
+
+</details>
+
+---
+
+**Se også:** [Ruteplanlægning](User-da-Route-Planning) · [Favoritter og advarsler](User-da-Favorites-And-Alerts) · [Prishistorik](User-da-Price-History-And-Predictions)
+**Videre:** [Ruteplanlægning →](User-da-Route-Planning)

@@ -1,185 +1,168 @@
 # Finding Stations
 
-## One big Search button
-
-The bottom bar has five spots, and the big round **Search** button sits in the middle, raised into a little notch so it's always the easiest thing to reach. It's the one button you use to find fuel or charging anywhere in the app:
-
-- **From any screen** → tap it to start a search.
-- **On the results list or map** → it opens a short **Criteria** sheet (fuel type, how far, nearby vs along a route).
-- **Inside that sheet** → tap **Search** again to run it.
-
-The button is smart: its label changes to match what it'll do, and in route mode it waits until you've typed a destination. You never have to hunt for separate "search nearby" and "search along route" buttons — it's all the one button.
-
-## Search modes
-
-In the Criteria sheet you pick how the app looks for stations:
-
-### Nearby (GPS)
-Uses your current location. Pick:
-- **Fuel type** — E10 / E5 / Super 98, Diesel, LPG, CNG, E85, or EV charging (the list adapts to your country)
-- **Radius** — how far to look
-- **Open now**, **highway only**, and **amenities** (shop, car wash, air, WC) if you want to narrow it down
-
-The results can be sorted by **Distance**, **Price**, **A–Z**, or **24 h** (always-open first). A small line tells you which official open-data source the prices came from.
-
-## Reading a station card
-
-Each result is a card you can read at a glance:
-
-![Search results — nearby stations with prices, trend arrows, ratings and distance](screenshots/search-results.png)
-
-- **Price** — the headline price for the fuel you searched for.
-- **Trend arrow** — ▲ / ▼ / ▬ next to the price tells you whether this station's price has been going up, down, or holding steady lately.
-- **Star rating** — the community rating (and your own, if you've rated it).
-- **Amenities** — little icons for shop, car wash, air, toilets, and so on.
-- **Distance** from you, and **how fresh** the price is ("2 min ago").
-- **★ favourite** — tap the star to save it.
-
-### By postal code
-Type a postal code matching your active country's format (5 digits DE, 5 digits FR, 4 digits AT, etc.). Useful for checking prices before a trip.
-
-### By city
-Type a city name. The app uses OpenStreetMap Nominatim to geocode. Results are cached for 24 hours.
-
-### Along a route
-Switch the source to **Route** and enter a destination — see [Route Planning](User-en-Route-Planning) for the full flow, including "Best stops" mode.
-
-## Filters
-
-Inside the Criteria sheet, tap the filter row to narrow down:
-
-- **Open now** — exclude closed stations
-- **Amenities** — car wash, shop, toilets, air, jet wash (when reported by the data source)
-- **Accepted payment methods** — Apple Pay, Google Pay, contactless, brand apps, etc.
-- **Ignored stations** — previously hidden stations stay hidden across all searches
-
-## Fuel Station Radar
-
-The **Fuel Station Radar** is a one-tap live scan centered on your current GPS position. It differs from a regular search in that it actively refreshes your location fix and queries a wide 60 km corridor of nearby stations, then merges a direct in-radius fetch so the result always includes everything a regular search would find.
-
-![Fuel Station Radar — the Start fuel station radar pill on the split-screen results and map view](screenshots/radar-start.png)
-
-**How to use it:**
-
-1. Run a normal nearby search to get a first result list.
-2. A floating **Start fuel station radar** pill appears bottom-right in the results.
-3. Tap it — the app refreshes your GPS, fetches and caches station locations, and switches the list to *Fuel Station Radar result* mode.
-4. Results are sorted by distance, with prices for your preferred fuel type.
-5. Tap **Stop radar** (the same pill, now with a stop icon) to dismiss and return to the regular list.
-
-The radar keeps network traffic low: station *locations* are stable (forecourts don't move), so they are cached for up to an hour and reused across taps. Only the *price* for a station you're about to approach is fetched just-in-time.
-
-![Fuel Station Radar running — colour-coded live price pins on the map (cheap to expensive), results sorted by distance with a proximity fill-bar, and the Stop radar pill](screenshots/radar-active.png)
-
-**During trip recording**, the radar runs continuously and pins a **Closest station** card to the top of the recording screen. It shows:
-- Station name and price for your preferred fuel
-- Distance away, with a proximity fill-bar that fills to 100 % as you reach the station
-- Swipe left/right to page through the ranked candidate list
-
-When you drive inside the configured approach radius the card locks onto that station and the PiP overlay flips to a large price display.
-
-## Data sources — one provider per country
-
-Each country is served by its own official government open-data source. Sparkilo does not use a single aggregator. The result header always names the active source (e.g. *France — Prix-Carburants (gouv.fr)*, *España — Geoportal Gasolineras (MITECO)*, *Deutschland — Tankerkönig*). This means:
-
-- **Fuel grades** differ by country — Spain sells E5 and E10 is rare; France lists SP95-E10 prominently; Germany publishes E5, E10, and Diesel.
-- **Price cadence** differs — Germany updates every ~5 minutes via Tankerkönig, while Italy and Spain publish a daily bulk file that is locally filtered (no per-search network call needed).
-- **Station density** differs — a densely-reported country like Germany may return 30 results in a small radius; a country with a thin dataset may return fewer.
-
-This is why the same search query produces different-looking results on each side of a border — it's pulling from a completely different source.
-
-## One profile per country
-
-Each Sparkilo profile is linked to a country and a preferred fuel grade. The app activates the matching data provider when you switch profiles. If you regularly drive in two countries:
-
-1. Go to **Settings → Profiles** and add one profile per country.
-2. Set the preferred fuel for each (e.g. SP95-E5 for France, Super E10 for Germany).
-3. Switch profiles when you cross the border — or let a route search pick the right fuel automatically for each leg.
-
-## Freshness indicator
-
-Every result shows when the price was last updated. Colors:
-
-- **Green** — less than 5 minutes old
-- **Yellow** — 5–30 minutes old
-- **Orange** — up to a few hours old (offline or stale cache)
-- **Red-outlined** — clearly stale, more than a day old
-
-If you see stale data, tap the refresh button at the top. The app will retry the live API.
-
-## Map view
-
-Switch to the **Map** tab. Every station in view is a coloured pin:
-
-![Map view — colour-coded price pins from cheap (green) to expensive (red)](screenshots/map-view.png)
-
-- **Colour** shows price at a glance — green is cheap, red is expensive (relative to what's on screen).
-- **Cluster markers** group pins when you zoom out; tap to zoom in.
-- **Tap a pin** for a compact card with the price and a button to go there.
-- An **EV toggle** flips the map to show charging points instead of fuel.
-- A **share** button lets you send the current view to a friend.
-
-Long-press anywhere on the map to drop your own marker and search from that spot.
-
-The map uses OpenStreetMap — free, no Google, fully privacy-respecting.
-
-## Swipe actions on result cards
-
-On any station card in the list:
-
-- **Swipe right** — open in your default navigation app (Google Maps, Waze, OsmAnd, Organic Maps)
-- **Swipe left** — hide the station from results (you can unhide via **Settings → Ignored stations**)
-
-## Station detail
-
-Tap a station to see:
-
-- A prominent **brand header** at the top — falls back through brand → name → street, so an Intermarché with an empty brand field still renders "Intermarché" big rather than the street address.
-- Full address + opening hours
-- All fuel types + prices (if reported) in a dedicated prices section
-- Accepted payment methods (and a shortcut to launch the payment app)
-- Accepted brand loyalty programs
-- Price history (last 30 days, if your phone has recorded any)
-- "Best time to fill" recommendation (after the learning phase — see [Price History](User-en-Price-History-And-Predictions))
-- Rate the station (★ 1–5) — private, private-with-sync, or shared
-- Add to favorites
-- Set a price alert
-
-The AppBar at the top is intentionally minimal — back arrow + actions. The station name and the cheapest-price chip used to live up there but they doubled the brand header in the body, so they're gone. No more fly-in animation either; the page lands clean.
-
-## The fuel-cost calculator
-
-Want to know what a trip will cost before you set off? The built-in **fuel-cost calculator** does the sum for you. Give it three numbers:
-
-- **Distance** of the journey
-- Your car's **consumption** (L/100 km)
-- The **fuel price**
-
-…and it tells you the **litres** you'll burn, the **total cost**, and the **cost per kilometre**. It smart-fills the consumption and price from your own data when it can, so often you only type the distance. Handy for deciding whether a cheaper station a little further away is actually worth the detour.
-
-## Home-screen widget
-
-Add the Sparkilo widget to your home screen for at-a-glance prices without opening the app.
-
-- The widget shows your cheapest favorite (or the nearest station) and the current price.
-- Tap the widget — opens the station detail directly. The route is correct whether the app was cold-killed or already warm in memory.
-- Tap the **refresh icon** — re-pulls live prices in the background without opening the app at all.
-- Background prices are refreshed automatically every 30 min (charging) or 1 h (otherwise), respecting Doze.
-
-If the widget shows stale data and the refresh icon doesn't help, see [Troubleshooting](User-en-Troubleshooting-FAQ#home-screen-widget-doesnt-update).
-
-## Android Auto
-
-When your phone is connected to an Android Auto head unit, Sparkilo shows a driver-safe car version with two screens:
-
-- **Search** — the stations from the last search you ran in the phone app, as a scrollable list with prices.
-- **Radar** — the cheapest stations around your current route.
-
-Run the search (or start the radar) in the phone app first; the result list then mirrors to the car display, where you can browse it hands-free. Each car list entry shows the station name, your fuel's price, and distance. If a screen is empty, open the app, run a search or start the radar, and it will appear in the car.
-
-Android Auto is read-only on the car side by design — there is no on-screen keyboard for typing a search while driving. It is an Android-only surface; CarPlay is not provided.
+Layer 1 of the [three savings layers](User-en-How-It-Works#the-three-savings-layers): pay less per litre.
 
 ---
 
-**See also:** [Favorites & Alerts](User-en-Favorites-And-Alerts) · [Route Planning](User-en-Route-Planning)
-**Next:** [Favorites & Alerts →](User-en-Favorites-And-Alerts)
+## One button, one mental model
+
+The bottom bar has one search trigger — the raised green button in the middle notch. It is context-aware rather than modal:
+
+- **From any tab** → opens the criteria sheet.
+- **From the results or the map** → re-opens the criteria sheet with what you last used.
+- **Inside the sheet** → runs the search.
+
+The button label changes to say what it will do, and in route mode it stays disabled until there is a destination to route to. There are deliberately no separate "search nearby" and "search along route" buttons.
+
+---
+
+## Setting the criteria
+
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Criteria sheet: nearby vs route, address, fuel chips, radius slider, open-now, amenities, brands">
+
+*The sheet opens pre-filled from your active profile — you usually only change one thing.*
+
+| Control | What it does | Operational impact |
+|---|---|---|
+| **Nearby / Along route** | Switches the whole search mode | Route mode needs a destination and queries every country in the corridor |
+| **Address, postal code or city** | Search a place instead of your GPS position | Nothing about your location leaves the phone; the place name is geocoded via OpenStreetMap Nominatim and cached 24 h |
+| **Fuel chips** | Which grade the prices are for | The chip list adapts to what your country's provider actually publishes |
+| **Radius** | How far to look | A big radius on a dense country returns a lot of stations and a slower search |
+| **Open now** | Hides closed stations | Depends on the provider publishing opening hours — some don't |
+| **Amenities** | Shop, car wash, air, WC… | Filters on reported data only; a station with an empty amenity field disappears |
+| **Brands** | Restrict to specific chains | Counted from the current result set, so the list changes with the radius |
+| **Save as defaults** | Writes these criteria into the profile | Every future search starts here |
+
+### How it actually works
+
+A nearby search sends **your coordinates (or a region code) and a radius** to your country's official price provider — never your identity. Countries that publish a daily bulk file (Spain, Italy) are filtered on the device instead, so those searches need no per-search network call at all once the file is cached.
+
+---
+
+## Reading a result card
+
+<img src="guide/search-results.jpg" width="340" alt="Result list with price, trend arrow, freshness, amenities, distance and favourite star">
+
+*Everything a decision needs, without opening anything.*
+
+- **Price** — for the fuel you searched, in your country's convention (note the trailing superscript tenth-of-a-cent).
+- **Trend arrow** ▲▼▬ — where this station's price has been going lately, from *your own* local history.
+- **★** — tap to favourite; a filled star means it's already saved.
+- **Amenity chips** — shop, car wash, air, ATM, as reported.
+- **Distance** — crow-flies from your position.
+- **"Updated 31/08 00:01"** — the freshness stamp. **Read this before the price.**
+- **Sort row** — Distance / Price / A–Z / 24 h, plus a stale-data warning chip when the newest price in the list is more than an hour old.
+
+### Freshness, and why it matters more than the price
+
+| Badge | Age | What to do |
+|---|---|---|
+| Green | < 5 min | Trust it |
+| Yellow | 5–30 min | Fine for a decision |
+| Orange | hours | Plausible; the provider may publish slowly |
+| Red outline | > 1 day | Treat as indicative only — refresh before driving out of your way |
+
+Freshness is a property of the **country's provider**, not of the app. A Spanish price that is 14 hours old is not a bug: that country publishes once a day. See [How Sparkilo Works → One data source per country](User-en-How-It-Works#one-data-source-per-country).
+
+### Swipe actions
+
+- **Swipe right** — open in your navigation app (Google Maps, Waze, OsmAnd, Organic Maps).
+- **Swipe left** — hide the station from every future result. Un-hide from the Privacy Dashboard's ignored-stations list.
+
+---
+
+## Station detail
+
+<img src="guide/station-detail-1.jpg" width="340" alt="Station detail: per-fuel price table, add fill-up, opening hours, region">
+
+*Tap a card. The brand header falls back through brand → name → street, so an Intermarché with an empty brand field still reads "Intermarché".*
+
+The top block is the **full price table** — every grade the provider reports for this station, with `--` where it reports none. That is the fastest way to see whether the cheap E85 station also has a competitive diesel.
+
+**Add fill-up** right there pre-fills the station, the fuel and the price into the fill-up form — the single biggest time-saver in the app if you log your fills.
+
+<img src="guide/station-detail-2.jpg" width="340" alt="Station detail continued: zone, amenities, payment methods, your rating, price history">
+
+*Below the fold: services, accepted payment methods, your own private star rating, and the 30-day local price history.*
+
+The app-bar actions are, left to right: **set a price alert**, **scan a payment QR code**, **report a wrong price to the community**, and **favourite**.
+
+---
+
+## The map
+
+<img src="guide/map-view.jpg" width="340" alt="Map with price-coloured pins, radius circle and cheap-to-expensive legend">
+
+*Colour is relative to what is on screen: green is the cheapest visible, red the dearest. The footer states the station count, the radius and the age of the data.*
+
+- **Cluster markers** collapse pins as you zoom out; tap to zoom in.
+- **Long-press** anywhere to drop a marker and search from that point.
+- The **EV toggle** (top right) flips the map to charging points — see [EV Charging](User-en-EV-Charging).
+- **Share** sends the current view to someone else.
+
+Tiles come from OpenStreetMap. By default they are fetched through the developer's EU proxy so that OpenStreetMap never sees your IP; you can switch the proxy off in Settings → Privacy & data and go direct instead. The F-Droid build never uses the proxy.
+
+---
+
+## The Fuel Station Radar
+
+A one-tap live scan around your current position, designed for use **while driving**.
+
+<img src="screenshots/radar-start.png" width="340" alt="The Start fuel station radar pill on the results screen">
+
+*After any nearby search, a floating pill appears bottom-right. One tap starts the radar.*
+
+### How it actually works
+
+The radar refreshes your GPS fix, fetches station **locations** across a wide 60 km corridor and merges a direct in-radius fetch, so it can never show less than a normal search. Forecourts don't move, so those locations are cached for up to an hour and reused between taps; only the **price** of a station you are actually approaching is fetched just in time. That is what keeps a continuously running radar cheap in both data and battery.
+
+<img src="screenshots/radar-active.png" width="340" alt="Radar running: live price pins and a distance-sorted list with proximity bars">
+
+*Running: results sorted by distance, each with a proximity bar that fills as you close in.*
+
+### While a trip is recording
+
+The radar pins a **Closest station** card to the top of the recording screen — name, price for your fuel, distance, and a bar that fills to 100 % on arrival. Swipe left/right to page through the ranked candidates. Cross inside the configured approach radius and the picture-in-picture tile flips to a large price display; see [Trips & Eco-Coaching → Approach overlay](User-en-Trips-And-Coaching#the-approach-overlay).
+
+### Settings that change its behaviour
+
+All under **Settings → Driving & consumption**: the **radius** at which the overlay enlarges, whether it shows the **nearest** station or the **cheapest in radius**, the **minimum refresh interval** (a floor, not a fixed rate — it queries faster at higher speed but never tighter than this), and **auto-pin**, which keeps the screen awake and hides the system bars for dash-mount use at the cost of battery.
+
+---
+
+## The fuel-cost calculator
+
+Three numbers in — distance, your consumption, the fuel price — and out come litres burned, total cost and cost per kilometre. It pre-fills your consumption and the current price from your own data, so usually you only type the distance.
+
+It exists to answer one question honestly: *is the station 12 km further away actually cheaper once I have driven there?*
+
+---
+
+## Home-screen widget
+
+- Shows your cheapest favourite (or the nearest station) and its current price.
+- **Tap the widget** → opens that station's detail, whether the app was warm or cold-killed.
+- **Tap the refresh icon** → re-pulls prices in the background without opening the app.
+- Background refresh runs every 30 min while charging, hourly otherwise, and respects Doze.
+
+Appearance and content variant (*current price* vs *predictive: best time to fill*) are set per profile in **Settings → Units & display → Home-screen widget**.
+
+---
+
+## Android Auto
+
+Connected to an Android Auto head unit, the app offers two driver-safe screens: **Search** (the stations from your last phone-side search) and **Radar** (cheapest around your current route). Run the search on the phone first — the car side is deliberately read-only, because there is no safe way to type while driving. Android only; there is no CarPlay build.
+
+---
+
+<details>
+<summary>Whole-screen reference — station detail, full page</summary>
+
+<img src="guide/full/station-detail.jpg" width="420" alt="Full station detail screen stitched from two captures">
+
+</details>
+
+---
+
+**See also:** [Route Planning](User-en-Route-Planning) · [Favourites & Alerts](User-en-Favorites-And-Alerts) · [Price History](User-en-Price-History-And-Predictions)
+**Next:** [Route Planning →](User-en-Route-Planning)

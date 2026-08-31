@@ -2,33 +2,62 @@
 
 > *Pay less per litre. Burn fewer of them per kilometre. See exactly what you spent.*
 
-Sparkilo is a free, open-source app for **cutting the running cost of your car** — and you don't even need an account to use it. It works on three fronts:
+Sparkilo is a free, open-source app for **cutting the running cost of your car**. No account, no ads, no trackers, no Google Play Services. Everything it knows about you lives on your phone until you explicitly switch something on.
 
-1. **Pay less at the pump** — live fuel-price comparison across **17 countries**, EV charging too, route-aware "best stops" planning, drop alerts, and a 30-day price history.
-2. **Burn less behind the wheel** — record trips with just your phone's GPS (no hardware needed) or plug in any ELM327-compatible OBD-II adapter for live coaching, per-trip scores, and the moments that wasted fuel.
-3. **See what you actually spent** — a fill-up log (type it, scan the pump display, or scan the receipt), consumption and cost stats, a full trip logbook, and a Carbon dashboard for cost and CO₂.
+<img src="guide/search-results.jpg" width="340" alt="Search results with live prices for the active fuel">
 
-Privacy-first, GDPR-compliant, no ads, no trackers. No Google Play Services. No Firebase. No sign-up. Your data lives on your phone — a search sends only its coordinates to the country's price source, the map fetches tiles, and everything else (cloud sync, diagnostics) is opt-in. You can export and delete everything from inside the app.
-
-<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
-</a>
+*The one screen you'll use most: live prices near you, cheapest first, with the official open-data source named at the top.*
 
 ---
 
-## What's in this User Guide
+## The three savings layers
+
+The whole app is organised around one idea: **there are three separate ways a car costs you money, and they need three different tools.**
+
+| Layer | The question it answers | Where it lives |
+|---|---|---|
+| **1. Price** | *Where is fuel cheapest right now?* | Search, Map, Favourites, Alerts, Route planning |
+| **2. Consumption** | *How many litres do I burn per 100 km, and why?* | Trips, eco-coaching, OBD2 |
+| **3. Truth** | *What did I actually pay, and is the app's estimate honest?* | Fuel tab, fill-ups, consumption statistics |
+
+Layer 1 alone already saves money and needs nothing but the app. Layers 2 and 3 need you to log fill-ups; layer 2 gets much sharper with a cheap OBD2 adapter. You decide how far down you go — see [How Sparkilo Works](User-en-How-It-Works).
+
+---
+
+## What's in this guide
+
+**Start here**
 
 | Page | What you'll learn |
 |---|---|
-| [Getting Started](User-en-Getting-Started) | Install (no account), pick your country, the bottom bar, your first search, the calculator |
-| [Finding Stations](User-en-Finding-Stations) | The central Search button, reading a station card, the map, filters, the fuel-cost calculator, the home-screen widget, Android Auto |
-| [Favorites & Alerts](User-en-Favorites-And-Alerts) | Save stations and EV chargers, per-station and radius alerts, alert stats |
-| [Route Planning](User-en-Route-Planning) | "Best stops" along your route, partial-results streaming |
-| [EV Charging](User-en-EV-Charging) | Find charging points, filter by connector (CCS / Type 2) and power |
-| [Consumption & OBD2](User-en-Consumption-And-OBD2) | The Fuel tab, fill-ups + OCR, the Carbon dashboard, the Trips logbook, eco-coaching, OBD2 + GPS-only recording |
-| [Price History & Predictions](User-en-Price-History-And-Predictions) | 30-day charts, "best time to fill" recommendations |
-| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Profiles, Basic/Medium/Full presets, the Privacy Dashboard, TankSync (opt-in), GDPR rights: export and delete everything in-app |
-| [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | No prices showing? API-key errors? OBD2 won't connect? |
+| [Getting Started](User-en-Getting-Started) | Install, first-launch consent, country and language, choosing a use mode, your first search |
+| [How Sparkilo Works](User-en-How-It-Works) | The concepts behind everything: profiles, use modes, one data source per country, where your data lives, and how a litre becomes a number |
+
+**Finding cheap fuel (layer 1)**
+
+| Page | What you'll learn |
+|---|---|
+| [Finding Stations](User-en-Finding-Stations) | The central Search button, criteria, reading a station card, station detail, the map, the Fuel Station Radar |
+| [Route Planning](User-en-Route-Planning) | Cheapest stops along a route, cross-border corridors, the four strategies |
+| [Favourites & Alerts](User-en-Favorites-And-Alerts) | Saved stations, per-station and radius alerts, how the background check really behaves |
+| [EV Charging](User-en-EV-Charging) | Charging points via OpenChargeMap, connectors, power filters |
+| [Price History & Predictions](User-en-Price-History-And-Predictions) | The local 30-day history, "best time to fill", and what the algorithm deliberately does *not* do |
+
+**Burning less and knowing what you spent (layers 2 and 3)**
+
+| Page | What you'll learn |
+|---|---|
+| [Vehicles & OBD2](User-en-Vehicles-And-OBD2) | The vehicle model, tank size, flex-fuel, adapter pairing, baseline calibration, rule-based vs fuzzy |
+| [Fuel Log & Consumption](User-en-Fuel-And-Consumption) | Fill-ups, tank level, the tank report, accuracy levels, cost per km by fuel |
+| [Trips & Eco-Coaching](User-en-Trips-And-Coaching) | Recording with GPS or OBD2, the trip detail, driving score, the carbon dashboard |
+
+**Reference**
+
+| Page | What you'll learn |
+|---|---|
+| [Settings Reference](User-en-Settings-Reference) | Every screen of the two-level settings tree, with the operational impact of each switch |
+| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Consents, the Privacy Dashboard, TankSync, backup, your GDPR rights |
+| [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | Nothing found? Adapter won't connect? Widget stale? |
 
 ---
 
@@ -36,19 +65,16 @@ Privacy-first, GDPR-compliant, no ads, no trackers. No Google Play Services. No 
 
 🇩🇪 Germany · 🇫🇷 France · 🇦🇹 Austria · 🇪🇸 Spain · 🇮🇹 Italy · 🇩🇰 Denmark · 🇵🇹 Portugal · 🇱🇺 Luxembourg · 🇸🇮 Slovenia · 🇬🇧 United Kingdom · 🇦🇷 Argentina · 🇦🇺 Australia · 🇲🇽 Mexico · 🇰🇷 South Korea · 🇨🇱 Chile · 🇬🇷 Greece · 🇷🇴 Romania
 
-Prices are fetched from the official government open-data source of each country. Germany requires a free API key (from [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); the others work out of the box.
+Each country is served by **its own official government open-data source** — never a single aggregator. Germany needs a free API key from [tankerkoenig.de](https://creativecommons.tankerkoenig.de/); every other country works out of the box. Why that matters for what you see on screen is explained in [How Sparkilo Works](User-en-How-It-Works#one-data-source-per-country).
 
-The app is also translated into **23 languages** — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — and picks the right one automatically from your system locale.
+The interface is translated into **23 languages** (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv) and follows your system locale.
+
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
+</a>
 
 ---
 
-## First time? Start here
+**Next:** [Getting Started →](User-en-Getting-Started)
 
-1. Install the app from the Play Store or a direct APK — no account, no email.
-2. Accept the privacy consent (shown on first launch).
-3. Pick your country (auto-detected from your phone's language).
-4. Enter the free key for Germany if that's your country (every other country just works).
-5. Tap the big **Search** button in the middle of the bottom bar to find the cheapest station near you.
-6. *(Optional, but where the savings really compound)* — switch to **Medium** or **Full** in Settings → Use mode and start logging fill-ups and recording trips. You only need an OBD2 adapter on Full; Medium records trips with just your phone's GPS.
-
-Continue with [Getting Started →](User-en-Getting-Started)
+> **A note on the screenshots.** All screenshots in this guide come from one device running the app in **French**, against the live French price source. The interface is fully localised — your screens carry the same layout with your own language's words.

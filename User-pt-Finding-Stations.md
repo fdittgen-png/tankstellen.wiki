@@ -1,129 +1,168 @@
-# Encontrar estações
+# Encontrar postos
 
-## O FAB central de pesquisa
-
-Cada separador na barra de navegação inferior envolve um grande **FAB de pesquisa** no centro. É o único ponto de toque para encontrar estações em toda a aplicação:
-
-- **De qualquer separador** → abre o ramo Pesquisa.
-- **Na vista de resultados de pesquisa ou Mapa** → abre a folha de **Critérios** (tipo de combustível, raio, origem, modo rota).
-- **Dentro da folha de Critérios** → um segundo toque **executa** a pesquisa.
-
-O botão é sensível ao contexto: o ícone e a sugestão mudam para corresponderem ao que ele vai fazer e, em modo rota, fica esbatido até introduzires um destino. Os antigos botões inline "Pesquisar perto" e "Pesquisar ao longo da rota" desapareceram — o FAB faz tudo.
-
-## Modos de pesquisa
-
-Na folha de critérios escolhes como a aplicação procura estações:
-
-### Perto (GPS)
-Usa a tua localização atual. Escolhe:
-- **Tipo de combustível** — Diesel, E5, E10, Super 98, LPG, CNG ou carregamento EV (a lista adapta-se ao teu país)
-- **Raio** — 1 a 50 km
-- **Ordenação** — por preço (predefinição) ou por distância
-
-A lista de resultados mostra a marca, morada, estado de abertura, frescura ("há 2 min") e o preço.
-
-### Por código postal
-Escreve um código postal correspondente ao formato do teu país ativo (5 dígitos DE, 5 dígitos FR, 4 dígitos AT, etc.). Útil para verificar preços antes de uma viagem.
-
-### Por cidade
-Escreve o nome de uma cidade. A aplicação usa o OpenStreetMap Nominatim para geocodificar. Os resultados ficam em cache por 24 horas.
-
-### Ao longo de uma rota
-Muda a origem para **Rota** e introduz um destino — vê [Planeamento de rota](User-pt-Route-Planning) para o fluxo completo, incluindo o modo "Melhores paragens".
-
-## Filtros
-
-Dentro da folha de critérios, toca na linha de filtros para refinar:
-
-- **Aberto agora** — exclui estações fechadas
-- **Comodidades** — lavagem de carros, loja, casas de banho, ar, lavagem de jato (quando reportado pela fonte de dados)
-- **Métodos de pagamento aceites** — Apple Pay, Google Pay, contactless, apps de marca, etc.
-- **Estações ignoradas** — estações previamente ocultadas mantêm-se ocultas em todas as pesquisas
-
-## Radar de estações
-
-O **Radar de estações** é uma varredura ao vivo, com um só toque, centrada na tua posição GPS atual. Difere de uma pesquisa normal por atualizar ativamente a tua localização e consultar um amplo corredor de 60 km de estações próximas, juntando depois uma procura direta no raio para que o resultado inclua sempre tudo o que uma pesquisa normal encontraria.
-
-![Radar de estações — a pílula Iniciar radar de estações na vista dividida de resultados e mapa](screenshots/radar-start.png)
-
-**Como usar:**
-
-1. Faz uma pesquisa normal Perto para obteres uma primeira lista de resultados.
-2. Surge uma **pílula flutuante Iniciar radar de estações** no canto inferior direito dos resultados.
-3. Toca nela — a aplicação atualiza o teu GPS, obtém e guarda em cache as localizações das estações e muda a lista para o modo *resultado do Radar de estações*.
-4. Os resultados ficam ordenados por distância, com os preços do teu tipo de combustível preferido.
-5. Toca em **Parar radar** (a mesma pílula, agora com um ícone de paragem) para o fechares e voltares à lista normal.
-
-O radar mantém o tráfego de rede baixo: as *localizações* das estações são estáveis (os postos não se movem), por isso ficam em cache até uma hora e são reutilizadas entre toques. Apenas o *preço* de uma estação de que te estás a aproximar é obtido no momento.
-
-![Radar de estações a funcionar — pins de preço ao vivo no mapa com código de cores (de barato a caro), resultados ordenados por distância com uma barra de proximidade, e a pílula Parar radar](screenshots/radar-active.png)
-
-**Durante a gravação de um trajeto**, o radar corre continuamente e fixa um cartão **Estação mais próxima** no topo do ecrã de gravação. Mostra:
-- Nome da estação e preço do teu combustível preferido
-- Distância, com uma barra de proximidade que enche até 100 % à medida que chegas à estação
-- Desliza para a esquerda/direita para percorrer a lista ordenada de candidatos
-
-Quando conduzes dentro do raio de aproximação configurado, o cartão fixa-se nessa estação e a sobreposição PiP muda para uma grande exibição de preço.
-
-## Indicador de frescura
-
-Cada resultado mostra quando o preço foi atualizado pela última vez. Cores:
-
-- **Verde** — menos de 5 minutos
-- **Amarelo** — 5–30 minutos
-- **Laranja** — até algumas horas (offline ou cache antiga)
-- **Contorno vermelho** — claramente desatualizado, mais de um dia
-
-Se vires dados desatualizados, toca no botão de atualizar no topo. A aplicação volta a tentar a API em direto.
-
-## Vista de mapa
-
-Muda para o separador **Mapa**. Cada estação na vista é um pin:
-
-- **Cor** reflete o preço relativamente ao intervalo na vista (verde = barato, vermelho = caro)
-- **Marcadores de cluster** aparecem quando dás zoom para fora; toca para aproximar
-- **Toca num pin** para veres um cartão informativo compacto com o preço e um botão de ação
-
-Mantém premido o mapa para colocar um marcador personalizado e pesquisar a partir desse ponto.
-
-O mapa usa o OpenStreetMap — gratuito, sem dependência da Google, totalmente respeitador da privacidade.
-
-## Ações por deslize nos cartões de resultado
-
-Em qualquer cartão de estação na lista:
-
-- **Deslizar para a direita** — abre na tua aplicação de navegação predefinida (Google Maps, Waze, OsmAnd, Organic Maps)
-- **Deslizar para a esquerda** — oculta a estação dos resultados (podes voltar a mostrar em **Definições → Estações ignoradas**)
-
-## Detalhe da estação
-
-Toca numa estação para ver:
-
-- Um **cabeçalho de marca** proeminente no topo — recorre a marca → nome → rua, por isso um Intermarché com campo de marca vazio ainda aparece "Intermarché" em grande em vez do nome da rua.
-- Morada completa + horários
-- Todos os tipos de combustível + preços (se reportados) numa secção dedicada
-- Métodos de pagamento aceites (e um atalho para abrir a aplicação de pagamento)
-- Programas de fidelização de marca aceites
-- Histórico de preços (últimos 30 dias, se o teu telemóvel registou algum)
-- Recomendação "Melhor hora para abastecer" (após a fase de aprendizagem — vê [Histórico de preços](User-pt-Price-History-And-Predictions))
-- Avaliar a estação (★ 1–5) — privado, privado-com-sincronização ou partilhado
-- Adicionar a favoritos
-- Definir um alerta de preço
-
-A AppBar no topo é intencionalmente minimalista — seta de voltar + ações. O nome da estação e o chip do preço mais barato costumavam estar lá mas duplicavam o cabeçalho de marca no corpo, por isso foram retirados. Também já não há animação de entrada; a página aparece limpa.
-
-## Widget de ecrã principal
-
-Adiciona o widget Tankstellen ao teu ecrã principal Android para teres preços de relance sem abrir a aplicação.
-
-- O widget mostra o teu favorito mais barato (ou a estação mais próxima) e o preço atual.
-- Toca no widget — abre diretamente o detalhe da estação. A rota está correta quer a aplicação tenha sido morta a frio quer já esteja quente na memória.
-- Toca no **ícone de atualizar** — puxa os preços em direto em segundo plano sem sequer abrir a aplicação.
-- Os preços em segundo plano são atualizados automaticamente a cada 30 min (a carregar) ou 1 h (caso contrário), respeitando o Doze.
-
-Se o widget mostrar dados desatualizados e o ícone de atualizar não ajudar, vê [Resolução de problemas](User-pt-Troubleshooting-FAQ#o-widget-de-ecra-principal-nao-atualiza).
+Nível 1 dos [três níveis de poupança](User-pt-How-It-Works#os-três-níveis-de-poupança): pagar menos por litro.
 
 ---
 
-**Ver também:** [Favoritos e alertas](User-pt-Favorites-And-Alerts) · [Planeamento de rota](User-pt-Route-Planning)
-**Seguinte:** [Favoritos e alertas →](User-pt-Favorites-And-Alerts)
+## Um botão, um modelo mental
+
+A barra inferior tem um único acionador de pesquisa — o botão verde elevado ao centro. É contextual, não modal:
+
+- **A partir de qualquer separador** → abre a folha de critérios.
+- **A partir dos resultados ou do mapa** → reabre a folha com os seus últimos valores.
+- **Dentro da folha** → executa a pesquisa.
+
+O rótulo diz o que vai fazer, e no modo itinerário fica desativado até haver destino. Deliberadamente não existem botões separados de « pesquisar perto » e « pesquisar no trajeto ».
+
+---
+
+## Definir os critérios
+
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Critérios: proximidade ou itinerário, morada, chips de combustível, raio, só abertos, serviços, marcas">
+
+*A folha abre preenchida a partir do seu perfil ativo — normalmente só muda uma coisa.*
+
+| Controlo | O que faz | Impacto operacional |
+|---|---|---|
+| **Por perto / Ao longo do trajeto** | Muda todo o modo de pesquisa | O modo itinerário exige um destino e consulta cada país do corredor |
+| **Morada, código postal ou cidade** | Pesquisa num local em vez da sua posição GPS | Nada sobre a sua localização sai do telemóvel; o nome é geocodificado com OpenStreetMap Nominatim e guardado 24 h |
+| **Chips de combustível** | A qualidade cujos preços vê | A lista adapta-se ao que o fornecedor do seu país publica de facto |
+| **Raio** | Até onde procurar | Um raio grande num país denso devolve muitos postos e torna a pesquisa mais lenta |
+| **Só abertos** | Esconde os postos fechados | Depende de o fornecedor publicar horários — alguns não o fazem |
+| **Serviços** | Loja, lavagem, ar, WC… | Filtra apenas sobre dados declarados; um posto com campo vazio desaparece |
+| **Marcas** | Limitar a certas cadeias | Contadas sobre o conjunto atual de resultados, por isso a lista muda com o raio |
+| **Guardar como valores predefinidos** | Escreve estes critérios no perfil | Toda a pesquisa futura parte daqui |
+
+### Como funciona de verdade
+
+Uma pesquisa por perto envia **as suas coordenadas (ou um código de região) e um raio** ao fornecedor oficial do seu país — nunca a sua identidade. Os países que publicam um ficheiro diário (Espanha, Itália) são filtrados no dispositivo: essas pesquisas não precisam de qualquer chamada de rede depois de o ficheiro estar em cache.
+
+---
+
+## Ler um cartão de resultado
+
+<img src="guide/search-results.jpg" width="340" alt="Lista de resultados com preço, seta de tendência, frescura, serviços, distância e estrela">
+
+*Tudo o que é preciso para decidir, sem abrir nada.*
+
+- **Preço** — do combustível procurado, na convenção do seu país (repare no décimo de cêntimo em expoente).
+- **Seta de tendência** ▲▼▬ — para onde vai o preço desse posto ultimamente, segundo o *seu próprio* histórico local.
+- **★** — toque para marcar favorito; cheia = já guardado.
+- **Chips de serviços** — loja, lavagem, ar, multibanco, conforme declarado.
+- **Distância** — em linha reta desde a sua posição.
+- **« Atualizado 31/08 00:01 »** — o carimbo de frescura. **Leia-o antes do preço.**
+- **Linha de ordenação** — Distância / Preço / A–Z / 24 h, mais um chip de aviso quando o preço mais recente da lista tem mais de uma hora.
+
+### A frescura, mais importante do que o preço
+
+| Distintivo | Idade | O que fazer |
+|---|---|---|
+| Verde | < 5 min | Confiar |
+| Amarelo | 5–30 min | Suficiente para decidir |
+| Laranja | horas | Plausível; o fornecedor pode publicar devagar |
+| Contorno vermelho | > 1 dia | Tratar como indicativo — atualize antes de fazer um desvio |
+
+A frescura é uma propriedade do **fornecedor do país**, não da aplicação. Um preço espanhol de 14 horas não é um erro: aquele país publica uma vez por dia. Ver [Como funciona o Sparkilo → Uma fonte por país](User-pt-How-It-Works#uma-fonte-de-dados-por-país).
+
+### Gestos
+
+- **Deslizar para a direita** — abrir na sua aplicação de navegação (Google Maps, Waze, OsmAnd, Organic Maps).
+- **Deslizar para a esquerda** — esconder o posto de todos os resultados futuros. Repõe-se na lista de postos ignorados do painel de privacidade.
+
+---
+
+## Detalhe de um posto
+
+<img src="guide/station-detail-1.jpg" width="340" alt="Detalhe do posto: tabela de preços por combustível, adicionar abastecimento, horários, zona">
+
+*Toque num cartão. O cabeçalho recua de marca para nome e para rua, por isso um Intermarché sem campo de marca continua a mostrar « Intermarché ».*
+
+O bloco de cima é a **tabela completa de preços** — cada qualidade que o fornecedor publica para esse posto, com `--` onde não publica nenhuma. É a forma mais rápida de ver se o posto de E85 barato também aguenta no gasóleo.
+
+**Adicionar abastecimento** preenche posto, combustível e preço no formulário — a maior poupança de tempo da aplicação se registar os seus abastecimentos.
+
+<img src="guide/station-detail-2.jpg" width="340" alt="Continuação do detalhe: zona, serviços, meios de pagamento, a sua avaliação, histórico de preços">
+
+*Mais abaixo: serviços, meios de pagamento aceites, a sua avaliação privada em estrelas, e o histórico local de preços de 30 dias.*
+
+As ações da barra superior são, da esquerda para a direita: **criar um alerta de preço**, **ler um QR de pagamento**, **reportar um preço errado** e **marcar como favorito**.
+
+---
+
+## O mapa
+
+<img src="guide/map-view.jpg" width="340" alt="Mapa com pinos coloridos por preço, círculo de raio e legenda barato/caro">
+
+*A cor é relativa ao que está no ecrã: verde o mais barato visível, vermelho o mais caro. O rodapé indica número de postos, raio e idade dos dados.*
+
+- **Os marcadores de grupo** juntam pinos ao afastar; um toque aproxima.
+- **Toque longo** em qualquer ponto para largar o seu marcador e pesquisar a partir dali.
+- O **seletor EV** no canto superior direito muda o mapa para pontos de carregamento — ver [Carregamento elétrico](User-pt-EV-Charging).
+- **Partilhar** envia a vista atual a alguém.
+
+Os mosaicos vêm do OpenStreetMap. Por omissão passam pelo proxy UE do programador para que o OpenStreetMap nunca veja o seu IP; pode desligar o proxy em Definições → Privacidade e dados e carregar diretamente. A versão F-Droid nunca usa o proxy.
+
+---
+
+## O radar de postos de combustível
+
+Uma varredura em direto à volta da sua posição, pensada para **conduzir**.
+
+<img src="screenshots/radar-start.png" width="340" alt="A pastilha « Iniciar o radar de postos » no ecrã de resultados">
+
+*Depois de qualquer pesquisa por perto surge uma pastilha flutuante em baixo à direita. Um toque inicia o radar.*
+
+### Como funciona de verdade
+
+O radar atualiza a sua posição GPS, obtém as **localizações** dos postos num amplo corredor de 60 km e funde um pedido direto dentro do raio: nunca pode mostrar menos do que uma pesquisa normal. Os postos não se movem, por isso essas localizações ficam em cache até uma hora e são reutilizadas; só o **preço** de um posto de que se está a aproximar é obtido na altura. É isso que torna barato em dados e bateria um radar sempre ligado.
+
+<img src="screenshots/radar-active.png" width="340" alt="Radar em funcionamento: pinos de preço em direto e lista ordenada por distância com barras de proximidade">
+
+*Em funcionamento: resultados por distância, cada um com uma barra que enche à medida que se aproxima.*
+
+### Durante a gravação de uma viagem
+
+O radar fixa um cartão **Posto mais próximo** no topo do ecrã de gravação — nome, preço do seu combustível, distância, e uma barra que chega a 100 % à chegada. Deslize para os lados para percorrer as candidatas. Ao entrar no raio de aproximação configurado, a miniatura sobreposta muda para uma grande apresentação de preço; ver [Viagens e eco-coaching → O overlay de aproximação](User-pt-Trips-And-Coaching#o-overlay-de-aproximação).
+
+### Definições que mudam o seu comportamento
+
+Todas em **Definições → Condução e consumo**: o **raio** a que o overlay aumenta, se mostra o posto **mais próximo** ou o **mais barato do raio**, o **intervalo mínimo de atualização** (um piso, não uma cadência fixa — consulta mais depressa a alta velocidade mas nunca mais apertado) e a **fixação automática**, que mantém o ecrã ligado e esconde as barras do sistema para um suporte de tablier, à custa de bateria.
+
+---
+
+## A calculadora de custo de combustível
+
+Três números à entrada — distância, o seu consumo, o preço — e à saída litros queimados, custo total e custo por quilómetro. Preenche consumo e preço com os seus próprios dados, por isso muitas vezes só escreve a distância.
+
+Responde honestamente a uma única pergunta: *o posto 12 km mais longe é realmente mais barato depois de lá ir?*
+
+---
+
+## Widget do ecrã inicial
+
+- Mostra o seu favorito mais barato (ou o posto mais próximo) e o respetivo preço.
+- **Tocar no widget** → abre o detalhe desse posto, estivesse a aplicação viva ou fechada.
+- **Tocar no ícone de atualização** → recarrega os preços em segundo plano sem abrir a aplicação.
+- Atualização de fundo a cada 30 min em carregamento, de hora a hora caso contrário, respeitando o modo Doze.
+
+Aspeto e variante de conteúdo (*preço atual* ou *preditivo: melhor momento para abastecer*) definem-se por perfil em **Definições → Unidades e apresentação → Widget do ecrã inicial**.
+
+---
+
+## Android Auto
+
+Ligada a uma unidade Android Auto, a aplicação oferece dois ecrãs seguros ao volante: **Pesquisar** (os postos da sua última pesquisa no telemóvel) e **Radar** (os mais baratos no seu percurso). Faça primeiro a pesquisa no telemóvel — o lado do carro é deliberadamente só de leitura, porque não há forma segura de escrever a conduzir. Só Android; não há versão CarPlay.
+
+---
+
+<details>
+<summary>Vista completa — detalhe do posto, página inteira</summary>
+
+<img src="guide/full/station-detail.jpg" width="420" alt="Página completa do detalhe do posto montada a partir de duas capturas">
+
+</details>
+
+---
+
+**Ver também:** [Planeamento de itinerário](User-pt-Route-Planning) · [Favoritos e alertas](User-pt-Favorites-And-Alerts) · [Histórico de preços](User-pt-Price-History-And-Predictions)
+**Seguinte:** [Planeamento de itinerário →](User-pt-Route-Planning)

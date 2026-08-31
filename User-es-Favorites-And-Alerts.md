@@ -1,73 +1,103 @@
 # Favoritos y alertas de precio
 
-## Favoritos
-
-Marca cualquier estación como favorita pulsando el icono ★ en la pantalla de detalle o en una tarjeta de resultado.
-
-La pestaña **Favoritos** muestra todas las estaciones guardadas con precios en vivo. Los precios se refrescan automáticamente al abrir la pestaña (respetando la caché de API de 5 minutos).
-
-### Qué se guarda
-Cada favorito guarda el ID de la estación, sus datos completos (dirección, servicios, métodos de pago aceptados, etc.) y los últimos precios. Así los favoritos funcionan **sin conexión** — los últimos precios conocidos se muestran incluso sin red.
-
-### Orden
-- Por precio (más barato primero, por defecto)
-- Por distancia a ti
-- Alfabético
-
-### Acciones de deslizamiento
-
-En una tarjeta de favorito:
-
-- **Desliza a la derecha** — abre en tu app de navegación
-- **Desliza a la izquierda** — elimina de favoritos (con snackbar para deshacer)
-
-### Disposición dividida en horizontal y tableta
-
-En móviles en vertical, Favoritos y Alertas de precio viven tras un selector de pestañas en la parte superior. En **móviles en horizontal** y en **cualquier dispositivo más ancho que 600 dp** (la mayoría de tabletas), los dos paneles se muestran **uno al lado del otro** con un divisor vertical — favoritos a la izquierda, alertas a la derecha. Sin conmutar pestañas.
-
-Esto aplica tanto a favoritos de gasolineras como a los de carga eléctrica; el panel derecho sigue siendo la lista de alertas en ambos casos.
-
-### Sincronización entre dispositivos
-
-Si activas **TankSync** (consulta [Privacidad, perfiles y sincronización](User-es-Privacy-Profiles-Sync)), tus favoritos se replican entre dispositivos. La sincronización es local-first: tus cambios locales siempre ganan en caso de conflicto. TankSync es **opcional**; no se sube nada hasta que activas el interruptor.
-
-## Alertas de precio
-
-Una alerta es una regla del tipo "avísame cuando el E10 en la estación X baje de 1,65 €/L". Puedes crear una desde cualquier página de detalle de estación.
-
-### Crear una alerta
-
-1. Pulsa **Crear alerta** en el detalle de la estación.
-2. Elige el **tipo de combustible**.
-3. Fija el precio **umbral**.
-4. Opcional: **activa entre** horas (p. ej. solo entre semana de 7 a 9).
-5. Guarda.
-
-### Cómo se comprueban las alertas
-
-La app ejecuta una tarea en segundo plano:
-
-- Cada **30 minutos** si el móvil está cargando
-- Cada **1 hora** en otro caso
-- Solo cuando el móvil tiene conexión
-
-La tarea en segundo plano obtiene los precios en vivo de todas las estaciones con alerta, compara cada uno con el umbral y, si alguno cae por debajo, dispara una **notificación local**. Pulsa la notificación para saltar al detalle de la estación.
-
-### Impacto en la batería
-
-La comprobación son unos pocos KB de tráfico de red, se ejecuta en una franja de fondo gestionada por el sistema operativo y respeta el modo Doze. El coste estimado de batería es insignificante (< 0,5 % al día).
-
-### Dejar de recibir alertas
-
-Abre **Ajustes → Alertas** o desliza a la izquierda en la tarjeta de alerta para borrarla. También puedes pausar una alerta (interruptor) sin borrarla.
-
-### Notas y consejos
-
-- **Las alertas no usan GPS** — solo las coordenadas en caché de la estación.
-- Los umbrales son por **tipo de combustible**. Una misma estación puede tener varias alertas (una para E10, otra para Diesel).
-- Si has desactivado las notificaciones a nivel del sistema, el interruptor de la app no disparará nada. Reactívalas en **Ajustes de Android → Aplicaciones → Tankstellen → Notificaciones**.
+La pestaña ⭐ es tu lista corta, más los robots que la vigilan por ti.
 
 ---
 
-**Ver también:** [Buscar estaciones](User-es-Finding-Stations) · [Histórico y predicciones de precio](User-es-Price-History-And-Predictions)
-**Siguiente:** [Planificación de ruta →](User-es-Route-Planning)
+## Favoritos
+
+<img src="guide/favorites.jpg" width="340" alt="Pestaña Favoritos con dos estaciones guardadas, precios por combustible y la pestaña de alertas">
+
+*Dos pestañas arriba: **Favoritos** y **Alertas de precio**. Cada ficha lleva todas las calidades declaradas, no solo la tuya.*
+
+Marca una estación con la ★ en cualquier ficha de resultado o en su pantalla de detalle.
+
+### Qué se guarda de verdad
+
+Un favorito no es un marcador, es una **copia local completa** de la estación: identificador, dirección, servicios, medios de pago, horarios y los últimos precios vistos. Por eso la pestaña funciona sin red: ves los últimos precios conocidos, claramente marcados por su sello de frescura.
+
+### Qué cambia en la práctica
+
+- **Los favoritos funcionan sin conexión**; las búsquedas no. Antes de un viaje sin cobertura, abre la pestaña una vez con Wi-Fi.
+- Los precios se refrescan al abrir la pestaña, no continuamente.
+- Los favoritos son de las categorías que **TankSync** replica entre tus dispositivos, si lo activas.
+
+### Orden y gestos
+
+Orden por precio (más barato primero, por defecto), distancia o alfabético. **Deslizar a la derecha** abre la navegación; **deslizar a la izquierda** quita el favorito, con opción de deshacer.
+
+### Puntos de recarga
+
+Los puntos de recarga también se pueden marcar, y la ficha muestra lo que necesita quien conduce eléctrico: **potencia por conector en kW**, cuántos están **libres ahora**, y los **tipos de conector**.
+
+### Horizontal y tabletas
+
+En teléfonos en horizontal y en cualquier pantalla de más de 600 dp, favoritos y alertas se muestran **lado a lado** con un separador en vez de tras un selector. Al estar ambos visibles, en esa disposición no hay conmutador.
+
+---
+
+## Alertas de precio
+
+<img src="guide/price-alerts.jpg" width="340" alt="Pantalla de alertas: contadores activas/hoy/esta semana, alertas de estación y de zona">
+
+*Tres contadores arriba — reglas activas, disparos hoy y esta semana — luego los dos tipos de alerta. El pie fecha la última comprobación en segundo plano.*
+
+Hay dos tipos, que responden a preguntas distintas.
+
+### Alerta de estación — « avísame cuando *este* surtidor baje »
+
+Se crea desde la página de detalle de una estación (icono de campana). Elige el combustible, fija un umbral, guarda. Ideal para la estación que ya usas.
+
+### Alerta de zona — « avísame cuando *por aquí* baje »
+
+<img src="guide/price-alert-create.jpg" width="340" alt="Crear una alerta de zona: etiqueta, tipo de combustible, umbral, radio, frecuencia, posición o código postal">
+
+*Ajustes → Precios y alertas → Alertas de precio → **Crear una alerta de zona**.*
+
+| Campo | Qué hace |
+|---|---|
+| **Etiqueta** | Texto libre para que una lista de alertas siga siendo legible (« Diésel casa ») |
+| **Tipo de combustible** | Una calidad por alerta — una estación puede tener varias |
+| **Umbral (€/L)** | Salta cuando una estación de la zona baja **por debajo** |
+| **Radio (km)** | La zona vigilada alrededor del punto central |
+| **Frecuencia de comprobación** | Cada cuánto mira la tarea de fondo — ver abajo |
+| **Mi posición / Elegir en el mapa / Código postal** | Tres formas de fijar el centro; un código postal nunca toca el GPS |
+
+Ideal para « avísame cuando el diésel baje de 1,60 € en 5 km alrededor de casa », cuando la estación concreta da igual.
+
+---
+
+## Cómo funciona de verdad la comprobación
+
+Una tarea de fondo programada por el sistema despierta y:
+
+1. Recupera los precios en vivo de las estaciones implicadas.
+2. Compara cada uno con su umbral.
+3. Lanza una **notificación local** si algún precio está por debajo. El toque abre la estación.
+
+La cadencia es **cada 30 minutos cargando, cada hora si no**, y solo con conexión. Tu frecuencia por alerta es un techo dentro de eso: « una vez al día » hace que la tarea la salte casi siempre.
+
+### Qué cambia en la práctica
+
+- **Las alertas son de mejor esfuerzo, no en tiempo real.** El sistema decide cuándo se ejecuta la tarea; los ahorradores agresivos la retrasan o la matan. Si el horario importa, saca la app de la optimización de batería.
+- **No se usa GPS.** Las alertas trabajan sobre las coordenadas guardadas de las estaciones: una alerta alrededor de casa sigue funcionando a 500 km.
+- **El coste en batería es despreciable** — unos pocos KB por despertar, en una ventana gestionada por el sistema, compatible con Doze. Muy por debajo del 0,5 % diario.
+- **Un efecto secundario útil:** la misma comprobación escribe un registro de precio en tu historial local. Una estación con alerta construye por tanto su historial de 30 días en horas en vez de semanas — y eso es lo que hace aparecer pronto el aviso *mejor momento para repostar*. Ver [Historial de precios](User-es-Price-History-And-Predictions#la-fase-de-aprendizaje).
+- **Si las notificaciones están apagadas a nivel de sistema**, el interruptor de la app no puede disparar nada.
+
+---
+
+## Estadísticas
+
+Los contadores de arriba muestran cuántas reglas están activas y cuántas veces han saltado hoy y esta semana — una prueba rápida de si la tarea de fondo se ejecuta de verdad. Una fila de ceros con varias alertas activas y un sello « última comprobación » viejo es el síntoma clásico de un ahorrador de batería matando la tarea.
+
+---
+
+## Detener alertas
+
+Desactivar una alerta la pausa sin perder la regla; deslizar a la izquierda la elimina. Quitar la estación de favoritos **no** elimina sus alertas.
+
+---
+
+**Ver también:** [Historial y previsiones de precios](User-es-Price-History-And-Predictions) · [Referencia de ajustes → Precios y alertas](User-es-Settings-Reference#precios-y-alertas)
+**Siguiente:** [Recarga eléctrica →](User-es-EV-Charging)

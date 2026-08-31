@@ -54,18 +54,35 @@ Pick your language:
 | 🇵🇹 [Português](User-pt-Home) | Portugal |
 | 🇩🇰 [Dansk](User-da-Home) | Denmark |
 
-Every language version includes the same 10 pages:
+Every language version carries the same **14 pages**, in the same order, illustrated with the same screenshots:
 
-1. **Home** — what the app does and why
-2. **Getting Started** — install, country setup, first search
-3. **Finding Stations** — search by city, GPS, or radius; the map view
-4. **Favorites & Alerts** — save stations, swipe actions, price thresholds, notifications
-5. **Route Planning** — cheapest, balanced, uniform strategies, best stops
-6. **EV Charging** — connectors, power levels, OpenChargeMap
-7. **Consumption & OBD2** — fill-up log, trip recording, eco-coach, driving score, adapter pairing, learning phase
-8. **Price History & Predictions** — 30-day charts, "best time to fill"
-9. **Privacy, Profiles & Sync** — local-first, optional TankSync, your GDPR rights in-app
-10. **Troubleshooting & FAQ** — common issues, no prices, API key errors, adapter won't connect
+**Start here**
+
+1. **Home** — what the app does and the three savings layers
+2. **Getting Started** — install, first-launch consent, country and language, use mode, first search
+3. **How Sparkilo Works** — the concepts: profiles, use-mode presets, one data source per country, where your data lives, and how a litre becomes a number
+
+**Finding cheap fuel**
+
+4. **Finding Stations** — the criteria sheet, reading a station card, freshness, station detail, the map, the Fuel Station Radar
+5. **Route Planning** — cheapest stops along a corridor, cross-border sources, the four strategies
+6. **Favourites & Alerts** — saved stations, station and zone alerts, how the background check really behaves
+7. **EV Charging** — OpenChargeMap, connectors, power filters
+8. **Price History & Predictions** — the local 30-day history and what the algorithm deliberately does *not* do
+
+**Burning less, and knowing what it cost**
+
+9. **Vehicles & OBD2** — tank capacity, flex-fuel, adapter pairing, baseline calibration, auto-record
+10. **Fuel Log & Consumption** — fill-ups, tank level, the tank report, accuracy levels, cost per km by fuel
+11. **Trips & Eco-Coaching** — GPS or OBD2 recording, the trip detail, driving score, carbon dashboard
+
+**Reference**
+
+12. **Settings Reference** — every screen of the two-level settings tree, with each switch's operational impact
+13. **Privacy, Data & Sync** — consents, the Privacy Dashboard, TankSync, backup, GDPR rights
+14. **Troubleshooting & FAQ** — nothing found, adapter won't connect, stale widget, wrong consumption figure
+
+> The guide explains **the mechanism, not just the click path** — why the pump is the only trustworthy consumption figure, what a use-mode preset actually flips, and what each setting costs in battery, data or privacy.
 
 ---
 

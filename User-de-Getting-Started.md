@@ -1,121 +1,156 @@
 # Erste Schritte
 
+Zehn Minuten von der Installation bis zum ersten gesparten Euro. Wenn du danach nur eine weitere Seite liest, dann [Wie Sparkilo funktioniert](User-de-How-It-Works).
+
+---
+
 ## 1. Installieren
 
 ### Google Play (Android)
 
-Installiere Sparkilo aus dem **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — die öffentliche Produktivversion.
+Installiere aus dem **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — die öffentliche Produktionsversion.
 
-> **Kommst du aus der Beta?** Wenn du am Open-Testing-Programm (Beta) teilgenommen hast, liefert dir Google Play weiterhin Beta-Builds — im Eintrag erscheint der App-Name mit einem *(beta)*-Hinweis und dem Vermerk „Du bist Betatester". So wechselst du zur **öffentlichen Produktivversion**:
+> **Aus der Beta?** Play liefert weiter Beta-Builds, sobald du am offenen Test teilnimmst (der Eintrag zeigt ein *(Beta)*-Kennzeichen). Zur Produktion wechseln: [Play-Eintrag](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → **Programm verlassen** → deinstallieren → neu installieren.
 >
-> 1. Öffne den [Play-Eintrag](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → tippe unter **„Du bist Betatester"** auf **Programm verlassen**.
-> 2. **Deinstalliere** den Beta-Build und installiere ihn anschließend neu aus dem Play Store.
->
-> **Möchtest du neue Funktionen zuerst?** Dann bleib stattdessen im Beta-Programm — neue Builds werden im **Beta-Kanal vor der Produktivversion** ausgerollt, sodass Tester jedes Update früher erhalten.
+> **Neues zuerst?** Bleib in der Beta — jeder Build erreicht den Beta-Kanal vor der Produktion.
 
 ### F-Droid (Android, ohne Google)
 
-Sparkilo bietet über sein eigenes F-Droid-Repository außerdem einen vollständig **GMS-freien** Build (OpenStreetMap-Karten, keine Google-Dienste, kein Tracking). Öffne in der F-Droid-App **Einstellungen → Repositories → +** und füge hinzu:
+Ein vollständig **GMS-freier** Build läuft über ein eigenes F-Droid-Repository (OpenStreetMap-Karten, keine Google-Dienste). In F-Droid **Einstellungen → Repositories → +** und hinzufügen:
 
 ```
 https://fdittgen-png.github.io/tankstellen/fdroid/repo
 ```
 
-Suche dann nach **Sparkilo** und installiere die App. (Falls du den Play-Build bereits installiert hast, deinstalliere ihn zuerst — der F-Droid-Build ist mit einem anderen Schlüssel signiert und kann daher nicht über die Play-Version aktualisieren.)
+Dann nach **Sparkilo** suchen. Ist der Play-Build installiert, zuerst deinstallieren — anderer Signaturschlüssel, also kein Update darüber.
 
-### Weitere Bezugswege
+### Andere Wege
 
-- **APK** — lade ein Release-APK von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases) herunter.
-- **iPhone** — der iOS-Build befindet sich in der **TestFlight-Beta**; fordere eine Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) an, bis der App-Store-Eintrag live ist.
+- **APK** — von den [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — TestFlight-Beta; Einladung über [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) anfragen, bis der App-Store-Eintrag live ist.
 
-Kein Konto, keine Anmeldung, keine E-Mail — die App ist sofort nach der Installation voll nutzbar.
+**Mindestens Android** 7.0 (API 24), Ziel Android 15. **Mindestens iOS** 15.5, Ziel iOS 18.
 
-**Mindest-Android:** 7.0 (API 24). **Zielversion:** Android 15.
-**Mindest-iOS:** 15.5. **Zielversion:** iOS 18.
+Kein Konto, keine Anmeldung, keine E-Mail. Die App ist nutzbar, sobald die Installation fertig ist.
 
-## 2. Erster Start — DSGVO-Einwilligung
+---
 
-Beim allerersten Start zeigt die App vor jeder anderen Oberfläche einen eigenen **DSGVO-Einwilligungsbildschirm** an. Er erklärt jede Berechtigung und fährt erst fort, wenn du **Annehmen** antippst.
+## 2. Erster Start — Einwilligung
 
-- **Standortberechtigung** — erforderlich, um Tankstellen in deiner Nähe zu finden. Wähle *Bei Nutzung der App*. Du kannst stattdessen eine Postleitzahl verwenden, falls du nie GPS teilen möchtest.
-- **Benachrichtigungen** — nur nötig, wenn du Preisalarme möchtest.
-- **Diagnose** — optional und **standardmäßig aus**. Absturzberichte gehen nur dann an Sentry, wenn du *Fehlerberichte* einschaltest; andernfalls wird nichts gesendet, und du kannst das Fehlerprotokoll trotzdem selbst *speichern* und an ein GitHub-Issue anhängen.
+Vor jedem anderen Bildschirm zeigt die App einen **DSGVO-Einwilligungsdialog**. Das ist kein Cookie-Banner: Er listet jeden Verarbeitungszweck, und die App startet erst, wenn du zustimmst.
 
-Die App zeigt außerdem **vor** der Systemabfrage für Kamera, Bluetooth und Benachrichtigungen eine eigene kurze Erklärung, damit du weißt, wofür jede Berechtigung gebraucht wird. Jede Einwilligung ist später in **Einstellungen → Datenschutz & Daten** aufgelistet, wo du sie jederzeit widerrufen kannst. Vollständige Erklärung: [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/).
+<img src="screenshots/privacy-consent.png" width="340" alt="Einwilligungsbildschirm beim ersten Start mit allen Verarbeitungszwecken">
 
-Wenn du den Standort ablehnst, kannst du trotzdem nach Postleitzahl suchen oder eine Stadt auf der Karte auswählen.
+*Jede hier gezeigte Einwilligung erscheint später erneut unter Einstellungen → Datenschutz & Daten, mit dem Datum und der Fassung der Richtlinie, die du gesehen hast.*
 
-## 3. Land und Sprache wählen
+| Punkt | Wofür | Wenn du ablehnst |
+|---|---|---|
+| **Standort** *(bei Nutzung)* | Umkreissuche, Routenstart, Fahrtaufzeichnung | Nach Postleitzahl suchen oder Punkt auf der Karte wählen |
+| **Benachrichtigungen** | Nur für Preisalarme | Alarme lösen nie aus |
+| **Diagnose** | Absturzspuren an Sentry — **standardmäßig aus** | Es wird nichts gesendet; das Fehlerprotokoll kannst du trotzdem selbst speichern |
 
-Die App erkennt beides automatisch aus deiner Systemsprache. Wenn die Erkennung falsch ist:
+Vor jeder *System*-Abfrage (Kamera, Bluetooth, Benachrichtigungen) erklärt die App zuerst selbst kurz, worum es geht — du weißt also, wozu du zustimmst, bevor Android fragt.
 
-- **Einstellungen → Land** — wähle aus den 17 unterstützten Ländern.
-- **Einstellungen → Sprache** — wähle aus 23 übersetzten Sprachen (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv). Die gesamte Oberfläche aktualisiert sich sofort.
+Volltext: **[Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/)**.
 
-Beim Wechsel des Landes werden zwischengespeicherte Tankstellendaten gelöscht, damit du frische Ergebnisse für das neue Land erhältst.
+---
 
-## 4. Wähle, wie viel du willst (Basis / Mittel / Voll)
+## 3. Land, Sprache und dein Heimatgebiet
 
-Die App kann so einfach oder so tief sein, wie du möchtest. Wähle unter **Einstellungen → Nutzungsmodus** eines von drei Presets — sie bündeln Funktionen, damit du nicht jeden Schalter einzeln umlegen musst:
+Beides wird aus deiner Systemsprache erkannt, und beides steckt **im Profil** — siehe [Wie Sparkilo funktioniert → Profile](User-de-How-It-Works#profile-ein-kontext-ein-satz-voreinstellungen).
 
-- **Basis** — das Wesentliche: günstigen Sprit und EV-Laden finden, Favoriten, Preisalarme, Routenplanung. Die untere Leiste ist nur **Favoriten · Karte · Suche**. Wähle das, wenn du einfach nur günstiger tanken willst.
-- **Mittel** — alles aus Basis, plus einen **Sprit**-Tab, um Tankvorgänge zu erfassen und deinen echten Verbrauch und deine Kosten zu verfolgen. Fahrten lassen sich allein mit dem GPS des Telefons aufzeichnen — keine Zusatzhardware. Die untere Leiste ergänzt **Sprit**.
-- **Voll** — alles aus Mittel, plus ein **Fahrten**-Fahrtenbuch mit freihändiger Aufzeichnung und Eco-Coaching sowie Unterstützung für einen einsteckbaren OBD2-Adapter für die genauesten Werte. Die untere Leiste ergänzt **Fahrten**.
+<img src="guide/profile-edit-6.jpg" width="340" alt="Sprachauswahl und Heimat-Postleitzahl im Profil-Editor">
 
-Du kannst jederzeit wechseln, und **Benutzerdefiniert** lässt dich einzelne Funktionen unter **Einstellungen → Funktionen** für deine eigene Mischung umlegen.
+*Einstellungen → Profile & Region → Profil bearbeiten. Die Heimat-Postleitzahl erlaubt Suchen in einem festen Gebiet, ohne je GPS herauszugeben.*
 
-## 5. API-Keys (nur Deutschland — und kostenlos)
+Das Land zu wechseln **löscht zwischengespeicherte Stationsdaten**, weil Preise des vorherigen Anbieters für das neue Land nicht gelten. Die nächste Suche dauert deshalb etwas länger.
 
-Die meisten Länder funktionieren sofort beim Öffnen der App. **Deutschland** ist die einzige Ausnahme: Sein offizieller Preisdienst verlangt von jedem Nutzer einen kostenlosen Key.
+---
 
-- Öffne [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
-- Klicke auf *API-Key beantragen* und fülle das (kurze) Formular aus
-- Kopiere den Key — er sieht aus wie `00000000-0000-0000-0000-000000000002`
-- In der App: **Einstellungen → API-Keys → Deutschland** → einfügen → *Speichern*
+## 4. Nutzungsmodus wählen
 
-Der Key wird unter Android im Android Keystore (hardwaregestützte Verschlüsselung) bzw. unter iPhone in der iOS-Keychain abgelegt und niemals irgendwohin gesendet außer an die Tankerkoenig-API.
+Das ist die folgenreichste einzelne Einstellung, denn sie bestimmt, wie viel App du bekommst.
 
-## 6. Die untere Leiste auf einen Blick
+<img src="guide/features-and-mode-1.jpg" width="340" alt="Nutzungsmodi Basis, Mittel, Voll, Benutzerdefiniert">
 
-Die Leiste am unteren Bildschirmrand hat fünf Plätze. Die große runde **Such**-Schaltfläche sitzt in der Mitte, leicht erhöht in einer Kerbe, damit sie immer am leichtesten zu treffen ist:
+*Einstellungen → Funktionen & Nutzungsmodus. Beginne mit **Basis**, wenn du nur günstiger tanken willst; steige auf, wenn du wissen willst, warum dein Auto säuft.*
 
-- ⭐ **Favoriten** — deine gespeicherten Tankstellen und Preisalarme
-- 🗺️ **Karte** — jede Tankstelle in der Nähe als farbiger Pin
-- 🔍 **Suche** *(die zentrale Schaltfläche)* — finde günstigen Sprit oder Strom in deiner Nähe oder entlang einer Route
-- ⛽ **Sprit** — dein Tank, dein Verbrauch und deine Tankvorgänge *(erscheint bei Mittel / Voll)*
-- 🛣️ **Fahrten** — dein Fahrtenbuch und das Eco-Coaching *(erscheint bei Voll)*
+- **Basis** — günstig tanken und laden, Favoriten, Alarme, Routen.
+- **Mittel** — ergänzt den **Kraftstoff**-Tab: Tankfüllungen erfassen, echter Verbrauch und echte Kosten. Ohne Hardware.
+- **Voll** — ergänzt den **Fahrten**-Tab: automatische Aufzeichnung, Fahrnoten, Kundenkarten. Ein OBD2-Adapter ist auch hier optional — Fahrten werden auch nur per GPS aufgezeichnet.
 
-Einstellungen sind kein Tab — tippe auf die **Zahnrad-/Profil-Schaltfläche oben rechts** auf jedem Bildschirm.
+Du kannst jederzeit wechseln, und jeder Einzelschalter, den du danach umlegst, bringt dich auf **Benutzerdefiniert**. Die vollständige Liste der Schalter — und was jeder an Akku, Daten oder Privatsphäre kostet — steht in [Einstellungen-Referenz → Funktionen & Nutzungsmodus](User-de-Settings-Reference#funktionen--nutzungsmodus).
 
-Auf einem Tablet oder einem quer gehaltenen Telefon teilt sich die App in zwei Spalten, sodass du Liste und Karte (oder Details) gleichzeitig siehst.
+---
+
+## 5. Nur Deutschland: der kostenlose API-Schlüssel
+
+16 der 17 Länder funktionieren sofort. Der offizielle **deutsche** Preisdienst vergibt einen Schlüssel pro Nutzer.
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Datenquellen mit den Schlüsselfeldern für Tankerkönig und OpenChargeMap">
+
+*Einstellungen → Datenquellen & Standort. Ein rotes Kreuz hier ist der Grund, warum eine deutsche Suche nichts liefert.*
+
+1. [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/) öffnen und einen Schlüssel anfordern (kurzes Formular, kostenlos).
+2. Kopieren — es ist eine UUID wie `00000000-0000-0000-0000-000000000002`.
+3. In das Feld **Kraftstoffpreise (Tankerkoenig)** einfügen.
+
+Der Schlüssel liegt im hardwaregestützten Tresor (Android Keystore / iOS Keychain) und geht ausschließlich an den deutschen Preisdienst. Das Feld **E-Auto laden** darunter enthält bereits einen gemeinsamen Schlüssel — Ladedaten funktionieren ohne Einrichtung.
+
+---
+
+## 6. Die untere Leiste
+
+<img src="guide/favorites.jpg" width="340" alt="Favoriten-Tab mit unterer Leiste und dem erhabenen Such-Button">
+
+*Der erhabene grüne **Such**-Button in der Mitte ist der einzige Auslöser für eine Suche in der gesamten App.*
+
+- ⭐ **Favoriten** — gespeicherte Stationen und deine Preisalarme
+- 🗺️ **Karte** — jede Station in der Nähe als preisfarbige Nadel
+- 🔍 **Suche** *(Mitte)* — in der Nähe oder entlang einer Route
+- ⛽ **Kraftstoff** — Tank, Verbrauch, Tankfüllungen *(ab Mittel)*
+- 🛣️ **Fahrten** — Fahrtenbuch und Coaching *(Voll)*
+
+Einstellungen sind **kein** Tab: das Zahnrad oben rechts auf den Hauptbildschirmen. Auf einem Tablet oder einem quer gehaltenen Telefon teilt sich die App in zwei Spalten, sodass Liste und Karte (oder Detail) gleichzeitig sichtbar sind.
+
+---
 
 ## 7. Deine erste Suche
 
-Tippe auf die große **Such**-Schaltfläche in der Mitte der unteren Leiste. Sie weiß, was du brauchst:
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Kriterien-Dialog für eine Umkreissuche">
 
-- Von den meisten Bildschirmen öffnet sie ein kurzes **Kriterien**-Blatt, in dem du Kraftstoffart, Suchradius und *in der Nähe* vs. *entlang einer Route* wählst.
-- Tippe in diesem Blatt erneut auf **Suche**, um sie zu starten.
+*Auf **Suche** tippen → der Kriterien-Dialog öffnet sich, vorbelegt aus deinem Profil. Anpassen, dann erneut **Suchen** tippen.*
 
-Du erhältst eine Liste mit der günstigsten Tankstelle zuerst. Tippe auf eine Tankstelle, um Preise, Öffnungszeiten, Ausstattung und eine Route zu sehen. Siehe [Tankstellen finden](User-de-Finding-Stations) für die ganze Tour.
+Du bekommst eine Liste, günstigste zuerst (oder nach Entfernung — deine Wahl), jede Karte mit Preis, Trend, Entfernung und Aktualität. Ein Tipp öffnet die Detailseite. Die vollständige Tour steht in [Tankstellen finden](User-de-Finding-Stations).
 
-## 8. Startbildschirm anpassen
+**Tipp:** Tippe unten im Dialog einmal auf **Als Standard speichern**, wenn die Kriterien passen — jede künftige Suche startet dort.
 
-Gehe zu **Einstellungen → Startbildschirm**. Du kannst festlegen, was beim Tippen auf das App-Icon geöffnet wird:
-
-- **Günstigste in der Nähe** (Standard) — sofortige Suche mit deinen letzten Kriterien
-- **Nächstgelegene Tankstelle** — einzelnes Ergebnis, schnellste Route
-- **Favoriten** — direkt zu deinen gespeicherten Tankstellen
-- **Karte** — Vollkarte mit Cluster-Markierungen
-
-## 9. Einheiten
-
-Unter **Einstellungen → Einheiten** kannst du wählen, wie Entfernungen, Volumen und Preise angezeigt werden. Standard ist je Land: metrisch (km, L, €/L) in Kontinentaleuropa; imperial-ähnlich (mi für Entfernungsschilder im UK, c/L für AU usw.) wo angebracht. Die Verbrauchseinheit (L/100 km, km/L, mpg) ist eine eigene Einstellung unter **Einheiten & Darstellung**.
-
-## 10. Die Einstellungen im Überblick
-
-Die Einstellungen sind ein **zweistufiger Baum**: eine Startseite mit Themen-Kacheln — **Profile & Region · Fahrzeuge & OBD2 · Fahren & Verbrauch · Preise & Alarme · Einheiten & Darstellung · Funktionen & Nutzungsmodus · Datenquellen & Standort · Synchronisierung & Konto · Datenschutz & Daten · Sicherung & Wiederherstellung · Erweitert & Entwickler · Über** — und ein Bildschirm pro Thema. Ein **Suchfeld** oben filtert die Kacheln nach Stichwort (z. B. „Radius“, „OBD2“, „Design“). Jeder Parameter hat genau **ein Zuhause**, und jede Kachel trägt eine Geltungsangabe — *dieses Profil*, *alle Profile* oder *dieses Fahrzeug* — damit klar ist, was eine Änderung betrifft.
-
-Zwei Einstellungen, die man von Anfang an kennen sollte: **Einheiten & Darstellung → Verbrauchseinheit** (automatisch nach Land — mpg in GB/US, sonst L/100 km — oder eigene Wahl: L/100 km, km/L, mpg) und **Fahren & Verbrauch → Live-Verbrauchsfenster** (der Wert „Letzte 5 s“ auf dem Aufzeichnungsbildschirm; 3, 5, 10 oder 30 s).
 ---
 
-**Weiter:** [Tankstellen finden →](User-de-Finding-Stations)
+## 8. Zwei Einstellungen für den ersten Tag
+
+<img src="guide/units-and-display-1.jpg" width="340" alt="Einheiten und Darstellung mit Design, Entfernungseinheit und Verbrauchseinheit">
+
+*Einstellungen → Einheiten & Darstellung. **Verbrauchseinheit** steht auf *Automatisch* (mpg in UK, sonst L/100 km); wähle L/100 km, km/L oder mpg ausdrücklich, wenn dir das lieber ist.*
+
+Die zweite ist **Einstellungen → Fahren & Verbrauch → Live-Verbrauchsfenster** (3 / 5 / 10 / 30 s). Sie steuert die große Live-Zahl auf dem Aufzeichnungsbildschirm: ein längeres Fenster ist beim Fahren ruhiger zu lesen, ein kürzeres reagiert schneller auf den rechten Fuß.
+
+---
+
+## 9. Wähle, womit die App startet
+
+**Einstellungen → Profile & Region → Startbildschirm**: *In der Nähe* (sofortige Suche mit deinen letzten Kriterien), *Nächste Station*, *Favoriten* oder *Karte*. Nimm das, weshalb du die App tatsächlich öffnest.
+
+---
+
+## 10. Wo alles liegt
+
+Die Einstellungen sind ein zweistufiger Baum mit Stichwortsuche oben — tippe „Radius", „OBD2" oder „Design" und die passende Kachel taucht auf.
+
+<img src="guide/settings-root-1.jpg" width="340" alt="Einstellungs-Wurzel: Themenkacheln mit Suchfeld">
+
+*Zwölf Themen, ein Zuhause pro Parameter. Die vollständige Karte ist die [Einstellungen-Referenz](User-de-Settings-Reference).*
+
+---
+
+**Weiter:** [Wie Sparkilo funktioniert →](User-de-How-It-Works)

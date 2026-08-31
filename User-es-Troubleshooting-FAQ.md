@@ -1,137 +1,213 @@
 # Solución de problemas y FAQ
 
-## "No se han encontrado precios"
+Ordenado aproximadamente por frecuencia real.
 
-1. **Comprueba tu país.** Ajustes → País. Un perfil guardado para Alemania llamará a la API alemana; si viajas a Francia, cambia de país. La app soporta 17 países — asegúrate de haber elegido el correcto.
-2. **Comprueba la conectividad.** Sin conexión → sin precios en vivo. La app recurre a los últimos precios conocidos en caché (marcados como obsoletos en rojo).
-3. **Caída de la API del país.** Las APIs gubernamentales caen a veces. Vuelve a intentarlo en unos minutos. Revisa [downdetector](https://downdetector.com) o la página de [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
-4. **Caché obsoleta.** Tira para refrescar o pulsa el botón de refresco. La app reintenta la API.
+---
+
+## Antes de nada: comprueba tu versión
+
+<img src="guide/about-1.jpg" width="340" alt="Pantalla Acerca de con la versión y el número de compilación">
+
+*Ajustes → Acerca de. Cita **ambos** en cualquier informe.*
+
+Buena parte de los « sigue sin funcionar » es un despliegue de tienda que aún no ha llegado al dispositivo. Si el número de compilación es anterior a la versión con la corrección, no hay nada que depurar.
+
+---
+
+## « No se han encontrado precios »
+
+1. **Comprueba el país del perfil.** Un perfil alemán llama a la API alemana; en España no encontrará nada. Ajustes → Perfiles y región → Región.
+2. **Alemania: ¿está puesta la clave API?** Ajustes → Fuentes de datos y ubicación — una cruz roja en *Precios de combustible (Tankerkoenig)* es la respuesta.
+3. **¿Estás sin conexión?** Los precios en vivo requieren una llamada de red. Los precios en caché siguen visibles, marcados como obsoletos.
+4. **Caída del proveedor.** Los servicios públicos de datos abiertos se caen a veces. Reinténtalo en unos minutos.
+5. **Caché obsoleta.** Tira para actualizar, o toca el icono de refresco.
+
+---
+
+## Alemania: « Falta la clave API » o « Clave no válida »
+
+- Consigue una clave gratuita en [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/); es un UUID.
+- Pégala en **Ajustes → Fuentes de datos y ubicación → Precios de combustible (Tankerkoenig)**.
+- ¿Sigue fallando? La clave puede estar limitada. Las claves son personales — no las publiques nunca.
+
+---
 
 ## No encuentro el botón de búsqueda
 
-La app tiene un único **FAB central** en la barra de navegación inferior — es el único disparador de búsqueda en todas las pestañas.
+Solo hay uno: el botón verde elevado en el centro de la barra inferior. Desde cualquier pestaña abre la hoja de criterios; dentro de la hoja, un segundo toque ejecuta la búsqueda. Si parece atenuado, estás en **modo ruta sin destino**.
 
-- En cualquier pestaña → pulsa para saltar a la rama de Búsqueda.
-- En la vista de Resultados o Mapa → abre la hoja de **Criterios** (combustible, radio, origen).
-- Dentro de la hoja de Criterios → un segundo toque **lanza** la búsqueda.
+---
 
-Los antiguos botones "Buscar cerca" y "Buscar a lo largo de la ruta" dentro de la lista de resultados se han quitado. Si el FAB se ve atenuado, suele significar que estás en modo ruta sin haber rellenado un destino.
+## La ubicación es « desconocida » o el GPS no engancha
 
-## Alemania: "Falta clave API" o "Clave API no válida"
+- La ubicación del sistema debe estar activa, con **Mientras se usa** concedido a la app.
+- El GPS no engancha en interiores. Sal fuera, o define un **código postal de casa** en el perfil y busca por zona.
+- « Solo ubicación aproximada » — activa la ubicación precisa en los permisos del sistema.
 
-- Necesitas una clave API **gratuita** de [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
-- El formato de la clave es un UUID: `00000000-0000-0000-0000-000000000002`.
-- Pégala en **Ajustes → Claves API → Alemania**.
-- Si sigue fallando, puede que la clave esté limitada por uso intensivo. El servicio limita la frecuencia por clave — no compartas claves públicamente.
+---
 
-## La ubicación es "desconocida" o el GPS no fija nunca
+## El cálculo de ruta es lento o falla
 
-- Abre Ajustes de Android → Ubicación → actívala. Da a la app permiso **Mientras se usa**.
-- ¿Dentro de un edificio? El GPS no fija en interiores. Sal a la calle o usa la búsqueda por código postal.
-- Si la app dice *"Solo ubicación aproximada"* — activa la ubicación precisa en los ajustes del sistema.
+- OSRM es un servicio público gratuito y a veces lento.
+- Un corredor multipaís **transmite resultados parciales**; el aviso nombra los proveedores pendientes, y puedes tocar un resultado antes de que lleguen los demás.
+- Reinténtalo — la polilínea está en caché, el segundo intento suele ser inmediato.
 
-## El routing es lento o falla
-
-- El servicio de routing (OSRM) es público y a veces lento.
-- Una ruta de varios países puede emitir **resultados parciales** — el banner de arriba te dice qué países siguen respondiendo. Puedes pulsar un resultado en cuanto aparezca.
-- Reintenta. La app cachea la polilínea, así que el segundo intento suele ser instantáneo.
-- Si ves timeouts consistentemente, abre una issue indicando el origen y destino que usaste.
+---
 
 ## El adaptador OBD2 no conecta
 
-**No se encuentra nada durante el escaneo:**
+**No encuentra nada al buscar**
 
-- El contacto del coche debe estar en **on** (accesorio o marcha, no apagado). El motor en marcha está bien.
-- El LED del adaptador debe estar encendido y fijo (azul en la mayoría). Si parpadea o está apagado, vuelve a encajarlo.
-- El Bluetooth debe estar activo en el móvil.
-- Android 12+: ¿concediste **Bluetooth Scan** y **Bluetooth Connect**? Abre Ajustes de Android → Aplicaciones → Tankstellen → Permisos.
-- Android 11 o anterior: la app necesita el permiso **Ubicación** para enumerar dispositivos BLE (una particularidad del sistema operativo — la app nunca registra tu ubicación para esto).
+- El contacto debe estar **puesto** (accesorios o marcha). Motor en marcha vale, contacto quitado no.
+- El LED del adaptador debe estar fijo. Parpadeante o apagado → vuelve a enchufarlo.
+- Bluetooth activo en el teléfono.
+- Android 12+: concede **Búsqueda Bluetooth** y **Conexión Bluetooth**.
+- Hasta Android 11: el sistema exige la **ubicación** para enumerar dispositivos Bluetooth. Regla de plataforma, no rastreo.
 
-**El adaptador es visible pero la conexión falla:**
+**Lo encuentra, pero la conexión falla**
 
-- Error *"Sin respuesta"* — clon barato. Espera 30 s y reintenta. Intenta arrancar del todo el motor brevemente.
-- Error *"Fallo de init de protocolo"* — chip ELM327 falsificado. Prueba otro modelo de adaptador; vLinker FS es una opción barata fiable.
-- Error *"Permiso denegado"* — vuelve a conceder en los ajustes del sistema; algunos Android olvidan los permisos Bluetooth tras reiniciar.
+- *« No responde »* — clon barato. Espera 30 s y reinténtalo; arrancar brevemente el motor suele ayudar.
+- *« Fallo de inicialización del protocolo »* — chip ELM327 falsificado. Prueba otro modelo; el vLinker FS es la opción barata fiable.
+- *« Permiso denegado »* — vuelve a concederlo en los ajustes del sistema; algunas versiones de Android olvidan los permisos Bluetooth tras un reinicio.
 
-**Conecta pero el cuentakilómetros marca 0 o un valor incorrecto:**
+**Conecta y luego se cae en marcha**
 
-- Es posible que tu coche no exponga el PID A6. La app reintenta con el PID 31 y con el Mode 22 del fabricante (basado en VIN).
-- Algunos coches europeos antiguos (anteriores a 2008) no exponen el cuentakilómetros por OBD2. Tendrás que teclearlo.
+Usa **Restablecer la conexión** en la ficha del adaptador del vehículo — repite el saludo sin olvidar el emparejamiento. Si persiste, activa **Ajustes → Conducción y consumo → Registro de depuración OBD2**, haz un viaje, exporta el registro XML y adjúntalo a una incidencia. Luego desactiva el registro.
 
-## La grabación automática no se ha disparado
+**El cuentakilómetros marca 0 o está mal**
 
-La grabación automática requiere:
+Tu coche puede no publicar el PID A6. La app reintenta con el PID 31 y el modo 22 del fabricante. Algunos europeos anteriores a 2008 no publican cuentakilómetros por OBD2 — entonces tecléalo en cada repostaje.
 
-1. **Adaptador emparejado a un vehículo** — el primer emparejamiento manual crea la asociación.
-2. **Grabación automática activada** en Ajustes → OBD2 → Grabación automática.
-3. **Bluetooth del móvil activo**, con la optimización de batería del sistema sin matar la app.
+---
 
-> **iOS:** la activación en segundo plano a nivel del sistema operativo necesaria para "auto-conectar cuando el adaptador se enciende" está aún en curso (#1542). Hasta entonces, los usuarios de iOS inician los trayectos manualmente desde la pestaña Trayectos. Android gestiona el flujo manos libres completo a día de hoy.
+## La grabación automática no ha saltado
 
-## La superposición PiP no muestra la disposición de precio
+Necesita todo esto:
 
-La superposición de aproximación solo se dispara mientras se está **grabando un trayecto** *y* estás dentro de `profile.approachRadiusKm` (1 km por defecto) de una estación. Si quieres verificar que la interfaz cambia correctamente sin conducir, abre **Ajustes → Panel de privacidad → Probar superposición de aproximación** — el botón emite un estado sintético "dentro del radio" durante 30 s. Consulta [Consumo y OBD2 → Superposición de aproximación](User-es-Consumption-And-OBD2#superposición-de-aproximación) para la configuración completa.
+1. Un adaptador **emparejado a un vehículo**.
+2. **Grabación automática** activa para ese vehículo.
+3. El permiso de ubicación **« Permitir siempre »**.
+4. Bluetooth activo y ninguna optimización de batería que mate la app.
 
-## Las notificaciones de alerta de precio no se disparan
+Comprueba también el **umbral de velocidad de inicio** en el editor de vehículo — una salida al paso desde un aparcamiento puede no alcanzarlo nunca.
 
-- ¿Notificaciones del sistema activadas? Ajustes de Android → Aplicaciones → Tankstellen → Notificaciones → **Permitir**.
-- ¿Móvil en ultra-ahorro de batería? Los ahorradores agresivos de Android matan WorkManager. Pon la app en lista blanca: Ajustes → Batería → *Sin restricciones*.
-- El móvil estaba sin conexión a la hora de la comprobación. La comprobación se ejecuta en la siguiente ventana de red.
-- El precio aún no ha bajado por debajo del umbral.
+> **iOS:** el despertar de sistema para « conectar en cuanto el adaptador se enciende » aún no existe ([#1542](https://github.com/fdittgen-png/tankstellen/issues/1542)). En iOS inicia los viajes a mano.
 
-## El widget de pantalla de inicio no se actualiza
+---
 
-- Android limita las actualizaciones de widget a una cada ~30 min como mínimo. Es una política del sistema.
-- El widget usa la misma caché que la app. Pulsa el **icono de refresco del propio widget** — vuelve a obtener precios en segundo plano sin abrir la app.
-- Pulsar el widget abre la estación correcta tanto si la app estaba cerrada en frío como si seguía caliente en memoria; si no es así, abre una issue indicando modelo de móvil y versión de Android.
+## Mi consumo parece equivocado
 
-## Favoritos EV y alertas se solapan en horizontal
+Ve en este orden:
 
-En móviles en horizontal y en tabletas (anchura ≥ 600 dp), la pantalla de Favoritos muestra la lista de favoritos y la de alertas **lado a lado** con un divisor vertical. No hay selector de pestañas en esa disposición porque ambos paneles son visibles a la vez. Vuelve a vertical si prefieres el selector de pestañas.
+1. **Abre el viaje y lee la ficha de salud de la comunicación OBD2.** Si la cobertura está muy por debajo del 100 %, los huecos se rellenaron con estimaciones GPS y la media es una mezcla, no una medida.
+2. **Mira el informe del depósito en la pestaña Viajes.** Si dice que las estimaciones están un *n* % por encima o por debajo de la verdad del surtidor, la app ya lo sabe y acaba de corregirse — espera movimiento en los próximos viajes.
+3. **Comprueba la capacidad del depósito** en el vehículo. Una capacidad errónea produce durante meses autonomías creíbles pero equivocadas.
+4. **Comprueba tus kilometrajes.** El consumo es litros ÷ kilómetros, y los kilómetros vienen enteramente de lo que tecleas.
+5. **Comprueba si marcaste « Depósito lleno ».** Solo las ventanas de lleno a lleno pueden calibrar algo.
+6. **Mira la insignia de precisión** en la pestaña Combustible. *Baja* significa que nada ha anclado aún el modelo — la cifra es una salida de modelo, y lo declara.
 
-## "Guardar registro de errores" no escribe el archivo
+Contexto: [Cómo funciona Sparkilo → Cómo un litro se convierte en un número](User-es-How-It-Works#cómo-un-litro-se-convierte-en-un-número).
 
-- El botón está en **Ajustes → Panel de privacidad** (antes decía "Copiar" — ahora es "Guardar" y realmente escribe en Descargas).
-- Comprueba que hayas concedido el permiso de acceso a archivos en el primer guardado.
-- Si el guardado falla, la app recurre a copiar el registro al portapapeles para que la acción nunca quede en silencio sin hacer nada.
+---
+
+## « Hemos encontrado un desfase de X litros »
+
+Has repostado más de lo que tus viajes grabados explican. Responde a las dos preguntas de la reconciliación: un repostaje ausente o mal tecleado recibe una **entrada de corrección**, un trayecto no grabado recibe un **viaje virtual**. Ambos siguen siendo editables. Dejarlo sin resolver sesga la calibración, así que dos toques valen la pena. Ver [Registro de repostajes y consumo](User-es-Fuel-And-Consumption#cuando-las-cuentas-no-cuadran).
+
+---
+
+## La miniatura superpuesta no muestra un precio
+
+La superposición de aproximación solo salta mientras **se graba un viaje** *y* estás dentro del radio. Para verificar la presentación sin conducir: **Ajustes → Herramientas de desarrollo → Probar la superposición de aproximación** fuerza un estado sintético durante 30 segundos.
+
+---
+
+## Las notificaciones de alerta no llegan
+
+- ¿Están permitidas las notificaciones del sistema para la app?
+- Ahorro de batería: los modos agresivos de Android matan el trabajo de fondo. Pon la app en **sin restricciones**.
+- El teléfono pudo estar sin conexión en la franja prevista; la comprobación se retoma en la siguiente ventana de red.
+- El precio quizá simplemente no ha cruzado el umbral.
+- El sello **Última comprobación** al pie de la pantalla de alertas dice si la tarea se ejecuta. Sello viejo + cero disparos = el sistema la está matando.
+
+---
+
+## El widget de pantalla de inicio está congelado
+
+- Android limita las actualizaciones de widget a una cada 30 minutos aproximadamente; es política del sistema.
+- Toca el **icono de refresco del propio widget** — recarga los precios sin abrir la app.
+- Aspecto y variante de contenido se fijan por perfil en **Ajustes → Unidades y visualización**.
+
+---
+
+## El mapa muestra teselas grises o vacías
+
+- Suele ser una conexión débil; desliza para refrescar.
+- Si persiste, los servidores de teselas pueden estar limitando — reinténtalo en unos minutos.
+- Prueba a conmutar **Ajustes → Privacidad y datos → Cargar las teselas por el proxy Sparkilo**; los dos caminos fallan de forma independiente.
+
+---
+
+## El escaneo de surtidor o recibo no lee nada
+
+- La versión **F-Droid** no tiene escaneo alguno — el reconocimiento de texto en el dispositivo solo existe en las versiones de Play / App Store. Teclea el repostaje a mano.
+- El reflejo en el display del surtidor es la causa más común. Haz sombra, colócate de frente, llena el encuadre con las cifras.
+- Si lee las etiquetas pero no los números, usa **Informar de error de escaneo** para que el recorte sirva para mejorar el reconocimiento.
+
+---
+
+## La app tarda mucho en arrancar
+
+Activa **Traza de inicialización al arranque** (Funciones y modo de uso → Desarrollador y experimental), reinicia y abre las **Herramientas de desarrollo**. La cascada nombra la fase lenta; expórtala y adjúntala a una incidencia.
+
+<img src="guide/developer-tools-2.jpg" width="340" alt="Traza de inicialización al arranque en cascada con los tiempos por fase">
+
+*Cada barra es una fase de inicialización con su duración — un arranque lento deja de ser una suposición.*
+
+---
 
 ## La app se cierra al arrancar
 
-- Prueba **Ajustes → Borrar caché** (mediante los ajustes del sistema Android).
-- Si el cierre persiste, abre una issue indicando: versión de Android, modelo de móvil, versión de la app (en Ajustes → Acerca de) y el último informe de fallo (la app ofrece **Guardar** al siguiente arranque — el archivo está en Descargas).
+- Vacía la caché desde los ajustes de aplicaciones del dispositivo.
+- Si persiste, abre una incidencia con la versión de Android, el modelo del teléfono, la versión **y el número de compilación** de Ajustes → Acerca de, y el registro de errores guardado (la app lo ofrece en el siguiente arranque; el archivo va a Descargas).
 
-## ¿Cómo hago copia de seguridad de mis datos?
+---
 
-**Ajustes → Panel de privacidad → Exportar todos mis datos** → un único ZIP (un JSON por categoría, más un GPX por viaje) escrito en la carpeta pública **Descargas**. Guárdalo en lugar seguro. Al reinstalar, usa *Importar* en la misma pantalla.
+## ¿Cómo hago copia de seguridad?
 
-Los usuarios de TankSync no necesitan hacer esto — los datos viven en tu instancia Supabase. Ten en cuenta que los trayectos solo se sincronizan si también has activado **Sincronizar trayectos** en los ajustes de TankSync (es opt-in).
+**Ajustes → Copia de seguridad y restauración → Exportar copia** escribe un ZIP en Descargas; la restauración ofrece fusionar o reemplazar. Para una exportación legible por máquina, usa en su lugar **Exportar todos mis datos** en el panel de privacidad.
 
-## El mapa muestra teselas grises / en blanco
+TankSync **no** es una copia de seguridad — replica categorías escogidas, y los viajes solo si también activaste su sincronización.
 
-- Ocurre puntualmente en conexiones débiles.
-- Desliza hacia abajo para refrescar el mapa.
-- Si persiste tras cerrar y reabrir la app, puede que los servidores de teselas de OpenStreetMap estén limitando la frecuencia; inténtalo unos minutos después.
+---
 
-## ¿Cómo ejerzo mis derechos RGPD / elimino todo?
+## ¿Cómo lo borro todo?
 
-Todo se hace dentro de la app — sin necesidad de contactar con soporte. El punto de partida es **Ajustes → Panel de privacidad**:
+- **Dispositivo:** Panel de privacidad → **Borrarlo todo**. Irreversible.
+- **Servidor (TankSync):** borra primero el lado servidor — Sincronización y cuenta → Transparencia de datos → **Eliminar cuenta** quita cada fila de tu propiedad en una transacción y nombra cualquier tabla que no se haya podido borrar.
 
-- **Ver** cada categoría que la app guarda (y cada fila del servidor si TankSync está conectado).
-- **Exportar todos mis datos** → un único ZIP con cada categoría (favoritos, alertas, perfiles, itinerarios, histórico de precios, vehículos, repostajes, viajes + GPX, líneas base, recordatorios de mantenimiento, registros de carga, registro de consentimientos) más cada tabla del servidor.
-- **Eliminar todos los datos** → borra **todo** en el dispositivo — incluidos viajes, líneas base, cachés, trazas de error, claves API y tokens — y devuelve la app al estado del primer arranque. Irreversible.
-- Si usas TankSync, elimina **primero** el lado del servidor: **TankSync → Transparencia de datos → Eliminar cuenta** borra cada fila que te pertenece en una sola transacción — incluida la propia cuenta y cualquier correo vinculado — y te avisa si alguna tabla no pudo borrarse. **Olvidar todos los trayectos sincronizados** limpia solo las filas de viajes.
-- **Retirar un consentimiento** en cualquier momento en **Ajustes → Privacidad y datos** — la app detiene ese tratamiento de inmediato.
+Detalles: [Privacidad, datos y sincronización → Tus derechos](User-es-Privacy-Profiles-Sync#tus-derechos-según-el-rgpd).
 
-Todos los detalles, incluido el derecho a reclamar ante una autoridad de control: [Privacidad, perfiles y sincronización → Tus derechos bajo el RGPD](User-es-Privacy-Profiles-Sync#tus-derechos-bajo-el-rgpd) y la [Política de privacidad v3, 29 de agosto de 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/es/).
+---
 
 ## ¿Puedo usar la app sin conexión?
 
-Parcialmente. Los favoritos funcionan sin conexión (se muestran los últimos precios conocidos). Las búsquedas requieren una llamada de red — no puedes descubrir estaciones nuevas sin ella. Los mapas cachean las teselas que has visto recientemente, así que las zonas que ya hayas visitado cargan.
+En parte. Los favoritos muestran sus últimos precios conocidos, las teselas vistas recientemente están en caché, y repostajes y viajes son enteramente locales. Descubrir estaciones nuevas requiere una llamada de red.
+
+---
+
+## ¿Dónde se ha ido la pestaña Combustible o Viajes?
+
+Pertenecen a los modos **Intermedio** y **Completo**. Si una ha desaparecido, un preajuste o un interruptor la ha apagado: Ajustes → Funciones y modo de uso → Consumo.
 
 ---
 
 ## Más ayuda
 
-- **Reportar un bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa la plantilla Bug Report. Adjunta el registro de errores guardado desde el Panel de privacidad.
-- **Solicitar una función:** plantilla Feature Request, o discútelo antes en [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Preguntas de privacidad:** consulta la [Política de privacidad v3, 29 de agosto de 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/es/) o escribe al desarrollador a fdittgen@gmail.com.
+- **Fallos:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — usa la plantilla Bug Report y adjunta el registro de errores guardado.
+- **Ideas:** la plantilla Feature Request, o primero las [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
+- **Dudas de privacidad:** la [política de privacidad](https://fdittgen-png.github.io/tankstellen/privacy-policy/), o fdittgen@gmail.com.
+
+---
+
+**Volver a:** [la portada de la guía](User-es-Home)

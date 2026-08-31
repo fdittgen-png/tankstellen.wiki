@@ -1,68 +1,90 @@
-# Historique des prix et prédictions
+# Historique et prévisions de prix
 
-## Ce que l'application enregistre
-
-Chaque fois que vous recherchez une station, l'application enregistre le prix actuel localement sur votre téléphone. Au fil du temps, cela constitue un **historique des prix sur 30 jours** par station.
-
-Aucune donnée de prix n'est envoyée nulle part. L'enregistrement se fait uniquement sur votre appareil.
-
-**Déduplication :** un seul enregistrement par station et par heure. Si vous recherchez la même station cinq fois en 10 minutes, l'historique n'obtient qu'une seule entrée.
-
-**Conservation :** les enregistrements de plus de 30 jours sont supprimés automatiquement.
-
-## Visualiser l'historique
-
-Ouvrez une page de détail de station. Sous le bloc du prix actuel, vous verrez :
-
-- **Graphique horaire** — prix moyen pour chaque heure de la journée, sur la base des 30 derniers jours
-- **Graphique par jour de la semaine** — prix moyen pour chaque jour de la semaine
-- **Min / Max / Moy / Tendance** — statistiques récapitulatives
-
-L'heure / le jour **le moins cher** est mis en évidence en vert, le plus cher en rouge.
-
-## Recommandation « meilleur moment pour faire le plein »
-
-Si l'application a vu suffisamment de variations de prix, elle affiche un bandeau du type :
-
-> 💡 **Les prix baissent généralement le mardi de 18h00 à 20h00** — économisez ~3,2 c/L
-
-C'est une recommandation simple et honnête fondée sur le motif observé dans votre historique, et non une prédiction de l'avenir.
-
-## La phase d'apprentissage
-
-Pour éviter de donner des conseils bruités ou trompeurs, la recommandation n'apparaît qu'une fois que l'application a vu **au moins 10 enregistrements de prix** pour cette station sur les 30 derniers jours. En dessous de ce seuil, le bandeau reste masqué.
-
-Combien de temps avant que le bandeau apparaisse ?
-
-- Si vous recherchez cette station **souvent** (quotidiennement ou depuis vos favoris), prévoyez ~10 jours.
-- Si la station fait également partie d'une **alerte de prix**, la tâche en arrière-plan enregistre les prix toutes les 30 à 60 minutes — la phase d'apprentissage se boucle en quelques heures.
-- Si la station n'est ni un favori ni une alerte, les enregistrements n'ont lieu que lorsque vous la recherchez manuellement — cela peut prendre des semaines.
-
-**Astuce :** ajoutez une station à vos favoris ou définissez une alerte pour accélérer la phase d'apprentissage.
-
-## Pourquoi n'y a-t-il pas de bandeau pour mon favori ?
-
-Raisons les plus courantes :
-
-1. **Pas encore assez d'historique** — attendez que la tâche en arrière-plan ait fait plusieurs passes.
-2. **Les prix n'ont pas varié de façon significative** — si l'écart max-min sur les 30 jours est inférieur à 0,1 c/L, aucune recommandation n'est affichée (cela ne vaudrait pas le coup d'agir).
-3. **La station n'a qu'un seul type de carburant enregistré** — le bandeau par type de carburant nécessite au moins 10 échantillons de ce carburant.
-
-## Ce que l'algorithme ne fait *pas*
-
-En toute transparence :
-
-- Ce **n'est pas une prévision**. Il ne prédit pas le prix de demain ; il résume ce qui s'est passé ces 30 derniers jours.
-- Il **ne tient pas compte de la météo ni du marché pétrolier**.
-- Il **n'utilise pas** les données d'autres utilisateurs. Votre téléphone, votre historique.
-
-Si vous voulez une véritable prévision de marché, suivez l'actualité des prix carburants de votre pays. Le rôle de l'application ici est de repérer des motifs **dans vos données locales** — par ex. votre majoration régionale du lundi matin.
-
-## Export
-
-Allez dans **Paramètres → Données → Exporter l'historique des prix** pour obtenir un CSV de tous les enregistrements : station, carburant, prix, horodatage. Le fichier est enregistré dans le dossier public **Downloads** de votre appareil afin que n'importe quel gestionnaire de fichiers puisse le récupérer.
+L'application construit une image **privée et locale** de la façon dont les prix bougent autour de vous, et en tire une recommandation honnête.
 
 ---
 
-**Voir aussi :** [Trouver des stations](User-fr-Finding-Stations) · [Favoris et alertes](User-fr-Favorites-And-Alerts)
-**Suivant :** [Confidentialité, profils et synchronisation →](User-fr-Privacy-Profiles-Sync)
+## Ce qui est enregistré, et où
+
+Chaque fois qu'un prix de station passe par l'application — une recherche, un rafraîchissement des favoris ou une vérification d'alerte en arrière-plan — l'application écrit **sur votre téléphone** un relevé : station, carburant, prix, horodatage. Rien n'est envoyé, et les données de personne d'autre ne sont téléchargées.
+
+- **Dédoublonné à un relevé par station et par heure.** Cinq recherches en dix minutes donnent une entrée.
+- **Conservé 30 jours.** Les relevés plus anciens sont supprimés automatiquement.
+- **Activé par** *Fonctions et mode d'utilisation → Prix et alertes → Historique des prix*. Désactivé, aucun relevé n'est écrit.
+
+<img src="guide/prices-and-alerts-settings.jpg" width="340" alt="Prix et alertes : historique, prédiction TFLite, signalements communautaires, QR de paiement">
+
+*Réglages → Prix et alertes. L'**historique des prix** est le prérequis de la prédiction en dessous — sans historique, elle n'a rien pour travailler.*
+
+---
+
+## Consulter l'historique d'une station
+
+Ouvrez la page détail d'une station et descendez jusqu'à **Historique des prix** :
+
+- **Graphique horaire** — prix moyen pour chaque heure de la journée sur les 30 derniers jours.
+- **Graphique par jour de semaine** — moyenne par jour.
+- **Min / max / moyenne / tendance** en synthèse.
+
+L'heure ou le jour le moins cher est en vert, le plus cher en rouge.
+
+---
+
+## « Meilleur moment pour faire le plein »
+
+Dès qu'il y a assez d'historique, la station affiche un bandeau :
+
+> 💡 **Les prix baissent généralement le mardi 18:00–20:00** — économisez ~3,2 ct/L
+
+### Ce que c'est — et ce que ce n'est pas
+
+C'est un **résumé de ce qui s'est déjà passé dans cette station sur les 30 derniers jours**, dans *vos* données. Ce n'est délibérément **pas** :
+
+- une prévision du prix de demain,
+- une lecture du marché pétrolier, de la fiscalité ou de la météo,
+- construit à partir des données d'autres utilisateurs.
+
+Cette retenue est le point. Une majoration régionale du lundi matin est un motif local réel et répétable sur lequel on peut agir ; une prévision de marché faite par un téléphone, non.
+
+### La phase d'apprentissage
+
+Le bandeau reste masqué tant qu'il n'y a pas au moins **10 relevés de prix pour cette station sur 30 jours**. La durée dépend entièrement de la fréquence à laquelle le prix passe par l'application :
+
+| Situation | Délai avant le bandeau |
+|---|---|
+| La station a une **alerte de prix** | Quelques heures — la vérification de fond relève toutes les 30–60 min |
+| La station est un **favori** ouvert quotidiennement | Une dizaine de jours |
+| Ni l'un ni l'autre — recherches occasionnelles | Des semaines, voire jamais |
+
+**L'astuce pratique :** posez une alerte sur la station que vous utilisez vraiment. L'alerte est doublement rentable — elle vous prévient d'une baisse et remplit l'historique qui produit la recommandation.
+
+### Pourquoi votre favori n'a-t-il pas de bandeau
+
+1. **Pas encore assez de relevés** (voir ci-dessus).
+2. **Le prix n'a presque pas bougé.** Si l'amplitude sur 30 jours est inférieure à 0,1 ct/L, il n'y a rien qui vaille une action, donc rien n'est affiché.
+3. **Un seul carburant a des échantillons.** Le seuil s'applique par type de carburant, pas par station.
+
+---
+
+## Prédiction de prix sur l'appareil
+
+*Fonctions et mode d'utilisation → Prix et alertes → **Prédiction de prix TFLite*** active un petit modèle TensorFlow Lite qui tourne **entièrement sur l'appareil**. Ses caractéristiques et ses prédictions ne quittent jamais le téléphone. C'est lui qui alimente la variante *prédictive* du widget d'écran d'accueil (**Réglages → Unités et affichage → Widget d'écran d'accueil → Variante de contenu**), qui affiche le meilleur moment pour faire le plein plutôt que le seul prix actuel.
+
+Si vous préférez qu'on n'infère rien du tout, désactivez-le : l'historique et le bandeau de motif continuent de fonctionner.
+
+---
+
+## Signalements de prix communautaires
+
+*Fonctions et mode d'utilisation → Prix et alertes → **Signalements de prix communautaires*** ajoute une action de signalement sur le détail d'une station, pour corriger un prix que la source officielle a faux. Les signalements partent dans la base TankSync partagée sous votre compte pseudonyme et sont visibles des autres utilisateurs connectés — c'est donc la seule fonction de prix qui **n'est pas** purement locale. Elle nécessite TankSync et reste désactivée tant que vous ne l'activez pas.
+
+---
+
+## Exporter
+
+**Réglages → Confidentialité et données → Tableau de bord Confidentialité → Exporter l'historique des prix** écrit un CSV — station, carburant, prix, horodatage — dans votre dossier Téléchargements public.
+
+---
+
+**Voir aussi :** [Favoris et alertes](User-fr-Favorites-And-Alerts) · [Trouver des stations → La fraîcheur](User-fr-Finding-Stations#la-fraîcheur-plus-importante-que-le-prix)
+**Suite :** [Référence des réglages →](User-fr-Settings-Reference)

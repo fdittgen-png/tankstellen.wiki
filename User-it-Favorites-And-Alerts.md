@@ -1,73 +1,103 @@
 # Preferiti e avvisi di prezzo
 
-## Preferiti
-
-Aggiungi una stazione ai preferiti toccando l'icona ★ sulla schermata di dettaglio o su una scheda dei risultati di ricerca.
-
-La scheda **Preferiti** mostra tutte le tue stazioni salvate con prezzi in tempo reale. I prezzi si aggiornano automaticamente quando apri la scheda (rispettando la cache API di 5 minuti).
-
-### Cosa viene salvato
-Ogni preferito memorizza l'ID della stazione, i suoi dati completi (indirizzo, servizi, pagamenti accettati, ecc.) e i prezzi più recenti. In questo modo i preferiti funzionano **offline** — gli ultimi prezzi conosciuti sono mostrati anche senza connessione.
-
-### Ordinamento
-- Per prezzo (più economici prima, predefinito)
-- Per distanza da te
-- Alfabetico
-
-### Azioni swipe
-
-Su una scheda preferito:
-
-- **Swipe a destra** — apri nella tua app di navigazione
-- **Swipe a sinistra** — rimuovi dai preferiti (con snackbar di annulla)
-
-### Layout split per orizzontale e tablet
-
-Sui telefoni in verticale, Preferiti e Avvisi di prezzo vivono dietro uno switcher di schede in cima allo schermo. Sui **telefoni in orizzontale** e su **qualsiasi dispositivo più largo di 600 dp** (la maggior parte dei tablet), i due pannelli si renderizzano **affiancati** con un divisore verticale — preferiti a sinistra, avvisi a destra. Nessuno switcher di schede necessario.
-
-Vale sia per i preferiti delle stazioni di carburante che per quelli della ricarica EV; il pannello destro resta sempre l'elenco degli avvisi.
-
-### Sincronizzazione tra dispositivi
-
-Se abiliti **TankSync** (vedi [Privacy, profili e sync](User-it-Privacy-Profiles-Sync)), i tuoi preferiti vengono replicati tra i dispositivi. La sincronizzazione è local-first: le modifiche locali vincono sempre in caso di conflitto. TankSync è **opt-in**; non viene caricato nulla finché non attivi il toggle.
-
-## Avvisi di prezzo
-
-Un avviso è una regola del tipo "avvisami quando E10 alla stazione X scende sotto €1,65/L". Puoi crearne uno da qualsiasi pagina di dettaglio stazione.
-
-### Creare un avviso
-
-1. Tocca **Imposta avviso** nel dettaglio stazione.
-2. Scegli il **tipo carburante**.
-3. Imposta il prezzo di **soglia**.
-4. Opzionale: ore **attive tra** (ad es. solo giorni feriali 7–9).
-5. Salva.
-
-### Come vengono controllati gli avvisi
-
-L'app esegue un task in background:
-
-- Ogni **30 minuti** se il telefono è in carica
-- Ogni **1 ora** altrimenti
-- Solo quando il telefono ha una connessione di rete
-
-Il task in background recupera i prezzi live di tutte le stazioni per cui hai avvisi, li confronta con la soglia e, se un prezzo scende sotto, lancia una **notifica locale**. Tocca la notifica per saltare al dettaglio stazione.
-
-### Impatto sulla batteria
-
-Il controllo è di pochi KB di traffico, gira in uno slot di background gestito dall'OS e rispetta la modalità Doze. Il costo batteria atteso è trascurabile (< 0,5 % al giorno).
-
-### Smettere di ricevere avvisi
-
-Apri **Impostazioni → Avvisi**, o fai swipe a sinistra sulla scheda dell'avviso per eliminarlo. Puoi anche mettere in pausa un avviso (toggle) senza eliminarlo.
-
-### Note e suggerimenti
-
-- **Gli avvisi non usano il GPS** — solo le coordinate in cache della stazione.
-- Le soglie sono per **tipo carburante**. Una singola stazione può avere più avvisi (uno per E10, un altro per Diesel).
-- Se hai disabilitato le notifiche a livello di sistema, il toggle in-app non si attiverà. Riattivale in **Impostazioni Android → App → Tankstellen → Notifiche**.
+La scheda ⭐ è la tua rosa di stazioni, più i robot che la sorvegliano per te.
 
 ---
 
-**Vedi anche:** [Trovare stazioni](User-it-Finding-Stations) · [Storico prezzi e previsioni](User-it-Price-History-And-Predictions)
-**Prossimo:** [Pianificazione percorso →](User-it-Route-Planning)
+## Preferiti
+
+<img src="guide/favorites.jpg" width="340" alt="Scheda Preferiti con due stazioni salvate, prezzi per carburante e la scheda avvisi">
+
+*Due schede in alto: **Preferiti** e **Avvisi di prezzo**. Ogni scheda riporta tutte le qualità dichiarate, non solo la tua.*
+
+Segna una stazione con la ★ su una scheda di risultato o sul suo dettaglio.
+
+### Cosa viene davvero salvato
+
+Un preferito non è un segnalibro, è una **copia locale completa** della stazione: identificativo, indirizzo, servizi, metodi di pagamento, orari e gli ultimi prezzi visti. Per questo la scheda funziona senza rete: vedi gli ultimi prezzi noti, chiaramente marcati dal loro timbro di freschezza.
+
+### Cosa cambia in pratica
+
+- **I preferiti funzionano offline**, le ricerche no. Prima di un viaggio in zona senza copertura, apri la scheda una volta in Wi-Fi.
+- I prezzi si aggiornano all'apertura della scheda, non di continuo.
+- I preferiti sono tra le categorie che **TankSync** replica tra i tuoi dispositivi, se lo attivi.
+
+### Ordinamento e gesti
+
+Ordina per prezzo (più economico prima, predefinito), distanza o alfabeticamente. **Scorri a destra** apre la navigazione; **scorri a sinistra** rimuove il preferito, con annullamento.
+
+### Colonnine di ricarica
+
+Anche le colonnine si possono mettere tra i preferiti, e la scheda mostra ciò che serve a chi guida elettrico: **potenza per connettore in kW**, quanti sono **liberi adesso**, e i **tipi di connettore**.
+
+### Orizzontale e tablet
+
+Su telefoni in orizzontale e su qualsiasi schermo oltre 600 dp, preferiti e avvisi appaiono **affiancati** con un separatore invece che dietro un selettore di schede. Essendo entrambi visibili, in quel layout non c'è alcun selettore.
+
+---
+
+## Avvisi di prezzo
+
+<img src="guide/price-alerts.jpg" width="340" alt="Schermata avvisi: contatori attivi/oggi/questa settimana, avvisi di stazione e di zona">
+
+*Tre contatori in alto — regole attive, scatti oggi e questa settimana — poi i due tipi di avviso. Il piè di pagina data l'ultimo controllo in background.*
+
+Ce ne sono due tipi, che rispondono a domande diverse.
+
+### Avviso di stazione — « avvisami quando *questa* pompa cala »
+
+Creato dalla pagina di dettaglio di una stazione (icona campanella). Scegli il carburante, fissa una soglia, salva. Ideale per la stazione che già usi.
+
+### Avviso di zona — « avvisami quando *qui intorno* cala »
+
+<img src="guide/price-alert-create.jpg" width="340" alt="Crea un avviso di zona: etichetta, tipo di carburante, soglia, raggio, frequenza, posizione o CAP">
+
+*Impostazioni → Prezzi e avvisi → Avvisi di prezzo → **Crea un avviso di zona**.*
+
+| Campo | Cosa fa |
+|---|---|
+| **Etichetta** | Testo libero perché un elenco di avvisi resti leggibile (« Diesel casa ») |
+| **Tipo di carburante** | Una qualità per avviso — una stazione può avere più avvisi |
+| **Soglia (€/L)** | Scatta quando una stazione della zona scende **sotto** |
+| **Raggio (km)** | L'area sorvegliata attorno al punto centrale |
+| **Frequenza di controllo** | Ogni quanto l'attività di fondo guarda — vedi sotto |
+| **La mia posizione / Scegli sulla mappa / CAP** | Tre modi di fissare il centro; un CAP non tocca mai il GPS |
+
+Ideale per « avvisami quando il diesel scende sotto 1,60 € entro 5 km da casa », quando la stazione precisa non conta.
+
+---
+
+## Come funziona davvero il controllo
+
+Un'attività di fondo pianificata dal sistema si sveglia e:
+
+1. Recupera i prezzi in tempo reale delle stazioni coinvolte.
+2. Confronta ciascuno con la sua soglia.
+3. Fa scattare una **notifica locale** se un prezzo è sotto. Il tocco apre la stazione.
+
+La cadenza è **ogni 30 minuti in carica, ogni ora altrimenti**, e solo con connessione. La tua frequenza per avviso è un tetto al suo interno: « una volta al giorno » fa saltare l'avviso quasi sempre.
+
+### Cosa cambia in pratica
+
+- **Gli avvisi sono al meglio possibile, non in tempo reale.** È il sistema a decidere quando l'attività gira; i risparmi energetici aggressivi la ritardano o la uccidono. Se l'orario conta, escludi l'app dall'ottimizzazione batteria.
+- **Non viene usato alcun GPS.** Gli avvisi lavorano sulle coordinate memorizzate delle stazioni: un avviso attorno a casa continua a funzionare anche a 500 km di distanza.
+- **Il costo in batteria è trascurabile** — pochi KB per risveglio, in una finestra gestita dal sistema, compatibile con Doze. Ben sotto lo 0,5 % al giorno.
+- **Un effetto collaterale utile:** lo stesso controllo scrive un rilevamento di prezzo nel tuo storico locale. Una stazione sotto avviso costruisce quindi il suo storico a 30 giorni in ore anziché settimane — ed è ciò che fa comparire in fretta il banner *momento migliore per il pieno*. Vedi [Storico prezzi](User-it-Price-History-And-Predictions#la-fase-di-apprendimento).
+- **Se le notifiche sono spente a livello di sistema**, l'interruttore dell'app non può far scattare nulla.
+
+---
+
+## Statistiche
+
+I contatori in alto mostrano quante regole sono attive e quante volte sono scattate oggi e questa settimana — un test rapido per capire se l'attività di fondo gira davvero. Una fila di zeri con più avvisi attivi e un timbro « ultimo controllo » vecchio è il sintomo classico di un risparmio energetico che uccide l'attività.
+
+---
+
+## Fermare gli avvisi
+
+Disattivare un avviso lo mette in pausa senza perdere la regola; scorrere a sinistra lo elimina. Togliere la stazione dai preferiti **non** elimina i suoi avvisi.
+
+---
+
+**Vedi anche:** [Storico e previsioni prezzi](User-it-Price-History-And-Predictions) · [Riferimento impostazioni → Prezzi e avvisi](User-it-Settings-Reference#prezzi-e-avvisi)
+**Avanti:** [Ricarica elettrica →](User-it-EV-Charging)

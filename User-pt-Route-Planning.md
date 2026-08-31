@@ -1,71 +1,108 @@
-# Planeamento de rota
+# Planeamento de itinerário
 
-Encontra a paragem certa para abastecer numa viagem planeada — não apenas "mais barato perto de mim", mas "mais barato no caminho".
-
-## Iniciar uma pesquisa de rota
-
-Toca no **FAB central de pesquisa** e muda a origem para **Rota** na folha de critérios. Introduz:
-
-- **Origem** — a tua localização GPS atual ou escreve uma cidade/código postal de origem
-- **Destino** — cidade, código postal ou coordenadas
-- **Tipo de combustível** — o combustível que procuras
-- **Comprimento do segmento** — quão afastadas devem estar as estações candidatas (50 a 1000 km)
-- **Estratégia de pesquisa** — vê abaixo
-
-O FAB fica esbatido até o destino e o tipo de combustível estarem preenchidos; um segundo toque executa então a pesquisa. A aplicação consulta o serviço de roteamento de dados abertos (OSRM) para calcular uma polilinha, depois recolhe amostras de estações candidatas perto da polilinha e obtém os preços delas.
-
-## Resultados parciais em streaming
-
-Uma rota pode atravessar vários países e uma API de país lenta não deve fazer-te esperar pelas restantes. A pesquisa de rota faz agora streaming de **resultados parciais** — à medida que cada país responde, as suas estações aparecem na lista e um pequeno banner mostra que fontes ainda estão pendentes. Podes tocar num resultado barato assim que chega sem esperar que o país mais lento termine.
-
-## As estratégias
-
-### 🏆 Melhores paragens *(predefinição)*
-
-Apresenta as **3–5 estações mais baratas ao longo da rota** como chips classificados no topo da lista de resultados. Os desvios são mantidos curtos para que os chips sejam realisticamente alcançáveis. É o que a maioria dos condutores quer: uma shortlist curta, ordenada por preço, pronta a tocar.
-
-### 🎯 Mais barato
-
-Escolhe a única estação de preço mais baixo em toda a rota.
-
-Melhor para: viagens longas em que só abasteces uma vez e queres a poupança máxima.
-
-### ⚖️ Equilibrado
-
-Pontua cada candidato por uma mistura de preço e proximidade à polilinha. Uma estação a 5 km da rota mas 10 c/L mais barata pode ganhar; uma estação a 50 km da rota tem de ser muito mais barata para ganhar.
-
-Melhor para: viagens do dia a dia em que um pequeno desvio é aceitável.
-
-### 📏 Uniforme
-
-Divide a rota em segmentos iguais e sugere uma paragem por segmento.
-
-Melhor para: viagens transfronteiriças de longa distância em que sabes que vais abastecer várias vezes.
-
-## Resultados
-
-A lista de resultados mostra:
-
-- **Distância desde a origem** — quão longe ao longo da rota está cada estação
-- **Desvio** — quantos km extra adicionas em comparação com a rota direta
-- **Preço**
-- **Poupança vs. média** — comparada com a média na rota
-- **Deslizar para a direita** — abrir a estação na tua aplicação de navegação
-
-Muda para **Todas as estações** se quiseres ver todas as estações ao longo da rota, não apenas as melhores paragens. O mapa mostra a polilinha e todos os pins.
-
-## Dicas
-
-- Define **Evitar autoestradas** no teu perfil se quiseres que o router prefira estradas secundárias.
-- Para rotas muito longas (>500 km), dá à pesquisa alguns segundos extra — recolhe amostras de muitas estações por país.
-- Se a origem é "GPS automático" e ficas offline, a pesquisa de rota recorre às últimas coordenadas fixadas.
-- Uma rota que atravesse 3+ países vai-se preenchendo progressivamente — o banner de resultados parciais indica que APIs ainda estão a responder.
-
-## Itinerários guardados
-
-Toca em **Guardar rota** no ecrã de resultados para guardar a rota para mais tarde. Os itinerários guardados aparecem no topo do formulário de pesquisa de rota; toca para voltar a executar a pesquisa com preços frescos.
+Não « o mais barato perto de mim » mas **o mais barato no caminho** — a diferença vale vários euros em qualquer viagem longa.
 
 ---
 
-**Ver também:** [Encontrar estações](User-pt-Finding-Stations) · [Favoritos e alertas](User-pt-Favorites-And-Alerts)
-**Seguinte:** [Carregamento EV →](User-pt-EV-Charging)
+## Lançar uma pesquisa por itinerário
+
+<img src="guide/search-criteria-route-1.jpg" width="340" alt="Critérios em modo itinerário: partida, paragem, destino, combustível, segmento, desvio, poupança mínima">
+
+*Toque em **Pesquisar** → mude para **Pesquisar ao longo do trajeto**. O botão fica desativado até haver destino e combustível.*
+
+| Campo | Significado |
+|---|---|
+| **Partida** | A sua posição atual, ou uma cidade / código postal escritos |
+| **Adicionar uma paragem** | Pontos intermédios — o corredor segue-os |
+| **Destino** | Cidade, código postal ou coordenadas |
+| **Combustível** | A qualidade cotada ao longo do corredor |
+| **Segmento do trajeto** | Mostrar o posto mais barato a cada *n* km (50–1000 km) |
+| **Desvio máximo** | A que distância da linha direta pode estar um posto |
+| **Poupança mínima** | Esconde as paragens que não batem a média do corredor pelo menos nesse valor; *Desativado* mostra tudo |
+
+<img src="guide/search-criteria-route-2.jpg" width="340" alt="Parte de baixo dos critérios de itinerário: só abertos, serviços, marcas, guardar predefinições">
+
+*Os mesmos filtros de abertura, serviços e marcas de uma pesquisa por perto aplicam-se ao corredor.*
+
+### Como funciona de verdade
+
+1. A aplicação chama o serviço público de rotas **OSRM** e obtém a polilinha rodoviária do trajeto.
+2. Coloca pontos candidatos ao longo dessa linha, espaçados conforme o seu **segmento do trajeto**.
+3. À volta de cada ponto consulta o fornecedor de preços **do país onde está esse ponto**, com a qualidade do perfil desse país.
+4. Ordena as candidatas de cada segmento conforme a sua estratégia e o limite de **desvio máximo**.
+
+### O que muda na prática
+
+- **O comprimento do segmento é o verdadeiro comando.** 50 km em 600 km dá doze listas; 200 km dá três. Escolha-o conforme a frequência com que realmente para.
+- **O desvio máximo mede-se a partir do trajeto direto**, não de si. 5 km significa « até 5 km de estrada extra ».
+- **Os trajetos longos demoram mais.** Um corredor de 600 km amostra muitos pontos, talvez em vários fornecedores.
+- Se a partida for « GPS automático » e perder sinal, a pesquisa recorre à última posição conhecida.
+
+---
+
+## Corredores transfronteiriços
+
+Quando um trajeto atravessa uma fronteira, **cada país do corredor é consultado com o seu próprio fornecedor**, e o cabeçalho cita-os todos:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Como as qualidades diferem por país, um resultado transfronteiriço mostra legitimamente E85 no troço francês e Gasolina 95/E5 no espanhol. Cada um está cotado corretamente para o seu lado, nunca em média.
+
+**Precisa de um perfil por país** com a qualidade preferida certa, senão o segundo troço não tem nada para cotar e mostra `--`. Ver [Como funciona o Sparkilo → Perfis](User-pt-How-It-Works#perfis-um-contexto-um-conjunto-de-valores-predefinidos).
+
+---
+
+## Os resultados chegam por partes
+
+Uma API nacional lenta não deve bloquear o resto do corredor: os resultados chegam **progressivamente**, aparecendo os postos de cada país assim que esse fornecedor responde, com um aviso a nomear as fontes ainda em falta. Pode tocar num resultado barato assim que ele chega.
+
+---
+
+## As quatro estratégias
+
+### 🏆 Melhores paragens *(por omissão)*
+Traz ao topo os 3–5 postos mais baratos realisticamente alcançáveis como chips ordenados. Os desvios ficam curtos. É o que a maioria dos condutores quer.
+
+### 🎯 O mais barato
+O único posto com o preço mais baixo de todo o trajeto. Ideal se abastece uma vez e quer a poupança máxima por litro.
+
+### ⚖️ Equilibrada
+Pontua cada candidato por preço *e* proximidade à linha. Um posto a 5 km mas 10 cts/L mais barato ganha; um a 50 km tem de ser muito mais barato.
+
+### 📏 Uniforme
+Divide o trajeto em segmentos iguais e propõe uma paragem por segmento. Ideal para viagens longas transfronteiriças com vários abastecimentos.
+
+A estratégia por omissão, o comprimento do segmento, o desvio máximo, a poupança mínima e o número de candidatos por ponto de amostragem são guardados **por perfil**:
+
+<img src="guide/profile-edit-2.jpg" width="340" alt="Parâmetros de planeamento de itinerário no editor de perfil">
+
+*Definições → Perfis e região → editar → Planeamento de itinerário. Define-se uma vez aqui em vez de ajustar a folha em cada viagem.*
+
+---
+
+## Ler os resultados
+
+Cada linha acrescenta dois números que uma pesquisa por perto não tem:
+
+- **Distância desde a partida** — onde está o posto no trajeto, para o casar com o momento em que o depósito estará baixo.
+- **Desvio** — os quilómetros extra face à linha direta.
+- **Poupança face à média** — face à média do corredor, não a uma nacional.
+
+Passe a **Todos os postos** para ver cada posto do trajeto em vez da seleção. O mapa traça a polilinha com todos os pinos.
+
+---
+
+## Evitar autoestradas
+
+**Definições → Perfis e região → Apresentação e postos → Evitar autoestradas** faz o calculador preferir estradas secundárias. Isso muda a *polilinha*, e portanto que postos são candidatos: as áreas de serviço desaparecem do corredor em vez de apenas descerem na ordem. Útil precisamente porque o combustível de autoestrada é normalmente o mais caro de qualquer trajeto.
+
+---
+
+## Itinerários guardados
+
+Toque em **Guardar itinerário** no ecrã de resultados. Os itinerários guardados aparecem no topo do formulário; um toque volta a correr o mesmo corredor com **preços frescos**. Guarda-se a geometria, não os preços.
+
+---
+
+**Ver também:** [Encontrar postos](User-pt-Finding-Stations) · [Referência de definições](User-pt-Settings-Reference#perfis-e-região)
+**Seguinte:** [Favoritos e alertas →](User-pt-Favorites-And-Alerts)

@@ -1,95 +1,103 @@
 # Favourites & Price Alerts
 
-The **Favourites** tab (the ⭐ on the left of the bottom bar) is your shortlist — the stations you actually use, plus the alerts that watch them for you.
-
-## Favourites
-
-Mark any station as a favourite by tapping the ★ on a result card or on the station's detail screen.
-
-The **Favourites** tab shows all your saved stations with their latest prices. Prices refresh when you open the tab.
-
-### EV chargers in favourites
-
-You can favourite charging points too, and the card shows what an EV driver needs at a glance:
-
-- the **power** of each connector (kW),
-- how many are **available right now** (e.g. "2 / 4 available"),
-- and the **connector types** (CCS, Type 2, CHAdeMO, …).
-
-### What's saved
-Each favorite stores the station ID, its full data (address, amenities, accepted payments, etc.), and the latest prices. This way favorites work **offline** — the last-known prices are shown even without a network connection.
-
-### Sort order
-- By price (cheapest first, default)
-- By distance from you
-- Alphabetical
-
-### Swipe actions
-
-On a favorite card:
-
-- **Swipe right** — open in your navigation app
-- **Swipe left** — remove from favorites (with undo snackbar)
-
-### Landscape & tablet split layout
-
-On portrait phones, Favorites and Price Alerts live behind a tab switcher at the top of the screen. On **landscape phones** and on **any device wider than 600 dp** (most tablets), the two panes render **side-by-side** with a vertical divider — favorites on the left, alerts on the right. No tab toggling needed.
-
-This applies to both fuel-station and EV-charging favorites; the right pane stays the alerts list either way.
-
-### Cross-device sync
-
-If you enable **TankSync** (see [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync)), your favorites are mirrored between devices. Sync is local-first: your local changes always win on conflict. TankSync is **opt-in**; nothing is uploaded until you flip the toggle.
-
-## Price Alerts
-
-A price alert tells your phone to ping you when fuel gets cheap — so you never miss a good day at the pump. There are two kinds.
-
-![Price alerts — a per-station threshold alert with an on/off toggle](screenshots/price-alerts.png)
-
-### Per-station alert
-
-A rule like "ping me when E10 at this station drops below €1.65/L". Create one from any station's detail page:
-
-1. Tap **Set alert** on the station detail.
-2. Pick the **fuel type**.
-3. Set your **target price**.
-4. Optionally limit it to certain **hours** (e.g. only weekday mornings).
-5. Save.
-
-### Radius alert ("anywhere near me")
-
-Don't want to pick a station? A **radius alert** watches *every* station within a distance of a point you choose (your home, your office) and pings you whenever any of them beats your target price for a fuel type. Great for "tell me whenever Diesel drops below €1.60 anywhere within 5 km of home".
-
-### Alert statistics
-
-The alerts screen also shows a little **stats** summary — how often your alerts have fired, the lowest price they've caught, and how much you could have saved — so you can see the feature earning its keep.
-
-### How alerts are checked
-
-The app runs a background task:
-
-- Every **30 minutes** if your phone is charging
-- Every **1 hour** otherwise
-- Only when the phone has a network connection
-
-The background task fetches live prices for all stations you have alerts on, compares each to the threshold, and if any price drops below, fires a **local notification**. Tap the notification to jump to the station detail.
-
-### Battery impact
-
-The check is a few KB of network traffic, runs in an OS-managed background slot, and respects Doze mode. Expected battery cost is negligible (< 0.5 % per day).
-
-### Stop getting alerts
-
-Open **Settings → Alerts**, or swipe left on the alert card to delete it. You can also pause an alert (toggle) without deleting it.
-
-### Notes & tips
-
-- **Alerts don't use GPS** — only the cached coordinates of the station.
-- Thresholds are per **fuel type**. A single station can have multiple alerts (one for E10, another for Diesel).
-- If you disabled notifications at system level, the in-app toggle will not fire. Re-enable in **Android Settings → Apps → Sparkilo → Notifications**.
+The ⭐ tab is your shortlist plus the robots that watch it for you.
 
 ---
 
-**See also:** [Finding Stations](User-en-Finding-Stations) · [Price History & Predictions](User-en-Price-History-And-Predictions)
-**Next:** [Route Planning →](User-en-Route-Planning)
+## Favourites
+
+<img src="guide/favorites.jpg" width="340" alt="Favourites tab with two saved stations, per-fuel prices and the alerts tab header">
+
+*Two tabs at the top: **Favourites** and **Price alerts**. Each card carries all reported grades, not just your preferred one.*
+
+Mark a station with the ★ on any result card or on its detail screen.
+
+### What is actually stored
+
+A favourite is not a bookmark — it is a **full local copy** of the station: identifier, address, amenities, accepted payments, opening hours and the last prices seen. That is why the tab still works with no network: you see the last-known prices, clearly marked by their freshness stamp.
+
+### What this means in practice
+
+- **Favourites work offline**; searches do not. Before a trip into poor coverage, open the tab once on Wi-Fi to refresh the cache.
+- Prices refresh when you open the tab, not continuously.
+- Favourites are one of the categories **TankSync** mirrors between your devices, if you turn it on.
+
+### Sort and swipe
+
+Sort by price (cheapest first, default), distance or alphabetically. **Swipe right** opens the station in your navigation app; **swipe left** removes it, with an undo snackbar.
+
+### EV chargers
+
+Charging points can be favourited too, and the card shows what an EV driver needs: per-connector **power in kW**, how many are **available right now**, and the **connector types**.
+
+### Landscape and tablets
+
+On landscape phones and any screen wider than 600 dp, favourites and alerts render **side by side** with a divider instead of behind a tab switcher. Both panes are visible at once, so there is no toggle in that layout.
+
+---
+
+## Price alerts
+
+<img src="guide/price-alerts.jpg" width="340" alt="Price alerts screen: active/today/this week counters, station alerts and zone alerts sections">
+
+*Three counters at the top — active rules, hits today, hits this week — then the two kinds of alert. The footer stamps the last background check.*
+
+There are two kinds, and they answer different questions.
+
+### Station alert — "tell me when *this* pump gets cheap"
+
+Created from a station's detail page (the bell icon). Pick the fuel, set a threshold, save. Best for the station you already use: your commute stop, the supermarket forecourt near home.
+
+### Zone alert — "tell me when *anywhere near here* gets cheap"
+
+<img src="guide/price-alert-create.jpg" width="340" alt="Create a zone alert: label, fuel type, threshold, radius, check frequency, position or postal code">
+
+*Settings → Prices & alerts → Price alerts → **Create a zone alert**.*
+
+| Field | What it does |
+|---|---|
+| **Label** | Free text so a list of alerts stays readable ("Diesel near home") |
+| **Fuel type** | One grade per alert — a station can have several alerts on it |
+| **Threshold (€/L)** | Fires when any station in the zone drops **below** this |
+| **Radius (km)** | The watched area around the centre point |
+| **Check frequency** | How often the background task looks — see below |
+| **Use my position / Pick on map / Postal code** | Three ways to set the centre; a postal code never touches GPS |
+
+Best for "ping me whenever diesel drops below €1.60 anywhere within 5 km of home", when you don't care which forecourt wins.
+
+---
+
+## How the checking actually works
+
+A background task, scheduled by the operating system, wakes up and:
+
+1. Fetches live prices for the stations behind your alerts.
+2. Compares each with its threshold.
+3. Fires a **local notification** if any price is below. Tapping it opens that station.
+
+The cadence is **every 30 minutes while charging, hourly otherwise**, and only when the phone has a network connection. Your per-alert *check frequency* is a ceiling within that: setting an alert to "once a day" makes the task skip it most of the time.
+
+### What this means in practice
+
+- **Alerts are best-effort, not real-time.** The OS decides when the task actually runs; aggressive battery savers delay or kill it. If timing matters, whitelist the app under Android's battery settings.
+- **No GPS is used.** Alerts work on the stations' stored coordinates, so an alert around your home keeps working while you are 500 km away.
+- **Battery cost is negligible** — a few KB per wake, inside an OS-managed slot, Doze-respecting. Well under 0.5 % a day.
+- **A side effect worth knowing:** the same background check writes a price record into your local history. A station under an alert therefore builds its 30-day history in hours instead of weeks, which is what makes the *best time to fill* banner appear quickly. See [Price History](User-en-Price-History-And-Predictions#the-learning-phase).
+- **If you switch notifications off at system level**, the in-app toggle cannot fire. Re-enable under Android Settings → Apps → Sparkilo → Notifications.
+
+---
+
+## Stats
+
+The counters at the top of the alerts screen show how many rules are active and how often they have fired today and this week — a quick sanity check that the background task is really running. A row of zeros with several active alerts and a stale "last check" stamp is the classic symptom of a battery optimiser killing the task.
+
+---
+
+## Stopping alerts
+
+Toggle an alert off to pause it without losing the rule, or swipe left to delete. Deleting the station from favourites does **not** delete its alerts.
+
+---
+
+**See also:** [Price History & Predictions](User-en-Price-History-And-Predictions) · [Settings Reference → Prices & alerts](User-en-Settings-Reference#prices--alerts)
+**Next:** [EV Charging →](User-en-EV-Charging)

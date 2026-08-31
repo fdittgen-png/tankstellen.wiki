@@ -1,79 +1,87 @@
-# Carga eléctrica
+# Recarga eléctrica
 
-Tankstellen no es solo para combustible — integra los datos de estaciones de carga eléctrica de todo el mundo a través de [OpenChargeMap](https://openchargemap.org).
-
-## Activar EV
-
-Abre **Ajustes → Vehículos** y crea un perfil de vehículo eléctrico, o activa el interruptor **Mostrar EV en el mapa** en la superposición del mapa.
-
-Un perfil de vehículo eléctrico contiene:
-
-- **Capacidad de batería** (kWh)
-- **Potencia máxima de carga en AC** (kW)
-- **Potencia máxima de carga en DC** (kW)
-- **Conectores soportados** — Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, 3-pin
-
-Cuando buscas, la app filtra las estaciones para mostrar solo las compatibles con los conectores de tu vehículo.
-
-## OpenChargeMap
-
-Todos los datos de carga EV de la app provienen de [OpenChargeMap](https://openchargemap.org) (OCM) — el mayor registro abierto de estaciones de carga del mundo, mantenido por su comunidad.
-
-### Cómo lo usa la app
-
-La app consulta la API POI de OCM en directo para la zona que estás mirando:
-
-- **Superposición del mapa** — con **Mostrar EV en el mapa** activado, se recuperan los cargadores alrededor del centro del mapa y se dibujan como pines azules.
-- **Búsqueda EV** — elegir el tipo **EV** en la hoja de criterios lanza una búsqueda por radio contra OpenChargeMap.
-
-Las estaciones recuperadas se guardan en caché en el dispositivo, así que los últimos resultados siguen visibles sin conexión. Si OpenChargeMap no responde, la app recurre a un pequeño **conjunto de datos de demostración** integrado en lugar de un mapa vacío — si ves el mismo puñado de estaciones genéricas por todas partes, es ese respaldo avisándote de que la carga en directo falló (revisa la conexión o la clave API).
-
-### Solicitar tu propia clave API gratuita
-
-La app incluye una clave OpenChargeMap compartida integrada, así que **los datos EV funcionan desde el primer momento, sin configuración**. Aun así puedes usar una clave personal: obtienes tu propio límite de peticiones (la clave compartida se limita entre todos los usuarios) y OpenChargeMap ve el uso real de sus datos. La clave es gratuita:
-
-1. Crea una cuenta en [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
-2. Con la sesión iniciada, abre **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
-3. Elige **Register an Application**, escribe una breve descripción (p. ej. «uso personal») y envía. Tu **clave API** (un UUID como `123e4567-…`) se genera al instante.
-
-### Configurar la clave en la app
-
-Copia la clave y pégala en **Ajustes → Claves API → OpenChargeMap**. Se guarda en el almacenamiento seguro del dispositivo (la misma caja fuerte que la clave de Alemania), nunca sale de tu dispositivo y solo se envía al propio OpenChargeMap. Vacía el campo para volver a la clave compartida integrada.
-
-### Contribuir
-
-OpenChargeMap son datos abiertos mantenidos por su comunidad. Si falta un cargador o hay un error, inicia sesión en [openchargemap.org](https://openchargemap.org) y añádelo o corrígelo allí — la app recoge la corrección en la siguiente carga, igual que cualquier otra app basada en OCM.
-
-## Búsqueda
-
-Pulsa el **FAB central de búsqueda**, elige el tipo de combustible **EV** en la hoja de criterios y lanza la búsqueda. También puedes usar:
-
-- **Búsqueda por radio** — igual que para combustible, pero devuelve estaciones de carga
-- **Filtros**: tipos de conector, kW mínimos, solo estaciones disponibles ahora mismo (estado en tiempo real cuando se reporta)
-
-Las estaciones EV aparecen como pines azules en el mapa. La intensidad del color refleja la potencia de carga (azul claro = AC lenta, azul oscuro = DC rápida).
-
-## Detalle de estación (EV)
-
-Una página de detalle de estación EV muestra:
-
-- **Conectores** — tipo, cantidad y potencia máxima por conector
-- **Tarifa** — precio por kWh cuando se conoce (no todos los operadores la publican)
-- **Red** — p. ej. Ionity, Fastned, Tesla
-- **Estado de disponibilidad** — en tiempo real cuando se reporta
-- **Servicios** — comida, aseos, tiendas
-- **Horario** — 24/7 o el que especifique el operador
-- **Reseñas** — de los usuarios de OpenChargeMap
-
-## Favoritos y alertas
-
-Las estaciones EV se pueden marcar como favoritas igual que las de combustible. En móviles en horizontal y tabletas, la lista de favoritos y el panel de alertas se muestran **lado a lado** (consulta [Favoritos y alertas](User-es-Favorites-And-Alerts)). Las alertas de precio son menos útiles para la carga porque la mayoría de operadores usan tarifas planas por kWh — pero las alertas de disponibilidad de conector están en la hoja de ruta.
-
-## Cruce de fronteras
-
-Versiones anteriores filtraban silenciosamente las estaciones fuera del "país activo". Esto se quitó intencionadamente — si conduces de Alemania a Francia ves la infraestructura de carga de ambos países en el mismo mapa. Con 17 países soportados y la cobertura mundial de OpenChargeMap, los viajes por carretera cruzando fronteras funcionan sin configurar nada.
+Sparkilo no es solo para térmicos. Los puntos de recarga vienen de [OpenChargeMap](https://openchargemap.org), el mayor registro comunitario abierto del mundo.
 
 ---
 
-**Ver también:** [Buscar estaciones](User-es-Finding-Stations) · [Planificación de ruta](User-es-Route-Planning)
-**Siguiente:** [Consumo y OBD2 →](User-es-Consumption-And-OBD2)
+## Activar
+
+Dos interruptores independientes, ambos en **Ajustes → Funciones y modo de uso → Búsqueda y mapa**:
+
+- **Recarga EV** — la función en sí (búsqueda, páginas de detalle, favoritos).
+- **Mostrar los puntos de recarga** — si los puntos aparecen en resultados y mapa.
+
+<img src="guide/features-and-mode-2.jpg" width="340" alt="Interruptores del grupo Búsqueda y mapa incluidos Recarga EV y Mostrar puntos de recarga">
+
+*Puedes mostrar gasolineras, puntos de recarga, o ambos. Quien conduce solo eléctrico suele desactivar **Mostrar gasolineras**.*
+
+Luego crea un vehículo en **Ajustes → Vehículos y OBD2 → Mis vehículos → Añadir**, eligiendo **Eléctrico** como motorización. Un vehículo eléctrico lleva capacidad de batería (kWh), potencias máximas de carga AC y DC (kW) y sus conectores (Tipo 2, CCS, CHAdeMO, Tesla, Schuko, Tipo 1, enchufe doméstico). Las búsquedas se limitan entonces a los puntos que tu coche puede usar de verdad.
+
+---
+
+## Cómo funcionan los datos
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Campo de clave Recarga EV mostrando la clave compartida por defecto">
+
+*Ajustes → Fuentes de datos y ubicación. El campo **Recarga EV (OpenChargeMap)** ya contiene una clave compartida: la recarga funciona sin configuración.*
+
+La app consulta en vivo la API POI de OpenChargeMap para la zona que miras, y guarda el resultado en caché para que sobreviva sin conexión.
+
+### Por qué querrías tu propia clave
+
+La clave integrada la comparten todos los usuarios de Sparkilo y por tanto está limitada como un fondo común. Una clave personal te da tu propia cuota y permite a OpenChargeMap ver un uso real de sus datos. Es gratis:
+
+1. Regístrate en [openchargemap.org](https://openchargemap.org).
+2. Abre **My Profile → My Apps**.
+3. **Register an Application**, describe brevemente, y la clave API (un UUID) se emite al instante.
+
+Pégala en el campo Recarga EV. Se guarda en la misma caja fuerte de hardware que la clave alemana, nunca sale del dispositivo y solo se envía a OpenChargeMap. Vacía el campo para volver a la clave compartida.
+
+### El recurso que parece un fallo
+
+Si OpenChargeMap resulta inalcanzable, la app dibuja un pequeño **conjunto de datos de demostración integrado** en vez de un mapa vacío. Si ves el mismo puñado de puntos genéricos en todas las ciudades, es ese recurso diciéndote que la consulta en vivo falló — revisa conexión o clave, y no te fíes de esas chinchetas.
+
+### Contribuir
+
+OpenChargeMap la mantiene su comunidad. Un punto ausente o erróneo se corrige en [openchargemap.org](https://openchargemap.org), no en esta app — y la corrección llega luego a toda app basada en OCM, esta incluida, en la siguiente consulta.
+
+---
+
+## Buscar
+
+<img src="screenshots/map-ev-charging.png" width="340" alt="Mapa en modo EV con los chips de filtro por conector">
+
+*El selector EV de la barra del mapa pasa las chinchetas de combustible a recarga. El color sigue la potencia: azul claro en AC, azul oscuro en DC.*
+
+En la hoja de criterios elige el tipo **EV** y lanza una búsqueda por radio. Filtros disponibles: tipos de conector, kW mínimos, y solo los puntos actualmente libres donde el operador publica estado en vivo.
+
+---
+
+## La página de detalle de un punto
+
+- **Conectores** — tipo, cantidad y potencia máxima de cada uno
+- **Tarifa** — por kWh cuando el operador la publica (muchos no)
+- **Red** — Ionity, Fastned, Tesla…
+- **Disponibilidad** — en tiempo real cuando se declara
+- **Servicios** — comida, aseos, tiendas (cuentan más si estás parado 30 minutos)
+- **Horarios** — 24/7 o según el operador
+- **Reseñas** — de colaboradores de OpenChargeMap
+
+---
+
+## Favoritos y registro
+
+Los puntos se marcan como favoritos igual que las gasolineras; en horizontal y en tableta, favoritos y alertas van lado a lado. La ficha favorita muestra los **kW por conector**, **cuántos están libres** y los **tipos de conector**.
+
+Las alertas de precio sirven de poco en recarga, ya que la mayoría de operadores aplica tarifas planas por kWh. Las sesiones de recarga se registran como repostajes: **pestaña Combustible → Añadir**, con kWh en vez de litros — alimentan las mismas estadísticas de coste por kilómetro que los repostajes térmicos.
+
+---
+
+## Cruzar fronteras
+
+En la recarga no hay deliberadamente **ningún filtro por país**. Al ir de Alemania a Francia ves ambas infraestructuras en el mismo mapa. Los precios de combustible son conjuntos nacionales; la recarga es un único conjunto mundial, así que la regla « un perfil por país » no aplica aquí.
+
+---
+
+**Ver también:** [Encontrar gasolineras](User-es-Finding-Stations) · [Registro de repostajes y consumo](User-es-Fuel-And-Consumption)
+**Siguiente:** [Vehículos y OBD2 →](User-es-Vehicles-And-OBD2)

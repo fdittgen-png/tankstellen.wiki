@@ -1,79 +1,87 @@
-# EV-Laden
+# E-Auto laden
 
-Sparkilo ist nicht nur für Kraftstoff — es integriert weltweit EV-Ladestationen-Daten über [OpenChargeMap](https://openchargemap.org).
-
-## EV aktivieren
-
-Öffne **Einstellungen → Fahrzeuge** und erstelle ein EV-Fahrzeugprofil oder lege den Schalter **EV auf Karte anzeigen** im Karten-Overlay um.
-
-Ein EV-Fahrzeugprofil hat:
-
-- **Batteriekapazität** (kWh)
-- **Maximale AC-Ladeleistung** (kW)
-- **Maximale DC-Ladeleistung** (kW)
-- **Unterstützte Stecker** — Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, Schuko 3-polig
-
-Bei der Suche filtert die App Stationen auf jene, die mit den Steckern deines Fahrzeugs kompatibel sind.
-
-## OpenChargeMap
-
-Alle EV-Ladedaten in Sparkilo stammen von [OpenChargeMap](https://openchargemap.org) (OCM) — dem weltweit größten offenen, von der Community gepflegten Verzeichnis von Ladestationen.
-
-### Wie Sparkilo OCM nutzt
-
-Sparkilo fragt die OCM-POI-API live für den Bereich ab, den du gerade betrachtest:
-
-- **Karten-Overlay** — mit aktiviertem **EV auf Karte anzeigen** werden Ladesäulen rund um die Kartenmitte geladen und als blaue Pins gezeichnet.
-- **EV-Suche** — die Auswahl des Typs **EV** im Kriterien-Sheet startet eine Umkreissuche gegen OpenChargeMap.
-
-Geladene Stationen werden auf dem Gerät gecacht, die letzten Ergebnisse bleiben also offline sichtbar. Ist OpenChargeMap nicht erreichbar, fällt die App auf einen kleinen eingebauten **Demo-Datensatz** zurück statt auf eine leere Karte — wenn du überall dieselbe Handvoll generischer Stationen siehst, ist das der Fallback und der Live-Abruf ist fehlgeschlagen (Verbindung bzw. API-Key prüfen).
-
-### Einen eigenen kostenlosen API-Key beantragen
-
-Sparkilo bringt einen eingebauten, geteilten OpenChargeMap-Key mit — **EV-Daten funktionieren also sofort, ohne Einrichtung**. Du kannst trotzdem einen persönlichen Key verwenden: Du bekommst ein eigenes Rate-Limit (der geteilte Key wird über alle Nutzer gedrosselt) und OpenChargeMap sieht die reale Nutzung seiner Daten. Ein Key ist kostenlos:
-
-1. Erstelle ein Konto auf [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
-2. Öffne angemeldet **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
-3. Wähle **Register an Application**, gib eine kurze Beschreibung ein (z. B. „persönliche Nutzung in Sparkilo") und sende ab. Dein **API-Key** (eine UUID wie `123e4567-…`) wird sofort erzeugt.
-
-### Den Key in der App eintragen
-
-Kopiere den Key und füge ihn unter **Einstellungen → API-Keys → OpenChargeMap** ein. Er wird im sicheren Speicher des Geräts abgelegt (derselbe Tresor wie der Deutschland-Key), verlässt dein Gerät nie und wird ausschließlich an OpenChargeMap selbst gesendet. Feld leeren = zurück zum eingebauten geteilten Key.
-
-### Etwas zurückgeben
-
-OpenChargeMap ist offene, von der Community gepflegte Daten. Fehlt eine Ladesäule oder stimmt etwas nicht, melde dich auf [openchargemap.org](https://openchargemap.org) an und ergänze oder korrigiere sie dort — Sparkilo übernimmt die Korrektur beim nächsten Abruf, genau wie jede andere OCM-basierte App.
-
-## Suchen
-
-Tippe auf die zentrale **Such**-Schaltfläche, wähle im Kriterien-Blatt die Kraftstoffart **EV** und starte die Suche. Du kannst außerdem nutzen:
-
-- **Radius-Suche** — wie für Kraftstoff, liefert aber Ladestationen
-- **Filter**: Steckertypen, Mindest-kW, nur aktuell verfügbare Stationen (Echtzeit-Status, sofern gemeldet)
-
-EV-Stationen erscheinen auf der Karte als blaue Pins. Die Farbintensität spiegelt die Ladeleistung wider (hellblau = AC langsam, dunkelblau = DC schnell).
-
-## Stations-Detail (EV)
-
-Eine EV-Stations-Detailseite zeigt:
-
-- **Stecker** — Typ, Anzahl, maximale Leistung pro Stecker
-- **Tarif** — Preis pro kWh, sofern bekannt (nicht alle Betreiber veröffentlichen)
-- **Netzwerk** — z. B. Ionity, Fastned, Tesla
-- **Verfügbarkeitsstatus** — Echtzeit, sofern gemeldet
-- **Ausstattung** — Essen, Sanitäreinrichtungen, Einkaufen
-- **Öffnungszeiten** — 24/7 oder vom Betreiber angegeben
-- **Bewertungen** — von OpenChargeMap-Nutzern
-
-## Favoriten & Alarme
-
-EV-Stationen lassen sich genau wie Tankstellen favorisieren. Auf Querformat-Telefonen und Tablets werden die Favoritenliste und der Alarme-Bereich **nebeneinander** dargestellt (siehe [Favoriten & Alarme](User-de-Favorites-And-Alerts)). Preisalarme sind beim Laden weniger nützlich, weil die meisten Betreiber pauschale kWh-Tarife verwenden — aber Stecker-Verfügbarkeitsalarme stehen auf der Roadmap.
-
-## Grenzüberschreitend
-
-Frühere Versionen filterten Stationen außerhalb deines "aktiven Landes" stillschweigend heraus. Das wurde bewusst entfernt — wenn du von Deutschland nach Frankreich fährst, siehst du die Ladeinfrastruktur beider Länder auf derselben Karte. Mit 17 unterstützten Ländern und der weltweiten Abdeckung von OpenChargeMap funktionieren grenzüberschreitende Roadtrips sofort.
+Sparkilo ist nicht nur für Verbrenner. Ladepunkte kommen von [OpenChargeMap](https://openchargemap.org), dem größten offenen Community-Verzeichnis weltweit.
 
 ---
 
-**Siehe auch:** [Tankstellen finden](User-de-Finding-Stations) · [Routenplanung](User-de-Route-Planning)
-**Weiter:** [Verbrauch & OBD2 →](User-de-Consumption-And-OBD2)
+## Einschalten
+
+Zwei unabhängige Schalter, beide unter **Einstellungen → Funktionen & Nutzungsmodus → Suche & Karte**:
+
+- **E-Auto laden** — die Funktion selbst (Suche, Detailseiten, Favoriten).
+- **Ladepunkte anzeigen** — ob Ladepunkte in Ergebnissen und auf der Karte auftauchen.
+
+<img src="guide/features-and-mode-2.jpg" width="340" alt="Schalter der Gruppe Suche & Karte inklusive E-Auto laden und Ladepunkte anzeigen">
+
+*Du kannst Tankstellen, Ladepunkte oder beides zeigen. Wer rein elektrisch fährt, schaltet **Tankstellen anzeigen** meist aus.*
+
+Lege dann unter **Einstellungen → Fahrzeuge & OBD2 → Meine Fahrzeuge → Hinzufügen** ein Fahrzeug mit dem Antrieb **Elektrisch** an. Ein E-Fahrzeug trägt Batteriekapazität (kWh), maximale AC- und DC-Ladeleistung (kW) und die unterstützten Stecker (Typ 2, CCS, CHAdeMO, Tesla, Schuko, Typ 1, Schutzkontakt). Suchen filtern dann auf Ladepunkte, die dein Auto wirklich nutzen kann.
+
+---
+
+## Wie die Daten funktionieren
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Schlüsselfeld für E-Auto-Laden mit dem Standardschlüssel der App">
+
+*Einstellungen → Datenquellen & Standort. Das Feld **E-Auto laden (OpenChargeMap)** enthält bereits einen gemeinsamen Schlüssel, Laden funktioniert also ohne Einrichtung.*
+
+Die App fragt die OpenChargeMap-POI-Schnittstelle live für den Bereich ab, den du ansiehst, und speichert das Ergebnis zwischen, damit es offline erhalten bleibt.
+
+### Warum ein eigener Schlüssel sinnvoll sein kann
+
+Der eingebaute Schlüssel wird von allen Sparkilo-Nutzern geteilt und ist deshalb als Pool limitiert. Ein eigener Schlüssel gibt dir dein eigenes Kontingent und lässt OpenChargeMap echte Nutzung sehen. Er ist kostenlos:
+
+1. Bei [openchargemap.org](https://openchargemap.org) registrieren.
+2. **My Profile → My Apps** öffnen.
+3. **Register an Application**, kurz beschreiben — der API-Schlüssel (eine UUID) wird sofort ausgegeben.
+
+In das E-Auto-Feld einfügen. Er liegt im selben hardwaregestützten Tresor wie der deutsche Preisschlüssel, verlässt das Gerät nie und geht nur an OpenChargeMap. Feld leeren = zurück zum gemeinsamen Schlüssel.
+
+### Der Rückfall, der wie ein Fehler aussieht
+
+Ist OpenChargeMap gar nicht erreichbar, zeichnet die App einen kleinen **eingebauten Demo-Datensatz** statt einer leeren Karte. Wenn du in jeder Stadt dieselbe Handvoll generischer Ladepunkte siehst, sagt dir dieser Rückfall, dass die Live-Abfrage gescheitert ist — prüfe Verbindung oder Schlüssel und traue diesen Nadeln nicht.
+
+### Etwas zurückgeben
+
+OpenChargeMap wird von der Community gepflegt. Ein fehlender oder falscher Ladepunkt wird auf [openchargemap.org](https://openchargemap.org) korrigiert, nicht in dieser App — und die Korrektur erreicht dann bei der nächsten Abfrage jede OCM-basierte App, auch diese.
+
+---
+
+## Suchen
+
+<img src="screenshots/map-ev-charging.png" width="340" alt="Karte im E-Auto-Modus mit Stecker-Filterchips">
+
+*Der E-Auto-Schalter in der Kartenleiste wechselt die Nadeln von Kraftstoff auf Laden. Die Nadelfarbe folgt der Leistung: hellblau AC, dunkelblau DC.*
+
+Im Kriterien-Dialog den Typ **E-Auto** wählen und eine Umkreissuche starten. Verfügbare Filter: Steckertypen, minimale kW und nur derzeit freie Punkte, wo der Betreiber Live-Status meldet.
+
+---
+
+## Die Detailseite eines Ladepunkts
+
+- **Stecker** — Typ, Anzahl und maximale Leistung je Anschluss
+- **Tarif** — pro kWh, sofern der Betreiber ihn veröffentlicht (viele tun das nicht)
+- **Netzwerk** — Ionity, Fastned, Tesla …
+- **Verfügbarkeit** — in Echtzeit, wo gemeldet
+- **Ausstattung** — Essen, Toiletten, Einkaufen (zählt mehr, wenn man 30 Minuten steht)
+- **Öffnungszeiten** — 24/7 oder betreiberabhängig
+- **Bewertungen** — von OpenChargeMap-Beitragenden
+
+---
+
+## Favoriten und Erfassung
+
+Ladepunkte lassen sich wie Tankstellen favorisieren; im Querformat und auf Tablets liegen Favoriten und Alarme nebeneinander. Die Favoritenkarte zeigt **kW je Anschluss**, **wie viele gerade frei sind** und die **Steckertypen**.
+
+Preisalarme bringen beim Laden wenig, weil die meisten Betreiber pauschale kWh-Tarife haben. Ladevorgänge werden wie Tankfüllungen erfasst: **Kraftstoff-Tab → Hinzufügen**, mit kWh statt Litern — sie fließen in dieselbe Kosten-pro-Kilometer-Statistik wie Verbrenner-Tankfüllungen.
+
+---
+
+## Über Grenzen
+
+Beim Laden gibt es bewusst **keinen Länderfilter**. Fährst du von Deutschland nach Frankreich, siehst du beide Infrastrukturen auf derselben Karte. Kraftstoffpreise sind nationale Datensätze; Laden ist ein einziger weltweiter Datensatz, deshalb gilt die Regel „ein Profil pro Land" hier nicht.
+
+---
+
+**Siehe auch:** [Tankstellen finden](User-de-Finding-Stations) · [Tankbuch & Verbrauch](User-de-Fuel-And-Consumption)
+**Weiter:** [Fahrzeuge & OBD2 →](User-de-Vehicles-And-OBD2)

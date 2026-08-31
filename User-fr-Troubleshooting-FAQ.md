@@ -1,137 +1,213 @@
 # Dépannage et FAQ
 
+Classé approximativement par fréquence réelle.
+
+---
+
+## Avant tout : vérifiez votre version
+
+<img src="guide/about-1.jpg" width="340" alt="Écran À propos affichant la version et le numéro de build">
+
+*Réglages → À propos. Citez **les deux** dans tout rapport.*
+
+Une grande part des « ça ne marche toujours pas » vient d'un déploiement de store qui n'a pas encore atteint l'appareil. Si le numéro de build est antérieur à la version contenant le correctif, il n'y a rien à déboguer.
+
+---
+
 ## « Aucun prix trouvé »
 
-1. **Vérifiez votre pays.** Paramètres → Pays. Un profil enregistré pour l'Allemagne appellera l'API allemande ; si vous voyagez en France, changez de pays. L'application prend en charge 17 pays — assurez-vous d'avoir choisi le bon.
-2. **Vérifiez la connectivité.** Hors ligne → pas de prix en direct. L'application bascule sur les derniers prix connus en cache (marqués obsolètes en rouge).
-3. **Panne d'API pays.** Les API gouvernementales tombent parfois en panne. Réessayez dans quelques minutes. Consultez [downdetector](https://downdetector.com) ou la page [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
-4. **Obsolescence du cache.** Tirez pour rafraîchir ou touchez le bouton de rafraîchissement. L'application réessaie l'API.
+1. **Vérifiez le pays dans votre profil.** Un profil allemand appelle l'API allemande ; en France il ne trouvera rien. Réglages → Profils et région → Région.
+2. **Allemagne : la clé API est-elle définie ?** Réglages → Sources de données et position — une croix rouge sur *Prix carburants (Tankerkoenig)* est la réponse.
+3. **Êtes-vous hors ligne ?** Les prix en direct exigent un appel réseau. Les prix en cache restent affichés, marqués obsolètes.
+4. **Panne du fournisseur.** Les services publics d'open data tombent parfois. Réessayez dans quelques minutes.
+5. **Cache obsolète.** Tirez pour actualiser, ou touchez l'icône d'actualisation.
+
+---
+
+## Allemagne : « Clé API manquante » ou « Clé invalide »
+
+- Obtenez une clé gratuite sur [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/) ; c'est un UUID.
+- Collez-la dans **Réglages → Sources de données et position → Prix carburants (Tankerkoenig)**.
+- Toujours en échec ? La clé peut être limitée en débit. Les clés sont personnelles — ne les publiez jamais.
+
+---
 
 ## Je ne trouve pas le bouton de recherche
 
-L'application a un seul bouton **Recherche** central dans la barre de navigation du bas — c'est le seul déclencheur de recherche sur tous les onglets.
+Il n'y en a qu'un : le bouton vert surélevé au milieu de la barre du bas. Depuis n'importe quel onglet il ouvre la feuille de critères ; dans la feuille, un second appui lance la recherche. S'il paraît grisé, vous êtes en **mode itinéraire sans destination**.
 
-- Sur n'importe quel onglet → touchez-le pour basculer vers la branche Recherche.
-- Sur les résultats de recherche ou la vue Carte → il ouvre la feuille **Critères de recherche** (carburant, rayon, source).
-- À l'intérieur de la feuille Critères de recherche → un nouveau touché **lance** la recherche.
+---
 
-Les anciens boutons « Rechercher à proximité » et « Rechercher sur l'itinéraire » dans la liste de résultats ont été supprimés. Si le bouton semble grisé, c'est généralement parce que vous êtes en mode itinéraire sans destination renseignée.
+## La position est « inconnue » ou le GPS n'accroche pas
 
-## Allemagne : « Clé API manquante » ou « Clé API invalide »
+- La localisation système doit être activée, avec **Pendant l'utilisation** accordé à l'application.
+- Le GPS n'accroche pas à l'intérieur. Sortez, ou définissez un **code postal de domicile** dans le profil et cherchez par zone.
+- « Position approximative seulement » — activez la position précise dans les autorisations système.
 
-- Il vous faut une clé API **gratuite** depuis [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
-- Le format de la clé est un UUID : `00000000-0000-0000-0000-000000000002`.
-- Collez-la dans **Paramètres → Clés API → Allemagne**.
-- Si cela échoue encore, la clé a peut-être été limitée en débit par un usage intensif. Le service limite par clé — ne partagez pas vos clés publiquement.
+---
 
-## La localisation est « inconnue » ou le GPS ne fixe jamais
+## Le calcul d'itinéraire est lent ou échoue
 
-- Ouvrez Paramètres Android → Localisation → activer. Accordez la permission **Pendant l'utilisation** à l'application.
-- En intérieur ? Le GPS ne peut pas fixer en intérieur. Sortez ou utilisez la recherche par code postal à la place.
-- Si l'application indique *« Localisation approximative uniquement »* — activez la localisation précise dans les paramètres système.
+- OSRM est un service public gratuit et parfois lent.
+- Un corridor multi-pays **diffuse des résultats partiels** ; le bandeau nomme les fournisseurs encore attendus, et vous pouvez toucher un résultat avant l'arrivée des autres.
+- Réessayez — la polyligne est mise en cache, la seconde tentative est en général immédiate.
 
-## Le routage est lent ou échoue
+---
 
-- Le service de routage (OSRM) est public et parfois lent.
-- Un itinéraire multi-pays peut diffuser des **résultats partiels** — le bandeau en haut vous indique quels pays répondent encore. Vous pouvez toucher un résultat dès qu'il apparaît.
-- Réessayez. L'application met le tracé en cache, la seconde tentative est généralement instantanée.
-- Si vous voyez systématiquement des dépassements de délai, ouvrez une issue avec le départ / la destination utilisés.
+## L'adaptateur OBD2 ne se connecte pas
 
-## L'adaptateur OBD2 refuse de se connecter
+**Rien n'est trouvé au balayage**
 
-**Rien trouvé pendant le scan :**
+- Le contact doit être **mis** (accessoires ou marche). Moteur tournant convient, contact coupé non.
+- La LED de l'adaptateur doit être allumée fixe. Clignotante ou éteinte → rebranchez.
+- Bluetooth activé sur le téléphone.
+- Android 12+ : accordez **Recherche Bluetooth** et **Connexion Bluetooth**.
+- Jusqu'à Android 11 : le système exige la **position** pour énumérer les appareils Bluetooth. Règle de plateforme, pas de traçage.
 
-- La clé de contact doit être en position **marche** (accessoire ou contact, pas coupée). Moteur en marche, c'est très bien.
-- La LED de l'adaptateur doit être allumée et fixe (bleue pour la plupart des modèles). Si elle clignote ou est éteinte, rebranchez-le.
-- Le Bluetooth doit être activé sur le téléphone.
-- Android 12+ : avez-vous accordé **Bluetooth Scan** et **Bluetooth Connect** ? Ouvrez Paramètres Android → Applications → Sparkilo → Autorisations.
-- Android 11- : l'application a besoin de la permission **Localisation** pour énumérer les appareils BLE (une bizarrerie de l'OS — l'application n'enregistre jamais votre position pour cela).
+**Trouvé, mais la connexion échoue**
 
-**Adaptateur visible mais la connexion échoue :**
+- *« Ne répond pas »* — clone bas de gamme. Attendez 30 s et réessayez ; démarrer brièvement le moteur aide souvent.
+- *« Échec d'initialisation du protocole »* — puce ELM327 contrefaite. Essayez un autre modèle ; le vLinker FS est l'option bon marché fiable.
+- *« Autorisation refusée »* — ré-accordez dans les réglages système ; certains Android oublient les droits Bluetooth après un redémarrage.
 
-- Erreur *« Sans réponse »* — clone bon marché. Attendez 30 s, réessayez. Démarrez brièvement le moteur à fond.
-- Erreur *« Échec d'init du protocole »* — puce ELM327 contrefaite. Essayez un autre modèle ; le vLinker FS est une option bon marché fiable.
-- Erreur *« Permission refusée »* — accordez à nouveau dans les paramètres système ; certains Androids oublient les permissions Bluetooth après un redémarrage.
+**Se connecte puis lâche en route**
 
-**Se connecte mais l'odomètre lit 0 ou faux :**
+Utilisez **Réinitialiser la connexion** dans la carte adaptateur du véhicule — elle relance la poignée de main sans oublier l'appairage. Si cela persiste, activez **Réglages → Conduite et consommation → Journalisation de débogage OBD2**, faites un trajet, exportez le journal XML et joignez-le à un ticket. Désactivez ensuite la journalisation.
 
-- Votre voiture n'expose peut-être pas le PID A6. L'application réessaie avec PID 31 et le Mode 22 constructeur (basé sur le VIN).
-- Certaines voitures européennes anciennes (avant 2008) n'exposent pas du tout l'odomètre via OBD2. Vous devrez le saisir.
+**Le compteur affiche 0 ou une valeur fausse**
+
+Votre voiture ne publie peut-être pas le PID A6. L'application réessaie avec le PID 31 et le mode 22 constructeur. Certaines européennes d'avant 2008 ne publient aucun compteur en OBD2 — saisissez-le alors à chaque plein.
+
+---
 
 ## L'enregistrement automatique ne s'est pas déclenché
 
-L'enregistrement automatique nécessite :
+Il lui faut tout ceci :
 
-1. **Adaptateur appairé à un véhicule** — le premier appairage manuel crée l'association.
-2. **Enregistrement automatique activé** dans Paramètres → OBD2 → Enregistrement automatique.
-3. **Bluetooth du téléphone activé**, sans que l'optimisation système de batterie ne tue l'application.
+1. Un adaptateur **appairé à un véhicule**.
+2. **Enregistrement automatique** activé pour ce véhicule.
+3. L'autorisation de position **« Toujours autoriser »**.
+4. Bluetooth activé, et aucune optimisation de batterie qui tue l'application.
 
-> **iOS :** le réveil en arrière-plan au niveau de l'OS nécessaire à « l'auto-connexion à la mise sous tension de l'adaptateur » est encore en chantier (#1542). Tant qu'il n'est pas livré, les utilisateurs iOS démarrent les trajets manuellement depuis l'onglet Trajets. Android gère aujourd'hui le flux entièrement automatique.
+Vérifiez aussi le **seuil de vitesse de départ** dans l'éditeur de véhicule — une sortie de parking au pas peut ne jamais l'atteindre.
 
-## L'overlay PiP n'affiche pas la disposition prix
+> **iOS :** le réveil système nécessaire au « se connecter dès que l'adaptateur s'allume » n'existe pas encore ([#1542](https://github.com/fdittgen-png/tankstellen/issues/1542)). Sur iOS, démarrez les trajets à la main.
 
-L'overlay d'approche ne se déclenche que lorsqu'un **trajet est en cours d'enregistrement** *et* que vous êtes à moins de `profile.approachRadiusKm` (1 km par défaut) d'une station. Si vous voulez vérifier que l'interface bascule correctement sans rouler, ouvrez **Paramètres → Tableau de bord de confidentialité → Tester l'overlay d'approche** — le bouton injecte un état synthétique « dans le rayon » pendant 30 s. Voir [Consommation et OBD2 → Overlay d'approche](User-fr-Consumption-And-OBD2#overlay-dapproche) pour la mise en place complète.
+---
 
-## Les notifications ne se déclenchent pas pour les alertes de prix
+## Ma consommation semble fausse
 
-- Les notifications système sont-elles activées ? Paramètres Android → Applications → Sparkilo → Notifications → **Autoriser**.
-- Téléphone en mode ultra-économie d'énergie ? Les économiseurs agressifs d'Android tuent WorkManager. Mettez l'application en liste blanche : Paramètres → Batterie → *non restreint*.
-- Le téléphone était hors ligne au moment du contrôle programmé. Le contrôle s'exécute à la fenêtre réseau suivante.
-- Le prix n'est pas encore réellement passé sous le seuil.
+Procédez dans cet ordre :
 
-## Le widget d'écran d'accueil ne se met pas à jour
+1. **Ouvrez le trajet et lisez la carte de santé de la communication OBD2.** Si la couverture est nettement sous 100 %, les trous ont été comblés par des estimations GPS et la moyenne du trajet est un mélange, pas une mesure.
+2. **Regardez le rapport de plein dans l'onglet Trajets.** S'il indique que les estimations sont *n* % au-dessus ou en dessous de la vérité de la pompe, l'application le sait déjà et vient de se corriger — attendez-vous à un mouvement sur les prochains trajets.
+3. **Vérifiez la capacité du réservoir** sur le véhicule. Une capacité fausse produit des autonomies crédibles mais erronées pendant des mois.
+4. **Vérifiez vos relevés de compteur.** La consommation, c'est litres ÷ kilomètres, et les kilomètres viennent entièrement de votre saisie.
+5. **Vérifiez que vous avez coché « Plein complet ».** Seules les fenêtres plein à plein peuvent calibrer quoi que ce soit.
+6. **Regardez le badge de précision** dans l'onglet Carburant. *Faible* signifie que rien n'a encore ancré le modèle — le chiffre est une sortie de modèle, et il le dit.
 
-- Android limite les mises à jour de widget à une fois toutes les ~30 min minimum. C'est une politique système.
-- Le widget utilise le même cache que l'application. Touchez l'**icône de rafraîchissement sur le widget lui-même** — il récupère les prix en arrière-plan sans ouvrir l'application.
-- Toucher le widget ouvre la bonne station que l'application ait été tuée à froid ou soit déjà ouverte en mémoire ; si ce n'est pas le cas, ouvrez une issue avec votre modèle de téléphone et la version d'Android.
+Contexte : [Comment fonctionne Sparkilo → Comment un litre devient un chiffre](User-fr-How-It-Works#comment-un-litre-devient-un-chiffre).
 
-## Les favoris et les alertes VE se chevauchent en paysage
+---
 
-Sur les téléphones en paysage et sur les tablettes (largeur ≥ 600 dp), l'écran Favoris affiche la liste des favoris et la liste des alertes **côte à côte** avec un séparateur vertical. Il n'y a pas de sélecteur d'onglets dans cette mise en page car les deux volets sont visibles en même temps. Repassez en portrait si vous préférez le sélecteur d'onglets.
+## « Nous avons trouvé un écart de X litres »
 
-## « Enregistrer le journal d'erreurs » n'écrit pas le fichier
+Vous avez versé plus que vos trajets enregistrés ne l'expliquent. Répondez aux deux questions de la réconciliation : un plein manquant ou mal saisi reçoit une **entrée de correction**, un trajet non enregistré reçoit un **trajet virtuel**. Les deux restent modifiables. Laisser l'écart en suspens biaise le calibrage, deux appuis valent donc la peine. Voir [Carnet de pleins et consommation](User-fr-Fuel-And-Consumption#quand-les-comptes-ne-tombent-pas-juste).
 
-- Le bouton est dans **Paramètres → Tableau de bord de confidentialité** (il s'appelait autrefois « Copier » — il s'appelle « Enregistrer » à présent et écrit réellement dans Downloads).
-- Vérifiez que vous avez accordé la permission d'accès aux fichiers lors du premier enregistrement.
-- Si l'enregistrement échoue, l'application bascule sur la copie du journal dans le presse-papiers, pour que l'action ne reste jamais silencieusement sans effet.
+---
+
+## La vignette en incrustation n'affiche pas de prix
+
+L'overlay d'approche ne se déclenche que pendant **l'enregistrement d'un trajet** *et* dans le rayon d'approche. Pour vérifier l'affichage sans rouler : **Réglages → Outils de développement → Tester l'overlay d'approche** pousse un état synthétique pendant 30 secondes.
+
+---
+
+## Les notifications d'alerte n'arrivent pas
+
+- Les notifications système sont-elles autorisées pour l'application ?
+- Économiseur de batterie : les modes agressifs d'Android tuent le travail de fond. Passez l'application en **non restreinte**.
+- Le téléphone était peut-être hors ligne au créneau prévu ; la vérification reprendra au prochain créneau réseau.
+- Le prix n'a peut-être tout simplement pas franchi le seuil.
+- L'horodatage **Dernière vérification** en bas de l'écran des alertes dit si la tâche tourne. Horodatage ancien + zéro déclenchement = le système la tue.
+
+---
+
+## Le widget d'écran d'accueil est figé
+
+- Android limite les actualisations de widget à environ une toutes les 30 minutes ; c'est une règle système.
+- Touchez l'**icône d'actualisation sur le widget** — elle recharge les prix sans ouvrir l'application.
+- L'apparence et la variante de contenu se règlent par profil sous **Réglages → Unités et affichage**.
+
+---
+
+## La carte affiche des tuiles grises ou vides
+
+- Le plus souvent une connexion faible ; balayez pour rafraîchir.
+- Si cela persiste, les serveurs de tuiles limitent peut-être le débit — réessayez dans quelques minutes.
+- Essayez de basculer **Réglages → Confidentialité et données → Charger les tuiles via le proxy Sparkilo** ; les deux chemins échouent indépendamment.
+
+---
+
+## Le scan de pompe ou de ticket ne lit rien
+
+- La version **F-Droid** n'a aucun scan — la reconnaissance de texte sur appareil n'existe que dans les versions Play / App Store. Saisissez le plein à la main.
+- Le reflet sur l'afficheur de pompe est la cause la plus fréquente. Faites de l'ombre, placez-vous bien en face, remplissez le cadre avec les chiffres.
+- S'il lit les libellés mais pas les chiffres, utilisez **Signaler une erreur de scan** pour que le recadrage serve à améliorer la reconnaissance.
+
+---
+
+## L'application met longtemps à démarrer
+
+Activez **Trace d'initialisation au démarrage** (Fonctions et mode d'utilisation → Développeur et expérimental), redémarrez, puis ouvrez les **Outils de développement**. La cascade nomme la phase lente ; exportez-la et joignez-la à un ticket.
+
+<img src="guide/developer-tools-2.jpg" width="340" alt="Trace d'initialisation au démarrage en cascade avec les durées par phase">
+
+*Chaque barre est une phase d'initialisation avec sa durée — un démarrage lent cesse d'être une supposition.*
+
+---
 
 ## L'application plante au lancement
 
-- Vérifiez **Paramètres → Vider le cache** (via les paramètres système Android).
-- Si le plantage persiste, ouvrez une issue avec : version Android, modèle de téléphone, version de l'app (depuis Paramètres → À propos), et le dernier rapport de plantage (l'application propose **Enregistrer** au lancement suivant — le fichier est dans Downloads).
+- Videz le cache depuis les réglages d'application de l'appareil.
+- Si cela persiste, ouvrez un ticket avec la version d'Android, le modèle du téléphone, la version **et le numéro de build** de Réglages → À propos, et le journal d'erreurs enregistré (l'application le propose au lancement suivant ; le fichier va dans les Téléchargements).
+
+---
 
 ## Comment sauvegarder mes données ?
 
-**Paramètres → Tableau de bord de confidentialité → Exporter toutes mes données** → un ZIP (un JSON par catégorie, plus un GPX par trajet) écrit dans le dossier public **Downloads**. Stockez-le en lieu sûr. À la réinstallation, *Importer* dans le même écran.
+**Réglages → Sauvegarde et restauration → Exporter la sauvegarde** écrit un ZIP dans les Téléchargements ; la restauration propose fusionner ou remplacer. Pour un export de données lisible par machine, utilisez plutôt **Exporter toutes mes données** dans le tableau de bord confidentialité.
 
-Les utilisateurs de TankSync n'ont pas besoin de le faire — les données vivent sur votre instance Supabase. Notez que les trajets ne se synchronisent que si vous avez aussi activé **Synchroniser les trajets** dans les paramètres TankSync (c'est opt-in).
+TankSync n'est **pas** une sauvegarde — il réplique des catégories choisies, et les trajets seulement si vous avez aussi activé leur synchronisation.
 
-## La carte affiche des tuiles grises / vides
+---
 
-- Cela arrive sporadiquement sur les connexions faibles.
-- Balayez vers le bas pour rafraîchir la carte.
-- Si cela persiste après fermeture et réouverture de l'application, les serveurs de tuiles OpenStreetMap limitent peut-être le débit ; réessayez quelques minutes plus tard.
+## Comment tout supprimer ?
 
-## Comment exercer mes droits RGPD / tout supprimer ?
+- **Appareil :** Tableau de bord Confidentialité → **Tout supprimer**. Irréversible.
+- **Serveur (TankSync) :** supprimez d'abord le côté serveur — Synchronisation et compte → Transparence des données → **Supprimer le compte** retire chaque ligne vous appartenant en une transaction et nomme toute table qui n'a pas pu être effacée.
 
-Tout se fait dans l'application — aucune demande au support n'est nécessaire. Le point de départ est **Paramètres → Tableau de bord de confidentialité** :
+Détails : [Confidentialité, données et sync → Vos droits](User-fr-Privacy-Profiles-Sync#vos-droits-au-titre-du-rgpd).
 
-- **Voir** chaque catégorie que l'application stocke (et chaque ligne serveur si TankSync est connecté).
-- **Exporter toutes mes données** → un ZIP avec chaque catégorie (favoris, alertes, profils, itinéraires, historique des prix, véhicules, pleins, trajets + GPX, références, rappels d'entretien, journaux de recharge, registre de consentement) plus chaque table serveur.
-- **Supprimer toutes les données** → efface **tout** sur l'appareil — y compris trajets, références, caches, traces d'erreur, clés API et jetons — et ramène l'application à l'état du premier lancement. Irréversible.
-- Si vous utilisez TankSync, supprimez **d'abord** le côté serveur : **TankSync → Transparence des données → Supprimer le compte** retire chaque ligne qui vous appartient en une seule transaction — y compris le compte lui-même et tout e-mail associé — et vous indique si une table n'a pas pu être effacée. **Oublier tous les trajets synchronisés** n'efface que les lignes de trajets.
-- **Retirer un consentement** à tout moment dans **Paramètres → Confidentialité et données** — l'application arrête immédiatement ce traitement.
-
-Tous les détails, y compris le droit de réclamation auprès d'une autorité de contrôle : [Confidentialité, profils et synchronisation → Vos droits sous le RGPD](User-fr-Privacy-Profiles-Sync#vos-droits-sous-le-rgpd) et la [Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/).
+---
 
 ## Puis-je utiliser l'application hors ligne ?
 
-Partiellement. Les favoris fonctionnent hors ligne (derniers prix connus affichés). Les recherches nécessitent un appel réseau — vous ne pouvez pas découvrir de nouvelles stations sans cela. Les cartes mettent en cache les tuiles que vous avez récemment consultées, donc les zones que vous avez déjà visitées se chargent.
+En partie. Les favoris affichent leurs derniers prix connus, les tuiles récemment consultées sont en cache, et pleins comme trajets sont entièrement locaux. Découvrir de nouvelles stations exige un appel réseau.
+
+---
+
+## Où est passé l'onglet Carburant ou Trajets ?
+
+Ils appartiennent aux modes **Moyen** et **Complet**. Si l'un a disparu, un préréglage ou un interrupteur l'a désactivé : Réglages → Fonctions et mode d'utilisation → Conso.
 
 ---
 
 ## Plus d'aide
 
-- **Signaler un bug :** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — utilisez le template Bug Report. Joignez le journal d'erreurs enregistré depuis le Tableau de bord de confidentialité.
-- **Demander une fonctionnalité :** template Feature Request, ou discutez d'abord dans les [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Questions de confidentialité :** voir la [Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/) ou écrivez au développeur à fdittgen@gmail.com.
+- **Bugs :** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — utilisez le modèle Bug Report et joignez le journal d'erreurs enregistré.
+- **Idées :** le modèle Feature Request, ou d'abord les [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
+- **Questions de confidentialité :** la [politique de confidentialité](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/), ou fdittgen@gmail.com.
+
+---
+
+**Retour à :** [l'accueil du guide](User-fr-Home)

@@ -1,68 +1,90 @@
-# Histórico y predicciones de precio
+# Historial y previsiones de precios
 
-## Qué registra la app
-
-Cada vez que buscas una estación, la app registra el precio actual localmente en tu móvil. Con el tiempo, esto construye un **histórico de precios de 30 días** por estación.
-
-No se envía ningún dato de precio a ningún sitio. La grabación ocurre solo en tu dispositivo.
-
-**Deduplicación:** solo un registro por estación y hora. Si buscas la misma estación cinco veces en 10 minutos, el histórico recibe una sola entrada.
-
-**Retención:** los registros con más de 30 días se eliminan automáticamente.
-
-## Ver el histórico
-
-Abre la página de detalle de una estación. Debajo del bloque de precio actual verás:
-
-- **Gráfico horario** — precio medio por cada hora del día, basado en los últimos 30 días
-- **Gráfico por día de la semana** — precio medio por cada día de la semana
-- **Mín / Máx / Med / Tendencia** — estadísticas resumen
-
-La hora/día **más barata** se resalta en verde, la más cara en rojo.
-
-## Recomendación de "mejor momento para repostar"
-
-Si la app ha visto suficientes cambios de precio mostrará un banner como:
-
-> 💡 **Los precios suelen bajar el martes de 18:00 a 20:00** — ahorra ~3,2 c/L
-
-Es una recomendación simple y honesta basada en el patrón de tu histórico, no una predicción del futuro.
-
-## La fase de aprendizaje
-
-Para evitar dar consejos ruidosos o engañosos, la recomendación solo aparece cuando la app ha visto **al menos 10 registros de precio** para esa estación en los últimos 30 días. Por debajo de ese umbral el banner permanece oculto.
-
-¿Cuánto tarda en aparecer el banner?
-
-- Si buscas esta estación **a menudo** (a diario o desde favoritos), espera ~10 días.
-- Si la estación también forma parte de una **alerta de precio**, la tarea en segundo plano graba precios cada 30–60 minutos — la fase de aprendizaje se completa en unas horas.
-- Si la estación no es ni favorita ni alerta, las grabaciones solo ocurren cuando la buscas manualmente — pueden tardar semanas.
-
-**Consejo:** añade una estación a favoritos o crea una alerta para acelerar la fase de aprendizaje.
-
-## ¿Por qué no hay banner para mi favorita?
-
-Las razones más habituales:
-
-1. **Histórico insuficiente todavía** — espera a que la tarea en segundo plano complete varias ejecuciones.
-2. **Los precios no han variado lo bastante** — si la diferencia máx-mín en 30 días es inferior a 0,1 c/L, no se muestra recomendación (no merecería la pena actuar).
-3. **La estación solo tiene un tipo de combustible registrado** — el banner por combustible requiere al menos 10 muestras de ese combustible.
-
-## Lo que el algoritmo *no* hace
-
-Declaración honesta:
-
-- **No es un pronóstico**. No predice el precio de mañana; resume lo que ha pasado en los últimos 30 días.
-- **No conoce el tiempo ni el mercado del petróleo**.
-- **No** usa datos de otros usuarios. Tu móvil, tu histórico.
-
-Si quieres un verdadero pronóstico de mercado, sigue las noticias de precios de combustible de tu país. La función de la app aquí es detectar patrones **en tus datos locales** — p. ej. el sobreprecio del lunes por la mañana en tu región.
-
-## Exportar
-
-Ve a **Ajustes → Datos → Exportar histórico de precios** para obtener un CSV con cada registro: estación, combustible, precio y marca de tiempo. El archivo se guarda en la carpeta pública **Descargas** de tu dispositivo para que cualquier gestor de archivos pueda recogerlo.
+La app construye una imagen **privada y local** de cómo se mueven los precios a tu alrededor, y saca de ella una recomendación honesta.
 
 ---
 
-**Ver también:** [Buscar estaciones](User-es-Finding-Stations) · [Favoritos y alertas](User-es-Favorites-And-Alerts)
-**Siguiente:** [Privacidad, perfiles y sincronización →](User-es-Privacy-Profiles-Sync)
+## Qué se registra, y dónde
+
+Cada vez que el precio de una estación pasa por la app — una búsqueda, un refresco de favoritos o una comprobación de alertas en segundo plano — la app escribe **en tu teléfono** un registro: estación, combustible, precio, marca de tiempo. Nada se sube, y no se descargan datos de nadie más.
+
+- **Deduplicado a un registro por estación y hora.** Cinco búsquedas en diez minutos dan una entrada.
+- **Conservado 30 días.** Los registros más antiguos se borran automáticamente.
+- **Habilitado por** *Funciones y modo de uso → Precios y alertas → Historial de precios*. Apagado, no se escribe ningún registro.
+
+<img src="guide/prices-and-alerts-settings.jpg" width="340" alt="Precios y alertas: historial, predicción TFLite, informes comunitarios, QR de pago">
+
+*Ajustes → Precios y alertas. El **historial de precios** es el requisito de la predicción de abajo — sin historial no tiene con qué trabajar.*
+
+---
+
+## Consultar el historial de una estación
+
+Abre la página de detalle de una estación y baja hasta **Historial de precios**:
+
+- **Gráfico horario** — precio medio por cada hora del día en los últimos 30 días.
+- **Gráfico por día de la semana** — media por día.
+- **Mín / máx / media / tendencia** en resumen.
+
+La hora o el día más barato se resalta en verde, el más caro en rojo.
+
+---
+
+## « Mejor momento para repostar »
+
+En cuanto hay suficiente historial, la estación muestra un aviso:
+
+> 💡 **Los precios suelen bajar el martes 18:00–20:00** — ahorra ~3,2 cts/L
+
+### Qué es — y qué no es
+
+Es un **resumen de lo que ya ha ocurrido en esa estación en los últimos 30 días**, en *tus* datos. Deliberadamente **no** es:
+
+- una previsión del precio de mañana,
+- consciente del mercado del petróleo, de impuestos ni del tiempo,
+- construido con datos de otros usuarios.
+
+Esa contención es lo importante. Un recargo regional del lunes por la mañana es un patrón local real y repetible sobre el que se puede actuar; una previsión de mercado hecha por un teléfono, no.
+
+### La fase de aprendizaje
+
+El aviso permanece oculto hasta que haya al menos **10 registros de esa estación en los últimos 30 días**. Cuánto tarda depende solo de con qué frecuencia el precio pasa por la app:
+
+| Situación | Tiempo hasta el aviso |
+|---|---|
+| La estación tiene una **alerta de precio** | Unas horas — la comprobación de fondo registra cada 30–60 min |
+| La estación es un **favorito** que abres a diario | Unos diez días |
+| Ninguna de las dos — búsquedas ocasionales | Semanas, quizá nunca |
+
+**El truco práctico:** pon una alerta en la estación que usas de verdad. La alerta rinde doble — te avisa de la bajada y llena el historial que produce la recomendación.
+
+### Por qué tu favorito aún no tiene aviso
+
+1. **Aún no hay suficientes registros** (ver arriba).
+2. **El precio apenas se ha movido.** Si el recorrido en 30 días es inferior a 0,1 cts/L no hay nada sobre lo que actuar, así que no se muestra nada.
+3. **Solo un combustible tiene muestras.** El umbral es por tipo de combustible, no por estación.
+
+---
+
+## Predicción de precios en el dispositivo
+
+*Funciones y modo de uso → Precios y alertas → **Mejor momento para repostar*** activa un pequeño modelo TensorFlow Lite que se ejecuta **enteramente en el dispositivo**. Sus características y sus predicciones nunca salen del teléfono. Es lo que alimenta la variante *predictiva* del widget de pantalla de inicio (**Ajustes → Unidades y visualización → Widget de pantalla de inicio → Variante de contenido**), que muestra el mejor momento para repostar en vez de solo el precio actual.
+
+Si prefieres que no se infiera nada, desactívalo: historial y aviso de patrón siguen funcionando.
+
+---
+
+## Informes de precio de la comunidad
+
+*Funciones y modo de uso → Precios y alertas → **Informes de precio comunitarios*** añade una acción de aviso al detalle de la estación, para corregir un precio que la fuente oficial tiene mal. Los informes van a la base TankSync compartida bajo tu cuenta seudónima y son visibles para otros usuarios conectados — es por tanto la única función de precios que **no** es puramente local. Requiere TankSync y está apagada hasta que la actives.
+
+---
+
+## Exportar
+
+**Ajustes → Privacidad y datos → Panel de privacidad → Exportar el historial de precios** escribe un CSV — estación, combustible, precio, marca de tiempo — en tu carpeta pública de Descargas.
+
+---
+
+**Ver también:** [Favoritos y alertas](User-es-Favorites-And-Alerts) · [Encontrar gasolineras → La frescura](User-es-Finding-Stations#la-frescura-más-importante-que-el-precio)
+**Siguiente:** [Referencia de ajustes →](User-es-Settings-Reference)

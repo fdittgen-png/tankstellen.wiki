@@ -1,121 +1,156 @@
 # Getting Started
 
+Ten minutes from install to your first saved euro. If you only read one other page afterwards, make it [How Sparkilo Works](User-en-How-It-Works).
+
+---
+
 ## 1. Install
 
 ### Google Play (Android)
 
-Install Sparkilo from the **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — the public production release.
+Install from the **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — the public production release.
 
-> **Coming from the beta?** If you joined the Open Testing (beta) programme, Google Play keeps serving you beta builds — the listing shows the app name with a *(beta)* tag and a "You're a beta tester" note. To switch to the **public production** version:
+> **Coming from the beta?** Play keeps serving beta builds once you have joined Open Testing (the listing shows a *(beta)* tag). To move to production: open the [Play listing](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → **Leave the programme** → uninstall → reinstall.
 >
-> 1. Open the [Play listing](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → under **"You're a beta tester"**, tap **Leave the programme**.
-> 2. **Uninstall** the beta build, then reinstall it from Play.
->
-> **Want new features first?** Stay in the beta programme instead — new builds roll out to the **beta channel before production**, so testers get every update earlier.
+> **Want features first?** Stay in the beta instead — every build reaches the beta channel before production.
 
 ### F-Droid (Android, Google-free)
 
-Sparkilo also ships a fully **GMS-free** build through its own F-Droid repository (OpenStreetMap maps, no Google services, no tracking). In the F-Droid app open **Settings → Repositories → +** and add:
+A fully **GMS-free** build ships through its own F-Droid repository (OpenStreetMap maps, no Google services). In F-Droid open **Settings → Repositories → +** and add:
 
 ```
 https://fdittgen-png.github.io/tankstellen/fdroid/repo
 ```
 
-Then search for **Sparkilo** and install. (If you already have the Play build installed, uninstall it first — the F-Droid build is signed with a different key, so it cannot update over the Play version.)
+Then search for **Sparkilo**. If the Play build is installed, uninstall it first — different signing key, so it cannot update over it.
 
-### Other ways to get it
+### Other ways
 
-- **APK** — download a release APK from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
-- **iPhone** — the iOS build is in **TestFlight beta**; request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
+- **APK** — from [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — TestFlight beta; request an invite via [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) until the App Store listing is live.
 
-No account, no sign-up, no email — the app works fully the moment it's installed.
+**Minimum Android** 7.0 (API 24), target Android 15. **Minimum iOS** 15.5, target iOS 18.
 
-**Minimum Android:** 7.0 (API 24). **Target:** Android 15.
-**Minimum iOS:** 15.5. **Target:** iOS 18.
+No account, no sign-up, no e-mail. The app is fully usable the moment it finishes installing.
 
-## 2. First launch — GDPR consent
+---
 
-On the very first launch the app shows a dedicated **GDPR consent screen** before any other UI. It explains every permission and only proceeds when you tap **Accept**.
+## 2. First launch — consent
 
-- **Location permission** — required to find stations near you. Choose *While using the app*. You can use a postal code instead if you prefer never to share GPS.
-- **Notifications** — needed only if you want price alerts.
-- **Diagnostics** — optional and **off by default**. Crash reports go to Sentry only if you switch on *Error reporting*; otherwise nothing is sent, and you can still *Save* the error log yourself and attach it to a GitHub issue.
+Before any other screen, the app shows a **GDPR consent screen**. It is not a cookie banner: it lists each processing purpose, and the app proceeds only when you accept.
 
-The app also shows its own short explanation **before** the system prompt for camera, Bluetooth and notifications, so you know why each permission is asked for. Every consent is listed later in **Settings → Privacy & data**, where you can withdraw it at any time. Full policy: [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/).
+<img src="screenshots/privacy-consent.png" width="340" alt="First-launch consent screen listing each processing purpose">
 
-If you deny location, you can still search by postal code or by picking a city on the map.
+*Every consent shown here is listed again later in Settings → Privacy & data, with the date you gave it and the policy version you saw.*
 
-## 3. Pick your country and language
+| Item | Why | If you decline |
+|---|---|---|
+| **Location** *(while in use)* | Nearby search, route start, trip recording | Search by postal code or pick a point on the map |
+| **Notifications** | Price alerts only | Alerts never fire |
+| **Diagnostics** | Crash traces to Sentry — **off by default** | Nothing is sent; you can still save the error log yourself |
 
-The app auto-detects both from your system locale. If detection is wrong:
+Before each *system* permission prompt (camera, Bluetooth, notifications) the app shows its own short explanation first, so you know what you are agreeing to before Android asks.
 
-- **Settings → Country** — choose from the 17 supported countries.
-- **Settings → Language** — choose from 23 translated locales (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv). The whole UI refreshes immediately.
+Full text: **[Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)**.
 
-Switching country clears cached station data so you get fresh results for the new country.
+---
 
-## 4. Pick how much you want (Basic / Medium / Full)
+## 3. Country, language and your home area
 
-The app can be as simple or as deep as you like. In **Settings → Use mode** you pick one of three presets — each one just bundles features so you don't have to hunt through toggles:
+Both are auto-detected from your system locale, and both live **inside your profile** — see [How Sparkilo Works → Profiles](User-en-How-It-Works#profiles-one-context-one-set-of-defaults).
 
-- **Basic** — the essentials: find cheap fuel and EV charging, favourites, price alerts, route planning. The bottom bar is just **Favourites · Map · Search**. Pick this if all you want is cheaper fuel.
-- **Medium** — everything in Basic, plus a **Fuel** tab so you can log your fill-ups and track your real consumption and cost. Trips can be recorded with your phone's GPS alone — no extra hardware. The bottom bar adds **Fuel**.
-- **Full** — everything in Medium, plus a **Trips** logbook with hands-free recording and eco-coaching, and support for a plug-in OBD2 adapter for the most accurate numbers. The bottom bar adds **Trips**.
+<img src="guide/profile-edit-6.jpg" width="340" alt="Language picker and home postal code inside the profile editor">
 
-You can switch any time, and **Custom** lets you flip individual features in **Settings → Features** for your own mix.
+*Settings → Profiles & region → edit your profile. The home postal code lets you search a fixed area without ever handing over GPS.*
 
-## 5. API keys (Germany only — and it's free)
+Changing the country **clears cached station data**, because prices from the previous country's provider don't apply to the new one. Expect the next search to take a moment longer.
 
-Most countries work the instant you open the app. **Germany** is the one exception: its official price service asks each user for a free key.
+---
 
-- Open [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
-- Click *Get an API key* and fill in the (short) form
-- Copy the key — it looks like `00000000-0000-0000-0000-000000000002`
-- In the app: **Settings → API keys → Germany** → paste → *Save*
+## 4. Pick a use mode
 
-The key is stored in a hardware-protected vault on your phone (Android Keystore / iOS Keychain) and is only ever sent to the German price service — never to us.
+This is the single most consequential setting, because it decides how much app you get.
 
-## 6. The bottom bar at a glance
+<img src="guide/features-and-mode-1.jpg" width="340" alt="Use-mode presets: Basic, Medium, Full, Custom">
 
-The bar across the bottom of the screen has five spots. The big round **Search** button sits in the middle, raised into a little notch so it's always the easiest thing to tap:
+*Settings → Features & use mode. Start on **Basic** if you only want cheaper fuel; move up when you want to know why your car drinks.*
 
-- ⭐ **Favourites** — your saved stations and price alerts
-- 🗺️ **Map** — every nearby station as a coloured pin
-- 🔍 **Search** *(the central button)* — find the cheapest fuel or charging near you, or along a route
-- ⛽ **Fuel** — your tank, your consumption and your fill-ups *(appears on Medium / Full)*
-- 🛣️ **Trips** — your trip logbook and eco-coaching *(appears on Full)*
+- **Basic** — find cheap fuel and charging, favourites, alerts, routes.
+- **Medium** — adds the **Fuel** tab: log fill-ups, see real consumption and cost. No hardware needed.
+- **Full** — adds the **Trips** tab: automatic recording, driving scores, loyalty cards. An OBD2 adapter is optional even here — trips record on GPS alone.
 
-Settings isn't a tab — tap the **gear / profile button in the top-right corner** of any screen to reach it.
+You can move between presets any time, and any individual switch you flip afterwards puts you on **Custom**. The full list of switches, and what each one costs you in battery, data or privacy, is in [Settings Reference → Features & use mode](User-en-Settings-Reference#features--use-mode).
 
-On a tablet or a phone held sideways, the app splits into two columns so you see a list and the map (or details) at the same time.
+---
+
+## 5. Germany only: the free API key
+
+16 of the 17 countries work instantly. **Germany's** official price service issues a per-user key.
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Data sources screen with the Tankerkönig and OpenChargeMap key slots">
+
+*Settings → Data sources & location. A red cross here is the reason a German search returns nothing.*
+
+1. Open [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/), request a key (short form, free).
+2. Copy it — it is a UUID like `00000000-0000-0000-0000-000000000002`.
+3. Paste it into the **Fuel prices (Tankerkoenig)** slot.
+
+The key is kept in the hardware-backed vault (Android Keystore / iOS Keychain) and is only ever sent to the German price service. The **EV charging** slot below already carries a shared built-in key, so charging data works without any setup.
+
+---
+
+## 6. The bottom bar
+
+<img src="guide/favorites.jpg" width="340" alt="Favourites tab with the bottom bar and the raised central Search button">
+
+*The raised green **Search** button in the middle notch is the only search trigger in the entire app.*
+
+- ⭐ **Favourites** — saved stations and your price alerts
+- 🗺️ **Map** — every nearby station as a price-coloured pin
+- 🔍 **Search** *(centre)* — nearby or along a route
+- ⛽ **Fuel** — tank, consumption, fill-ups *(Medium and up)*
+- 🛣️ **Trips** — logbook and coaching *(Full)*
+
+Settings is **not** a tab: it is the gear icon in the top-right of the main screens. On a tablet, or a phone held sideways, the app splits into two columns so a list and the map (or a detail) are visible at once.
+
+---
 
 ## 7. Your first search
 
-Tap the big **Search** button in the middle of the bottom bar. It's smart about what you need:
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Search criteria sheet for a nearby search">
 
-- From most screens, it opens a short **Criteria** sheet where you choose your fuel type, how far to look, and whether to search *nearby* or *along a route*.
-- Tap **Search** again inside that sheet to run it.
+*Tap **Search** → the criteria sheet opens pre-filled from your profile. Adjust, then tap **Search** again to run it.*
 
-You get a list of stations with the cheapest first. Tap any station to see its prices, opening hours, amenities and a button to get directions. See [Finding Stations](User-en-Finding-Stations) for the full tour.
+You get a list sorted cheapest-first (or by distance — your choice), each card showing price, trend, distance and how fresh the number is. Tap any card for the full station detail. The complete tour is in [Finding Stations](User-en-Finding-Stations).
 
-## 8. Customise the home screen
+**Tip:** tap **Save as defaults** at the bottom of the sheet once you have the criteria you use most — every future search starts there.
 
-Go to **Settings → Landing screen**. You can choose what opens when you tap the app icon:
-
-- **Cheapest nearby** (default) — instant search with your last criteria
-- **Nearest station** — single result, fastest route
-- **Favorites** — straight to your saved stations
-- **Map** — full map with cluster markers
-
-## 9. Units
-
-Under **Settings → Units** you can pick how distances, volumes and prices are shown. Defaults are per country: metric (km, L, €/L) in continental Europe; imperial-ish (mi for distance signs in the UK, c/L for AU, etc.) where appropriate. The consumption unit (L/100 km, km/L, mpg) is its own setting under **Units & display**.
-
-## 10. Settings at a glance
-
-Settings is a **two-level tree**: a root of topic tiles — **Profiles & region · Vehicles & OBD2 · Driving & consumption · Prices & alerts · Units & display · Features & use mode · Data sources & location · Sync & account · Privacy & data · Backup & restore · Advanced & developer · About** — and one screen per topic. A **search field** at the top filters the tiles by keyword (try "radius", "OBD2", "theme"). Every parameter has exactly **one home**, and each tile carries a scope label — *this profile*, *all profiles* or *this vehicle* — so you know what a change affects.
-
-Two settings worth knowing from day one: **Units & display → Consumption unit** (automatic by country — mpg in the UK/US, L/100 km elsewhere — or your own pick of L/100 km, km/L, mpg) and **Driving & consumption → Live consumption window** (the "Last 5 s" figure on the recording screen; choose 3, 5, 10 or 30 s).
 ---
 
-**Next:** [Finding Stations →](User-en-Finding-Stations)
+## 8. Two settings worth changing on day one
+
+<img src="guide/units-and-display-1.jpg" width="340" alt="Units and display with theme, distance unit and consumption unit">
+
+*Settings → Units & display. **Consumption unit** is *Automatic* by default (mpg in the UK, L/100 km elsewhere); pick L/100 km, km/L or mpg explicitly if you prefer.*
+
+The second is **Settings → Driving & consumption → Live consumption window** (3 / 5 / 10 / 30 s). It controls the big live figure on the recording screen: a longer window is steadier to read while driving, a shorter one reacts faster to your right foot.
+
+---
+
+## 9. Choose what the app opens on
+
+**Settings → Profiles & region → Start screen**: *Nearby* (instant search with your last criteria), *Nearest station*, *Favourites*, or *Map*. Pick the one that matches why you open the app.
+
+---
+
+## 10. Where everything lives
+
+Settings is a two-level tree with a keyword search at the top — type "radius", "OBD2" or "theme" and the matching tile surfaces.
+
+<img src="guide/settings-root-1.jpg" width="340" alt="Settings root: topic tiles with a search field">
+
+*Twelve topics, one home per parameter. The full map is [Settings Reference](User-en-Settings-Reference).*
+
+---
+
+**Next:** [How Sparkilo Works →](User-en-How-It-Works)

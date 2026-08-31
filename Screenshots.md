@@ -1,139 +1,161 @@
 # Screenshots
 
-Live screenshots of the **Sparkilo** app, French locale, against the live `Prix Carburants` (France) API. The UI is fully localised — these are the French strings; every other language renders the same screens.
+Live screenshots of **Sparkilo**, captured on a real device in the **French** locale against the live `Prix Carburants` (France) source, app version **6.0.5+2026705942**. The UI is fully localised — these are the French strings; every other language renders the same screens.
 
-The constant bottom bar is **Favoris · Carte · [Recherche] · Carburant · Trajets**, with the round green **Search** button raised in the centre notch. Settings lives in the top-right of each screen, not in the bar.
+The constant bottom bar is **Favoris · Carte · [Recherche] · Carburant · Trajets**, with the round green **Search** button raised in the centre notch. Settings lives behind the gear icon in the top-right, not in the bar.
 
-> Note: some shots carry a phone status bar (notification chips). They're usable for documentation; clean recaptures with device frames are ideal for final store publishing.
-
-> If you want raw assets to embed elsewhere, every image below is in [`screenshots/`](https://github.com/fdittgen-png/tankstellen/wiki/screenshots) at original 1080×2316 resolution.
+> Every image below is also used in the [User Guide](User-en-Home), placed beside the paragraph it illustrates. Raw assets live in [`guide/`](https://github.com/fdittgen-png/tankstellen/wiki) (720 px, content-cropped) and in [`screenshots/`](https://github.com/fdittgen-png/tankstellen/wiki) (older captures at 1080×2316).
 
 ---
 
-## Find fuel & EV charging
+## Finding fuel
 
 ### Search results
-Real-time prices, sortable by Distance / Price / A–Z / 24h, with the official open-data source named at the top. Each card shows price, a trend arrow, a star rating, amenity badges, distance and freshness.
+Live prices sorted by Distance / Price / A–Z / 24 h, with the official open-data source named at the top and a freshness warning chip when the newest price is over an hour old.
 
-![Search results — nearby stations with prices, trend arrows, ratings and distance](screenshots/search-results.png)
+<img src="guide/search-results.jpg" width="360" alt="Search results — nearby stations with prices, trend arrows and freshness">
 
-### Search criteria
-Modal sheet for nearby vs along-route, fuel type, radius slider, open-now / highway, and amenity filters (Shop, Car Wash, Air, WC, …).
+### Search criteria — nearby
+Fuel chips, radius slider, open-now, amenity and brand filters, plus *Save as defaults*.
 
-![Search criteria modal — nearby vs along-route, fuel type, radius slider, amenity chips](screenshots/search-criteria.png)
+<img src="guide/search-criteria-nearby.jpg" width="360" alt="Criteria sheet for a nearby search">
 
-### Map view
-Interactive map with green-to-red price pins, the route corridor with per-stop price labels, the All-stations / Best-stops toggle, an EV toggle and a share button. The corridor summary (distance · time · station count) sits at the bottom.
+### Search criteria — along a route
+Start, waypoints, destination, segment length, max detour and minimum saving.
 
-![Map view — colour-coded price pins and route corridor with the cheap/expensive legend](screenshots/map-view.png)
-
-### Map (EV)
-Same map, EV mode: charger filter chips (Type 2 / CCS / CHAdeMO) and connector availability. EV stations from the Open Charge Map integration.
-
-![Map view with EV charging stations — Type 2 / CCS / CHAdeMO filter chips](screenshots/map-ev-charging.png)
+<img src="guide/search-criteria-route-1.jpg" width="360" alt="Criteria sheet in route mode">
 
 ### Station detail
-Per-fuel pricing with last-update timestamp, full address, opening hours, and region badge. Star to favorite, bell to set a price alert.
+The full per-fuel price table, opening hours, region, amenities, payment methods, your private rating and the local 30-day price history.
 
-![Total station detail — Super E5 / E10 / Diesel / Super 98 prices, address, opening hours, region](screenshots/station-detail.png)
+<img src="guide/station-detail-1.jpg" width="360" alt="Station detail — price table and opening hours">
+<img src="guide/station-detail-2.jpg" width="360" alt="Station detail — amenities, payment, rating, price history">
 
----
+### Map
+Price-coloured pins relative to what's on screen, radius circle, and a footer with station count, radius and data age.
 
-## Save & follow
+<img src="guide/map-view.jpg" width="360" alt="Map view with price-coloured pins">
 
-### Favorites
-Saved stations with multi-fuel pricing and swipe-to-navigate / swipe-to-remove gestures.
+### Favourites
+Saved stations with all reported grades, and the Price alerts tab beside them.
 
-![Favorites tab — saved stations with per-fuel pricing](screenshots/favorites.png)
+<img src="guide/favorites.jpg" width="360" alt="Favourites tab">
 
-### Price alerts (per-station + radius + stats)
-A stats row (Active / Today / This week) tops the screen. Below it: per-station threshold alerts and a **Radius alerts** section that watches every station within a distance of a chosen point. Background check fires every 30–60 minutes.
+### Price alerts
+Active / today / this week counters, station alerts, zone alerts, and the last background check timestamp.
 
-| List (per-station + radius) | Create |
-| --- | --- |
-| ![Price alerts — a per-station Diesel alert plus a radius alert (Super E10 ≤ 2,100 € · 10 km), each with an on/off toggle](screenshots/price-alerts.png) | ![Create price alert dialog — pick fuel type, set target threshold in EUR/L](screenshots/price-alert-create.png) |
-
----
-
-## Track your consumption (Medium + Full profiles)
-
-The Consumption tab is hidden under the Basic profile. Pick **Medium** or **Full** in Settings → Use mode to surface it.
-
-### Empty state
-Fuel + Trips tabs; empty state guides the user to the first fill-up.
-
-![Fuel consumption empty state with prominent Add fill-up CTA](screenshots/consumption-empty.png)
-
-### Pick a station
-Pre-fills brand, fuel type, and current price from the user's recent search results — no manual entry if you already searched the station.
-
-![Pick a station picker — auto-fills brand, fuel type, and price from the search history](screenshots/consumption-pick-station.png)
-
-### Tank + stats
-Live tank level and range (OBD2-measured when an adapter is paired), plus the consumption stats card: accuracy (±%), η_v with sample count, avg L/100 km, avg cost/km, total litres, total spent, fill-up count and the running corrections. Fill-up history below shows per-entry % deltas.
-
-![Fuel tab — tank level / range and the consumption stats card with accuracy, η_v, avg L/100 km, cost/km and totals](screenshots/consumption-tank-stats.png)
+<img src="guide/price-alerts.jpg" width="360" alt="Price alerts screen">
+<img src="guide/price-alert-create.jpg" width="360" alt="Create a zone alert">
 
 ---
 
-## Track trips & carbon (Full profile)
+## Consumption and trips
 
-### Carbon dashboard
-Total cost and total CO₂ up top, then consumption broken down **by trip length** (short / medium / long, with trend arrows) and **by speed band** (idle → motorway).
+### Fuel tab
+Tank level with two range figures, the consumption stats card with its accuracy badge, and the fill-up list.
 
-![Carbon dashboard — total cost and CO₂, consumption by trip length and by speed band](screenshots/carbon-dashboard.png)
+<img src="guide/fuel-tab.jpg" width="360" alt="Fuel tab — tank level and consumption stats">
 
-### Trips on map
-Every recorded trip drawn on one map — the all-trips view.
+### Trips tab and the tank report
+Month-on-month totals, then the tank report: pump truth, recording coverage, and the calibration verdict.
 
-![All recorded trips drawn on a single map](screenshots/trips-map.png)
+<img src="guide/trips-tab.jpg" width="360" alt="Trips tab with the tank report card">
+
+### All trips on one map
+
+<img src="guide/trips-map.jpg" width="360" alt="Every recorded trip drawn on one map">
 
 ### Trip detail
-A plain summary (date, vehicle, OBD2 adapter, distance, duration, avg consumption, fuel used, fuel cost, avg + max speed) over a GPS route coloured by efficiency (green = efficient, amber = borderline, red = wasteful).
+Summary with provenance, the efficiency-coloured route, fuel attribution, throttle and RPM distributions, GPS and OBD2 diagnostics, and the full sensor charts.
 
-![Trip detail — summary card over an efficiency-coloured GPS route](screenshots/trip-detail.png)
+<img src="guide/trip-detail-1.jpg" width="360" alt="Trip summary">
+<img src="guide/trip-detail-2.jpg" width="360" alt="Route coloured by efficiency">
+<img src="guide/trip-detail-3.jpg" width="360" alt="Fuel attribution, throttle and RPM distributions">
+<img src="guide/trip-obd2-health.jpg" width="360" alt="OBD2 communication health, expanded">
+<img src="guide/trip-detail-5.jpg" width="360" alt="Speed, fuel flow and RPM charts">
 
----
+### Consumption statistics
+Per-fuel filters, month comparison, cost per kilometre by fuel with the break-even price, and the trend charts stacked by fuel.
 
-## Vehicle & OBD2 (Full profile)
-
-The OBD2 stack is hidden under Basic + Medium. Pick **Full** in Settings → Use mode.
-
-### Vehicle catalog picker
-30+ vehicle catalog (more landing every release) keyed by make / model / year / engine.
-
-![Vehicle catalog picker — searchable Peugeot / Renault list with engine + year + fuel](screenshots/vehicle-catalog-picker.png)
-
-### Service reminders + Auto-record
-One-tap reminder presets (Oil 15k km, Tires 20k km, Inspection 30k km) plus per-vehicle hands-free auto-record with configurable start-speed and save-delay sliders.
-
-![Edit vehicle — Service reminder presets, Auto-record toggle with start-speed and save-delay sliders](screenshots/vehicle-edit.png)
-
-### OBD2 + baseline calibration
-Pair an ELM327-compatible adapter and the app learns a per-driving-situation fuel baseline (Idle, Stop & go, Urban, Highway, Decelerating, Climbing-loaded — 30 samples each).
-
-![Edit vehicle — OBD2 adapter pairing block + 6-axis baseline calibration progress](screenshots/vehicle-obd2-baseline.png)
+<img src="guide/consumption-stats-1.jpg" width="360" alt="Statistics header and month comparison">
+<img src="guide/consumption-stats-2.jpg" width="360" alt="Cost per kilometre by fuel">
+<img src="guide/consumption-stats-3.jpg" width="360" alt="Cost-of-driving verdict with break-even price">
 
 ---
 
-## Privacy first
+## Vehicles and OBD2
 
-### GDPR consent
-Per-purpose GDPR consent at first launch — granular and revocable any time from Settings → Your Privacy.
+<img src="guide/vehicles-and-obd2.jpg" width="360" alt="Vehicles &amp; OBD2 hub">
+<img src="guide/my-vehicles.jpg" width="360" alt="My vehicles">
+<img src="guide/vehicle-edit-1.jpg" width="360" alt="Vehicle editor — identity and drivetrain">
+<img src="guide/vehicle-edit-3.jpg" width="360" alt="Baseline calibration with per-situation samples">
+<img src="guide/vehicle-edit-5.jpg" width="360" alt="Calibration mode and service reminders">
 
-![GDPR consent screen — per-purpose toggles for Location and Error Reporting](screenshots/privacy-consent.png)
+---
 
-### Privacy section in Settings
-Five granular toggles for Location, Error Reporting, Cloud Sync, Community Wait Times, and VIN online decode.
+## Settings
 
-![Settings → Your Privacy — 5 granular consent toggles](screenshots/settings-privacy.png)
+The two-level settings tree: a root of topic tiles with keyword search, one screen per topic.
 
-### Privacy Dashboard
-One-glance summary of what's stored, who has it, and which API keys are in use.
+<img src="guide/settings-root-1.jpg" width="360" alt="Settings root, upper half">
+<img src="guide/settings-root-2.jpg" width="360" alt="Settings root, lower half">
 
-![Privacy Dashboard top — profile, API keys, cloud sync state, privacy summary](screenshots/privacy-dashboard.png)
+### Profiles & region
+<img src="guide/profile-edit-1.jpg" width="360" alt="Profile editor">
+<img src="guide/profile-edit-5.jpg" width="360" alt="Country and language">
 
-### Export & delete
-One-tap export of every stored row as JSON or CSV. One-tap delete-all.
+### Features & use mode
+<img src="guide/features-and-mode-1.jpg" width="360" alt="Use-mode presets">
+<img src="guide/features-and-mode-5.jpg" width="360" alt="Consumption feature group">
 
-![Privacy Dashboard scrolled — Data on this device counts + JSON / CSV export + delete-all](screenshots/privacy-dashboard-export.png)
+### Driving & consumption
+<img src="guide/driving-and-consumption-1.jpg" width="360" alt="Live consumption window and approach overlay">
+<img src="guide/driving-and-consumption-2.jpg" width="360" alt="Coaching, rewards and OBD2 debug logging">
+
+### Units & display
+<img src="guide/units-and-display-1.jpg" width="360" alt="Theme, distance unit, consumption unit">
+<img src="guide/units-and-display-2.jpg" width="360" alt="Home-screen widget settings">
+
+### Prices & alerts · Data sources · Sync
+<img src="guide/prices-and-alerts-settings.jpg" width="360" alt="Prices &amp; alerts settings">
+<img src="guide/data-sources-location.jpg" width="360" alt="API keys and location settings">
+<img src="guide/sync-and-account.jpg" width="360" alt="Sync &amp; account with a schema-outdated warning">
+
+---
+
+## Privacy and data
+
+<img src="guide/privacy-and-data-1.jpg" width="360" alt="Privacy controls — tile proxy and brand logos">
+<img src="guide/privacy-and-data-2.jpg" width="360" alt="Storage usage by category">
+<img src="guide/privacy-dashboard-1.jpg" width="360" alt="Privacy dashboard header">
+<img src="guide/privacy-dashboard-2.jpg" width="360" alt="Data held on this device">
+<img src="guide/privacy-dashboard-5.jpg" width="360" alt="Export and delete everything">
+<img src="guide/backup-restore.jpg" width="360" alt="Backup and restore">
+
+---
+
+## Developer tools
+
+Visible only with developer mode enabled.
+
+<img src="guide/advanced-developer.jpg" width="360" alt="Advanced &amp; developer">
+<img src="guide/developer-tools-1.jpg" width="360" alt="Developer tools — error log and diagnostics">
+<img src="guide/developer-tools-2.jpg" width="360" alt="Startup initialization trace">
+<img src="guide/about-1.jpg" width="360" alt="About — version and build number">
+
+---
+
+## Older captures
+
+These screens are not in the 2026-08-31 capture set and are kept at their original 1080×2316 resolution.
+
+| | |
+|---|---|
+| ![Consent](screenshots/privacy-consent.png) | ![Radar start](screenshots/radar-start.png) |
+| *First-launch GDPR consent* | *Fuel Station Radar — start pill* |
+| ![Radar active](screenshots/radar-active.png) | ![EV map](screenshots/map-ev-charging.png) |
+| *Radar running with proximity bars* | *Map in EV mode* |
+| ![Carbon dashboard](screenshots/carbon-dashboard.png) | ![Fill-up form](screenshots/consumption-pick-station.png) |
+| *Carbon dashboard* | *Fill-up form pre-filled from a station* |
+| ![Vehicle catalog](screenshots/vehicle-catalog-picker.png) | ![Consumption empty](screenshots/consumption-empty.png) |
+| *Vehicle catalogue picker* | *Fuel tab before any fill-up* |

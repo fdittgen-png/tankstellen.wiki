@@ -1,170 +1,194 @@
-# Privacy, Profiles & Sync
+# Privacy, Data & Sync
 
-## Privacy by default
-
-![Privacy Dashboard — your data belongs to you: see, export or delete everything the app stores](screenshots/privacy-dashboard.png)
-
-Sparkilo is privacy-first and built **local-first**. Concrete meaning:
-
-- **No Google Play Services.** No Firebase. No Google Analytics. No advertising identifiers.
-- **No third-party tracking SDKs.** Check `pubspec.yaml` in the source — zero analytics dependencies.
-- **No account required.** The app works fully without sign-up.
-- **Local-first.** Everything the app knows about you lives on your phone. The only things that go out are what a search or a map needs, plus whatever you explicitly switch on:
-  - **Searching** sends your search coordinates (or region) to the official price data source of the country you are in — never your identity. They are not stored on any server run by the developer.
-  - **The map** fetches its tiles through a developer-run **tile proxy** (Supabase, hosted in the EU). The proxy receives the map viewport and your IP address, fetches the tiles from OpenStreetMap and keeps nothing beyond standard server logs (7 days). Switch it off in **Settings → Privacy** (the F-Droid build never uses it) and tiles come straight from tile.openstreetmap.org instead.
-  - **Brand logos** are bundled with the app. Loading them from the internet (logo.clearbit.com, which would see your IP address) is **off** unless you enable it in **Settings → Privacy**.
-  - **Diagnostics** are **opt-in**. Crash reports and performance traces go to Sentry only when you turn on the *Error reporting* toggle; traces are scrubbed of e-mails, coordinates and tokens first.
-  - **TankSync** (cloud sync) is opt-in — see below.
-- **GDPR consent on first launch**, plus a plain-language explanation **before** the system prompt for camera, Bluetooth and notifications.
-- **Open source.** MIT license. Verify every claim yourself — the app's own tests fail if the privacy policy and the code drift apart.
-
-## Who is responsible (GDPR controller)
-
-Who the GDPR "controller" of your data is depends on how you use TankSync:
-
-| Mode | Controller |
-|---|---|
-| **No TankSync** (default) | **Only you.** Nothing is stored on any server operated by the developer. |
-| **Private database** | **You** — you connect your own Supabase project; the developer never sees that data. |
-| **Join a group** | **The group owner** — the person (family, friends) who operates the shared Supabase project you join. |
-| **Sparkilo Community** | **The developer, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)). Supabase, Inc. is the processor; the database is hosted in the EU (AWS eu-central-1, Frankfurt). |
-
-The app tells you which case applies before you connect, and shows it again in **Settings → Privacy Dashboard**.
-
-## What data is on your phone
-
-Everything the app uses is stored locally in encrypted Hive databases (the key lives in the Android Keystore / iOS Keychain):
-
-| Box | Contents | Encrypted? |
-|---|---|---|
-| `settings` | App configuration, country, language, units | Yes (AES) |
-| `profiles` | Your search profiles | Yes |
-| `favorites` | Saved stations + their data | Yes |
-| `cache` | Cached API responses, itineraries | Yes |
-| `priceHistory` | 30-day local price records | Yes |
-| `price_snapshots` | Cached price snapshots used offline and by the widget | Yes |
-| `alerts` | Your price alert rules | Yes |
-| `service_reminders` | Your service reminders | Yes |
-| `obd2Baselines` | Per-vehicle consumption baselines | Yes (AES) |
-| `obd2TripHistory` | OBD2 + GPS trip logs (route, speed, sensors) | Yes (AES) |
-| `obd2_supported_pids` | Which OBD2 data points your car answers (adapter cache) | Yes |
-| `obd2_negotiated_protocol` | The OBD2 protocol negotiated with your adapter | Yes |
-
-API keys (Germany, OpenChargeMap, Supabase), your GitHub token and the TankSync session are stored in the Android Keystore (hardware-backed) or the iOS Keychain, not in Hive.
-
-## Permissions explained
-
-| Permission | Why | Can I refuse? |
-|---|---|---|
-| **Location** (while in use) | Nearby search, route start, trajet recording | Yes — use postal code instead |
-| **Location** (background, "Allow all the time") | Only for OBD2 **auto-record**, granted separately per vehicle, so the route keeps recording with the screen off | Yes — start trajets manually instead |
-| **Bluetooth Scan + Connect** | OBD2 adapter pairing | Yes — OBD2 is optional |
-| **Notifications** | Price alerts | Yes — alerts won't fire |
-| **Camera** | OCR pump display / receipt scan (on-device) | Yes — type manually |
-| **Internet** | API calls for prices | Required |
-
-Before the system prompt for **camera**, **Bluetooth** and **notifications**, the app shows its own short explanation of why it needs the permission and what happens if you decline — you always decide at the system prompt. You can revoke any permission later in your device settings; the matching feature simply stops.
-
-## Profiles
-
-A **profile** is a bundle of preferences: country, default fuel type, radius, landing screen, units, preferred amenities, vehicle, approach radius. Use profiles if you switch contexts often:
-
-- "Home" — Germany, E10, 10 km radius, favorites as landing
-- "Work commute" — France, Diesel, 25 km radius, cheapest as landing
-- "Holiday" — Spain, E10, map landing, Apple Pay filter on
-
-Switch profiles from **Settings → Profiles** or via the profile chip in the top-right.
-
-You always have at least one profile — the app creates a default one on first launch.
-
-Profiles also carry the **approach overlay** preferences (radius in km + nearest vs cheapest-in-radius). See [Consumption & OBD2 → Approach overlay](User-en-Consumption-And-OBD2#approach-overlay).
-
-## Privacy Dashboard
-
-**Settings → Privacy Dashboard** is the one place where you see everything the app holds about you — every category stored on the device and, when TankSync is connected, every row in your TankSync database — and where the export, delete and diagnostics surfaces live.
-
-### Save error log
-
-The error-log button is labelled **Save** (it used to say "Copy"). When tapped, the app writes the recent error traces — sanitised, no e-mails, no GPS coordinates, no API keys or tokens — to a single file in your public **Downloads** folder via the system share / save sheet. From there you can attach it to a GitHub issue when reporting a bug. Nothing is uploaded automatically.
-
-A clipboard fallback is used on platforms where the save fails, so the action never silently does nothing.
-
-### Test approach overlay
-
-A button labelled **Test approach overlay** pushes a synthetic in-radius state for **30 seconds**. If a trajet is being recorded (or you start one), the PiP tile flips to the price layout for that test station, lets you verify it renders, and clears automatically.
-
-Use this to confirm the approach overlay works on your device — no need to actually drive past a real station to test it.
-
-### Exports go to Downloads
-
-Beyond the Save button, all data exports (the full export ZIP, price-history CSV, trip GPX) write to the public Downloads folder so any file manager can pick them up. The on-screen snackbar confirms the save and shows the filename.
-
-## TankSync (optional cloud sync)
-
-TankSync is an **optional** Supabase backend that mirrors selected data between your devices. It is **opt-in**. Disabled = nothing is stored on any server. The entire UI is translated across all 23 supported locales.
-
-### Three ways to use it
-
-1. **Sparkilo Community** — the shared database operated by the developer (Supabase, EU / Frankfurt). Anonymous auth: your account is a random UUID; you may optionally link an e-mail address so you can find the account again from another device. Community price reports and publicly shared ratings are readable by every signed-in user.
-2. **Private database** — deploy your own Supabase project (the SQL schema + Edge Functions are in the repo). You are the controller and keep **full ownership of the data**; the developer never sees it.
-3. **Join a group** — connect the Supabase project of someone you know (family, friends). That person is the controller of the shared database.
-
-### Setup
-
-**Settings → TankSync → Enable**. Then:
-
-- **Sparkilo Community:** scan the QR code from the wiki or paste the URL + anon key manually.
-- **Private database / group:** paste the project URL + anon key.
-
-The anon key and your session are stored in the Android Keystore / iOS Keychain. Plain-HTTP endpoints are refused.
-
-### What syncs
-
-- Favorites (stations)
-- Price alerts
-- Ignored stations
-- Ratings (with per-rating privacy flag: local / private-synced / shared publicly)
-- Itineraries
-- Vehicles — including the VIN and the OBD2 adapter identifier
-- Fill-ups (date, station, litres, cost, odometer) and charging logs
-- OBD2 consumption baselines
-- **Trajets** — OBD2 + GPS trips **with their GPS samples**. **Trajet sync is opt-in even after TankSync is enabled** — flip the toggle in **Settings → TankSync → Sync trajets** if you want them mirrored. Off by default; if you turn it on later, only future trips sync until you also tap **Backfill**. The server keeps trip summaries until you delete them; the detailed GPS samples are pruned 90 days after the trip.
-- Community price reports and content reports you submit (stored under your pseudonymous ID)
-
-Every table is protected by row-level security: an account can only ever read or delete its own rows. Shared ratings and community price reports are the only rows other signed-in users can see.
-
-### Conflict resolution
-
-**Local always wins.** If you change a favorite on two phones simultaneously, the last write to each phone is canonical for that phone. Sync adds/changes but never silently deletes — only your explicit delete action triggers a server delete, and deletions propagate to your other devices.
-
-## Data export & erasure
-
-**Settings → Privacy Dashboard**:
-
-- **Export all my data** → one ZIP with a machine-readable JSON per category — favorites, alerts, profiles, itineraries, price history, vehicles, fill-ups, trips with their GPS samples plus one GPX per trip, baselines, service reminders, charging logs and your consent record — plus a JSON export of every server table when TankSync is connected. Saved to Downloads.
-- **Export price history** → CSV saved to Downloads.
-- **Delete all data** → wipes **everything** on the device — profiles, favorites, alerts, price history, cached prices, vehicles, fill-ups, recorded trips and their GPS samples, OBD2 baselines and adapter caches, service reminders, achievements, error traces, API keys, tokens and the home-screen widget data — and returns the app to its first-launch state. Irreversible.
-
-## Your rights under GDPR
-
-Every right under Articles 15–22 GDPR has a button in the app — no support request needed:
-
-- **Access** — **Settings → Privacy Dashboard** shows every category stored on the device and, when connected, every row in your TankSync database.
-- **Export (portability)** — **Privacy Dashboard → Export all my data** (the ZIP described above).
-- **Rectification** — edit any entry directly in the app; the change syncs if TankSync is on.
-- **Erasure**
-  - *On the device:* **Privacy Dashboard → Delete all data** (see above).
-  - *On the server:* **TankSync → Data transparency → Delete account** wipes every row you own in **one transaction** — favorites, alerts, ignored stations, price reports, content reports, vehicles, fill-ups, itineraries, baselines, ratings, trips, trip shares you gave or received, wait-time pings, sync settings, deletion records and your user row — then deletes the account identity itself, including any linked e-mail address. If any table could not be erased, the app tells you **which one** instead of claiming success. Cannot be undone.
-  - *Individual items:* every favorite, alert, vehicle, fill-up, trajet, price report and content report can be deleted on its own; **Forget all synced trajets** scrubs only the trajet rows and leaves the rest intact.
-- **Withdraw consent** — **Settings → Privacy & data** lists every consent you gave (location, TankSync, trajet sync, diagnostics, online VIN decoding, …) with the date you gave it and the policy version you saw. Switch one off and the app stops the corresponding processing immediately; earlier processing stays lawful.
-- **Restriction / objection** — switch off TankSync, trajet sync, the tile proxy or diagnostics in Settings; revoke the location, Bluetooth, camera or notification permission in your device settings.
-- **Complain** — you may lodge a complaint with a supervisory authority, in particular in the EU member state of your habitual residence, place of work or place of the alleged infringement. The developer would appreciate the chance to address your concern first: [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
-
-If you can no longer access the app, request deletion by e-mail from the address linked to your account. An anonymous account that was never linked to an e-mail cannot be identified by anyone — including the developer — without the device it was created on.
-
-The full text is the **[Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)** (available in all 23 app languages, e.g. [Deutsch](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/), [Français](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/)). The app records the policy version you consented to and shows the policy again whenever it changes.
+Sparkilo's privacy claims are checkable, and this page is where you check them.
 
 ---
 
-**See also:** [Getting Started](User-en-Getting-Started) (GDPR consent on first launch) · [Consumption & OBD2](User-en-Consumption-And-OBD2) (approach overlay)
+## Privacy by default
+
+<img src="guide/privacy-dashboard-1.jpg" width="340" alt="Privacy dashboard header: your data belongs to you, profile, API keys, sync status">
+
+*Settings → Privacy & data → **Privacy Dashboard**. Everything the app holds, in one screen you can read.*
+
+Concretely:
+
+- **No Google Play Services. No Firebase. No Google Analytics. No advertising identifiers.**
+- **No third-party tracking SDKs** — `pubspec.yaml` in the public source has zero analytics dependencies.
+- **No account required.** The app is fully functional without one.
+- **Local-first.** Everything lives on your phone unless you switch something on.
+- **Consent before processing**, plus a plain-language explanation *before* each system permission prompt.
+- **Open source, MIT.** The project's own tests fail if the privacy policy and the code drift apart.
+
+### What actually leaves the phone
+
+| Data | To whom | When | Avoidable? |
+|---|---|---|---|
+| Search coordinates or a region code | Your country's official price provider | Every live search | Search by postal code instead of GPS |
+| Map viewport + IP | The developer's EU tile proxy, which fetches from OpenStreetMap | Map use | Turn the proxy off — OpenStreetMap then sees your IP directly |
+| Your IP | logo.clearbit.com | Only if you enable internet brand logos | Leave it off (default) |
+| Sanitised crash traces | Sentry | Only with *Error reporting* on | Off by default |
+| Your synced rows | Your chosen TankSync database | Only with TankSync on | Off by default |
+
+**Your identity is never part of a price query**, and the developer runs no server that stores your searches.
+
+---
+
+## Who is the data controller
+
+It depends entirely on how you use TankSync:
+
+| Mode | Controller |
+|---|---|
+| **No TankSync** *(default)* | **Only you.** Nothing sits on any server the developer operates |
+| **Your own Supabase project** | **You** — the developer never sees it |
+| **A group's database** | **The group owner** who runs that project |
+| **Sparkilo Community** | **The developer, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)); Supabase, Inc. is the processor; hosted in the EU (AWS eu-central-1, Frankfurt) |
+
+The app states which case applies **before** you connect, and again in the dashboard.
+
+---
+
+## What is stored on your phone
+
+<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Data on this device: favourites, notes, search profiles, cached entries, API key, estimated storage">
+
+*Counts, not vague reassurance. "Show 5 empty rows" expands the categories that currently hold nothing.*
+
+Everything sits in **encrypted Hive databases**; the key is in the Android Keystore / iOS Keychain.
+
+| Box | Contents |
+|---|---|
+| `settings` | Configuration, country, language, units |
+| `profiles` | Your search profiles |
+| `favorites` | Saved stations with their full data |
+| `cache` | Cached API responses and itineraries |
+| `priceHistory` | The local 30-day price records |
+| `price_snapshots` | Snapshots used offline and by the widget |
+| `alerts` | Your alert rules |
+| `service_reminders` | Service reminders |
+| `obd2Baselines` | Per-vehicle consumption baselines |
+| `obd2TripHistory` | Trips: route, speed, sensors |
+| `obd2_supported_pids` / `obd2_negotiated_protocol` | Adapter capability caches |
+
+API keys, the GitHub token and the TankSync session live in the hardware-backed vault, not in Hive.
+
+<img src="guide/privacy-dashboard-3.jpg" width="340" alt="Storage counters continued: alerts, tracked stations, itineraries, cached entries, API key flags">
+
+*Continued — including whether each API key slot is filled, without ever showing the key.*
+
+---
+
+## Permissions
+
+| Permission | Why | Refusable? |
+|---|---|---|
+| **Location** *(while in use)* | Nearby search, route start, trip recording | Yes — use a postal code |
+| **Location** *("Allow all the time")* | **Only** OBD2 auto-record, so the route keeps recording with the screen off | Yes — start trips manually |
+| **Bluetooth Scan + Connect** | Adapter pairing | Yes — OBD2 is optional |
+| **Notifications** | Price alerts | Yes — alerts won't fire |
+| **Camera** | On-device OCR of pump displays, receipts and QR codes | Yes — type manually |
+| **Internet** | Price and map calls | Required |
+
+On Android 11 and below the OS demands **Location** for any Bluetooth scan — that is a platform rule, not a tracking decision. Revoke any permission later in your device settings; the matching feature simply stops.
+
+---
+
+## Consents
+
+<img src="guide/sync-and-account.jpg" width="340" alt="Sync &amp; account with the Consents entry explaining where trips are stored">
+
+*Consents are listed with the **date you gave them** and the **policy version you saw** — the audit trail GDPR asks for.*
+
+Withdrawing one stops that processing immediately; earlier processing remains lawful. Cloud sync and trip-sync consents live together with the other privacy consents so the whole picture is in one place.
+
+---
+
+## Blocked users
+
+<img src="guide/privacy-dashboard-4.jpg" width="340" alt="Blocked users section and the cloud sync block with the shared-baselines toggle">
+
+*Content shared by a blocked account is hidden on this device. Blocking is local — it does not report the account.*
+
+---
+
+## TankSync (optional cloud sync)
+
+Opt-in. Disabled means nothing is stored on any server, anywhere.
+
+### Three deployment shapes
+
+1. **Sparkilo Community** — the shared database the developer runs (Supabase, EU/Frankfurt). Your account is a random UUID; you may link an e-mail so you can reach it from another device. Community price reports and publicly shared ratings are readable by every signed-in user.
+2. **Your own Supabase project** — the SQL schema and Edge Functions are in the repository. You are the controller and keep full ownership.
+3. **A group's database** — connect to a project run by family or friends. That person is the controller.
+
+### Setting it up
+
+**Settings → Sync & account → Enable.** For Community, scan the QR from the wiki or paste the URL and anon key; for your own or a group's project, paste the project URL and anon key. Both are stored in the hardware-backed vault, and plain-HTTP endpoints are refused outright.
+
+> **Self-hosters:** after an app update the screen may warn that your **schema is outdated**. Re-run the setup SQL it offers — otherwise the newer tables fail to sync **silently**, which is far worse than a visible error.
+
+### What syncs
+
+Favourites · price alerts · ignored stations · ratings (with a per-rating privacy flag: local / private-synced / publicly shared) · itineraries · vehicles including VIN and adapter identifier · fill-ups and charging logs · consumption baselines · community and content reports you submit.
+
+**Trips are separate.** Trip sync is opt-in *even after* TankSync is on. Turn it on and only future trips sync until you also tap **Backfill**. On the server, trip summaries stay until you delete them; the detailed GPS samples are pruned after 90 days.
+
+Every table is protected by row-level security: an account can only read or delete its own rows. Shared ratings and community price reports are the only rows other signed-in users can see.
+
+### Conflicts
+
+**Local always wins.** Sync adds and updates but never silently deletes — only your explicit delete triggers a server delete, which then propagates to your other devices.
+
+---
+
+## Export, backup and erasure
+
+<img src="guide/privacy-dashboard-5.jpg" width="340" alt="Export all data as ZIP, JSON, CSV, save error log and delete everything">
+
+*Four exports and one irreversible red button, all in one place.*
+
+| Action | What you get |
+|---|---|
+| **Export all my data (ZIP)** | One machine-readable JSON per category — favourites, alerts, profiles, itineraries, price history, vehicles, fill-ups, trips with GPS samples plus a GPX per trip, baselines, service reminders, charging logs, and your consent record — plus every server table when TankSync is connected |
+| **Export as JSON / CSV** | The same content in a single flat file |
+| **Save error log** | Sanitised traces — no e-mails, coordinates, keys or tokens — written to Downloads for a bug report. Nothing is ever uploaded automatically |
+| **Delete everything** | Wipes the device clean and returns the app to first-launch state. Irreversible |
+
+All exports land in your **public Downloads** folder, so any file manager can pick them up; a snackbar confirms the filename.
+
+For a restorable snapshot rather than a data export, use **Settings → Backup & restore** — see [Settings Reference](User-en-Settings-Reference#backup--restore).
+
+---
+
+## Your rights under the GDPR
+
+Every right in Articles 15–22 has a button. No support request needed.
+
+- **Access** — the Privacy Dashboard lists every category on the device and, when connected, every row in your TankSync database.
+- **Portability** — *Export all my data*.
+- **Rectification** — edit any entry in place; the change syncs if TankSync is on.
+- **Erasure**
+  - *Device:* **Delete everything**.
+  - *Server:* **Sync & account → Data transparency → Delete account** erases every row you own **in one transaction** — favourites, alerts, ignored stations, price and content reports, vehicles, fill-ups, itineraries, baselines, ratings, trips, trip shares given and received, sync settings, deletion records and your user row — then the account identity itself, including any linked e-mail. If a table could not be erased, the app **tells you which one** instead of claiming success.
+  - *Individual items:* everything is individually deletable; **Forget all synced trips** scrubs only the trip rows.
+- **Withdraw consent** — Settings → Privacy & data; processing stops immediately.
+- **Restriction / objection** — switch off TankSync, trip sync, the tile proxy or diagnostics; revoke permissions in your device settings.
+- **Complain** — to a supervisory authority, in particular in your country of residence, workplace or of the alleged infringement. The developer would appreciate a chance to fix it first: [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
+
+If you can no longer open the app, request deletion by e-mail from the address linked to your account. **An anonymous account never linked to an e-mail cannot be identified by anyone — including the developer — without the device that created it.** That is the price of not asking you to register.
+
+Full text: **[Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)**, available in all 23 app languages ([Deutsch](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/), [Français](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/), …). The app records which version you consented to and shows the policy again whenever it changes.
+
+---
+
+<details>
+<summary>Whole-screen reference — the Privacy Dashboard, full page</summary>
+
+<img src="guide/full/privacy-dashboard.jpg" width="420" alt="Full privacy dashboard stitched from five captures">
+
+</details>
+
+---
+
+**See also:** [Settings Reference](User-en-Settings-Reference) · [How Sparkilo Works → Where your data lives](User-en-How-It-Works#where-your-data-lives)
 **Next:** [Troubleshooting & FAQ →](User-en-Troubleshooting-FAQ)

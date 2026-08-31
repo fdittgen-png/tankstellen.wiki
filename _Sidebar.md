@@ -16,6 +16,27 @@
 - 🇵🇹 [Português](User-pt-Home)
 - 🇩🇰 [Dansk](User-da-Home)
 
+*Start here (EN)*
+- [Getting Started](User-en-Getting-Started)
+- [**How Sparkilo Works**](User-en-How-It-Works)
+
+*Finding fuel*
+- [Finding Stations](User-en-Finding-Stations)
+- [Route Planning](User-en-Route-Planning)
+- [Favourites & Alerts](User-en-Favorites-And-Alerts)
+- [EV Charging](User-en-EV-Charging)
+- [Price History](User-en-Price-History-And-Predictions)
+
+*Consumption*
+- [Vehicles & OBD2](User-en-Vehicles-And-OBD2)
+- [Fuel Log & Consumption](User-en-Fuel-And-Consumption)
+- [Trips & Eco-Coaching](User-en-Trips-And-Coaching)
+
+*Reference*
+- [Settings Reference](User-en-Settings-Reference)
+- [Privacy, Data & Sync](User-en-Privacy-Profiles-Sync)
+- [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ)
+
 ---
 
 **🛠️ Developer Guide**

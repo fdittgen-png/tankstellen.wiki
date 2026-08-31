@@ -1,81 +1,108 @@
 # Route Planning
 
-Find the right refuel stop for a planned trip — not just "cheapest near me", but "cheapest on the way".
-
-## Start a route search
-
-Tap the central **Search** button and switch the source to **Route** in the Criteria sheet. Enter:
-
-- **Start** — your current GPS location, or type a start city/postal code
-- **Destination** — city, postal code, or coordinates
-- **Fuel type** — the fuel you're looking for
-- **Segment length** — how far apart candidate stations should be (50 to 1000 km)
-- **Search strategy** — see below
-
-The button stays greyed-out until both the destination and a fuel type are filled in; a second tap then runs the search. The app queries the open-data routing service (OSRM) to compute a polyline, then samples candidate stations near the polyline and fetches prices for them.
-
-## Cross-border routes
-
-When a route crosses a national border, the app queries **every country the corridor passes through** — using each country's own official open-data provider and the fuel grade from that country's profile. The result header credits all contributing sources, for example:
-
-> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
-
-Because each country's provider tracks different fuel grades, a cross-border result may show E85 stations for the French leg and Gasolina 95/E5 for the Spanish leg — they're priced correctly for each country, not averaged. A station that appears as `--` on one side of the border means the provider for that country doesn't report that grade; the station on the other side is fine because its provider does.
-
-To get results for both countries in a cross-border route, you need a **profile for each country** with the correct preferred fuel. See [Finding Stations — One profile per country](User-en-Finding-Stations#one-profile-per-country) for setup.
-
-## Partial results stream in
-
-A route can cross several countries, and one slow country API shouldn't make you wait for the rest. The route search now streams **partial results** — as each country answers, its stations appear in the list and a small banner shows which sources are still pending. You can tap a cheap result the moment it arrives without waiting for the slowest country to finish.
-
-## The strategies
-
-### 🏆 Best stops *(default)*
-
-Surfaces the **3–5 cheapest stations along the route** as ranked chips at the top of the result list. Detours are kept small so the chips are realistically reachable. This is what most drivers want: a short shortlist, ordered by price, ready to tap.
-
-### 🎯 Cheapest
-
-Picks the single lowest-price station on the entire route.
-
-Best for: long trips where you only refuel once and want maximum savings.
-
-### ⚖️ Balanced
-
-Scores each candidate by a mix of price and proximity to the polyline. A station 5 km off-route but 10 c/L cheaper may win; a station 50 km off-route has to be much cheaper to win.
-
-Best for: day-to-day trips where a small detour is acceptable.
-
-### 📏 Uniform
-
-Divides the route into equal segments and suggests one stop per segment.
-
-Best for: long-distance cross-border drives where you know you'll refuel multiple times.
-
-## Results
-
-The result list shows:
-
-- **Distance from start** — how far along the route each station sits
-- **Detour** — how many extra km you add vs. the straight route
-- **Price**
-- **Saving vs. average** — compared to the average on the route
-- **Swipe right** — open the station in your navigation app
-
-Switch to **All stations** if you want to see every station along the route, not just the best stops. The map shows the polyline and all pins.
-
-## Tips
-
-- Set **Avoid highways** in your profile if you want the router to prefer secondary roads.
-- For very long routes (>500 km), give the search a few extra seconds — it samples many stations per country.
-- If the start is "auto GPS" and you go offline, the route search falls back to the last fixed coordinates.
-- A route crossing 3+ countries will populate progressively — the partial-results banner tells you which APIs are still answering.
-
-## Saved itineraries
-
-Tap **Save route** on the results screen to keep the route for later. Saved itineraries appear at the top of the Route search form; tap to re-run the search with fresh prices.
+Not "cheapest near me" but **cheapest on the way** — the difference is worth several euros on any long drive.
 
 ---
 
-**See also:** [Finding Stations](User-en-Finding-Stations) · [Favorites & Alerts](User-en-Favorites-And-Alerts)
-**Next:** [EV Charging →](User-en-EV-Charging)
+## Starting a route search
+
+<img src="guide/search-criteria-route-1.jpg" width="340" alt="Criteria sheet in route mode: start, add stop, destination, fuel, segment, detour, minimum saving">
+
+*Tap **Search** → switch to **Search along route**. The Search button stays disabled until a destination and a fuel grade are set.*
+
+| Field | Meaning |
+|---|---|
+| **Start** | Your current position, or a typed city / postal code |
+| **Add a stop** | Intermediate waypoints — the corridor follows them |
+| **Destination** | City, postal code or coordinates |
+| **Fuel** | The grade to price along the corridor |
+| **Route segment** | Show the cheapest station every *n* km (50–1000 km) |
+| **Max detour** | How far off the direct line a station may sit |
+| **Minimum saving** | Hide stops that don't beat the corridor average by at least this much; *Off* shows everything |
+
+<img src="guide/search-criteria-route-2.jpg" width="340" alt="Lower half of the route criteria: open-now, amenities, brands, save as defaults">
+
+*The same open-now / amenity / brand filters as a nearby search apply to the corridor.*
+
+### How it actually works
+
+1. The app calls the public **OSRM** open routing service to get the road polyline for your route.
+2. It samples candidate points along that polyline, spaced by your **route segment** setting.
+3. Around each sample point it queries the price provider **of whichever country that point is in**, using the fuel grade from that country's profile.
+4. It ranks candidates within each segment by your chosen strategy and the **max detour** limit.
+
+### What this means in practice
+
+- **Segment length is the real control.** 50 km on a 600 km drive gives you twelve shortlists; 200 km gives you three. Pick it to match how often you actually stop.
+- **Max detour is measured off the direct route**, not from you. 5 km means "up to 5 km of extra driving to reach it".
+- **Long routes take longer.** A 500 km corridor samples many points across possibly several providers.
+- If the start is *auto GPS* and you lose signal, the search falls back to the last known fix.
+
+---
+
+## Cross-border corridors
+
+When a route crosses a border, **every country in the corridor is queried through its own provider**, and the result header credits all of them:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Because grades differ by country, a cross-border result legitimately shows E85 on the French leg and Gasolina 95/E5 on the Spanish leg. They are priced correctly for each side, never averaged.
+
+**You need a profile per country** with the right preferred fuel, otherwise the second leg has no grade to price and its stations render `--`. See [How Sparkilo Works → Profiles](User-en-How-It-Works#profiles-one-context-one-set-of-defaults).
+
+---
+
+## Results stream in
+
+One slow national API should not hold up the rest of the corridor, so results arrive **progressively**: each country's stations appear as that provider answers, with a banner naming the sources still pending. Tap a cheap result the moment it lands — you don't have to wait for the slowest country.
+
+---
+
+## The four strategies
+
+### 🏆 Best stops *(default)*
+Surfaces the 3–5 cheapest realistically-reachable stations as ranked chips at the top. Detours stay small. This is what most drivers actually want.
+
+### 🎯 Cheapest
+The single lowest-priced station on the whole route. Best when you refuel once and want the maximum per-litre saving.
+
+### ⚖️ Balanced
+Scores each candidate on price *and* proximity to the line. A station 5 km off but 10 c/L cheaper wins; one 50 km off has to be dramatically cheaper.
+
+### 📏 Uniform
+Splits the route into equal segments and proposes one stop per segment. Best for long cross-border drives with multiple refuels.
+
+The default strategy, along with segment length, max detour, minimum saving and how many candidates are considered per sampling point, is stored **per profile**:
+
+<img src="guide/profile-edit-2.jpg" width="340" alt="Route planning parameters inside the profile editor">
+
+*Settings → Profiles & region → edit → Route planning. Set it once here instead of adjusting the sheet on every trip.*
+
+---
+
+## Reading the results
+
+Each row adds two numbers a nearby search doesn't have:
+
+- **Distance from start** — how far along the route the station sits, so you can match it to when your tank will actually be low.
+- **Detour** — the extra kilometres versus the direct line.
+- **Saving vs. average** — against the corridor average, not a national one.
+
+Switch to **All stations** to see every station along the route rather than the shortlist. The map draws the polyline with all pins.
+
+---
+
+## Avoiding motorways
+
+**Settings → Profiles & region → Display & stations → Avoid motorways** makes the router prefer secondary roads. This changes the *polyline*, so it changes which stations are candidates at all — motorway service stations disappear from the corridor rather than merely being deprioritised. Useful precisely because motorway fuel is usually the most expensive on any route.
+
+---
+
+## Saved itineraries
+
+Tap **Save route** on the results screen. Saved itineraries appear at the top of the route form; tapping one re-runs the same corridor with **fresh prices**. The route geometry is stored, not the prices.
+
+---
+
+**See also:** [Finding Stations](User-en-Finding-Stations) · [Settings Reference](User-en-Settings-Reference#profiles--region)
+**Next:** [Favourites & Alerts →](User-en-Favorites-And-Alerts)

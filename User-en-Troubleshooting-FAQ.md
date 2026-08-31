@@ -1,137 +1,213 @@
 # Troubleshooting & FAQ
 
+Ordered roughly by how often each one actually happens.
+
+---
+
+## Before anything else: check your version
+
+<img src="guide/about-1.jpg" width="340" alt="About screen showing version and build number">
+
+*Settings → About. Quote **both** the version and the build number in any report.*
+
+A large share of "it's still broken" reports are a store rollout that has not reached the device yet. If the build number is older than the release that contains the fix, there is nothing to debug.
+
+---
+
 ## "No prices found"
 
-1. **Check your country.** Settings → Country. A profile saved for Germany will call the German API; if you're travelling to France, switch country. The app supports 17 countries — make sure you've picked the right one.
-2. **Check connectivity.** Offline → no live prices. The app falls back to the cached last-known prices (marked stale in red).
-3. **Country API outage.** Government APIs go down sometimes. Try again in a few minutes. Check [downdetector](https://downdetector.com) or the [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) page.
-4. **Cache staleness.** Pull-to-refresh or tap the refresh button. The app retries the API.
+1. **Check the country in your profile.** A German profile calls the German API; in France it will find nothing. Settings → Profiles & region → Region.
+2. **Germany: is the API key set?** Settings → Data sources & location — a red cross on *Fuel prices (Tankerkoenig)* is the answer.
+3. **Are you offline?** Live prices need a network call. Cached prices are still shown, flagged stale.
+4. **Provider outage.** National open-data services do go down. Retry in a few minutes.
+5. **Stale cache.** Pull to refresh, or tap the refresh icon.
 
-## I can't find the search button
-
-The app has a single central **Search** button in the bottom navigation bar — it's the only search trigger across every tab.
-
-- On any tab → tap it to jump to the Search branch.
-- On the Search results or Map view → it opens the **Criteria** sheet (fuel, radius, source).
-- Inside the Criteria sheet → a re-tap **runs** the search.
-
-The old "Search nearby" and "Search along route" buttons inside the result list have been removed. If the button looks greyed out, it usually means you're in route mode without a destination filled in.
+---
 
 ## Germany: "API key missing" or "Invalid API key"
 
-- You need a **free** API key from [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
-- The key format is a UUID: `00000000-0000-0000-0000-000000000002`.
-- Paste it into **Settings → API keys → Germany**.
-- If it still fails, the key may have been rate-limited by heavy use. The service rate-limits per key — do not share keys publicly.
+- Get a free key at [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/); it is a UUID.
+- Paste it into **Settings → Data sources & location → Fuel prices (Tankerkoenig)**.
+- Still failing? The key may be rate-limited. Keys are per user — never publish or share one.
+
+---
+
+## I can't find the search button
+
+There is exactly one: the raised green button in the middle of the bottom bar. From any tab it opens the criteria sheet; inside the sheet, a second tap runs the search. If it looks greyed out you are in **route mode without a destination**.
+
+---
 
 ## Location is "unknown" or GPS never fixes
 
-- Open Android Settings → Location → turn on. Give the app **While in use** permission.
-- Indoors? GPS can't fix indoors. Go outside or use postal-code search instead.
-- If the app says *"Coarse location only"* — enable precise location in system settings.
+- System location must be on, with **While in use** granted to the app.
+- GPS does not fix indoors. Step outside, or set a **home postal code** in your profile and search by area instead.
+- "Coarse location only" — enable precise location in the system permission screen.
+
+---
 
 ## Routing is slow or fails
 
-- The routing service (OSRM) is public and sometimes slow.
-- A multi-country route may stream **partial results** — the banner at the top tells you which countries are still answering. You can tap a result the moment it appears.
-- Retry. The app caches the polyline so the second attempt is usually instant.
-- If you consistently see timeouts, file an issue with the route start/end you used.
+- OSRM is a free public service and is sometimes slow.
+- A multi-country corridor **streams partial results**; the banner names the providers still answering, and you can tap a result before the rest arrive.
+- Retry — the polyline is cached, so the second attempt is usually instant.
+
+---
 
 ## OBD2 adapter won't connect
 
-**Nothing found during scan:**
+**Nothing found during the scan**
 
-- Car ignition must be **on** (accessory or run, not off). Engine running is fine.
-- Adapter LED must be on and solid (blue for most models). If blinking or off, re-seat it.
-- Bluetooth must be enabled on the phone.
-- Android 12+: did you grant **Bluetooth Scan** and **Bluetooth Connect**? Open Android Settings → Apps → Sparkilo → Permissions.
-- Android 11-: the app needs **Location** permission to enumerate BLE devices (an OS quirk — the app never records your location for this).
+- Ignition must be **on** (accessory or run). Engine running is fine; ignition off is not.
+- The adapter LED should be on and steady. Blinking or dark → re-seat it.
+- Phone Bluetooth on.
+- Android 12+: grant **Bluetooth Scan** and **Bluetooth Connect**.
+- Android 11 and below: the OS requires **Location** to enumerate Bluetooth devices. That is a platform rule, not tracking.
 
-**Adapter visible but connection fails:**
+**Found, but the connection fails**
 
-- Error *"Unresponsive"* — cheap clone. Wait 30 s, retry. Try to fully start the engine briefly.
-- Error *"Protocol init failed"* — counterfeit ELM327 chip. Try a different adapter model; vLinker FS is a reliable cheap option.
-- Error *"Permission denied"* — re-grant in system settings; some Androids forget Bluetooth permissions after reboot.
+- *"Unresponsive"* — cheap clone. Wait 30 s and retry; briefly starting the engine often helps.
+- *"Protocol init failed"* — counterfeit ELM327 chip. Try another model; vLinker FS is the reliable cheap option.
+- *"Permission denied"* — re-grant in system settings; some Android builds forget Bluetooth permissions after a reboot.
 
-**Connects but the odometer reads 0 or wrong:**
+**Connects, then drops mid-drive**
 
-- Your car may not expose PID A6. The app retries with PID 31 and manufacturer Mode 22 (VIN-based).
-- Some older European cars (pre-2008) don't expose odometer at all over OBD2. You'll need to type it.
+Use **Reset connection** in the vehicle's adapter card — it re-runs the handshake without forgetting the pairing. If it keeps happening, turn on **Settings → Driving & consumption → OBD2 debug logging**, drive once, then export the XML log and attach it to an issue. Turn the logging back off afterwards.
+
+**The odometer reads 0 or is wrong**
+
+Your car may not expose PID A6. The app retries with PID 31 and manufacturer Mode 22. Some pre-2008 European cars expose no odometer at all over OBD2 — type it with each fill-up instead.
+
+---
 
 ## Auto-record didn't fire
 
-Auto-record requires:
+It needs all of:
 
-1. **Adapter paired to a vehicle** — the first manual pairing creates the association.
-2. **Auto-record enabled** in Settings → OBD2 → Auto-record.
-3. **Phone Bluetooth on**, with system battery optimisation not killing the app.
+1. An adapter **paired to a vehicle**.
+2. **Auto-record** on for that vehicle.
+3. The **"Allow all the time"** location grant.
+4. Bluetooth on, and the app not being killed by a battery optimiser.
 
-> **iOS:** the OS-level background wake needed for "auto-connect when the adapter powers up" is still in progress (#1542). Until then, iOS users start trajets manually from the Trajets tab. Android handles the full hands-off flow today.
+Also check the **start-speed threshold** in the vehicle editor — a short crawl out of a car park may never reach it.
 
-## The PiP overlay isn't showing the price layout
+> **iOS:** the background wake needed for "connect when the adapter powers up" is not available yet ([#1542](https://github.com/fdittgen-png/tankstellen/issues/1542)). Start trips manually on iOS.
 
-The approach overlay only fires while a **trajet is recording** *and* you're inside `profile.approachRadiusKm` (default 1 km) of a station. If you want to verify the UI flips correctly without driving, open **Settings → Privacy Dashboard → Test approach overlay** — the button pushes a synthetic in-radius state for 30 s. See [Consumption & OBD2 → Approach overlay](User-en-Consumption-And-OBD2#approach-overlay) for the full setup.
+---
 
-## Notifications don't fire for price alerts
+## My consumption figure looks wrong
 
-- System notifications enabled? Android Settings → Apps → Sparkilo → Notifications → **Allow**.
-- Phone on ultra-battery-saver? Android's aggressive power savers kill WorkManager. Whitelist the app: Settings → Battery → *not restricted*.
-- Phone was offline at the scheduled check time. The check runs on the next network window.
-- Price hasn't actually dropped below the threshold yet.
+Work through it in this order:
 
-## Home-screen widget doesn't update
+1. **Open the trip and read the OBD2 communication health card.** If coverage is well under 100 %, the gaps were filled with GPS estimates and the trip average is a blend, not a measurement.
+2. **Check the tank report on the Trips tab.** If it says the estimates run *n* % over or under pump truth, the app already knows and has just corrected itself — expect the next trips to move.
+3. **Check the tank capacity** on the vehicle. A wrong capacity produces plausible-but-wrong range for months.
+4. **Check your odometer entries.** Consumption is litres ÷ kilometres, and the kilometres are entirely your typing.
+5. **Check whether you ticked "Full tank".** Only full-to-full windows can calibrate anything.
+6. **Check the accuracy badge** on the Fuel tab. *Low* means nothing has anchored the model yet — the figure is a model output, and it says so.
 
-- Android limits widget updates to once every ~30 min minimum. This is a system policy.
-- The widget uses the same cache as the app. Tap the **refresh icon on the widget itself** — it re-pulls prices in the background without opening the app.
-- Tapping the widget opens the right station whether the app is cold-killed or already warm in memory; if it doesn't, file an issue with your phone model and Android version.
+Background: [How Sparkilo Works → How a litre becomes a number](User-en-How-It-Works#how-a-litre-becomes-a-number).
 
-## EV favorites and alerts overlap on landscape
+---
 
-On landscape phones and on tablets (width ≥ 600 dp) the Favorites screen renders the favorites list and the alerts list **side-by-side** with a vertical divider. There's no tab switcher in that layout because both panes are visible at once. Rotate back to portrait if you prefer the tab switcher.
+## "We found a gap of X litres"
 
-## "Save error log" doesn't write the file
+You pumped more than your recorded trips account for. Answer the two questions in the reconciliation flow: a missing or mistyped fill-up gets a **correction entry**, an unrecorded drive gets a **virtual trip**. Both are editable afterwards. Leaving it unresolved biases the calibration, so it is worth two taps. See [Fuel Log & Consumption](User-en-Fuel-And-Consumption#when-the-numbers-dont-add-up).
 
-- The button is in **Settings → Privacy Dashboard** (it used to say "Copy" — it's "Save" now and actually writes to Downloads).
-- Check that you've granted file-access permission on first save.
-- If the save fails, the app falls back to copying the log to the clipboard so the action never silently does nothing.
+---
 
-## App crashes on launch
+## The picture-in-picture tile doesn't show a price
 
-- Check **Settings → Clear cache** (via Android system settings).
-- If the crash persists, file an issue with: Android version, phone model, app version (from Settings → About), and the latest crash report (the app offers **Save** on next launch — the file is in Downloads).
+The approach overlay only fires while a **trip is recording** *and* you are inside the approach radius. To verify the layout without driving: **Settings → Developer tools → Test approach overlay** pushes a synthetic in-radius state for 30 seconds.
+
+---
+
+## Price-alert notifications don't arrive
+
+- System notifications allowed for the app?
+- Battery saver: Android's aggressive modes kill background work. Set the app to **not restricted**.
+- The phone may have been offline at the scheduled slot; the check runs at the next network window.
+- The price may simply not have crossed the threshold.
+- The **Last check** stamp at the bottom of the alerts screen tells you whether the task is running at all. Old stamp + zero hits = the OS is killing it.
+
+---
+
+## The home-screen widget is stale
+
+- Android limits widget refreshes to roughly once every 30 minutes; that is a system policy.
+- Tap the **refresh icon on the widget itself** — it re-pulls prices without opening the app.
+- Widget appearance and content variant are per profile, under **Settings → Units & display**.
+
+---
+
+## The map shows grey or blank tiles
+
+- Usually a weak connection; swipe to refresh.
+- If it persists, the tile servers may be rate-limiting — try again in a few minutes.
+- Try toggling **Settings → Privacy & data → Map tiles through the Sparkilo proxy**; the two paths fail independently.
+
+---
+
+## Scanning a pump or receipt reads nothing
+
+- The **F-Droid** build has no scanning at all — on-device text recognition ships only in the Play / App Store builds. Type the fill-up by hand there.
+- Glare on a pump display is the most common cause. Shade it, get square to the display, fill the frame with the digits.
+- If it reads the labels but not the numbers, use **Report scan error** so the crop can be used to improve the recogniser.
+
+---
+
+## The app takes a long time to start
+
+Turn on **Startup initialization trace** (Features & use mode → Developer & experimental), restart, then open **Developer tools**. The waterfall names the slow phase; export it and attach it to an issue.
+
+<img src="guide/developer-tools-2.jpg" width="340" alt="Startup initialization trace waterfall with per-phase timings">
+
+*Each bar is one initialisation phase with its duration — a slow launch stops being a guess.*
+
+---
+
+## The app crashes on launch
+
+- Clear the cache from your device's app settings.
+- If it persists, file an issue with the Android version, phone model, the app version **and build number** from Settings → About, and the saved error log (the app offers to save it on the next launch; the file lands in Downloads).
+
+---
 
 ## How do I back up my data?
 
-**Settings → Privacy Dashboard → Export all my data** → one ZIP (a JSON per category, plus a GPX per trip) written to the public **Downloads** folder. Store it somewhere safe. On reinstall, *Import* on the same screen.
+**Settings → Backup & restore → Export backup** writes a ZIP to Downloads; restore offers merge or replace. For a machine-readable data export instead, use the Privacy Dashboard's **Export all my data**.
 
-TankSync users don't need to do this — data lives on your Supabase instance. Note that trajets only sync if you've also turned on **Sync trajets** in TankSync settings (it's opt-in).
+TankSync is **not** a backup — it mirrors selected categories, and trips only if you also enabled trip sync.
 
-## The map shows grey / blank tiles
+---
 
-- Happens sporadically on weak connections.
-- Swipe down to refresh the map.
-- If it persists after closing and reopening the app, the OpenStreetMap tile servers may be rate-limiting; try a few minutes later.
+## How do I delete everything?
 
-## How do I exercise my GDPR rights / delete everything?
+- **Device:** Privacy Dashboard → **Delete everything**. Irreversible.
+- **Server (TankSync):** delete the server side **first** — Sync & account → Data transparency → **Delete account** removes every row you own in one transaction and names any table it could not erase.
 
-Everything is in the app — no support request needed. **Settings → Privacy Dashboard** is the starting point:
+Details: [Privacy, Data & Sync → Your rights](User-en-Privacy-Profiles-Sync#your-rights-under-the-gdpr).
 
-- **See** every category the app stores (and every server row when TankSync is connected).
-- **Export all my data** → one ZIP with every category (favorites, alerts, profiles, itineraries, price history, vehicles, fill-ups, trips + GPX, baselines, service reminders, charging logs, consent record) plus every server table.
-- **Delete all data** → wipes **everything** on the device — including trips, baselines, caches, error traces, API keys and tokens — and returns the app to its first-launch state. Irreversible.
-- If you use TankSync, delete the server side **first**: **TankSync → Data transparency → Delete account** removes every row you own in one transaction, including the account itself and any linked e-mail, and tells you if any table could not be erased. **Forget all synced trajets** scrubs only the trip rows.
-- **Withdraw a consent** at any time in **Settings → Privacy & data** — the app stops that processing immediately.
-
-Full details, including the right to complain to a supervisory authority: [Privacy, Profiles & Sync → Your rights under GDPR](User-en-Privacy-Profiles-Sync#your-rights-under-gdpr) and the [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/).
+---
 
 ## Can I use the app offline?
 
-Partially. Favorites work offline (last-known prices shown). Searches require a network call — you can't discover new stations without one. Maps cache tiles you've recently viewed, so areas you've visited before load.
+Partly. Favourites show their last-known prices, recently viewed map tiles are cached, and fill-ups and trips are entirely local. Discovering new stations needs a network call.
+
+---
+
+## Where did the Fuel or Trips tab go?
+
+They belong to the **Medium** and **Full** use modes. If one vanished, a preset or an individual switch turned it off: Settings → Features & use mode → Consumption.
 
 ---
 
 ## More help
 
-- **Report a bug:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — use the Bug Report template. Attach the saved error log from the Privacy Dashboard.
-- **Request a feature:** Feature Request template, or discuss first in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Privacy questions:** see the [Privacy policy v3, 29 August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/) or e-mail the developer at fdittgen@gmail.com.
+- **Bugs:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — use the Bug Report template and attach the saved error log.
+- **Ideas:** the Feature Request template, or [Discussions](https://github.com/fdittgen-png/tankstellen/discussions) first.
+- **Privacy questions:** the [privacy policy](https://fdittgen-png.github.io/tankstellen/privacy-policy/), or fdittgen@gmail.com.
+
+---
+
+**Back to:** [User Guide home](User-en-Home)

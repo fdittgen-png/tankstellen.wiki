@@ -1,137 +1,213 @@
 # Fejlfinding og FAQ
 
-## "Ingen priser fundet"
+Nogenlunde ordnet efter, hvor tit det faktisk sker.
 
-1. **Tjek dit land.** Indstillinger → Land. En profil gemt for Tyskland kalder det tyske API; hvis du rejser til Frankrig, så skift land. Appen understøtter 17 lande — sørg for at have valgt det rigtige.
-2. **Tjek forbindelsen.** Offline → ingen live-priser. Appen falder tilbage til de cachelagrede senest kendte priser (markeret som forældede med rødt).
-3. **Lande-API-nedbrud.** Offentlige API'er går ned ind imellem. Prøv igen om et par minutter. Tjek [downdetector](https://downdetector.com) eller [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues)-siden.
-4. **Cache-forældelse.** Træk-for-at-opdatere eller tryk på opdateringsknappen. Appen forsøger API'et igen.
+---
+
+## Først af alt: tjek din version
+
+<img src="guide/about-1.jpg" width="340" alt="Om-skærmen med version og buildnummer">
+
+*Indstillinger → Om. Angiv **begge** i enhver rapport.*
+
+En stor del af « det virker stadig ikke » er en butiksudrulning, der endnu ikke har nået enheden. Er buildnummeret ældre end udgivelsen med rettelsen, er der intet at fejlsøge.
+
+---
+
+## « Ingen priser fundet »
+
+1. **Tjek landet i din profil.** En tysk profil kalder den tyske API; i Danmark finder den intet. Indstillinger → Profiler & region → Region.
+2. **Tyskland: er API-nøglen sat?** Indstillinger → Datakilder & placering — et rødt kryds ved *Brændstofpriser (Tankerkoenig)* er svaret.
+3. **Er du offline?** Live-priser kræver et netværkskald. Cachede priser vises stadig, mærket som forældede.
+4. **Nedbrud hos leverandøren.** Offentlige åben-data-tjenester går ned indimellem. Prøv igen om et par minutter.
+5. **Forældet cache.** Træk for at opdatere, eller tryk på opdateringsikonet.
+
+---
+
+## Tyskland: « API-nøgle mangler » eller « Ugyldig nøgle »
+
+- Hent en gratis nøgle på [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/); det er en UUID.
+- Indsæt den i **Indstillinger → Datakilder & placering → Brændstofpriser (Tankerkoenig)**.
+- Fejler den stadig? Nøglen kan være hastighedsbegrænset. Nøgler er personlige — offentliggør dem aldrig.
+
+---
 
 ## Jeg kan ikke finde søgeknappen
 
-Appen har en enkelt **central FAB** i bundlinjen — det er den eneste søge-trigger på tværs af alle faner.
+Der findes præcis én: den hævede grønne knap midt i den nederste bjælke. Fra enhver fane åbner den kriteriearket; inde i arket kører et andet tryk søgningen. Ser den grå ud, er du i **rutetilstand uden destination**.
 
-- På en hvilken som helst fane → tryk for at springe til Søgning-grenen.
-- På søgeresultater eller kortvisningen → den åbner **Kriterier**-arket (brændstof, radius, udgangspunkt).
-- Inde i Kriterier-arket → endnu et tryk **kører** søgningen.
+---
 
-De gamle "Søg i nærheden" og "Søg langs rute"-knapper inde i resultatlisten er fjernet. Hvis FAB'en ser nedtonet ud, betyder det normalt, at du er i rutetilstand uden en udfyldt destination.
+## Placeringen er « ukendt », eller GPS'en fanger ikke
 
-## Tyskland: "API-nøgle mangler" eller "Ugyldig API-nøgle"
+- Systemets placering skal være slået til, med **Under brug** givet til appen.
+- GPS fanger ikke indendørs. Gå udenfor, eller sæt et **hjemmepostnummer** i profilen og søg på område.
+- « Kun omtrentlig placering » — slå præcis placering til i systemets tilladelser.
 
-- Du har brug for en **gratis** API-nøgle fra [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
-- Nøgleformatet er en UUID: `00000000-0000-0000-0000-000000000002`.
-- Indsæt den under **Indstillinger → API-nøgler → Tyskland**.
-- Hvis den stadig fejler, kan nøglen være blevet rate limited af kraftig brug. Tjenesten rate-limiter pr. nøgle — del ikke nøgler offentligt.
+---
 
-## Lokation er "ukendt", eller GPS fikserer aldrig
+## Ruteberegningen er langsom eller fejler
 
-- Åbn Android Indstillinger → Lokation → slå til. Giv appen tilladelse **Mens i brug**.
-- Indendørs? GPS kan ikke fiksere indendørs. Gå udenfor, eller brug postnummer-søgning i stedet.
-- Hvis appen siger *"Kun grov lokation"* — slå præcis lokation til i systemindstillingerne.
+- OSRM er en gratis offentlig tjeneste og indimellem langsom.
+- En korridor gennem flere lande **strømmer delresultater**; banneret nævner de leverandører, der stadig svarer, og du kan trykke på et resultat, før resten når frem.
+- Prøv igen — linjen er cachet, så andet forsøg er som regel øjeblikkeligt.
 
-## Ruteplanlægning er langsom eller fejler
+---
 
-- Rutetjenesten (OSRM) er offentlig og nogle gange langsom.
-- En multi-lande-rute kan streame **delresultater** — banneret øverst fortæller dig, hvilke lande der stadig svarer. Du kan trykke på et resultat, så snart det dukker op.
-- Prøv igen. Appen cachelagrer polylinjen, så andet forsøg normalt er øjeblikkeligt.
-- Hvis du konstant ser timeouts, så opret et issue med den rutestart/-slut, du brugte.
+## OBD2-adapteren vil ikke forbinde
 
-## OBD2-adapter vil ikke forbinde
+**Der findes intet under scanningen**
 
-**Intet fundet under scanning:**
+- Tændingen skal være **slået til** (tilbehør eller kørsel). Motoren i gang er fint, tændingen slukket er ikke.
+- Adapterens LED skal lyse konstant. Blinkende eller slukket → sæt den i igen.
+- Bluetooth slået til på telefonen.
+- Android 12+: giv **Bluetooth-søgning** og **Bluetooth-forbindelse**.
+- Til og med Android 11: systemet kræver **placering** for at opliste Bluetooth-enheder. Platformsregel, ikke sporing.
 
-- Bilens tænding skal være **on** (accessory eller run, ikke off). Kørende motor er fint.
-- Adapterens LED skal lyse fast (blå for de fleste modeller). Hvis den blinker eller er slukket, så sæt den i igen.
-- Bluetooth skal være slået til på telefonen.
-- Android 12+: gav du **Bluetooth Scan** og **Bluetooth Connect**? Åbn Android Indstillinger → Apps → Tankstellen → Tilladelser.
-- Android 11-: appen har brug for **Lokation**-tilladelse for at opregne BLE-enheder (en OS-quirk — appen registrerer aldrig din lokation til dette).
+**Fundet, men forbindelsen fejler**
 
-**Adapter synlig, men forbindelse fejler:**
+- *« Svarer ikke »* — billig klon. Vent 30 s og prøv igen; at starte motoren kortvarigt hjælper ofte.
+- *« Protokolinitialisering mislykkedes »* — forfalsket ELM327-chip. Prøv en anden model; vLinker FS er det pålidelige billige valg.
+- *« Tilladelse nægtet »* — giv den igen i systemindstillingerne; nogle Android-builds glemmer Bluetooth-tilladelser efter en genstart.
 
-- Fejlen *"Reagerer ikke"* — billig klon. Vent 30 s, prøv igen. Forsøg at starte motoren helt kortvarigt.
-- Fejlen *"Protokol-init mislykkedes"* — forfalsket ELM327-chip. Prøv en anden adaptermodel; vLinker FS er et pålideligt billigt valg.
-- Fejlen *"Tilladelse nægtet"* — giv igen i systemindstillinger; nogle Androids glemmer Bluetooth-tilladelser efter genstart.
+**Forbinder, men falder ud undervejs**
 
-**Forbinder, men kilometertælleren læser 0 eller forkert:**
+Brug **Nulstil forbindelsen** i køretøjets adapterkort — den gentager håndtrykket uden at glemme parringen. Bliver det ved, så slå **Indstillinger → Kørsel & forbrug → OBD2-fejlfindingslog** til, kør én tur, eksportér XML-loggen og vedhæft den en sag. Slå derefter logningen fra igen.
 
-- Din bil eksponerer måske ikke PID A6. Appen prøver igen med PID 31 og producent Mode 22 (VIN-baseret).
-- Nogle ældre europæiske biler (før 2008) eksponerer slet ikke kilometerstand over OBD2. Den skal du skrive ind.
+**Kilometertælleren viser 0 eller er forkert**
+
+Din bil oplyser måske ikke PID A6. Appen prøver igen med PID 31 og producentens tilstand 22. Nogle europæiske biler fra før 2008 oplyser slet ingen kilometerstand over OBD2 — tast den så ind ved hver tankning.
+
+---
 
 ## Automatisk optagelse blev ikke udløst
 
-Automatisk optagelse kræver:
+Den kræver alt dette:
 
-1. **Adapter parret med et køretøj** — den første manuelle parring opretter associationen.
-2. **Automatisk optagelse aktiveret** under Indstillinger → OBD2 → Automatisk optagelse.
-3. **Telefon-Bluetooth slået til**, uden at systemets batterioptimering dræber appen.
+1. En adapter **parret til et køretøj**.
+2. **Automatisk optagelse** slået til for det køretøj.
+3. Placeringstilladelsen **« Tillad altid »**.
+4. Bluetooth slået til, og ingen batterioptimering der dræber appen.
 
-> **iOS:** den baggrundsopvågning på OS-niveau, der kræves for "automatisk forbindelse, når adapteren tændes", er stadig i gang (#1542). Indtil da starter iOS-brugere ture manuelt fra fanen Ture. Android håndterer det fulde håndfri flow i dag.
+Tjek også **starthastighedstærsklen** i køretøjseditoren — en langsom udkørsel fra en p-kælder når den måske aldrig.
 
-## PiP-overlayet viser ikke prislayoutet
+> **iOS:** den systemvækning, der kræves til « forbind når adapteren får strøm », findes endnu ikke ([#1542](https://github.com/fdittgen-png/tankstellen/issues/1542)). På iOS starter du ture manuelt.
 
-Tilnærmelsesoverlayet udløses kun, mens en **tur optages** *og* du er inden for `profile.approachRadiusKm` (standard 1 km) af en tankstation. Hvis du vil verificere, at brugerfladen skifter korrekt uden at køre, så åbn **Indstillinger → Privatlivsoversigt → Test af tilnærmelsesoverlay** — knappen skubber en syntetisk in-radius-tilstand i 30 s. Se [Forbrug og OBD2 → Tilnærmelsesoverlay](User-da-Consumption-And-OBD2#tilnærmelsesoverlay) for den fulde opsætning.
+---
 
-## Notifikationer udløses ikke for prisalarmer
+## Mit forbrugstal ser forkert ud
 
-- Systemnotifikationer aktiveret? Android Indstillinger → Apps → Tankstellen → Notifikationer → **Tillad**.
-- Telefonen i ultra-batterisparer? Androids aggressive strømsparere dræber WorkManager. Whitelist appen: Indstillinger → Batteri → *ikke begrænset*.
-- Telefonen var offline på det planlagte tjektidspunkt. Tjekket kører i næste netværksvindue.
-- Prisen er faktisk endnu ikke faldet under grænsen.
+Gå frem i denne rækkefølge:
 
-## Widget på startskærmen opdateres ikke
+1. **Åbn turen og læs kortet om OBD2-kommunikationens sundhed.** Ligger dækningen langt under 100 %, blev hullerne fyldt med GPS-skøn, og turgennemsnittet er en blanding, ikke en måling.
+2. **Se tankrapporten på fanen Ture.** Står der, at skønnene ligger *n* % over eller under standersandheden, ved appen det allerede og har netop rettet sig selv — forvent bevægelse på de næste ture.
+3. **Tjek tankkapaciteten** på køretøjet. En forkert kapacitet giver troværdige, men forkerte rækkevidder i månedsvis.
+4. **Tjek dine kilometerstande.** Forbrug er liter ÷ kilometer, og kilometrene kommer udelukkende fra det, du taster.
+5. **Tjek om du satte flueben i « Fuld tank ».** Kun fuld-til-fuld-vinduer kan kalibrere noget som helst.
+6. **Se præcisionsmærket** på fanen Brændstof. *Lav* betyder, at intet endnu har forankret modellen — tallet er et modeloutput, og det siger det.
 
-- Android begrænser widget-opdateringer til mindst hver ~30. minut. Det er en systempolitik.
-- Widgetten bruger samme cache som appen. Tryk på **opdateringsikonet på selve widgetten** — det henter priserne i baggrunden uden at åbne appen.
-- Tryk på widgetten åbner den rigtige tankstation, uanset om appen er koldstartet eller allerede varm i hukommelsen; hvis den ikke gør det, så opret et issue med din telefonmodel og Android-version.
+Baggrund: [Sådan fungerer Sparkilo → Hvordan en liter bliver til et tal](User-da-How-It-Works#hvordan-en-liter-bliver-til-et-tal).
 
-## EV-favoritter og alarmer overlapper i liggende tilstand
+---
 
-På liggende telefoner og på tablets (bredde ≥ 600 dp) gengiver favoritskærmen favoritlisten og alarmlisten **side om side** med en lodret skillelinje. Der er ingen fane-skift i det layout, fordi begge ruder er synlige på én gang. Roter tilbage til portræt, hvis du foretrækker fane-skiftet.
+## « Vi fandt en afvigelse på X liter »
 
-## "Gem fejllog" skriver ikke filen
+Du tankede mere, end dine optagne ture kan gøre rede for. Besvar de to spørgsmål i afstemningen: en manglende eller fejltastet tankning får en **korrektionspost**, en ikke-optaget tur får en **virtuel tur**. Begge kan redigeres bagefter. At lade den stå uløst skævvrider kalibreringen, så to tryk er det værd. Se [Tankbog og forbrug](User-da-Fuel-And-Consumption#når-regnestykket-ikke-går-op).
 
-- Knappen er under **Indstillinger → Privatlivsoversigt** (den hed tidligere "Kopiér" — den hedder "Gem" nu og skriver faktisk til Downloads).
-- Tjek at du har givet fil-adgangstilladelse ved første gemning.
-- Hvis gemningen fejler, falder appen tilbage til at kopiere loggen til udklipsholderen, så handlingen aldrig stiltiende gør intet.
+---
 
-## Appen crasher ved start
+## Billede-i-billede-feltet viser ingen pris
 
-- Tjek **Indstillinger → Ryd cache** (via Android-systemindstillinger).
-- Hvis crashet fortsætter, så opret et issue med: Android-version, telefonmodel, app-version (fra Indstillinger → Om) og den seneste crash-rapport (appen tilbyder **Gem** ved næste start — filen ligger i Downloads).
+Indflyvningsoverlayet udløses kun, mens **en tur optages** *og* du er inden for indflyvningsradius. For at efterprøve visningen uden at køre: **Indstillinger → Udviklerværktøjer → Test indflyvningsoverlay** skubber en syntetisk tilstand i 30 sekunder.
 
-## Hvordan sikkerhedskopierer jeg mine data?
+---
 
-**Indstillinger → Privatlivsoversigt → Eksportér alle mine data** → én ZIP (en JSON pr. kategori plus en GPX pr. tur) skrevet til den offentlige **Downloads**-mappe. Opbevar den et sikkert sted. Ved geninstallation: *Importér* på samme skærm.
+## Prisadvarslernes notifikationer kommer ikke
 
-TankSync-brugere behøver ikke at gøre dette — data ligger på din Supabase-instans. Bemærk, at ture kun synkroniseres, hvis du også har slået **Synk. ture** til i TankSync-indstillingerne (det er tilvalg).
+- Er systemnotifikationer tilladt for appen?
+- Batterisparer: Androids aggressive tilstande dræber baggrundsarbejde. Sæt appen til **ikke begrænset**.
+- Telefonen kan have været offline i det planlagte tidsrum; tjekket kører igen i næste netværksvindue.
+- Prisen har måske simpelthen ikke krydset grænsen.
+- Stemplet **Seneste tjek** nederst på advarselsskærmen fortæller, om opgaven overhovedet kører. Gammelt stempel + nul udløsninger = systemet dræber den.
 
-## Kortet viser grå / tomme fliser
+---
 
-- Sker sporadisk ved svage forbindelser.
-- Stryg ned for at opdatere kortet.
-- Hvis det fortsætter efter at have lukket og åbnet appen igen, kan OpenStreetMap-flise-serverne være rate-limitende; prøv igen om et par minutter.
+## Widgetten på startskærmen står stille
 
-## Hvordan udøver jeg mine GDPR-rettigheder / sletter alt?
+- Android begrænser widget-opdateringer til ca. én hvert 30. minut; det er systempolitik.
+- Tryk på **opdateringsikonet på selve widgetten** — det henter priser uden at åbne appen.
+- Udseende og indholdsvariant sættes pr. profil under **Indstillinger → Enheder & visning**.
 
-Alt sker i appen — ingen supporthenvendelse nødvendig. Udgangspunktet er **Indstillinger → Privatlivsoversigt**:
+---
 
-- **Se** hver kategori, appen gemmer (og hver serverrække, når TankSync er forbundet).
-- **Eksportér alle mine data** → én ZIP med hver kategori (favoritter, alarmer, profiler, ruter, prishistorik, køretøjer, tankninger, ture + GPX, baselines, servicepåmindelser, opladningslogs, samtykkehistorik) plus hver servertabel.
-- **Slet alle data** → sletter **alt** på enheden — inklusive ture, baselines, caches, fejlspor, API-nøgler og tokens — og sætter appen tilbage til førstestart-tilstanden. Uigenkaldelig.
-- Hvis du bruger TankSync, så slet serversiden **først**: **TankSync → Datagennemsigtighed → Slet konto** fjerner hver række, du ejer, i én transaktion — inklusive selve kontoen og enhver tilknyttet e-mail — og fortæller dig, hvis en tabel ikke kunne slettes. **Glem alle synkroniserede ture** skrubber kun tur-rækkerne.
-- **Tilbagekald et samtykke** når som helst under **Indstillinger → Privatliv og data** — appen stopper den behandling med det samme.
+## Kortet viser grå eller tomme fliser
 
-Alle detaljer, inklusive retten til at klage til en tilsynsmyndighed: [Privatliv, profiler og synkronisering → Dine rettigheder under GDPR](User-da-Privacy-Profiles-Sync#dine-rettigheder-under-gdpr) og [Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/da/).
+- Som regel en svag forbindelse; stryg for at opdatere.
+- Bliver det ved, kan fliseserverne være ved at begrænse trafikken — prøv igen om et par minutter.
+- Prøv at skifte **Indstillinger → Privatliv og data → Hent kortfliser via Sparkilo-proxyen**; de to veje fejler uafhængigt af hinanden.
+
+---
+
+## Scanning af stander eller kvittering læser intet
+
+- **F-Droid**-builden har slet ingen scanning — tekstgenkendelse på enheden findes kun i Play- / App Store-builds. Tast tankningen i hånden dér.
+- Refleks i standerens display er den hyppigste årsag. Skyg for den, stil dig lige foran, og fyld billedet med cifrene.
+- Læser den etiketterne, men ikke tallene, så brug **Rapportér scanningsfejl**, så udsnittet kan bruges til at forbedre genkendelsen.
+
+---
+
+## Appen er længe om at starte
+
+Slå **Opstartsspor** til (Funktioner & brugstilstand → Udvikler og eksperimentelt), genstart, og åbn derefter **Udviklerværktøjer**. Vandfaldet navngiver den langsomme fase; eksportér det og vedhæft det en sag.
+
+<img src="guide/developer-tools-2.jpg" width="340" alt="Opstartsspor som vandfald med tider pr. fase">
+
+*Hver bjælke er én initialiseringsfase med sin varighed — en langsom opstart holder op med at være et gæt.*
+
+---
+
+## Appen går ned ved start
+
+- Ryd cachen fra enhedens appindstillinger.
+- Bliver det ved, så opret en sag med Android-versionen, telefonmodellen, versionen **og buildnummeret** fra Indstillinger → Om, og den gemte fejllog (appen tilbyder den ved næste start; filen ligger i Downloads).
+
+---
+
+## Hvordan tager jeg backup af mine data?
+
+**Indstillinger → Sikkerhedskopi & gendannelse → Eksportér sikkerhedskopi** skriver en ZIP til Downloads; gendannelse tilbyder flet eller erstat. Vil du have en maskinlæsbar dataeksport i stedet, så brug **Eksportér alle mine data** i privatlivsoversigten.
+
+TankSync er **ikke** en sikkerhedskopi — det spejler udvalgte kategorier, og ture kun hvis du også slog tursynkronisering til.
+
+---
+
+## Hvordan sletter jeg alt?
+
+- **Enhed:** Privatlivsoversigt → **Slet alt**. Uigenkaldeligt.
+- **Server (TankSync):** slet serversiden **først** — Synkronisering & konto → Datatransparens → **Slet konto** fjerner hver række du ejer i én transaktion og navngiver enhver tabel, der ikke kunne slettes.
+
+Detaljer: [Privatliv, data og synkronisering → Dine rettigheder](User-da-Privacy-Profiles-Sync#dine-rettigheder-efter-gdpr).
+
+---
 
 ## Kan jeg bruge appen offline?
 
-Delvist. Favoritter virker offline (senest kendte priser vises). Søgninger kræver et netværkskald — du kan ikke opdage nye tankstationer uden et. Kort cachelagrer fliser, du for nylig har set, så områder, du har besøgt før, indlæses.
+Delvis. Favoritter viser deres sidst kendte priser, nyligt viste kortfliser er cachet, og tankninger og ture er helt lokale. At opdage nye stationer kræver et netværkskald.
+
+---
+
+## Hvor blev fanen Brændstof eller Ture af?
+
+De hører til tilstandene **Mellem** og **Fuld**. Er én forsvundet, har en forudindstilling eller en enkelt kontakt slået den fra: Indstillinger → Funktioner & brugstilstand → Forbrug.
 
 ---
 
 ## Mere hjælp
 
-- **Rapportér en fejl:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — brug Bug Report-skabelonen. Vedhæft den gemte fejllog fra Privatlivsoversigten.
-- **Anmod om en funktion:** Feature Request-skabelonen, eller diskuter først i [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
-- **Privatlivsspørgsmål:** se [Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/da/), eller skriv til udvikleren på fdittgen@gmail.com.
+- **Fejl:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — brug Bug Report-skabelonen og vedhæft den gemte fejllog.
+- **Idéer:** Feature Request-skabelonen, eller først [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
+- **Spørgsmål om privatliv:** [privatlivspolitikken](https://fdittgen-png.github.io/tankstellen/privacy-policy/), eller fdittgen@gmail.com.
+
+---
+
+**Tilbage til:** [vejledningens forside](User-da-Home)

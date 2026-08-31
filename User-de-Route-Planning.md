@@ -1,81 +1,108 @@
 # Routenplanung
 
-Finde den passenden Tankstopp für eine geplante Fahrt — nicht nur "am günstigsten in meiner Nähe", sondern "am günstigsten auf dem Weg".
-
-## Eine Routensuche starten
-
-Tippe auf die zentrale **Such**-Schaltfläche und stelle im Kriterien-Blatt die Quelle auf **Route**. Gib ein:
-
-- **Start** — dein aktueller GPS-Standort oder gib eine Startstadt/Postleitzahl ein
-- **Ziel** — Stadt, Postleitzahl oder Koordinaten
-- **Kraftstoffart** — der Kraftstoff, den du suchst
-- **Segmentlänge** — wie weit Kandidatentankstellen auseinander liegen sollen (50 bis 1000 km)
-- **Suchstrategie** — siehe unten
-
-Die Schaltfläche bleibt ausgegraut, bis sowohl Ziel als auch Kraftstoffart ausgefüllt sind; ein zweites Tippen startet dann die Suche. Die App fragt den Open-Data-Routingdienst (OSRM) ab, um eine Polylinie zu berechnen, sucht dann Kandidatentankstellen in der Nähe der Polylinie und lädt deren Preise.
-
-## Grenzüberschreitende Routen
-
-Wenn eine Route eine Landesgrenze überschreitet, fragt die App **jedes Land, das der Korridor durchquert**, ab — jeweils mit dessen eigenem offiziellen Open-Data-Anbieter und dem Kraftstoff aus dem Profil des jeweiligen Landes. Die Ergebniskopfzeile nennt alle beteiligten Quellen, zum Beispiel:
-
-> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
-
-Da jedes Land andere Kraftstoffsorten erfasst, können grenzüberschreitende Ergebnisse E85-Tankstellen für die französische Etappe und Gasolina 95/E5 für die spanische Etappe zeigen — jeweils korrekt nach Landesanbieter bepreist. Eine Tankstelle, die auf einer Seite der Grenze „--" anzeigt, bedeutet, dass der dortige Anbieter diese Sorte nicht meldet; auf der anderen Seite ist es in Ordnung, weil der dortige Anbieter sie führt.
-
-Um Ergebnisse für beide Länder bei einer grenzüberschreitenden Route zu erhalten, benötigst du ein **Profil für jedes Land** mit dem richtigen bevorzugten Kraftstoff. Siehe [Tankstellen finden — Ein Profil pro Land](User-de-Finding-Stations#ein-profil-pro-land) für die Einrichtung.
-
-## Teilergebnisse strömen ein
-
-Eine Route kann mehrere Länder durchqueren, und eine langsame Länder-API sollte dich nicht auf die übrigen warten lassen. Die Routensuche streamt jetzt **Teilergebnisse** — sobald jedes Land antwortet, erscheinen seine Tankstellen in der Liste und ein kleines Banner zeigt, welche Quellen noch ausstehen. Du kannst auf ein günstiges Ergebnis tippen, sobald es eintrifft, ohne auf das langsamste Land warten zu müssen.
-
-## Die Strategien
-
-### 🏆 Beste Stopps *(Standard)*
-
-Hebt die **3–5 günstigsten Tankstellen entlang der Route** als sortierte Chips am Anfang der Ergebnisliste hervor. Umwege werden klein gehalten, damit die Chips realistisch erreichbar sind. Das ist, was die meisten Fahrer wollen: eine kurze Auswahlliste, nach Preis sortiert, fertig zum Antippen.
-
-### 🎯 Günstigste
-
-Wählt die einzelne günstigste Tankstelle auf der gesamten Route.
-
-Am besten für: lange Fahrten, bei denen du nur einmal tankst und maximale Ersparnis willst.
-
-### ⚖️ Ausgewogen
-
-Bewertet jeden Kandidaten anhand einer Mischung aus Preis und Nähe zur Polylinie. Eine Tankstelle 5 km abseits der Route, aber 10 c/L günstiger, kann gewinnen; eine Tankstelle 50 km abseits muss deutlich günstiger sein, um zu gewinnen.
-
-Am besten für: Alltagsfahrten, bei denen ein kleiner Umweg akzeptabel ist.
-
-### 📏 Gleichmäßig
-
-Teilt die Route in gleiche Segmente und schlägt einen Stopp pro Segment vor.
-
-Am besten für: lange Auslandsfahrten, bei denen du weißt, dass du mehrfach tankst.
-
-## Ergebnisse
-
-Die Ergebnisliste zeigt:
-
-- **Entfernung vom Start** — wie weit entlang der Route jede Tankstelle liegt
-- **Umweg** — wie viele zusätzliche km du gegenüber der direkten Route fährst
-- **Preis**
-- **Ersparnis vs. Durchschnitt** — verglichen mit dem Durchschnitt auf der Route
-- **Nach rechts wischen** — die Tankstelle in deiner Navigations-App öffnen
-
-Wechsle zu **Alle Tankstellen**, falls du jede Tankstelle entlang der Route sehen willst, nicht nur die besten Stopps. Die Karte zeigt die Polylinie und alle Pins.
-
-## Tipps
-
-- Setze in deinem Profil **Autobahnen vermeiden**, wenn der Router Landstraßen bevorzugen soll.
-- Bei sehr langen Routen (>500 km) gib der Suche ein paar Sekunden mehr — sie tastet viele Tankstellen pro Land ab.
-- Wenn der Start "Auto-GPS" ist und du offline gehst, fällt die Routensuche auf die letzten fixierten Koordinaten zurück.
-- Eine Route, die 3+ Länder durchquert, wird progressiv befüllt — das Teilergebnis-Banner zeigt dir, welche APIs noch antworten.
-
-## Gespeicherte Routen
-
-Tippe im Ergebnisbildschirm auf **Route speichern**, um die Route für später aufzubewahren. Gespeicherte Routen erscheinen oben im Routen-Suchformular; tippe darauf, um die Suche mit frischen Preisen erneut auszuführen.
+Nicht „am günstigsten in der Nähe", sondern **am günstigsten auf dem Weg** — der Unterschied ist auf jeder längeren Fahrt mehrere Euro wert.
 
 ---
 
-**Siehe auch:** [Tankstellen finden](User-de-Finding-Stations) · [Favoriten & Alarme](User-de-Favorites-And-Alerts)
-**Weiter:** [EV-Laden →](User-de-EV-Charging)
+## Eine Routensuche starten
+
+<img src="guide/search-criteria-route-1.jpg" width="340" alt="Kriterien im Routenmodus: Start, Zwischenstopp, Ziel, Kraftstoff, Segment, Umweg, Mindestersparnis">
+
+*Auf **Suche** tippen → auf **Entlang der Route suchen** wechseln. Der Such-Button bleibt gesperrt, bis Ziel und Kraftstoffsorte gesetzt sind.*
+
+| Feld | Bedeutung |
+|---|---|
+| **Start** | Deine aktuelle Position oder ein getippter Ort / eine PLZ |
+| **Zwischenstopp hinzufügen** | Zwischenziele — der Korridor folgt ihnen |
+| **Ziel** | Ort, Postleitzahl oder Koordinaten |
+| **Kraftstoff** | Die Sorte, die entlang des Korridors bepreist wird |
+| **Routensegment** | Die günstigste Station alle *n* km zeigen (50–1000 km) |
+| **Maximaler Umweg** | Wie weit abseits der direkten Linie eine Station liegen darf |
+| **Mindestersparnis** | Blendet Stopps aus, die den Korridordurchschnitt nicht um mindestens diesen Betrag schlagen; *Aus* zeigt alles |
+
+<img src="guide/search-criteria-route-2.jpg" width="340" alt="Untere Hälfte der Routenkriterien: Jetzt geöffnet, Ausstattung, Marken, Als Standard speichern">
+
+*Dieselben Filter für Öffnung, Ausstattung und Marken wie bei einer Umkreissuche gelten auch für den Korridor.*
+
+### Wie es tatsächlich funktioniert
+
+1. Die App ruft den öffentlichen Routendienst **OSRM** auf und erhält die Straßenlinie deiner Route.
+2. Entlang dieser Linie werden Kandidatenpunkte gesetzt, im Abstand deiner **Segmentlänge**.
+3. Um jeden Punkt wird der Preisanbieter **des Landes abgefragt, in dem dieser Punkt liegt**, mit der Kraftstoffsorte aus dem Profil dieses Landes.
+4. Innerhalb jedes Segments werden die Kandidaten nach deiner Strategie und dem **maximalen Umweg** sortiert.
+
+### Was das in der Praxis heißt
+
+- **Die Segmentlänge ist der eigentliche Regler.** 50 km auf 600 km ergibt zwölf Vorschlagslisten, 200 km ergibt drei. Wähle sie danach, wie oft du wirklich hältst.
+- **Der maximale Umweg misst ab der direkten Route**, nicht ab dir. 5 km heißt „bis zu 5 km Mehrweg".
+- **Lange Routen dauern länger.** Ein 600-km-Korridor tastet viele Punkte über womöglich mehrere Anbieter ab.
+- Ist der Start „automatisch GPS" und das Signal fällt aus, greift die Suche auf die letzte bekannte Position zurück.
+
+---
+
+## Grenzüberschreitende Korridore
+
+Überquert eine Route eine Grenze, wird **jedes Land des Korridors über seinen eigenen Anbieter abgefragt**, und die Kopfzeile nennt alle:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Weil die Sorten je Land unterschiedlich sind, zeigt ein grenzüberschreitendes Ergebnis zu Recht E85 auf dem französischen und Gasolina 95/E5 auf dem spanischen Abschnitt. Beide sind für ihre Seite korrekt bepreist, nie gemittelt.
+
+**Du brauchst ein Profil pro Land** mit der richtigen bevorzugten Sorte, sonst hat der zweite Abschnitt nichts zu bepreisen und zeigt `--`. Siehe [Wie Sparkilo funktioniert → Profile](User-de-How-It-Works#profile-ein-kontext-ein-satz-voreinstellungen).
+
+---
+
+## Ergebnisse laufen nach und nach ein
+
+Eine langsame nationale Schnittstelle soll den Rest des Korridors nicht aufhalten, deshalb kommen Ergebnisse **schrittweise**: die Stationen jedes Landes erscheinen, sobald der Anbieter antwortet, mit einem Banner, das die noch ausstehenden Quellen nennt. Du kannst ein günstiges Ergebnis antippen, sobald es da ist.
+
+---
+
+## Die vier Strategien
+
+### 🏆 Beste Stopps *(Standard)*
+Zeigt die 3–5 günstigsten realistisch erreichbaren Stationen als sortierte Chips oben. Umwege bleiben klein. Das wollen die meisten Fahrer tatsächlich.
+
+### 🎯 Günstigste
+Die eine günstigste Station der gesamten Route. Ideal, wenn du einmal tankst und die maximale Ersparnis pro Liter willst.
+
+### ⚖️ Ausgewogen
+Bewertet Kandidaten nach Preis *und* Nähe zur Linie. Eine Station 5 km abseits, aber 10 ct/L günstiger, gewinnt; eine 50 km abseits muss dramatisch günstiger sein.
+
+### 📏 Gleichmäßig
+Teilt die Route in gleiche Abschnitte und schlägt pro Abschnitt einen Stopp vor. Gut für lange Fahrten mit mehreren Tankstopps.
+
+Die Standardstrategie, Segmentlänge, maximaler Umweg, Mindestersparnis und die Zahl der Kandidaten pro Abtastpunkt werden **pro Profil** gespeichert:
+
+<img src="guide/profile-edit-2.jpg" width="340" alt="Routenplanungs-Parameter im Profil-Editor">
+
+*Einstellungen → Profile & Region → bearbeiten → Routenplanung. Einmal hier setzen statt bei jeder Fahrt im Dialog nachjustieren.*
+
+---
+
+## Ergebnisse lesen
+
+Jede Zeile hat zwei Zahlen, die eine Umkreissuche nicht hat:
+
+- **Entfernung ab Start** — wo auf der Route die Station liegt, damit du sie mit dem Zeitpunkt abgleichen kannst, an dem dein Tank leer wird.
+- **Umweg** — die Mehrkilometer gegenüber der direkten Linie.
+- **Ersparnis gegenüber dem Durchschnitt** — gegen den Korridordurchschnitt, nicht gegen einen nationalen.
+
+Mit **Alle Stationen** siehst du statt der Auswahl jede Station entlang der Route. Die Karte zeichnet die Linie mit allen Nadeln.
+
+---
+
+## Autobahnen meiden
+
+**Einstellungen → Profile & Region → Anzeige & Stationen → Autobahnen meiden** lässt den Router Landstraßen bevorzugen. Das ändert die *Route selbst* und damit, welche Stationen überhaupt Kandidaten sind — Autobahnraststätten verschwinden aus dem Korridor, statt nur schlechter bewertet zu werden. Genau deshalb nützlich: Autobahnkraftstoff ist auf fast jeder Route der teuerste.
+
+---
+
+## Gespeicherte Routen
+
+Auf dem Ergebnisbildschirm **Route speichern** antippen. Gespeicherte Routen stehen oben im Routenformular; ein Tipp führt denselben Korridor mit **frischen Preisen** erneut aus. Gespeichert wird die Geometrie, nicht die Preise.
+
+---
+
+**Siehe auch:** [Tankstellen finden](User-de-Finding-Stations) · [Einstellungen-Referenz](User-de-Settings-Reference#profile--region)
+**Weiter:** [Favoriten & Alarme →](User-de-Favorites-And-Alerts)

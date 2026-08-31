@@ -1,108 +1,156 @@
 # Primi passi
 
-## 1. Installa
+Dieci minuti dall'installazione al primo euro risparmiato. Se dopo leggi una sola altra pagina, che sia [Come funziona Sparkilo](User-it-How-It-Works).
+
+---
+
+## 1. Installare
 
 ### Google Play (Android)
 
-Installa Sparkilo dal **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — la release pubblica di produzione.
+Installa dal **[Google Play Store](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices)** — la versione pubblica di produzione.
 
-> **Vieni dalla beta?** Se ti sei iscritto al programma Open Testing (beta), Google Play continua a fornirti le build beta — la scheda mostra il nome dell'app con l'etichetta *(beta)* e la nota "Sei un beta tester". Per passare alla versione **pubblica di produzione**:
+> **Vieni dalla beta?** Play continua a servire build beta una volta iscritto al test aperto (la scheda mostra un'etichetta *(beta)*). Per passare alla produzione: apri la [scheda Play](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → **Abbandona il programma** → disinstalla → reinstalla.
 >
-> 1. Apri la [scheda su Play](https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices) → sotto **"Sei un beta tester"**, tocca **Abbandona il programma**.
-> 2. **Disinstalla** la build beta, poi reinstallala da Play.
->
-> **Vuoi le nuove funzionalità per primo?** Rimani invece nel programma beta — le nuove build vengono distribuite al **canale beta prima della produzione**, così i tester ricevono ogni aggiornamento in anticipo.
+> **Vuoi le novità prima?** Resta nella beta — ogni build arriva al canale beta prima della produzione.
 
 ### F-Droid (Android, senza Google)
 
-Sparkilo offre anche una build completamente **senza GMS** tramite il suo repository F-Droid dedicato (mappe OpenStreetMap, nessun servizio Google, nessun tracciamento). Nell'app F-Droid apri **Impostazioni → Repository → +** e aggiungi:
+Una build completamente **priva di GMS** viene distribuita da un repository F-Droid dedicato (mappe OpenStreetMap, nessun servizio Google). In F-Droid: **Impostazioni → Repository → +** e aggiungi:
 
 ```
 https://fdittgen-png.github.io/tankstellen/fdroid/repo
 ```
 
-Poi cerca **Sparkilo** e installalo. (Se hai già installato la build di Play, disinstallala prima — la build F-Droid è firmata con una chiave diversa, quindi non può aggiornare la versione di Play.)
+Poi cerca **Sparkilo**. Se la build Play è installata, disinstallala prima — chiave di firma diversa, quindi nessun aggiornamento sopra.
 
-### Altri modi per ottenerlo
+### Altri modi
 
-- **APK** — scarica un APK di release da [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
-- **iPhone** — la build per iOS è in **beta TestFlight**; richiedi un invito tramite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) finché la scheda App Store non sarà online.
+- **APK** — dalle [GitHub Releases](https://github.com/fdittgen-png/tankstellen/releases).
+- **iPhone** — beta TestFlight; chiedi un invito tramite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues) finché la scheda App Store non è pubblicata.
 
-Nessun account, nessuna registrazione, nessuna email — l'app funziona pienamente nel momento in cui è installata.
+**Android minimo** 7.0 (API 24), target Android 15. **iOS minimo** 15.5, target iOS 18.
 
-**Android minimo:** 7.0 (API 24). **Target:** Android 15.
-**iOS minimo:** 15.5. **Target:** iOS 18.
+Nessun account, nessuna registrazione, nessuna e-mail. L'app è pienamente utilizzabile appena l'installazione finisce.
 
-## 2. Primo avvio — consenso GDPR
-
-Al primissimo avvio l'app mostra una **schermata di consenso GDPR** dedicata, prima di qualsiasi altra UI. Spiega ogni permesso e procede solo quando tocchi **Accetta**.
-
-- **Permesso di posizione** — necessario per trovare stazioni vicino a te. Scegli *Mentre uso l'app*. Puoi usare un codice postale invece, se preferisci non condividere mai il GPS.
-- **Notifiche** — servono solo se vuoi gli avvisi di prezzo.
-- **Diagnostica** — opzionale e **disattivata per impostazione predefinita**. I crash report vanno a Sentry solo se attivi *Segnalazione errori*; altrimenti non viene inviato nulla, e puoi comunque *salvare* l'error log tu stesso e allegarlo a un'issue GitHub.
-
-L'app mostra inoltre una propria breve spiegazione **prima** della richiesta di sistema per fotocamera, Bluetooth e notifiche, così sai perché viene chiesto ogni permesso. Ogni consenso è poi elencato in **Impostazioni → Privacy e dati**, dove puoi revocarlo in qualsiasi momento. Policy completa: [Privacy policy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/it/).
-
-Se neghi la posizione, puoi comunque cercare per codice postale o scegliendo una città sulla mappa.
-
-## 3. Scegli paese e lingua
-
-L'app rileva automaticamente entrambi dal locale di sistema. Se il rilevamento è sbagliato:
-
-- **Impostazioni → Paese** — scegli tra i 17 paesi supportati.
-- **Impostazioni → Lingua** — scegli tra 23 locali tradotti (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv). L'intera UI si aggiorna immediatamente.
-
-Cambiare paese svuota i dati delle stazioni in cache così ottieni risultati freschi per il nuovo paese.
-
-## 4. Scegli un profilo (Base / Medio / Completo)
-
-In **Impostazioni → Profilo**, scegli uno dei tre preset — raggruppano le funzionalità così non devi attivarle una per una:
-
-- **Base** — ricerca prezzi, preferiti, avvisi, pianificazione percorso, ricarica EV. Nessun tracciamento consumi.
-- **Medio** — Base più la scheda **Consumi**. Rifornimenti manuali *e* registrazione tragitti solo GPS (nessun hardware OBD2 richiesto). Il valore stimato di L/100 km converge dopo 3–8 rifornimenti tramite la matrice di calibrazione per veicolo.
-- **Completo** — Medio più registrazione OBD2 dei tragitti (adattatore richiesto), registrazione automatica, gamification, fidelity card e gli eco-coach aptici/glide.
-
-Puoi cambiare profilo in qualsiasi momento, oppure attivare singole funzionalità in **Impostazioni → Funzionalità** per un mix personalizzato.
-
-## 5. API key (solo Germania)
-
-La maggior parte dei paesi funziona subito. La **Germania** richiede una API key gratuita perché il servizio Tankerkoenig è rate-limited per utente.
-
-- Apri [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/)
-- Clicca *Get an API key* e compila il (breve) modulo
-- Copia la chiave — è simile a `00000000-0000-0000-0000-000000000002`
-- Nell'app: **Impostazioni → API key → Germania** → incolla → *Salva*
-
-La chiave è salvata nel Keystore Android (crittografia hardware-backed) su Android, o nella Keychain iOS su iPhone, e non viene mai inviata altrove se non all'API Tankerkoenig.
-
-## 6. La tua prima ricerca
-
-Tocca il **FAB centrale** nella barra di navigazione in basso — è l'unico pulsante di ricerca in tutte le schede e sa cosa fare in base a dove ti trovi:
-
-- Nella scheda **Risultati di ricerca** o **Mappa** → apre la scheda dei **Criteri** così puoi scegliere tipo di carburante, raggio e posizione di partenza.
-- Dentro la scheda dei **Criteri** → un nuovo tocco **avvia** la ricerca.
-- In qualsiasi altra scheda → salta al ramo Ricerca.
-
-Ottieni un elenco di stazioni ordinato per prezzo (più economiche prima). Tocca una stazione per vedere dettagli, orari di apertura, metodi di pagamento accettati e ricevere indicazioni stradali. Vedi [Trovare stazioni](User-it-Finding-Stations) per il quadro completo.
-
-## 7. Personalizza la schermata iniziale
-
-Vai in **Impostazioni → Schermata iniziale**. Puoi scegliere cosa si apre quando tocchi l'icona dell'app:
-
-- **Le più economiche vicine** (predefinito) — ricerca istantanea con i tuoi ultimi criteri
-- **Stazione più vicina** — risultato singolo, percorso più rapido
-- **Preferiti** — direttamente alle tue stazioni salvate
-- **Mappa** — mappa completa con marker a cluster
-
-## 8. Unità
-
-In **Impostazioni → Unità** puoi scegliere come mostrare distanze, volumi e prezzi. I valori predefiniti dipendono dal paese: metrico (km, L, €/L) nell'Europa continentale; imperiale-style (mi per i cartelli stradali nel Regno Unito, c/L per AU, ecc.) dove appropriato. L'unità di consumo (L/100 km, km/L, mpg) è un'impostazione a sé in **Unità e visualizzazione**.
-
-## 9. Le impostazioni in breve
-
-Le impostazioni sono un **albero a due livelli**: una radice di riquadri per argomento — **Profili e regione · Veicoli e OBD2 · Guida e consumo · Prezzi e avvisi · Unità e visualizzazione · Funzioni e modalità d'uso · Fonti dati e posizione · Sincronizzazione e account · Privacy e dati · Backup e ripristino · Avanzate e sviluppatore · Informazioni** — e una schermata per argomento. Un **campo di ricerca** in alto filtra i riquadri per parola chiave (prova «raggio», «OBD2», «tema»). Ogni parametro ha esattamente **una sola casa**, e ogni riquadro porta un'etichetta di ambito — *questo profilo*, *tutti i profili* o *questo veicolo* — così sai cosa influenza una modifica.
-
-Due impostazioni da conoscere fin dal primo giorno: **Unità e visualizzazione → Unità di consumo** (automatica per paese — mpg in Regno Unito/USA, L/100 km altrove — o a tua scelta: L/100 km, km/L, mpg) e **Guida e consumo → Finestra del consumo in tempo reale** (il valore «Ultimi 5 s» nella schermata di registrazione; 3, 5, 10 o 30 s).
 ---
 
-**Prossimo:** [Trovare stazioni →](User-it-Finding-Stations)
+## 2. Primo avvio — il consenso
+
+Prima di ogni altra schermata l'app mostra una **schermata di consenso GDPR**. Non è un banner sui cookie: elenca ogni finalità di trattamento, e l'app prosegue solo se accetti.
+
+<img src="screenshots/privacy-consent.png" width="340" alt="Schermata di consenso al primo avvio con ogni finalità di trattamento">
+
+*Ogni consenso mostrato qui torna più tardi in Impostazioni → Privacy e dati, con la data e la versione dell'informativa che hai visto.*
+
+| Voce | Perché | Se rifiuti |
+|---|---|---|
+| **Posizione** *(durante l'uso)* | Ricerca nelle vicinanze, partenza itinerario, registrazione viaggi | Cerca per CAP o scegli un punto sulla mappa |
+| **Notifiche** | Solo per gli avvisi di prezzo | Gli avvisi non scattano mai |
+| **Diagnostica** | Tracce di crash verso Sentry — **disattivata di default** | Non viene inviato nulla; puoi comunque salvare tu il registro errori |
+
+Prima di ogni richiesta *di sistema* (fotocamera, Bluetooth, notifiche) l'app mostra prima una propria spiegazione, così sai a cosa acconsenti prima che Android lo chieda.
+
+Testo integrale: **[Informativa sulla privacy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)**.
+
+---
+
+## 3. Paese, lingua e la tua zona
+
+Entrambi sono rilevati dalla lingua di sistema, ed entrambi vivono **nel profilo** — vedi [Come funziona Sparkilo → Profili](User-it-How-It-Works#profili-un-contesto-un-insieme-di-valori-predefiniti).
+
+<img src="guide/profile-edit-6.jpg" width="340" alt="Selettore di lingua e CAP di casa nell'editor di profilo">
+
+*Impostazioni → Profili e regione → modifica profilo. Il CAP di casa consente ricerche in un'area fissa senza mai cedere il GPS.*
+
+Cambiare paese **svuota i dati di stazione in cache**, perché i prezzi del fornitore precedente non valgono per il nuovo paese. La ricerca successiva impiegherà un attimo in più.
+
+---
+
+## 4. Scegliere una modalità d'uso
+
+È l'impostazione più determinante, perché decide quanta app ottieni.
+
+<img src="guide/features-and-mode-1.jpg" width="340" alt="Preimpostazioni Base, Medio, Completo, Personalizzato">
+
+*Impostazioni → Funzioni e modalità d'uso. Parti da **Base** se vuoi solo carburante più economico; sali quando vorrai sapere perché la tua auto beve.*
+
+- **Base** — trovare carburante e ricarica, preferiti, avvisi, itinerari.
+- **Medio** — aggiunge la scheda **Carburante**: registrare i rifornimenti, vedere consumo e costo reali. Nessun hardware.
+- **Completo** — aggiunge la scheda **Viaggi**: registrazione automatica, punteggi di guida, carte fedeltà. Un adattatore OBD2 resta facoltativo anche qui — i viaggi si registrano col solo GPS.
+
+Puoi cambiare in ogni momento, e ogni interruttore toccato poi ti porta in **Personalizzato**. L'elenco completo, e quanto ciascuno costa in batteria, dati o privacy: [Riferimento impostazioni → Funzioni e modalità d'uso](User-it-Settings-Reference#funzioni-e-modalità-duso).
+
+---
+
+## 5. Solo Germania: la chiave API gratuita
+
+16 dei 17 paesi funzionano subito. Il servizio ufficiale **tedesco** rilascia una chiave per utente.
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Schermata fonti dati con i campi chiave Tankerkönig e OpenChargeMap">
+
+*Impostazioni → Fonti dati e posizione. Una croce rossa qui è il motivo per cui una ricerca tedesca non restituisce nulla.*
+
+1. Apri [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/) e richiedi una chiave (modulo breve, gratuito).
+2. Copiala — è un UUID come `00000000-0000-0000-0000-000000000002`.
+3. Incollala nel campo **Prezzi carburante (Tankerkoenig)**.
+
+La chiave sta nella cassaforte hardware (Android Keystore / Portachiavi iOS) ed è inviata solo al servizio tedesco. Il campo **Ricarica EV** sotto contiene già una chiave condivisa: i dati di ricarica funzionano senza configurazione.
+
+---
+
+## 6. La barra inferiore
+
+<img src="guide/favorites.jpg" width="340" alt="Scheda Preferiti con la barra inferiore e il pulsante Cerca centrale">
+
+*Il pulsante verde **Cerca** rialzato al centro è l'unico attivatore di ricerca dell'intera app.*
+
+- ⭐ **Preferiti** — stazioni salvate e avvisi di prezzo
+- 🗺️ **Mappa** — ogni stazione vicina come segnaposto colorato per prezzo
+- 🔍 **Cerca** *(al centro)* — nelle vicinanze o lungo un itinerario
+- ⛽ **Carburante** — serbatoio, consumi, rifornimenti *(da Medio in su)*
+- 🛣️ **Viaggi** — registro e coaching *(Completo)*
+
+Le impostazioni **non** sono una scheda: è l'ingranaggio in alto a destra delle schermate principali. Su tablet, o telefono in orizzontale, l'app si divide in due colonne per vedere elenco e mappa (o dettaglio) insieme.
+
+---
+
+## 7. La tua prima ricerca
+
+<img src="guide/search-criteria-nearby.jpg" width="340" alt="Foglio dei criteri per una ricerca nelle vicinanze">
+
+*Tocca **Cerca** → il foglio dei criteri si apre precompilato dal profilo. Regola, poi tocca di nuovo **Cerca**.*
+
+Ottieni un elenco dal più economico (o per distanza — a te la scelta), ogni scheda con prezzo, tendenza, distanza e freschezza. Un tocco apre il dettaglio. Il giro completo: [Trovare stazioni](User-it-Finding-Stations).
+
+**Suggerimento:** tocca **Salva come valori predefiniti** in fondo al foglio una volta impostati i criteri abituali — ogni ricerca futura partirà da lì.
+
+---
+
+## 8. Due impostazioni da cambiare il primo giorno
+
+<img src="guide/units-and-display-1.jpg" width="340" alt="Unità e visualizzazione con tema, unità di distanza e unità di consumo">
+
+*Impostazioni → Unità e visualizzazione. L'**unità di consumo** è *Automatica* per impostazione predefinita (mpg nel Regno Unito, L/100 km altrove); scegli esplicitamente L/100 km, km/L o mpg se preferisci.*
+
+La seconda è **Impostazioni → Guida e consumo → Finestra del consumo in tempo reale** (3 / 5 / 10 / 30 s). Governa il grande numero in tempo reale della schermata di registrazione: una finestra lunga è più stabile da leggere alla guida, una corta reagisce più in fretta al piede destro.
+
+---
+
+## 9. Scegli su cosa si apre l'app
+
+**Impostazioni → Profili e regione → Schermata iniziale**: *Nelle vicinanze* (ricerca immediata con i tuoi ultimi criteri), *Stazione più vicina*, *Preferiti* o *Mappa*. Prendi quella che corrisponde al motivo per cui apri l'app.
+
+---
+
+## 10. Dove sta tutto
+
+Le impostazioni sono un albero a due livelli con una ricerca per parola chiave in alto — digita « raggio », « OBD2 » o « tema » e la tessera giusta emerge.
+
+<img src="guide/settings-root-1.jpg" width="340" alt="Radice delle impostazioni: tessere tematiche con campo di ricerca">
+
+*Dodici temi, una casa per parametro. La mappa completa è il [Riferimento impostazioni](User-it-Settings-Reference).*
+
+---
+
+**Avanti:** [Come funziona Sparkilo →](User-it-How-It-Works)

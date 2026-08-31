@@ -1,79 +1,87 @@
-# EV-opladning
+# Elopladning
 
-Tankstellen er ikke kun til brændstof — den integrerer data om ladestationer på verdensplan via [OpenChargeMap](https://openchargemap.org).
-
-## Aktivér EV
-
-Åbn **Indstillinger → Køretøjer**, og opret en EV-køretøjsprofil, eller slå **Vis EV på kort**-kontakten til i kort-overlayet.
-
-En EV-køretøjsprofil har:
-
-- **Batterikapacitet** (kWh)
-- **Maks. AC-ladeeffekt** (kW)
-- **Maks. DC-ladeeffekt** (kW)
-- **Understøttede stik** — Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, 3-bens
-
-Når du søger, filtrerer appen tankstationerne ned til dem, der er kompatible med dit køretøjs stik.
-
-## OpenChargeMap
-
-Alle EV-ladedata i appen kommer fra [OpenChargeMap](https://openchargemap.org) (OCM) — verdens største åbne, community-vedligeholdte register over ladestationer.
-
-### Sådan bruger appen OCM
-
-Appen forespørger OCM's POI-API live for det område, du kigger på:
-
-- **Kort-overlay** — med **Vis EV på kort** slået til hentes ladere omkring kortets centrum og tegnes som blå nåle.
-- **EV-søgning** — vælger du typen **EV** i kriterie-arket, køres en radius-søgning mod OpenChargeMap.
-
-Hentede stationer caches på enheden, så de seneste resultater forbliver synlige offline. Kan OpenChargeMap ikke nås, falder appen tilbage på et lille indbygget **demo-datasæt** i stedet for et tomt kort — ser du den samme håndfuld generiske stationer overalt, er det fallback'en, der fortæller dig, at live-hentningen fejlede (tjek forbindelsen eller API-nøglen).
-
-### Anmod om din egen gratis API-nøgle
-
-Appen leveres med en indbygget, delt OpenChargeMap-nøgle, så **EV-data virker fra start — ingen opsætning nødvendig**. Du kan alligevel bruge en personlig nøgle: Du får dit eget rate limit (den delte nøgle drosles på tværs af alle brugere), og OpenChargeMap ser den reelle brug af sine data. Nøglen er gratis:
-
-1. Opret en konto på [openchargemap.org](https://openchargemap.org) — **Sign In → Register**.
-2. Åbn som logget ind **My Profile → My Apps** ([map.openchargemap.io/#/profile/applications](https://map.openchargemap.io/#/profile/applications)).
-3. Vælg **Register an Application**, skriv en kort beskrivelse (f.eks. "personlig brug") og indsend. Din **API-nøgle** (en UUID som `123e4567-…`) genereres med det samme.
-
-### Indtast nøglen i appen
-
-Kopiér nøglen og indsæt den under **Indstillinger → API-nøgler → OpenChargeMap**. Den gemmes i enhedens sikre lager (samme vault som Tysklands-nøglen), forlader aldrig din enhed og sendes kun til OpenChargeMap selv. Ryd feltet for at vende tilbage til den indbyggede delte nøgle.
-
-### Giv tilbage
-
-OpenChargeMap er åbne data vedligeholdt af fællesskabet. Mangler en lader, eller er noget forkert, så log ind på [openchargemap.org](https://openchargemap.org) og tilføj eller ret den dér — appen henter rettelsen ved næste opdatering, og det gør alle andre OCM-baserede apps også.
-
-## Søgning
-
-Tryk på den centrale **søge-FAB**, vælg **EV**-brændstoftypen i Kriterier-arket, og kør søgningen. Du kan også bruge:
-
-- **Radiussøgning** — samme som brændstof, men returnerer ladestationer
-- **Filtre**: stiktyper, minimum kW, kun tankstationer der p.t. er tilgængelige (status i realtid når rapporteret)
-
-EV-tankstationer vises som blå pins på kortet. Farveintensiteten afspejler ladeeffekten (lyseblå = AC langsom, mørkeblå = DC hurtig).
-
-## Stationsdetaljer (EV)
-
-En EV-stationdetaljeside viser:
-
-- **Stik** — type, antal, maks. effekt pr. stik
-- **Tarif** — pris pr. kWh når kendt (ikke alle operatører publicerer)
-- **Netværk** — f.eks. Ionity, Fastned, Tesla
-- **Tilgængelighedsstatus** — i realtid når rapporteret
-- **Faciliteter** — mad, toilet, indkøb
-- **Åbningstider** — 24/7 eller operatør-angivet
-- **Anmeldelser** — fra OpenChargeMap-brugere
-
-## Favoritter og alarmer
-
-EV-tankstationer kan markeres som favorit præcis som brændstoftankstationer. På liggende telefoner og tablets gengives favoritlisten og alarm-ruden **side om side** (se [Favoritter og alarmer](User-da-Favorites-And-Alerts)). Prisalarmer er mindre nyttige for opladning, fordi de fleste operatører bruger flade tariffer pr. kWh — men alarmer for stik-tilgængelighed er på roadmappen.
-
-## Grænseoverskridende
-
-Tidligere versioner filtrerede stiltiende tankstationer uden for dit "aktive land" fra. Det blev bevidst fjernet — hvis du kører fra Tyskland til Frankrig, ser du begge landes ladeinfrastruktur på samme kort. Med 17 understøttede lande og OpenChargeMaps globale dækning virker grænseoverskridende turisme uden videre.
+Sparkilo er ikke kun til forbrændingsbiler. Ladepunkterne kommer fra [OpenChargeMap](https://openchargemap.org), verdens største åbne, fællesskabsdrevne register.
 
 ---
 
-**Se også:** [Find tankstationer](User-da-Finding-Stations) · [Ruteplanlægning](User-da-Route-Planning)
-**Næste:** [Forbrug og OBD2 →](User-da-Consumption-And-OBD2)
+## Slå det til
+
+To uafhængige kontakter, begge under **Indstillinger → Funktioner & brugstilstand → Søgning og kort**:
+
+- **EV-opladning** — selve funktionen (søgning, detaljesider, favoritter).
+- **Vis ladepunkter** — om ladepunkter optræder i resultater og på kortet.
+
+<img src="guide/features-and-mode-2.jpg" width="340" alt="Kontakter i gruppen Søgning og kort inklusive EV-opladning og Vis ladepunkter">
+
+*Du kan vise tankstationer, ladepunkter eller begge dele. Kører du kun elektrisk, slår du typisk **Vis tankstationer** fra.*
+
+Opret derefter et køretøj under **Indstillinger → Køretøjer & OBD2 → Mine køretøjer → Tilføj**, og vælg **Elektrisk** som drivlinje. Et elkøretøj bærer batterikapacitet (kWh), maksimal AC- og DC-ladeeffekt (kW) og dets stik (Type 2, CCS, CHAdeMO, Tesla, Schuko, Type 1, husstandsstik). Søgninger begrænses så til de ladepunkter, din bil reelt kan bruge.
+
+---
+
+## Sådan virker dataene
+
+<img src="guide/data-sources-location.jpg" width="340" alt="Nøglefelt til EV-opladning med appens delte standardnøgle">
+
+*Indstillinger → Datakilder & placering. Feltet **EV-opladning (OpenChargeMap)** rummer allerede en delt nøgle: opladning virker uden opsætning.*
+
+Appen forespørger OpenChargeMaps POI-API live for det område, du kigger på, og cacher resultatet, så det overlever offline.
+
+### Hvorfor du måske vil have din egen nøgle
+
+Den indbyggede nøgle deles af alle Sparkilo-brugere og er derfor hastighedsbegrænset som en fælles pulje. En personlig nøgle giver dig din egen kvote og lader OpenChargeMap se reel brug af sine data. Den er gratis:
+
+1. Opret en konto på [openchargemap.org](https://openchargemap.org).
+2. Åbn **My Profile → My Apps**.
+3. **Register an Application**, beskriv den kort, og API-nøglen (en UUID) udstedes straks.
+
+Indsæt den i EV-feltet. Den ligger i samme hardwarebaserede pengeskab som den tyske prisnøgle, forlader aldrig enheden og sendes kun til OpenChargeMap. Ryd feltet for at vende tilbage til den delte nøgle.
+
+### Nødløsningen der ligner en fejl
+
+Kan OpenChargeMap slet ikke nås, tegner appen et lille **indbygget demodatasæt** i stedet for et tomt kort. Ser du den samme håndfuld generiske ladepunkter i hver by, er det nødløsningen, der fortæller dig, at live-hentningen slog fejl — tjek forbindelse eller nøgle, og stol ikke på de nåle.
+
+### Giv tilbage
+
+OpenChargeMap vedligeholdes af sit fællesskab. Et manglende eller forkert ladepunkt rettes på [openchargemap.org](https://openchargemap.org), ikke i denne app — og rettelsen når derefter enhver OCM-baseret app, inklusive denne, ved næste hentning.
+
+---
+
+## Søg
+
+<img src="screenshots/map-ev-charging.png" width="340" alt="Kort i EV-tilstand med filterchips pr. stik">
+
+*EV-knappen i kortets bjælke skifter nålene fra brændstof til opladning. Nålefarven følger effekten: lyseblå AC, mørkeblå DC.*
+
+Vælg typen **EV** i kriteriearket og kør en radiussøgning. Tilgængelige filtre: stiktyper, minimum kW, og kun aktuelt ledige punkter dér, hvor operatøren melder live-status.
+
+---
+
+## Et ladepunkts detaljeside
+
+- **Stik** — type, antal og maksimal effekt for hvert
+- **Takst** — pr. kWh når operatøren offentliggør den (mange gør ikke)
+- **Netværk** — Ionity, Fastned, Tesla, …
+- **Tilgængelighed** — i realtid når den meldes
+- **Faciliteter** — mad, toiletter, indkøb (betyder mere, når man holder i 30 minutter)
+- **Åbningstider** — 24/7 eller operatørbestemt
+- **Anmeldelser** — fra OpenChargeMap-bidragydere
+
+---
+
+## Favoritter og registrering
+
+Ladepunkter kan gøres til favoritter præcis som tankstationer; på tværs og på tablet vises favoritter og advarsler side om side. Favoritkortet viser **kW pr. stik**, **hvor mange der er ledige lige nu** og **stiktyperne**.
+
+Prisadvarsler nytter kun lidt ved opladning, da de fleste operatører bruger faste kWh-takster. Ladesessioner registreres som tankninger: **fanen Brændstof → Tilføj**, med kWh i stedet for liter — de fodrer den samme statistik over pris pr. kilometer som forbrændingstankninger.
+
+---
+
+## Over grænser
+
+Ved opladning findes der bevidst **intet landefilter**. Kører du fra Tyskland til Frankrig, ser du begge landes infrastruktur på samme kort. Brændstofpriser er nationale datasæt; opladning er ét verdensomspændende datasæt, så reglen « én profil pr. land » gælder ikke her.
+
+---
+
+**Se også:** [Find tankstationer](User-da-Finding-Stations) · [Tankbog og forbrug](User-da-Fuel-And-Consumption)
+**Videre:** [Køretøjer og OBD2 →](User-da-Vehicles-And-OBD2)

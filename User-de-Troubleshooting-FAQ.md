@@ -1,137 +1,213 @@
-# Fehlerbehebung & FAQ
+# Fehlersuche & FAQ
 
-## "Keine Preise gefunden"
-
-1. **Land prüfen.** Einstellungen → Land. Ein für Deutschland gespeichertes Profil ruft die deutsche API auf; wenn du nach Frankreich reist, wechsle das Land. Die App unterstützt 17 Länder — stelle sicher, dass du das richtige gewählt hast.
-2. **Verbindung prüfen.** Offline → keine Live-Preise. Die App fällt auf die zwischengespeicherten letzten Preise zurück (rot als veraltet gekennzeichnet).
-3. **Länder-API-Ausfall.** Behörden-APIs sind manchmal nicht erreichbar. Versuche es in ein paar Minuten erneut. Prüfe [downdetector](https://downdetector.com) oder die Seite [GitHub Issues](https://github.com/fdittgen-png/tankstellen/issues).
-4. **Cache veraltet.** Zum Aktualisieren nach unten ziehen oder die Aktualisieren-Schaltfläche antippen. Die App versucht die API erneut.
-
-## Ich finde die Such-Schaltfläche nicht
-
-Die App hat eine einzelne zentrale **Such**-Schaltfläche in der unteren Navigationsleiste — er ist der einzige Suchauslöser über alle Tabs hinweg.
-
-- In jedem Tab → tippe ihn an, um in den Suchbereich zu springen.
-- In Suchergebnissen oder Kartenansicht → öffnet er das **Kriterien**-Blatt (Kraftstoff, Radius, Quelle).
-- Innerhalb des Kriterien-Blatts → ein erneutes Tippen **startet** die Suche.
-
-Die alten Schaltflächen "In der Nähe suchen" und "Entlang der Route suchen" innerhalb der Ergebnisliste wurden entfernt. Wenn die Schaltfläche ausgegraut aussieht, bist du meist im Routenmodus ohne eingetragenes Ziel.
-
-## Deutschland: "API-Key fehlt" oder "Ungültiger API-Key"
-
-- Du brauchst einen **kostenlosen** API-Key von [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/).
-- Das Key-Format ist eine UUID: `00000000-0000-0000-0000-000000000002`.
-- Füge ihn in **Einstellungen → API-Keys → Deutschland** ein.
-- Wenn es weiter fehlschlägt, wurde der Key evtl. durch starke Nutzung ratenbegrenzt. Der Dienst begrenzt pro Key — teile Keys nicht öffentlich.
-
-## Standort ist "unbekannt" oder GPS findet keinen Fix
-
-- Öffne die Android-Einstellungen → Standort → einschalten. Erteile der App die Berechtigung **Bei Nutzung**.
-- Drinnen? GPS kann drinnen keinen Fix bekommen. Geh nach draußen oder verwende die Postleitzahl-Suche.
-- Wenn die App sagt *"Nur grober Standort"* — aktiviere präzisen Standort in den Systemeinstellungen.
-
-## Routing ist langsam oder schlägt fehl
-
-- Der Routing-Dienst (OSRM) ist öffentlich und manchmal langsam.
-- Eine Mehrländer-Route kann **Teilergebnisse** streamen — das Banner oben zeigt, welche Länder noch antworten. Du kannst ein Ergebnis antippen, sobald es erscheint.
-- Erneut versuchen. Die App speichert die Polylinie zwischen, sodass der zweite Versuch meist sofort ist.
-- Wenn du dauerhaft Timeouts siehst, melde ein Issue mit Start/Ziel.
-
-## OBD2-Adapter verbindet nicht
-
-**Beim Scannen wird nichts gefunden:**
-
-- Die Auto-Zündung muss **an** sein (Zubehör oder Run, nicht aus). Laufender Motor geht.
-- Die Adapter-LED muss an und konstant leuchten (bei den meisten Modellen blau). Wenn sie blinkt oder aus ist, neu einstecken.
-- Bluetooth muss am Telefon aktiviert sein.
-- Android 12+: Hast du **Bluetooth-Scan** und **Bluetooth-Verbindung** erteilt? Öffne Android-Einstellungen → Apps → Sparkilo → Berechtigungen.
-- Android 11-: Die App benötigt die Berechtigung **Standort**, um BLE-Geräte aufzuzählen (eine OS-Eigenheit — die App zeichnet dafür nie deinen Standort auf).
-
-**Adapter sichtbar, aber Verbindung schlägt fehl:**
-
-- Fehler *"Reagiert nicht"* — billiger Klon. 30 s warten, erneut versuchen. Versuche, den Motor kurz vollständig zu starten.
-- Fehler *"Protokoll-Init fehlgeschlagen"* — gefälschter ELM327-Chip. Probiere ein anderes Adaptermodell; der vLinker FS ist eine zuverlässige günstige Option.
-- Fehler *"Berechtigung verweigert"* — in den Systemeinstellungen erneut erteilen; manche Android-Versionen vergessen Bluetooth-Berechtigungen nach einem Neustart.
-
-**Verbindet, aber Kilometerstand zeigt 0 oder falsch:**
-
-- Dein Auto stellt evtl. PID A6 nicht bereit. Die App versucht es mit PID 31 und herstellerspezifischem Mode 22 (VIN-basiert) erneut.
-- Manche älteren europäischen Autos (vor 2008) geben den Kilometerstand über OBD2 gar nicht heraus. Du musst ihn eintippen.
-
-## Auto-Aufzeichnung hat nicht ausgelöst
-
-Auto-Aufzeichnung erfordert:
-
-1. **Adapter mit einem Fahrzeug gekoppelt** — das erste manuelle Pairing erstellt die Zuordnung.
-2. **Auto-Aufzeichnung aktiviert** in Einstellungen → OBD2 → Auto-Aufzeichnung.
-3. **Telefon-Bluetooth an**, ohne dass die System-Akku-Optimierung die App killt.
-
-> **iOS:** Das vom Betriebssystem nötige Hintergrund-Wakeup für "Auto-Verbindung beim Einschalten des Adapters" ist noch in Arbeit (#1542). Bis dahin starten iOS-Nutzer Trajets manuell aus dem Tab Trajets. Android beherrscht heute den vollständigen freihändigen Ablauf.
-
-## Das PiP-Overlay zeigt das Preis-Layout nicht an
-
-Das Annäherungs-Overlay löst nur aus, während ein **Trajet aufzeichnet** *und* du innerhalb von `profile.approachRadiusKm` (Standard 1 km) einer Tankstelle bist. Wenn du verifizieren willst, dass die Oberfläche korrekt umschaltet, ohne zu fahren, öffne **Einstellungen → Datenschutz-Dashboard → Annäherungs-Overlay testen** — die Schaltfläche pusht einen synthetischen Im-Radius-Zustand für 30 s. Siehe [Verbrauch & OBD2 → Annäherungs-Overlay](User-de-Consumption-And-OBD2#approach-overlay) für die vollständige Einrichtung.
-
-## Benachrichtigungen für Preisalarme lösen nicht aus
-
-- Systembenachrichtigungen aktiviert? Android-Einstellungen → Apps → Sparkilo → Benachrichtigungen → **Zulassen**.
-- Telefon im Ultra-Energiesparmodus? Aggressive Android-Energiesparer killen den WorkManager. Whitelist die App: Einstellungen → Akku → *nicht eingeschränkt*.
-- Telefon war zum geplanten Prüfzeitpunkt offline. Die Prüfung läuft im nächsten Netzwerkfenster.
-- Der Preis ist tatsächlich noch nicht unter den Schwellenwert gefallen.
-
-## Home-Screen-Widget aktualisiert sich nicht
-
-- Android begrenzt Widget-Aktualisierungen auf mindestens alle ~30 Min. Das ist Systemrichtlinie.
-- Das Widget nutzt denselben Cache wie die App. Tippe **am Widget selbst auf das Aktualisieren-Symbol** — das lädt Preise im Hintergrund neu, ohne die App zu öffnen.
-- Das Antippen des Widgets öffnet die richtige Tankstelle, ob die App per Kaltstart geöffnet wird oder bereits warm im Speicher liegt; wenn nicht, melde ein Issue mit deinem Telefonmodell und der Android-Version.
-
-## EV-Favoriten und -Alarme überlappen im Querformat
-
-Auf Querformat-Telefonen und Tablets (Breite ≥ 600 dp) zeigt der Favoriten-Bildschirm die Favoritenliste und die Alarme-Liste **nebeneinander** mit einer vertikalen Trennlinie. In diesem Layout gibt es keinen Tab-Umschalter, weil beide Bereiche gleichzeitig sichtbar sind. Drehe zurück ins Hochformat, falls du den Tab-Umschalter bevorzugst.
-
-## "Fehlerprotokoll speichern" schreibt die Datei nicht
-
-- Die Schaltfläche befindet sich in **Einstellungen → Datenschutz-Dashboard** (früher hieß sie "Kopieren" — jetzt "Speichern" und schreibt tatsächlich nach Downloads).
-- Prüfe, ob du beim ersten Speichern die Dateizugriffsberechtigung erteilt hast.
-- Falls das Speichern fehlschlägt, fällt die App auf das Kopieren in die Zwischenablage zurück, damit die Aktion nie still nichts tut.
-
-## App stürzt beim Start ab
-
-- Prüfe **Einstellungen → Cache leeren** (über die Android-Systemeinstellungen).
-- Wenn der Absturz anhält, melde ein Issue mit: Android-Version, Telefonmodell, App-Version (aus Einstellungen → Über) und dem jüngsten Crash-Report (die App bietet beim nächsten Start **Speichern** an — die Datei liegt in Downloads).
-
-## Wie sichere ich meine Daten?
-
-**Einstellungen → Datenschutz-Dashboard → Alle meine Daten exportieren** → ein ZIP (eine JSON pro Kategorie plus eine GPX pro Fahrt), geschrieben in den öffentlichen **Downloads**-Ordner. Verwahre es sicher. Bei einer Neuinstallation *Importieren* auf demselben Bildschirm.
-
-TankSync-Nutzer müssen das nicht tun — die Daten liegen auf deiner Supabase-Instanz. Beachte, dass Trajets nur synchronisieren, wenn du zusätzlich **Trajets synchronisieren** in den TankSync-Einstellungen aktiviert hast (es ist Opt-in).
-
-## Die Karte zeigt graue / leere Kacheln
-
-- Passiert sporadisch bei schwachen Verbindungen.
-- Wische nach unten, um die Karte zu aktualisieren.
-- Wenn es nach Schließen und erneutem Öffnen der App weiterhin auftritt, ratenbegrenzen die OpenStreetMap-Kachelserver evtl. gerade; versuch es in ein paar Minuten erneut.
-
-## Wie übe ich meine DSGVO-Rechte aus / lösche alles?
-
-Alles geht direkt in der App — keine Support-Anfrage nötig. Ausgangspunkt ist **Einstellungen → Datenschutz-Dashboard**:
-
-- **Einsehen** jeder Kategorie, die die App speichert (und jeder Server-Zeile, wenn TankSync verbunden ist).
-- **Alle meine Daten exportieren** → ein ZIP mit jeder Kategorie (Favoriten, Alarme, Profile, Routen, Preisverlauf, Fahrzeuge, Tankvorgänge, Fahrten + GPX, Baselines, Service-Erinnerungen, Ladeprotokolle, Einwilligungsprotokoll) plus jeder Server-Tabelle.
-- **Alle Daten löschen** → löscht **alles** auf dem Gerät — einschließlich Fahrten, Baselines, Caches, Fehler-Traces, API-Keys und Tokens — und versetzt die App in den Zustand des ersten Starts zurück. Irreversibel.
-- Wenn du TankSync verwendest, lösche **zuerst** die Serverseite: **TankSync → Datentransparenz → Konto löschen** entfernt jede Zeile, die dir gehört, in einer Transaktion — einschließlich des Kontos selbst und einer verknüpften E-Mail — und sagt dir, falls eine Tabelle nicht gelöscht werden konnte. **Alle synchronisierten Trajets vergessen** säubert nur die Fahrtzeilen.
-- **Einwilligung widerrufen** jederzeit in **Einstellungen → Datenschutz & Daten** — die App beendet die Verarbeitung sofort.
-
-Alle Details, einschließlich des Beschwerderechts bei einer Aufsichtsbehörde: [Datenschutz, Profile & Sync → Deine Rechte nach DSGVO](User-de-Privacy-Profiles-Sync#deine-rechte-nach-dsgvo) und die [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/).
-
-## Kann ich die App offline nutzen?
-
-Teilweise. Favoriten funktionieren offline (zuletzt bekannte Preise werden angezeigt). Suchen erfordern einen Netzwerkaufruf — neue Tankstellen kannst du ohne nicht entdecken. Karten cachen Kacheln, die du kürzlich angeschaut hast, sodass besuchte Gegenden laden.
+Grob danach sortiert, wie oft es tatsächlich vorkommt.
 
 ---
 
-## Weitere Hilfe
+## Zuerst: prüfe deine Version
 
-- **Bug melden:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — verwende die Bug-Report-Vorlage. Hänge das gespeicherte Fehlerprotokoll aus dem Datenschutz-Dashboard an.
-- **Feature anfragen:** Feature-Request-Vorlage oder zuerst in [Discussions](https://github.com/fdittgen-png/tankstellen/discussions) diskutieren.
-- **Datenschutz-Fragen:** siehe die [Datenschutzerklärung v3, 29. August 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/) oder schreibe dem Entwickler an fdittgen@gmail.com.
+<img src="guide/about-1.jpg" width="340" alt="Über-Bildschirm mit Version und Build-Nummer">
+
+*Einstellungen → Über. Nenne in jedem Bericht **beide** Angaben.*
+
+Ein großer Teil der „geht immer noch nicht"-Meldungen ist ein Store-Rollout, der das Gerät noch nicht erreicht hat. Ist die Build-Nummer älter als das Release mit der Korrektur, gibt es nichts zu debuggen.
+
+---
+
+## „Keine Preise gefunden"
+
+1. **Prüfe das Land im Profil.** Ein deutsches Profil ruft die deutsche Schnittstelle auf; in Frankreich findet es nichts. Einstellungen → Profile & Region → Region.
+2. **Deutschland: ist der API-Schlüssel gesetzt?** Einstellungen → Datenquellen & Standort — ein rotes Kreuz bei *Kraftstoffpreise (Tankerkoenig)* ist die Antwort.
+3. **Bist du offline?** Live-Preise brauchen einen Netzaufruf. Zwischengespeicherte Preise werden weiter gezeigt, als veraltet gekennzeichnet.
+4. **Anbieterausfall.** Nationale Open-Data-Dienste fallen aus. In ein paar Minuten erneut versuchen.
+5. **Veralteter Cache.** Zum Aktualisieren ziehen oder das Aktualisierungssymbol antippen.
+
+---
+
+## Deutschland: „API-Schlüssel fehlt" oder „Ungültiger Schlüssel"
+
+- Kostenlosen Schlüssel bei [creativecommons.tankerkoenig.de](https://creativecommons.tankerkoenig.de/) holen; es ist eine UUID.
+- In **Einstellungen → Datenquellen & Standort → Kraftstoffpreise (Tankerkoenig)** einfügen.
+- Immer noch Fehler? Der Schlüssel kann limitiert sein. Schlüssel gelten pro Nutzer — niemals veröffentlichen oder teilen.
+
+---
+
+## Ich finde den Such-Button nicht
+
+Es gibt genau einen: den erhabenen grünen Button in der Mitte der unteren Leiste. Aus jedem Tab öffnet er den Kriterien-Dialog; im Dialog führt ein zweiter Tipp die Suche aus. Sieht er ausgegraut aus, bist du im **Routenmodus ohne Ziel**.
+
+---
+
+## Standort ist „unbekannt" oder GPS findet nichts
+
+- Der System-Standort muss an sein, mit **Bei Nutzung** für die App.
+- GPS funktioniert nicht in Gebäuden. Nach draußen gehen oder eine **Heimat-Postleitzahl** im Profil setzen und nach Gebiet suchen.
+- „Nur ungefährer Standort" — genauen Standort in den Systemberechtigungen aktivieren.
+
+---
+
+## Routing ist langsam oder scheitert
+
+- OSRM ist ein kostenloser öffentlicher Dienst und manchmal langsam.
+- Ein Mehrländer-Korridor **streamt Teilergebnisse**; das Banner nennt die noch antwortenden Anbieter, und du kannst ein Ergebnis antippen, bevor der Rest da ist.
+- Erneut versuchen — die Linie ist zwischengespeichert, der zweite Versuch ist meist sofort da.
+
+---
+
+## OBD2-Adapter verbindet nicht
+
+**Beim Scan wird nichts gefunden**
+
+- Zündung muss **an** sein (Zubehör oder Fahrstellung). Motor laufen lassen ist in Ordnung, Zündung aus nicht.
+- Die Adapter-LED sollte stetig leuchten. Blinkt oder dunkel → neu einstecken.
+- Telefon-Bluetooth an.
+- Android 12+: **Bluetooth-Suche** und **Bluetooth-Verbindung** erlauben.
+- Bis Android 11: Das System verlangt **Standort**, um Bluetooth-Geräte aufzulisten. Plattformregel, kein Tracking.
+
+**Gefunden, aber die Verbindung scheitert**
+
+- *„Reagiert nicht"* — billiger Klon. 30 s warten und erneut versuchen; den Motor kurz zu starten hilft oft.
+- *„Protokoll-Init fehlgeschlagen"* — gefälschter ELM327-Chip. Anderes Modell probieren; vLinker FS ist die zuverlässige günstige Wahl.
+- *„Berechtigung verweigert"* — in den Systemeinstellungen neu erteilen; manche Android-Builds vergessen Bluetooth-Rechte nach einem Neustart.
+
+**Verbindet, bricht dann während der Fahrt ab**
+
+Nutze **Verbindung zurücksetzen** in der Adapter-Karte des Fahrzeugs — sie wiederholt den Handshake, ohne die Kopplung zu vergessen. Passiert es weiter, schalte **Einstellungen → Fahren & Verbrauch → OBD2-Debug-Protokoll** ein, fahre einmal, exportiere das XML-Protokoll und hänge es an ein Issue. Danach wieder ausschalten.
+
+**Der Kilometerstand ist 0 oder falsch**
+
+Dein Auto liefert womöglich kein PID A6. Die App versucht PID 31 und herstellerspezifischen Modus 22. Manche europäischen Autos vor 2008 liefern gar keinen Kilometerstand über OBD2 — dann mit jeder Tankfüllung eintippen.
+
+---
+
+## Die automatische Aufzeichnung hat nicht ausgelöst
+
+Sie braucht alles davon:
+
+1. Einen **an ein Fahrzeug gekoppelten** Adapter.
+2. **Automatische Aufzeichnung** für dieses Fahrzeug an.
+3. Die Standortfreigabe **„Immer zulassen"**.
+4. Bluetooth an und keine Akku-Optimierung, die die App killt.
+
+Prüfe auch die **Startgeschwindigkeit** im Fahrzeug-Editor — ein kurzes Kriechen aus dem Parkhaus erreicht sie vielleicht nie.
+
+> **iOS:** Das systemseitige Aufwecken für „verbinden, sobald der Adapter Strom bekommt" gibt es noch nicht ([#1542](https://github.com/fdittgen-png/tankstellen/issues/1542)). Unter iOS Fahrten manuell starten.
+
+---
+
+## Mein Verbrauchswert sieht falsch aus
+
+Arbeite es in dieser Reihenfolge ab:
+
+1. **Öffne die Fahrt und lies die Karte zur OBD2-Kommunikationsgesundheit.** Liegt die Abdeckung deutlich unter 100 %, wurden Lücken mit GPS-Schätzungen gefüllt und der Fahrtdurchschnitt ist eine Mischung, keine Messung.
+2. **Sieh dir den Tank-Bericht im Fahrten-Tab an.** Sagt er, die Schätzungen lägen *n* % über oder unter der Zapfsäulen-Wahrheit, weiß die App es bereits und hat sich gerade korrigiert — erwarte Bewegung bei den nächsten Fahrten.
+3. **Prüfe den Tankinhalt** am Fahrzeug. Ein falscher Wert erzeugt monatelang plausible, aber falsche Reichweiten.
+4. **Prüfe deine Kilometerstände.** Verbrauch ist Liter ÷ Kilometer, und die Kilometer sind vollständig deine Eingabe.
+5. **Prüfe, ob du „Voller Tank" gesetzt hast.** Nur Voll-zu-voll-Fenster können etwas kalibrieren.
+6. **Prüfe das Genauigkeits-Badge** im Kraftstoff-Tab. *Niedrig* heißt, dass noch nichts das Modell verankert hat — der Wert ist eine Modellausgabe, und das sagt er auch.
+
+Hintergrund: [Wie Sparkilo funktioniert → Wie aus einem Liter eine Zahl wird](User-de-How-It-Works#wie-aus-einem-liter-eine-zahl-wird).
+
+---
+
+## „Wir haben eine Lücke von X Litern gefunden"
+
+Du hast mehr getankt, als deine aufgezeichneten Fahrten erklären. Beantworte die beiden Fragen des Abgleichs: eine fehlende oder vertippte Tankfüllung bekommt einen **Korrektureintrag**, eine nicht aufgezeichnete Fahrt eine **virtuelle Fahrt**. Beides ist danach bearbeitbar. Ungeklärt verzerrt es die Kalibrierung, zwei Tipps lohnen sich also. Siehe [Tankbuch & Verbrauch](User-de-Fuel-And-Consumption#wenn-die-zahlen-nicht-aufgehen).
+
+---
+
+## Die Bild-in-Bild-Kachel zeigt keinen Preis
+
+Das Annäherungs-Overlay löst nur aus, während eine **Fahrt aufgezeichnet wird** *und* du im Annäherungsradius bist. Zum Prüfen ohne Fahrt: **Einstellungen → Entwicklerwerkzeuge → Annäherungs-Overlay testen** setzt 30 Sekunden lang einen synthetischen Zustand.
+
+---
+
+## Preisalarm-Benachrichtigungen kommen nicht an
+
+- Sind Systembenachrichtigungen für die App erlaubt?
+- Akkusparer: Androids aggressive Modi töten Hintergrundarbeit. Stelle die App auf **nicht eingeschränkt**.
+- Das Telefon war zum geplanten Zeitpunkt vielleicht offline; die Prüfung läuft im nächsten Netzfenster.
+- Vielleicht hat der Preis die Schwelle schlicht nicht unterschritten.
+- Der Stempel **Letzte Prüfung** unten auf dem Alarmbildschirm sagt dir, ob die Aufgabe überhaupt läuft. Alter Stempel + null Treffer = das System killt sie.
+
+---
+
+## Das Startbildschirm-Widget ist veraltet
+
+- Android begrenzt Widget-Aktualisierungen auf etwa alle 30 Minuten; das ist Systempolitik.
+- Tippe das **Aktualisierungssymbol auf dem Widget** — es holt Preise, ohne die App zu öffnen.
+- Aussehen und Inhaltsvariante sind pro Profil unter **Einstellungen → Einheiten & Darstellung**.
+
+---
+
+## Die Karte zeigt graue oder leere Kacheln
+
+- Meist eine schwache Verbindung; zum Aktualisieren wischen.
+- Hält es an, limitieren die Kachelserver vielleicht — in ein paar Minuten erneut versuchen.
+- Probiere **Einstellungen → Datenschutz & Daten → Kartenkacheln über den Sparkilo-Proxy** umzuschalten; die beiden Wege scheitern unabhängig voneinander.
+
+---
+
+## Das Scannen von Zapfsäule oder Beleg liest nichts
+
+- Der **F-Droid**-Build hat gar kein Scannen — Texterkennung auf dem Gerät steckt nur in den Play-/App-Store-Builds. Dort die Tankfüllung von Hand tippen.
+- Blendung auf dem Zapfsäulendisplay ist die häufigste Ursache. Abschatten, gerade davorstellen, die Ziffern formatfüllend aufnehmen.
+- Liest es die Beschriftungen, aber nicht die Zahlen, nutze **Scanfehler melden**, damit der Ausschnitt zur Verbesserung dient.
+
+---
+
+## Die App startet sehr langsam
+
+Schalte **Startup-Trace** ein (Funktionen & Nutzungsmodus → Entwickler & experimentell), starte neu und öffne die **Entwicklerwerkzeuge**. Der Wasserfall nennt die langsame Phase; exportiere ihn und hänge ihn an ein Issue.
+
+<img src="guide/developer-tools-2.jpg" width="340" alt="Startup-Trace als Wasserfall mit Zeiten je Phase">
+
+*Jeder Balken ist eine Initialisierungsphase mit ihrer Dauer — ein langsamer Start ist keine Vermutung mehr.*
+
+---
+
+## Die App stürzt beim Start ab
+
+- Cache über die App-Einstellungen des Geräts leeren.
+- Hält es an, ein Issue anlegen mit Android-Version, Telefonmodell, App-Version **und Build-Nummer** aus Einstellungen → Über und dem gespeicherten Fehlerprotokoll (die App bietet es beim nächsten Start an; die Datei landet in den Downloads).
+
+---
+
+## Wie sichere ich meine Daten?
+
+**Einstellungen → Sicherung & Wiederherstellung → Sicherung exportieren** schreibt eine ZIP in die Downloads; die Wiederherstellung bietet Zusammenführen oder Ersetzen. Für einen maschinenlesbaren Datenexport stattdessen **Alle meine Daten exportieren** im Datenschutz-Dashboard.
+
+TankSync ist **keine** Sicherung — es spiegelt ausgewählte Kategorien, und Fahrten nur, wenn du auch die Fahrten-Synchronisierung eingeschaltet hast.
+
+---
+
+## Wie lösche ich alles?
+
+- **Gerät:** Datenschutz-Dashboard → **Alles löschen**. Unwiderruflich.
+- **Server (TankSync):** die Serverseite **zuerst** löschen — Synchronisierung & Konto → Datentransparenz → **Konto löschen** entfernt jede dir gehörende Zeile in einer Transaktion und nennt jede Tabelle, die nicht gelöscht werden konnte.
+
+Details: [Datenschutz, Daten & Sync → Deine Rechte](User-de-Privacy-Profiles-Sync#deine-rechte-nach-der-dsgvo).
+
+---
+
+## Kann ich die App offline nutzen?
+
+Teilweise. Favoriten zeigen ihre letzten bekannten Preise, kürzlich betrachtete Kartenkacheln sind zwischengespeichert, und Tankfüllungen und Fahrten sind vollständig lokal. Neue Stationen zu entdecken braucht einen Netzaufruf.
+
+---
+
+## Wo ist der Kraftstoff- oder Fahrten-Tab hin?
+
+Sie gehören zu den Nutzungsmodi **Mittel** und **Voll**. Ist einer verschwunden, hat eine Voreinstellung oder ein Einzelschalter ihn ausgeschaltet: Einstellungen → Funktionen & Nutzungsmodus → Verbrauch.
+
+---
+
+## Mehr Hilfe
+
+- **Fehler:** [github.com/fdittgen-png/tankstellen/issues](https://github.com/fdittgen-png/tankstellen/issues) — die Bug-Report-Vorlage nutzen und das gespeicherte Fehlerprotokoll anhängen.
+- **Ideen:** die Feature-Request-Vorlage oder zuerst [Discussions](https://github.com/fdittgen-png/tankstellen/discussions).
+- **Datenschutzfragen:** die [Datenschutzerklärung](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/) oder fdittgen@gmail.com.
+
+---
+
+**Zurück zu:** [Benutzerhandbuch-Startseite](User-de-Home)

@@ -1,36 +1,63 @@
 # Sparkilo — Brugervejledning (Dansk)
 
-> ℹ️ *Denne side kan halte lidt bagefter de fuldt opdaterede engelske, tyske og franske versioner. De aktuelle facts gælder dog også her: 17 lande, 23 sprog, den centrale Søg-knap i en bundlinje med fanerne Favoritter · Kort · Søg · Brændstof · Ture, Carbon-dashboardet, brændstofomkostningsberegneren og radius-alarmer.*
+> *Betal mindre pr. liter. Brænd færre af dem pr. kilometer. Se præcis hvad det kostede.*
 
-> *Betal mindre pr. liter. Brænd færre af dem pr. kilometer. Se præcis, hvad du brugte.*
+Sparkilo er en gratis open source-app, der **sænker driftsomkostningerne for din bil**. Ingen konto, ingen reklamer, ingen sporing, ingen Google Play Services. Alt appen ved om dig bliver på telefonen, indtil du selv slår noget andet til.
 
-Sparkilo er en gratis open source-app, der **sænker driftsomkostningerne for din bil** — helt uden konto. Den arbejder på tre fronter:
+<img src="guide/search-results.jpg" width="340" alt="Søgeresultater med live-priser for det aktive brændstof">
 
-1. **Betal mindre ved pumpen** — live-prissammenligning på brændstof i **17 lande**, rute-bevidst "Bedste stop"-planlægning, prisalarmer og 30-dages prishistorik.
-2. **Brænd mindre bag rattet** — optag ture med blot din telefons GPS (ingen hardware nødvendig), eller tilslut en hvilken som helst ELM327-kompatibel OBD-II-adapter for live-coaching, scorer pr. tur og de øjeblikke, der spildte brændstof.
-3. **Se hvad du faktisk brugte** — tankningslog (manuel, kvitterings-OCR, OCR af pumpedisplay eller automatisk import ved OBD-II-frakobling), fuld turhistorik med pris pr. tur, CO₂-oversigt og brændstofbudgetprognoser.
-
-Privacy-first, GDPR-kompatibel, ingen reklamer, ingen trackere. Ingen Google Play Services. Ingen Firebase. Dine data ligger på din telefon — en søgning sender kun sine koordinater til landets priskilde, kortet henter fliser, og alt andet (cloudsynkronisering, diagnostik) er tilvalg. Du kan eksportere og slette alt direkte i appen.
-
-<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Hent på Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
-</a>
+*Den skærm du kommer til at bruge mest: live-priser i nærheden, billigst først, med den officielle åbne datakilde navngivet øverst.*
 
 ---
 
-## Hvad er der i denne brugervejledning
+## De tre spareniveauer
+
+Hele appen er bygget om én idé: **en bil koster penge på tre uafhængige måder, og hver af dem kræver sit eget værktøj.**
+
+| Niveau | Spørgsmålet det besvarer | Hvor det bor |
+|---|---|---|
+| **1. Prisen** | *Hvor er brændstof billigst lige nu?* | Søgning, Kort, Favoritter, Advarsler, Ruter |
+| **2. Forbruget** | *Hvor mange liter pr. 100 km, og hvorfor?* | Ture, øko-coaching, OBD2 |
+| **3. Sandheden** | *Hvad betalte jeg reelt, og er appens skøn ærligt?* | Fanen Brændstof, tankninger, forbrugsstatistik |
+
+Niveau 1 sparer allerede penge og kræver intet ud over appen. Niveau 2 og 3 kræver dine tankninger; niveau 2 bliver markant skarpere med en billig OBD2-adapter. Hvor langt du går, bestemmer du selv — se [Sådan fungerer Sparkilo](User-da-How-It-Works).
+
+---
+
+## Hvad vejledningen indeholder
+
+**Start her**
 
 | Side | Hvad du lærer |
 |---|---|
-| [Kom godt i gang](User-da-Getting-Started) | Installer, vælg dit land, konfigurer appen ved første start |
-| [Find tankstationer](User-da-Finding-Stations) | Den centrale søge-FAB, kortvisning, filtre, widget til startskærmen |
-| [Favoritter og alarmer](User-da-Favorites-And-Alerts) | Gem tankstationer, sæt prisgrænser, opdelt liggende layout |
-| [Ruteplanlægning](User-da-Route-Planning) | "Bedste stop" langs ruten, streaming af delresultater |
-| [EV-opladning](User-da-EV-Charging) | Find ladestandere, filtrer efter stik og effekt |
-| [Forbrug og OBD2](User-da-Consumption-And-OBD2) | GPS-baserede ture, OBD2-turoptagelse, PiP-overlay, automatisk optagelse, tilnærmelsesoverlay |
-| [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions) | 30-dages diagrammer, anbefalinger om "bedste tid at tanke" |
-| [Privatliv, profiler og synkronisering](User-da-Privacy-Profiles-Sync) | Multi-profil, GDPR-samtykke, TankSync (tilvalg), GDPR-rettigheder: eksportér og slet alt direkte i appen |
-| [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Ingen priser vises? Fejl i API-nøgle? OBD2 vil ikke forbinde? |
+| [Kom godt i gang](User-da-Getting-Started) | Installation, samtykke ved første start, land og sprog, brugstilstand, første søgning |
+| [Sådan fungerer Sparkilo](User-da-How-It-Works) | Begreberne bag det hele: profiler, brugstilstande, én kilde pr. land, hvor dine data bor, hvordan en liter bliver til et tal |
+
+**Find billigt brændstof (niveau 1)**
+
+| Side | Hvad du lærer |
+|---|---|
+| [Find tankstationer](User-da-Finding-Stations) | Den centrale Søg-knap, kriterierne, at læse et stationskort, detaljen, kortet, tankstationsradaren |
+| [Ruteplanlægning](User-da-Route-Planning) | De billigste stop på ruten, grænseoverskridende korridorer, de fire strategier |
+| [Favoritter og advarsler](User-da-Favorites-And-Alerts) | Gemte stationer, stations- og zoneadvarsler, hvordan baggrundstjekket faktisk opfører sig |
+| [Elopladning](User-da-EV-Charging) | Ladepunkter via OpenChargeMap, stik, effektfiltre |
+| [Prishistorik og forudsigelser](User-da-Price-History-And-Predictions) | Den lokale 30-dages historik, « bedste tidspunkt at tanke » og hvad algoritmen bevidst *ikke* gør |
+
+**Brug mindre og vid hvad det kostede (niveau 2 og 3)**
+
+| Side | Hvad du lærer |
+|---|---|
+| [Køretøjer og OBD2](User-da-Vehicles-And-OBD2) | Køretøjsmodellen, tankstørrelsen, flex-fuel, parring, basisliniekalibrering, regler vs fuzzy |
+| [Tankbog og forbrug](User-da-Fuel-And-Consumption) | Tankninger, tankniveau, tankrapport, præcisionsniveauer, pris pr. km pr. brændstof |
+| [Ture og øko-coaching](User-da-Trips-And-Coaching) | Optagelse med GPS eller OBD2, turdetaljen, kørescore, CO₂-oversigt |
+
+**Opslag**
+
+| Side | Hvad du lærer |
+|---|---|
+| [Indstillingsoversigt](User-da-Settings-Reference) | Hver skærm i træet med to niveauer, med den driftsmæssige konsekvens af hver kontakt |
+| [Privatliv, data og synkronisering](User-da-Privacy-Profiles-Sync) | Samtykker, privatlivsoversigt, TankSync, sikkerhedskopi, dine GDPR-rettigheder |
+| [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Intet fundet? Adapteren vil ikke forbinde? Widget står stille? |
 
 ---
 
@@ -38,19 +65,16 @@ Privacy-first, GDPR-kompatibel, ingen reklamer, ingen trackere. Ingen Google Pla
 
 🇩🇪 Tyskland · 🇫🇷 Frankrig · 🇦🇹 Østrig · 🇪🇸 Spanien · 🇮🇹 Italien · 🇩🇰 Danmark · 🇵🇹 Portugal · 🇱🇺 Luxembourg · 🇸🇮 Slovenien · 🇬🇧 Storbritannien · 🇦🇷 Argentina · 🇦🇺 Australien · 🇲🇽 Mexico · 🇰🇷 Sydkorea · 🇨🇱 Chile · 🇬🇷 Grækenland · 🇷🇴 Rumænien
 
-Priserne hentes fra hvert lands officielle offentlige open data-kilde. Tyskland kræver en gratis API-nøgle (fra [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)); de øvrige virker uden videre.
+Hvert land betjenes af **sin egen officielle offentlige åbne datakilde** — aldrig af én samlet aggregator. Tyskland kræver en gratis API-nøgle fra [tankerkoenig.de](https://creativecommons.tankerkoenig.de/); alle andre virker med det samme. Hvorfor det betyder noget for det, du ser på skærmen: [Sådan fungerer Sparkilo](User-da-How-It-Works#én-datakilde-pr-land).
 
-Appen er også oversat til **23 sprog** — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — og vælger automatisk det rigtige ud fra dit systemsprog.
+Brugerfladen er oversat til **23 sprog** (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv) og følger dit systemsprog.
+
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Hent den på Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/da_badge_web_generic.png" height="80"/>
+</a>
 
 ---
 
-## Første gang? Start her
+**Videre:** [Kom godt i gang →](User-da-Getting-Started)
 
-1. Installer appen fra Play Butik eller en direkte APK.
-2. Accepter GDPR-/privatlivssamtykket (vises ved første start).
-3. Vælg dit land (registreres automatisk fra systemsproget).
-4. Indtast de nødvendige API-nøgler (Tyskland).
-5. Tryk på den **centrale søge-FAB** i bundlinjen for at finde den billigste tankstation i nærheden.
-6. *(Valgfrit, men her vokser besparelserne for alvor)* — åbn fanen **Forbrug** og begynd at optage ture. Du behøver kun en OBD2-adapter på profilen Fuld; profilen Medium optager ture med blot telefonens GPS.
-
-Fortsæt med [Kom godt i gang →](User-da-Getting-Started)
+> **Om skærmbillederne.** Alle skærmbilleder i denne vejledning kommer fra én enhed, hvor appen kører på **fransk**, mod den franske live-priskilde. Brugerfladen er fuldt lokaliseret — dine skærme har samme opbygning med dit eget sprogs ord.

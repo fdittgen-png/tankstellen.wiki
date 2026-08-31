@@ -1,34 +1,63 @@
-# Sparkilo — Guide utilisateur (Français)
+# Sparkilo — Guide de l'utilisateur (Français)
 
-> *Payez moins le litre. Brûlez-en moins au kilomètre. Voyez exactement ce que vous avez dépensé.*
+> *Payer moins au litre. En brûler moins au kilomètre. Voir exactement ce que ça a coûté.*
 
-Sparkilo est une application gratuite et open-source pour **réduire le coût d'usage de votre voiture** — et sans aucun compte. Elle agit sur trois fronts :
+Sparkilo est une application libre et gratuite qui **réduit le coût d'usage de votre voiture**. Pas de compte, pas de publicité, pas de traceurs, pas de Google Play Services. Tout ce que l'application sait de vous reste sur votre téléphone tant que vous n'activez rien d'autre.
 
-1. **Payer moins à la pompe** — comparaison des prix carburants en temps réel sur **17 pays**, recharge VE comprise, planification d'itinéraire avec « meilleurs arrêts », alertes de prix et un historique sur 30 jours.
-2. **Brûler moins au volant** — enregistrez vos trajets avec le simple GPS du téléphone (aucun matériel requis) ou branchez n'importe quel adaptateur OBD-II compatible ELM327 pour un coaching en direct, des scores par trajet et la mise en évidence des moments qui ont gaspillé du carburant.
-3. **Voir ce que vous avez réellement dépensé** — un journal des pleins (saisie, scan de l'afficheur de pompe, ou scan du ticket), des statistiques de consommation et de coût, un carnet de trajets complet et un tableau de bord Carbone pour le coût et le CO₂.
+<img src="guide/search-results.jpg" width="340" alt="Résultats de recherche avec les prix en direct pour le carburant actif">
 
-Privacy-first, conforme au RGPD, sans publicité, sans traceurs. Pas de Google Play Services. Pas de Firebase. Pas de compte. Vos données vivent sur votre téléphone — une recherche n'envoie que ses coordonnées à la source de prix du pays, la carte charge des tuiles, et tout le reste (synchronisation cloud, diagnostics) est opt-in. Vous pouvez tout exporter et tout supprimer depuis l'application.
-
-<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
-  <img alt="Disponible sur Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"/>
-</a>
+*L'écran que vous verrez le plus : les prix en direct près de vous, les moins chers d'abord, avec la source officielle en open data nommée en haut.*
 
 ---
 
-## Contenu de ce guide utilisateur
+## Les trois niveaux d'économie
 
-| Page | Ce que vous y apprendrez |
+Toute l'application est bâtie sur une idée : **une voiture coûte de l'argent de trois façons indépendantes, et chacune demande un outil différent.**
+
+| Niveau | La question posée | Où ça vit |
+|---|---|---|
+| **1. Le prix** | *Où le carburant est-il le moins cher en ce moment ?* | Recherche, Carte, Favoris, Alertes, Itinéraires |
+| **2. La consommation** | *Combien de litres aux 100 km, et pourquoi ?* | Trajets, éco-coaching, OBD2 |
+| **3. La vérité** | *Qu'ai-je réellement payé, et l'estimation de l'app est-elle honnête ?* | Onglet Carburant, pleins, statistiques de consommation |
+
+Le niveau 1 fait déjà économiser et ne demande rien de plus que l'application. Les niveaux 2 et 3 demandent vos pleins ; le niveau 2 devient nettement plus précis avec un adaptateur OBD2 bon marché. C'est vous qui décidez jusqu'où aller — voir [Comment fonctionne Sparkilo](User-fr-How-It-Works).
+
+---
+
+## Ce que contient ce guide
+
+**Commencer ici**
+
+| Page | Ce que vous y apprenez |
 |---|---|
-| [Premiers pas](User-fr-Getting-Started) | Installer (sans compte), choisir votre pays, la barre du bas, votre première recherche, le calculateur |
-| [Trouver des stations](User-fr-Finding-Stations) | Le bouton Recherche central, lire une carte de station, la carte, les filtres, le calculateur de coût, le widget d'écran d'accueil |
-| [Favoris et alertes](User-fr-Favorites-And-Alerts) | Sauvegarder des stations et des bornes VE, alertes par station et par rayon, statistiques d'alertes |
-| [Planification d'itinéraire](User-fr-Route-Planning) | « Meilleurs arrêts » le long de votre route, diffusion des résultats partiels |
-| [Recharge VE](User-fr-EV-Charging) | Trouver des bornes, filtrer par connecteur (CCS / Type 2) et puissance |
-| [Consommation et OBD2](User-fr-Consumption-And-OBD2) | L'onglet Carburant, pleins + OCR, le tableau de bord Carbone, le carnet de trajets, l'éco-coaching, enregistrement OBD2 et GPS seul |
-| [Historique des prix et prédictions](User-fr-Price-History-And-Predictions) | Graphiques sur 30 jours, recommandations « meilleur moment pour faire le plein » |
-| [Confidentialité, profils et synchronisation](User-fr-Privacy-Profiles-Sync) | Profils, préréglages Basique/Moyen/Complet, le Tableau de bord Confidentialité, TankSync (opt-in), droits RGPD : tout exporter et tout supprimer depuis l'app |
-| [Dépannage et FAQ](User-fr-Troubleshooting-FAQ) | Pas de prix affichés ? Erreur de clé API ? OBD2 qui refuse de se connecter ? |
+| [Premiers pas](User-fr-Getting-Started) | Installation, consentement au premier lancement, pays et langue, mode d'utilisation, première recherche |
+| [Comment fonctionne Sparkilo](User-fr-How-It-Works) | Les concepts derrière tout : profils, modes d'utilisation, une source par pays, où vivent vos données, comment un litre devient un chiffre |
+
+**Trouver du carburant pas cher (niveau 1)**
+
+| Page | Ce que vous y apprenez |
+|---|---|
+| [Trouver des stations](User-fr-Finding-Stations) | Le bouton Recherche central, les critères, lire une fiche station, le détail, la carte, le radar de stations-service |
+| [Planification d'itinéraire](User-fr-Route-Planning) | Les arrêts les moins chers sur la route, les corridors transfrontaliers, les quatre stratégies |
+| [Favoris et alertes](User-fr-Favorites-And-Alerts) | Stations enregistrées, alertes de station et de zone, comment la vérification en arrière-plan se comporte vraiment |
+| [Recharge électrique](User-fr-EV-Charging) | Bornes via OpenChargeMap, connecteurs, filtres de puissance |
+| [Historique et prévisions de prix](User-fr-Price-History-And-Predictions) | L'historique local sur 30 jours, « meilleur moment pour faire le plein » et ce que l'algorithme ne fait délibérément *pas* |
+
+**Consommer moins et savoir ce que ça coûte (niveaux 2 et 3)**
+
+| Page | Ce que vous y apprenez |
+|---|---|
+| [Véhicules et OBD2](User-fr-Vehicles-And-OBD2) | Le modèle de véhicule, la capacité du réservoir, le flex-fuel, l'appairage, le calibrage de la baseline, règles vs flou |
+| [Carnet de pleins et consommation](User-fr-Fuel-And-Consumption) | Pleins, niveau du réservoir, rapport de plein, niveaux de précision, coût au km par carburant |
+| [Trajets et éco-coaching](User-fr-Trips-And-Coaching) | Enregistrement GPS ou OBD2, détail d'un trajet, score de conduite, tableau de bord carbone |
+
+**Référence**
+
+| Page | Ce que vous y apprenez |
+|---|---|
+| [Référence des réglages](User-fr-Settings-Reference) | Chaque écran de l'arborescence à deux niveaux, avec l'impact opérationnel de chaque interrupteur |
+| [Confidentialité, données et sync](User-fr-Privacy-Profiles-Sync) | Consentements, tableau de bord confidentialité, TankSync, sauvegarde, vos droits RGPD |
+| [Dépannage et FAQ](User-fr-Troubleshooting-FAQ) | Rien trouvé ? L'adaptateur ne se connecte pas ? Widget figé ? |
 
 ---
 
@@ -36,19 +65,16 @@ Privacy-first, conforme au RGPD, sans publicité, sans traceurs. Pas de Google P
 
 🇩🇪 Allemagne · 🇫🇷 France · 🇦🇹 Autriche · 🇪🇸 Espagne · 🇮🇹 Italie · 🇩🇰 Danemark · 🇵🇹 Portugal · 🇱🇺 Luxembourg · 🇸🇮 Slovénie · 🇬🇧 Royaume-Uni · 🇦🇷 Argentine · 🇦🇺 Australie · 🇲🇽 Mexique · 🇰🇷 Corée du Sud · 🇨🇱 Chili · 🇬🇷 Grèce · 🇷🇴 Roumanie
 
-Les prix sont récupérés depuis la source officielle d'open-data du gouvernement de chaque pays. L'Allemagne nécessite une clé API gratuite (auprès de [tankerkoenig.de](https://creativecommons.tankerkoenig.de/)) ; les autres fonctionnent immédiatement.
+Chaque pays est servi par **sa propre source publique officielle en open data** — jamais par un agrégateur unique. L'Allemagne exige une clé API gratuite de [tankerkoenig.de](https://creativecommons.tankerkoenig.de/) ; tous les autres pays fonctionnent immédiatement. Pourquoi cela compte pour ce que vous voyez à l'écran : [Comment fonctionne Sparkilo](User-fr-How-It-Works#une-source-de-données-par-pays).
 
-L'application est également traduite en **23 langues** — bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv — et sélectionne automatiquement la bonne d'après votre locale système.
+L'interface est traduite en **23 langues** (bg, cs, da, de, el, en, es, et, fi, fr, hr, hu, it, lt, lv, nb, nl, pl, pt, ro, sk, sl, sv) et suit la langue de votre système.
+
+<a href="https://play.google.com/store/apps/details?id=de.tankstellen.fuelprices">
+  <img alt="Disponible sur Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" height="80"/>
+</a>
 
 ---
 
-## Première utilisation ? Commencez ici
+**Suite :** [Premiers pas →](User-fr-Getting-Started)
 
-1. Installez l'application depuis le Play Store ou un APK direct — sans compte, sans e-mail.
-2. Acceptez le consentement de confidentialité (affiché au premier lancement).
-3. Choisissez votre pays (détecté automatiquement d'après la langue du téléphone).
-4. Saisissez la clé gratuite pour l'Allemagne si c'est votre pays (tous les autres fonctionnent immédiatement).
-5. Touchez le grand bouton **Recherche** au centre de la barre du bas pour trouver la station la moins chère près de vous.
-6. *(Optionnel, mais c'est là que les économies se cumulent vraiment)* — passez en **Moyen** ou **Complet** dans Paramètres → Mode d'utilisation et commencez à enregistrer vos pleins et vos trajets. Un adaptateur OBD2 n'est nécessaire qu'en Complet ; le mode Moyen enregistre les trajets avec le seul GPS du téléphone.
-
-Continuez avec [Premiers pas →](User-fr-Getting-Started)
+> **À propos des captures d'écran.** Toutes les captures de ce guide viennent d'un appareil faisant tourner l'application en **français**, sur la source de prix française en direct. L'interface est entièrement localisée — vos écrans ont la même disposition avec les mots de votre langue.

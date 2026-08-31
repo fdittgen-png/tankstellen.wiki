@@ -1,168 +1,194 @@
-# Privacy, profili e sincronizzazione
+# Privacy, dati e sincronizzazione
 
-## Privacy per impostazione predefinita
-
-Sparkilo è privacy-first e costruita **local-first**. In concreto significa:
-
-- **Niente Google Play Services.** Niente Firebase. Niente Google Analytics. Nessun identificatore pubblicitario.
-- **Nessun SDK di tracciamento di terze parti.** Controlla `pubspec.yaml` nel sorgente — zero dipendenze di analytics.
-- **Nessun account richiesto.** L'app funziona completamente senza registrazione.
-- **Local-first.** Tutto ciò che l'app sa di te resta sul tuo telefono. Escono solo i dati di cui una ricerca o una mappa ha bisogno, più ciò che attivi esplicitamente:
-  - **La ricerca** invia le tue coordinate di ricerca (o la regione) alla fonte ufficiale dei prezzi del paese in cui ti trovi — mai la tua identità. Non vengono memorizzate su alcun server gestito dallo sviluppatore.
-  - **La mappa** carica le tile tramite un **proxy tile** gestito dallo sviluppatore (Supabase, ospitato nell'UE). Il proxy riceve l'area visualizzata e il tuo indirizzo IP, recupera le tile da OpenStreetMap e non conserva nulla oltre i normali log del server (7 giorni). Disattivalo in **Impostazioni → Privacy** (la build F-Droid non lo usa mai): le tile arrivano allora direttamente da tile.openstreetmap.org.
-  - **I loghi dei marchi** sono inclusi nell'app. Il caricamento da internet (logo.clearbit.com, che vedrebbe il tuo indirizzo IP) è **disattivato** finché non lo abiliti in **Impostazioni → Privacy**.
-  - **La diagnostica** è **opt-in**. Crash report e tracce di performance vanno a Sentry solo se attivi l'interruttore *Segnalazione errori*; le tracce vengono prima ripulite da email, coordinate e token.
-  - **TankSync** (sincronizzazione cloud) è opt-in — vedi sotto.
-- **Consenso GDPR al primo avvio**, più una spiegazione in linguaggio semplice **prima** della richiesta di sistema per fotocamera, Bluetooth e notifiche.
-- **Open source.** Licenza MIT. Verifica tu stesso ogni affermazione — i test dell'app falliscono se la privacy policy e il codice divergono.
-
-## Chi è responsabile (titolare del trattamento GDPR)
-
-Chi sia il "titolare del trattamento" dei tuoi dati ai sensi del GDPR dipende da come usi TankSync:
-
-| Modalità | Titolare del trattamento |
-|---|---|
-| **Senza TankSync** (predefinito) | **Solo tu.** Nulla è memorizzato su server gestiti dallo sviluppatore. |
-| **Database privato** | **Tu** — colleghi il tuo progetto Supabase; lo sviluppatore non vede mai quei dati. |
-| **Unisciti a un gruppo** | **Il proprietario del gruppo** — la persona (famiglia, amici) che gestisce il progetto Supabase condiviso a cui ti unisci. |
-| **Sparkilo Community** | **Lo sviluppatore, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)). Supabase, Inc. è il responsabile del trattamento; il database è ospitato nell'UE (AWS eu-central-1, Francoforte). |
-
-L'app ti dice quale caso si applica prima della connessione e lo mostra di nuovo in **Impostazioni → Dashboard Privacy**.
-
-## Quali dati sono sul tuo telefono
-
-Tutto ciò che l'app usa è memorizzato localmente in database Hive crittografati (la chiave vive nel Keystore Android / nella Keychain iOS):
-
-| Box | Contenuti | Crittografato? |
-|---|---|---|
-| `settings` | Configurazione app, paese, lingua, unità | Sì (AES) |
-| `profiles` | I tuoi profili di ricerca | Sì |
-| `favorites` | Stazioni salvate + i loro dati | Sì |
-| `cache` | Risposte API in cache, itinerari | Sì |
-| `priceHistory` | Record di prezzo locali a 30 giorni | Sì |
-| `price_snapshots` | Snapshot dei prezzi in cache per l'offline e il widget | Sì |
-| `alerts` | Le tue regole di avviso prezzo | Sì |
-| `service_reminders` | I tuoi promemoria di manutenzione | Sì |
-| `obd2Baselines` | Baseline di consumo per veicolo | Sì (AES) |
-| `obd2TripHistory` | Log dei viaggi OBD2 + GPS (percorso, velocità, sensori) | Sì (AES) |
-| `obd2_supported_pids` | Quali dati OBD2 risponde la tua auto (cache adattatore) | Sì |
-| `obd2_negotiated_protocol` | Il protocollo OBD2 negoziato con il tuo adattatore | Sì |
-
-Le API key (Germania, OpenChargeMap, Supabase), il tuo token GitHub e la sessione TankSync sono salvati nel Keystore Android (hardware-backed) o nella Keychain iOS, non in Hive.
-
-## Permessi spiegati
-
-| Permesso | Perché | Posso rifiutare? |
-|---|---|---|
-| **Posizione** (durante l'uso) | Ricerca nei dintorni, partenza percorso, registrazione tragitti | Sì — usa il codice postale |
-| **Posizione** (in background, "Consenti sempre") | Solo per la **registrazione automatica** OBD2, concessa separatamente per veicolo, così il percorso continua a essere registrato a schermo spento | Sì — avvia i tragitti manualmente |
-| **Bluetooth Scan + Connect** | Associazione adattatore OBD2 | Sì — OBD2 è opzionale |
-| **Notifiche** | Avvisi di prezzo | Sì — gli avvisi non si attiveranno |
-| **Fotocamera** | OCR di display pompa / scontrino (sul dispositivo) | Sì — digita manualmente |
-| **Internet** | Chiamate API per i prezzi | Richiesto |
-
-Prima della richiesta di sistema per **fotocamera**, **Bluetooth** e **notifiche**, l'app mostra una propria breve spiegazione: perché ha bisogno del permesso e cosa succede se rifiuti — la decisione spetta sempre a te nella finestra di sistema. Puoi revocare qualsiasi permesso in seguito nelle impostazioni del dispositivo; la funzione corrispondente semplicemente si ferma.
-
-## Profili
-
-Un **profilo** è un pacchetto di preferenze: paese, tipo carburante predefinito, raggio, schermata iniziale, unità, servizi preferiti, veicolo, raggio di avvicinamento. Usa i profili se cambi contesto spesso:
-
-- "Casa" — Germania, E10, raggio 10 km, preferiti come schermata iniziale
-- "Tragitto lavoro" — Francia, Diesel, raggio 25 km, più economici come schermata iniziale
-- "Vacanza" — Spagna, E10, schermata iniziale mappa, filtro Apple Pay attivo
-
-Cambia profilo da **Impostazioni → Profili** o tramite il chip profilo in alto a destra.
-
-Hai sempre almeno un profilo — l'app ne crea uno predefinito al primo avvio.
-
-I profili portano anche le preferenze dell'**overlay di avvicinamento** (raggio in km + più vicina vs più economica nel raggio). Vedi [Consumi e OBD2 → Overlay di avvicinamento](User-it-Consumption-And-OBD2#overlay-di-avvicinamento).
-
-## Dashboard Privacy
-
-**Impostazioni → Dashboard Privacy** è l'unico posto dove vedi tutto ciò che l'app conserva su di te — ogni categoria salvata sul dispositivo e, se TankSync è connesso, ogni riga del tuo database TankSync — e dove vivono esportazione, eliminazione e le superfici di diagnostica.
-
-### Salva error log
-
-Il pulsante dell'error-log è etichettato **Salva** (prima diceva "Copia"). Quando lo tocchi, l'app scrive le tracce di errore recenti — ripulite, senza email, senza coordinate GPS, senza API key o token — in un singolo file nella tua cartella pubblica **Download** tramite il foglio di sistema condividi / salva. Da lì puoi allegarlo a un'issue GitHub quando segnali un bug. Nulla viene caricato automaticamente.
-
-Un fallback su clipboard viene usato sulle piattaforme dove il salvataggio fallisce, così l'azione non resta mai silenziosamente senza effetto.
-
-### Prova overlay di avvicinamento
-
-Un pulsante etichettato **Prova overlay di avvicinamento** spinge uno stato sintetico in-radius per **30 secondi**. Se un tragitto è in registrazione (o ne avvii uno), il riquadro PiP passa al layout prezzo per quella stazione di test, ti lascia verificare che si renderizzi e si pulisce automaticamente.
-
-Usalo per confermare che l'overlay di avvicinamento funzioni sul tuo dispositivo — senza dover passare davvero davanti a una stazione reale per testarlo.
-
-### Le esportazioni vanno in Download
-
-Oltre al pulsante Salva, tutte le esportazioni di dati (lo ZIP di esportazione completo, il CSV dello storico prezzi, il GPX dei tragitti) scrivono nella cartella Download pubblica così qualsiasi file manager può recuperarli. Lo snackbar a schermo conferma il salvataggio e mostra il nome del file.
-
-## TankSync (sync cloud opzionale)
-
-TankSync è un backend Supabase **opzionale** che replica dati selezionati tra i tuoi dispositivi. È **opt-in**. Disabilitato = nulla viene memorizzato su alcun server. L'intera UI è tradotta in tutti i 23 locali supportati.
-
-### Tre modi per usarlo
-
-1. **Sparkilo Community** — il database condiviso gestito dallo sviluppatore (Supabase, UE / Francoforte). Autenticazione anonima: il tuo account è un UUID casuale; puoi facoltativamente collegare un indirizzo email per ritrovare l'account da un altro dispositivo. Le segnalazioni di prezzo della community e le valutazioni condivise pubblicamente sono leggibili da ogni utente connesso.
-2. **Database privato** — distribuisci il tuo progetto Supabase (schema SQL + Edge Functions sono nel repo). Sei tu il titolare e mantieni la **piena proprietà dei dati**; lo sviluppatore non li vede mai.
-3. **Unisciti a un gruppo** — collega il progetto Supabase di una persona che conosci (famiglia, amici). Quella persona è il titolare del database condiviso.
-
-### Setup
-
-**Impostazioni → TankSync → Abilita**. Poi:
-
-- **Sparkilo Community:** scansiona il QR code dalla wiki o incolla URL + anon key manualmente.
-- **Database privato / gruppo:** incolla URL del progetto + anon key.
-
-L'anon key e la sessione sono salvate nel Keystore Android / nella Keychain iOS. Gli endpoint HTTP non cifrati vengono rifiutati.
-
-### Cosa viene sincronizzato
-
-- Preferiti (stazioni)
-- Avvisi di prezzo
-- Stazioni ignorate
-- Valutazioni (con flag privacy per valutazione: locale / privata-sincronizzata / condivisa pubblicamente)
-- Itinerari
-- Veicoli — incluso il VIN e l'identificativo dell'adattatore OBD2
-- Rifornimenti (data, stazione, litri, costo, chilometraggio) e log di ricarica
-- Baseline di consumo OBD2
-- **Tragitti** — viaggi OBD2 + GPS **con i loro campioni GPS**. **La sincronizzazione dei tragitti è opt-in anche dopo aver abilitato TankSync** — attiva il toggle in **Impostazioni → TankSync → Sincronizza tragitti** se vuoi che siano replicati. Disattivato per impostazione predefinita; se lo attivi più tardi, solo i viaggi futuri si sincronizzano finché non tocchi anche **Backfill**. Il server conserva i riepiloghi dei viaggi finché non li elimini; i campioni GPS dettagliati vengono eliminati 90 giorni dopo il viaggio.
-- Segnalazioni di prezzo della community e segnalazioni di contenuto che invii (memorizzate sotto il tuo ID pseudonimo)
-
-Ogni tabella è protetta da row-level security: un account può leggere o eliminare solo le proprie righe. Le valutazioni condivise e le segnalazioni di prezzo della community sono le uniche righe visibili agli altri utenti connessi.
-
-### Risoluzione conflitti
-
-**Il locale vince sempre.** Se modifichi un preferito su due telefoni simultaneamente, l'ultima scrittura su ogni telefono è canonica per quel telefono. La sincronizzazione aggiunge/modifica ma non cancella mai silenziosamente — solo la tua azione esplicita di eliminazione attiva una eliminazione server, e le eliminazioni si propagano agli altri tuoi dispositivi.
-
-## Esportazione ed eliminazione dei dati
-
-**Impostazioni → Dashboard Privacy**:
-
-- **Esporta tutti i miei dati** → un unico ZIP con un JSON leggibile da macchina per categoria — preferiti, avvisi, profili, itinerari, storico prezzi, veicoli, rifornimenti, viaggi con i loro campioni GPS più un GPX per viaggio, baseline, promemoria di manutenzione, log di ricarica e il tuo registro dei consensi — più un'esportazione JSON di ogni tabella server se TankSync è connesso. Salvato in Download.
-- **Esporta storico prezzi** → CSV salvato in Download.
-- **Elimina tutti i dati** → cancella **tutto** sul dispositivo — profili, preferiti, avvisi, storico prezzi, prezzi in cache, veicoli, rifornimenti, viaggi registrati e i loro campioni GPS, baseline OBD2 e cache dell'adattatore, promemoria di manutenzione, traguardi, tracce di errore, API key, token e i dati del widget della home — e riporta l'app allo stato del primo avvio. Irreversibile.
-
-## I tuoi diritti sotto il GDPR
-
-Ogni diritto degli articoli 15–22 GDPR ha un pulsante nell'app — nessuna richiesta al supporto necessaria:
-
-- **Accesso** — **Impostazioni → Dashboard Privacy** mostra ogni categoria salvata sul dispositivo e, se connesso, ogni riga del tuo database TankSync.
-- **Esportazione (portabilità)** — **Dashboard Privacy → Esporta tutti i miei dati** (lo ZIP descritto sopra).
-- **Rettifica** — modifica qualsiasi voce direttamente nell'app; la modifica si sincronizza se TankSync è attivo.
-- **Cancellazione**
-  - *Sul dispositivo:* **Dashboard Privacy → Elimina tutti i dati** (vedi sopra).
-  - *Sul server:* **TankSync → Trasparenza dati → Elimina account** cancella ogni riga che ti appartiene in **un'unica transazione** — preferiti, avvisi, stazioni ignorate, segnalazioni di prezzo, segnalazioni di contenuto, veicoli, rifornimenti, itinerari, baseline, valutazioni, viaggi, condivisioni di viaggio date o ricevute, ping dei tempi di attesa, impostazioni di sync, registri di eliminazione e la tua riga utente — poi elimina l'identità dell'account stessa, incluso qualsiasi indirizzo email collegato. Se una tabella non può essere cancellata, l'app ti dice **quale** invece di dichiarare il successo. Non può essere annullato.
-  - *Elementi singoli:* ogni preferito, avviso, veicolo, rifornimento, tragitto, segnalazione di prezzo e di contenuto può essere eliminato singolarmente; **Dimentica tutti i tragitti sincronizzati** ripulisce solo le righe dei tragitti lasciando intatto il resto.
-- **Revoca del consenso** — **Impostazioni → Privacy e dati** elenca ogni consenso che hai dato (posizione, TankSync, sync tragitti, diagnostica, decodifica VIN online, …) con la data e la versione della policy che hai visto. Disattivane uno e l'app interrompe immediatamente il trattamento corrispondente; il trattamento precedente resta lecito.
-- **Limitazione / opposizione** — disattiva TankSync, la sync dei tragitti, il proxy tile o la diagnostica nelle Impostazioni; revoca il permesso di posizione, Bluetooth, fotocamera o notifiche nelle impostazioni del dispositivo.
-- **Reclamo** — puoi presentare reclamo a un'autorità di controllo, in particolare nello Stato membro UE della tua residenza abituale, del tuo luogo di lavoro o del luogo della presunta violazione. Lo sviluppatore apprezzerebbe la possibilità di affrontare prima la tua preoccupazione: [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
-
-Se non riesci più ad accedere all'app, richiedi la cancellazione via email dall'indirizzo collegato al tuo account. Un account anonimo mai collegato a un'email non può essere identificato da nessuno — sviluppatore incluso — senza il dispositivo su cui è stato creato.
-
-Il testo completo è la **[Privacy policy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/it/)** (in italiano; [originale inglese](https://fdittgen-png.github.io/tankstellen/privacy-policy/) e tutte le 23 lingue dell'app). L'app registra la versione a cui hai acconsentito e mostra di nuovo la policy quando cambia.
+Le promesse di privacy di Sparkilo sono verificabili, e questa è la pagina in cui le verifichi.
 
 ---
 
-**Vedi anche:** [Primi passi](User-it-Getting-Started) (consenso GDPR al primo avvio) · [Consumi e OBD2](User-it-Consumption-And-OBD2) (overlay di avvicinamento)
-**Prossimo:** [Risoluzione problemi e FAQ →](User-it-Troubleshooting-FAQ)
+## La privacy per impostazione predefinita
+
+<img src="guide/privacy-dashboard-1.jpg" width="340" alt="Intestazione del cruscotto privacy: i tuoi dati ti appartengono, profilo, chiavi API, stato di sincronizzazione">
+
+*Impostazioni → Privacy e dati → **Cruscotto privacy**. Tutto ciò che l'app detiene, in una schermata leggibile.*
+
+Concretamente:
+
+- **Nessun Google Play Services. Nessun Firebase. Nessun Google Analytics. Nessun identificatore pubblicitario.**
+- **Nessun SDK di tracciamento di terzi** — il `pubspec.yaml` pubblico non ha dipendenze di analitica.
+- **Nessun account richiesto.** L'app è pienamente funzionale senza.
+- **Local-first.** Tutto resta sul telefono finché non attivi qualcosa.
+- **Consenso prima del trattamento**, più una spiegazione in linguaggio chiaro *prima* di ogni richiesta di sistema.
+- **Open source, MIT.** I test del progetto falliscono se l'informativa e il codice divergono.
+
+### Cosa lascia davvero il telefono
+
+| Dato | A chi | Quando | Evitabile? |
+|---|---|---|---|
+| Coordinate di ricerca o codice di regione | Il fornitore ufficiale del tuo paese | A ogni ricerca in tempo reale | Cercare per CAP anziché col GPS |
+| Area di mappa + IP | Il proxy UE delle tessere dello sviluppatore, che recupera da OpenStreetMap | Uso della mappa | Disattivare il proxy — allora OpenStreetMap vede il tuo IP direttamente |
+| Il tuo IP | logo.clearbit.com | Solo se attivi i loghi online | Lasciarlo spento (predefinito) |
+| Tracce di crash depurate | Sentry | Solo con *Segnalazione errori* attiva | Spenta di default |
+| Le tue righe sincronizzate | Il database TankSync che hai scelto | Solo con TankSync attivo | Spento di default |
+
+**La tua identità non fa mai parte di una richiesta di prezzo**, e lo sviluppatore non gestisce alcun server che memorizzi le tue ricerche.
+
+---
+
+## Chi è il titolare del trattamento
+
+Dipende interamente da come usi TankSync:
+
+| Modalità | Titolare |
+|---|---|
+| **Senza TankSync** *(predefinito)* | **Solo tu.** Nulla risiede su un server gestito dallo sviluppatore |
+| **Il tuo progetto Supabase** | **Tu** — lo sviluppatore non lo vede mai |
+| **Il database di un gruppo** | **Il proprietario del gruppo** che gestisce quel progetto |
+| **Sparkilo Community** | **Lo sviluppatore, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)); Supabase, Inc. è responsabile del trattamento; ospitato nell'UE (AWS eu-central-1, Francoforte) |
+
+L'app indica il caso applicabile **prima** della connessione, e di nuovo nel cruscotto.
+
+---
+
+## Cosa è memorizzato sul telefono
+
+<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Dati su questo dispositivo: preferiti, note, profili di ricerca, voci in cache, chiave API, spazio stimato">
+
+*Contatori, non rassicurazioni vaghe. « Mostra 5 righe vuote » apre le categorie attualmente vuote.*
+
+Tutto risiede in **database Hive cifrati**; la chiave sta nell'Android Keystore / Portachiavi iOS.
+
+| Contenitore | Contenuto |
+|---|---|
+| `settings` | Configurazione, paese, lingua, unità |
+| `profiles` | I tuoi profili di ricerca |
+| `favorites` | Stazioni salvate con tutti i loro dati |
+| `cache` | Risposte API e itinerari in cache |
+| `priceHistory` | I rilevamenti di prezzo locali a 30 giorni |
+| `price_snapshots` | Istantanee per l'uso offline e il widget |
+| `alerts` | Le tue regole di avviso |
+| `service_reminders` | Promemoria di manutenzione |
+| `obd2Baselines` | Riferimenti di consumo per veicolo |
+| `obd2TripHistory` | Viaggi: percorso, velocità, sensori |
+| `obd2_supported_pids` / `obd2_negotiated_protocol` | Cache delle capacità dell'adattatore |
+
+Chiavi API, token GitHub e sessione TankSync vivono nella cassaforte hardware, non in Hive.
+
+<img src="guide/privacy-dashboard-3.jpg" width="340" alt="Segue i contatori: avvisi, stazioni monitorate, itinerari, voci in cache, indicatori delle chiavi">
+
+*Segue — incluso se un campo chiave sia compilato, senza mai mostrare la chiave.*
+
+---
+
+## Autorizzazioni
+
+| Autorizzazione | Perché | Rifiutabile? |
+|---|---|---|
+| **Posizione** *(durante l'uso)* | Ricerca vicina, partenza itinerario, registrazione | Sì — usare un CAP |
+| **Posizione** *(« Consenti sempre »)* | **Solo** la registrazione automatica OBD2, perché il percorso continui a schermo spento | Sì — avviare i viaggi a mano |
+| **Ricerca + connessione Bluetooth** | Accoppiamento dell'adattatore | Sì — l'OBD2 è facoltativo |
+| **Notifiche** | Avvisi di prezzo | Sì — gli avvisi non scatteranno |
+| **Fotocamera** | OCR sul dispositivo di pompe, scontrini e QR | Sì — digitare a mano |
+| **Internet** | Chiamate di prezzo e mappa | Necessaria |
+
+Fino ad Android 11 il sistema richiede la **posizione** per qualsiasi scansione Bluetooth — regola di piattaforma, non una scelta di tracciamento. Ogni autorizzazione si revoca poi nelle impostazioni di sistema; la funzione corrispondente semplicemente si ferma.
+
+---
+
+## Consensi
+
+<img src="guide/sync-and-account.jpg" width="340" alt="Sincronizzazione e account con la voce Consensi che spiega dove sono conservati i viaggi">
+
+*I consensi sono elencati con la **data in cui li hai dati** e la **versione dell'informativa** che hai visto — la traccia di controllo richiesta dal GDPR.*
+
+Ritirarne uno ferma immediatamente quel trattamento; i trattamenti precedenti restano leciti. I consensi di sincronizzazione cloud e dei viaggi stanno con gli altri, perché il quadro completo sia nello stesso posto.
+
+---
+
+## Utenti bloccati
+
+<img src="guide/privacy-dashboard-4.jpg" width="340" alt="Sezione utenti bloccati e blocco di sincronizzazione cloud con l'interruttore dei profili appresi">
+
+*I contenuti condivisi da un account bloccato sono nascosti su questo dispositivo. Il blocco è locale — non segnala l'account.*
+
+---
+
+## TankSync (sincronizzazione cloud facoltativa)
+
+Su attivazione. Disattivato significa che nulla è memorizzato su alcun server, da nessuna parte.
+
+### Tre forme di distribuzione
+
+1. **Sparkilo Community** — il database condiviso gestito dallo sviluppatore (Supabase, UE/Francoforte). Il tuo account è un UUID casuale; puoi collegare un'e-mail per raggiungerlo da un altro dispositivo. Le segnalazioni della comunità e le valutazioni condivise pubblicamente sono leggibili da ogni utente connesso.
+2. **Il tuo progetto Supabase** — schema SQL ed Edge Function sono nel repository. Sei tu il titolare e mantieni la piena proprietà.
+3. **Il database di un gruppo** — collegati al progetto di familiari o amici. Quella persona è il titolare.
+
+### Configurazione
+
+**Impostazioni → Sincronizzazione e account → Attiva.** Per Community, scansiona il QR del wiki o incolla URL e chiave anon; per un progetto proprio o di gruppo, incolla URL del progetto e chiave anon. Entrambi stanno nella cassaforte hardware, e gli endpoint in HTTP semplice sono rifiutati.
+
+> **Auto-ospitanti:** dopo un aggiornamento la schermata può avvisare che lo **schema è obsoleto**. Riesegui il SQL di installazione proposto — altrimenti la sincronizzazione delle nuove tabelle fallisce **in silenzio**, che è ben peggio di un errore visibile.
+
+### Cosa si sincronizza
+
+Preferiti · avvisi di prezzo · stazioni ignorate · valutazioni (con indicatore di privacy per valutazione: locale / privata sincronizzata / condivisa pubblicamente) · itinerari · veicoli compresi VIN e identificativo dell'adattatore · rifornimenti e registri di ricarica · riferimenti di consumo · segnalazioni di comunità e di contenuto che invii.
+
+**I viaggi sono a parte.** La loro sincronizzazione resta facoltativa *anche dopo* aver attivato TankSync. Una volta attivata, si sincronizzano solo i viaggi futuri finché non tocchi anche **Recupera**. Sul server i riepiloghi restano fino alla cancellazione; i campioni GPS dettagliati sono eliminati dopo 90 giorni.
+
+Ogni tabella è protetta da sicurezza a livello di riga: un account può leggere o eliminare solo le proprie righe. Le valutazioni condivise e le segnalazioni della comunità sono le uniche righe visibili agli altri utenti connessi.
+
+### Conflitti
+
+**Il locale vince sempre.** La sincronizzazione aggiunge e aggiorna, ma non elimina mai in silenzio — solo la tua eliminazione esplicita provoca una cancellazione sul server, che si propaga poi agli altri tuoi dispositivi.
+
+---
+
+## Esportazione, backup ed eliminazione
+
+<img src="guide/privacy-dashboard-5.jpg" width="340" alt="Esporta tutti i dati in ZIP, JSON, CSV, salva il registro errori ed elimina tutto">
+
+*Quattro esportazioni e un pulsante rosso irreversibile, nello stesso posto.*
+
+| Azione | Cosa ottieni |
+|---|---|
+| **Esporta tutti i miei dati (ZIP)** | Un JSON leggibile da macchina per categoria — preferiti, avvisi, profili, itinerari, storico prezzi, veicoli, rifornimenti, viaggi con campioni GPS e un GPX per viaggio, riferimenti, promemoria, registri di ricarica e la tua traccia di consenso — più ogni tabella server se TankSync è collegato |
+| **Esporta in JSON / CSV** | Lo stesso contenuto in un file piatto |
+| **Salva il registro errori** | Tracce depurate — senza e-mail, coordinate, chiavi o token — scritte nei Download per una segnalazione. Nulla viene mai inviato automaticamente |
+| **Elimina tutto** | Ripulisce il dispositivo e riporta l'app allo stato di primo avvio. Irreversibile |
+
+Tutte le esportazioni finiscono nella cartella **Download pubblica**, perché qualsiasi gestore di file le trovi; un messaggio conferma il nome del file.
+
+Per un'istantanea ripristinabile invece di un'esportazione di dati, usa **Impostazioni → Backup e ripristino** — vedi [Riferimento impostazioni](User-it-Settings-Reference#backup-e-ripristino).
+
+---
+
+## I tuoi diritti secondo il GDPR
+
+Ogni diritto degli articoli 15–22 ha un pulsante. Nessuna richiesta di assistenza necessaria.
+
+- **Accesso** — il cruscotto elenca ogni categoria sul dispositivo e, se collegato, ogni riga del tuo database TankSync.
+- **Portabilità** — *Esporta tutti i miei dati*.
+- **Rettifica** — modifica qualsiasi voce sul posto; la modifica si sincronizza se TankSync è attivo.
+- **Cancellazione**
+  - *Dispositivo:* **Elimina tutto**.
+  - *Server:* **Sincronizzazione e account → Trasparenza dei dati → Elimina account** cancella ogni riga di tua proprietà **in una transazione** — preferiti, avvisi, stazioni ignorate, segnalazioni di prezzo e contenuto, veicoli, rifornimenti, itinerari, riferimenti, valutazioni, viaggi, condivisioni di viaggio date e ricevute, impostazioni di sincronizzazione, tracce di cancellazione e la tua riga utente — poi l'identità dell'account stessa, e-mail collegata compresa. Se una tabella non è stata cancellata, l'app **ti dice quale** invece di proclamare il successo.
+  - *Singoli elementi:* tutto è eliminabile singolarmente; **Dimentica tutti i viaggi sincronizzati** ripulisce solo le righe dei viaggi.
+- **Revoca del consenso** — Impostazioni → Privacy e dati; il trattamento cessa subito.
+- **Limitazione / opposizione** — disattiva TankSync, la sincronizzazione dei viaggi, il proxy delle tessere o la diagnostica; revoca le autorizzazioni nelle impostazioni di sistema.
+- **Reclamo** — a un'autorità di controllo, in particolare quella della tua residenza, del luogo di lavoro o della presunta violazione. Lo sviluppatore gradirebbe poter rimediare prima: [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
+
+Se non riesci più ad aprire l'app, chiedi la cancellazione via e-mail dall'indirizzo collegato all'account. **Un account anonimo mai collegato a un'e-mail non può essere identificato da nessuno — sviluppatore incluso — senza il dispositivo che l'ha creato.** È il prezzo di non chiederti di registrarti.
+
+Testo integrale: **[Informativa sulla privacy v3, 29 agosto 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)**, disponibile in tutte le 23 lingue dell'app. L'app ricorda a quale versione hai acconsentito e la ripropone a ogni modifica.
+
+---
+
+<details>
+<summary>Vista d'insieme — cruscotto privacy, pagina intera</summary>
+
+<img src="guide/full/privacy-dashboard.jpg" width="420" alt="Cruscotto privacy completo assemblato da cinque catture">
+
+</details>
+
+---
+
+**Vedi anche:** [Riferimento impostazioni](User-it-Settings-Reference) · [Come funziona Sparkilo → Dove vivono i tuoi dati](User-it-How-It-Works#dove-vivono-i-tuoi-dati)
+**Avanti:** [Risoluzione problemi e FAQ →](User-it-Troubleshooting-FAQ)

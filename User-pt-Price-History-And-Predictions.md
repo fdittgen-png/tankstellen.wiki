@@ -1,68 +1,90 @@
-# Histórico de preços e previsões
+# Histórico e previsões de preços
 
-## O que a aplicação regista
-
-Cada vez que pesquisas uma estação, a aplicação regista o preço atual localmente no teu telemóvel. Com o tempo, isto constrói um **histórico de preços de 30 dias** por estação.
-
-Nenhum dado de preço é enviado para qualquer sítio. A gravação acontece apenas no teu dispositivo.
-
-**Deduplicação:** apenas um registo por estação por hora. Se pesquisares a mesma estação cinco vezes em 10 minutos, o histórico só recebe uma entrada.
-
-**Retenção:** registos com mais de 30 dias são automaticamente eliminados.
-
-## Ver o histórico
-
-Abre uma página de detalhe de estação. Abaixo do bloco do preço atual verás:
-
-- **Gráfico horário** — preço médio para cada hora do dia, com base nos últimos 30 dias
-- **Gráfico do dia da semana** — preço médio para cada dia da semana
-- **Min / Máx / Média / Tendência** — estatísticas resumo
-
-A hora/dia **mais barata** é destacada a verde, a mais cara a vermelho.
-
-## Recomendação "Melhor hora para abastecer"
-
-Se a aplicação observou alterações de preço suficientes irá apresentar um banner como:
-
-> 💡 **Os preços normalmente descem terça-feira 18:00–20:00** — poupa ~3,2 c/L
-
-Esta é uma recomendação simples e honesta baseada no padrão do teu histórico, não uma previsão do futuro.
-
-## A fase de aprendizagem
-
-Para evitar dar conselhos ruidosos ou enganadores, a recomendação só aparece depois de a aplicação ter visto **pelo menos 10 registos de preço** dessa estação nos últimos 30 dias. Abaixo desse limite o banner fica oculto.
-
-Quanto tempo até o banner aparecer?
-
-- Se pesquisas esta estação **frequentemente** (diariamente ou a partir dos favoritos), espera ~10 dias.
-- Se a estação faz também parte de um **alerta de preço**, a tarefa em segundo plano regista preços a cada 30–60 minutos — a fase de aprendizagem completa-se em poucas horas.
-- Se a estação não é nem favorita nem tem alerta, os registos só acontecem quando a pesquisas manualmente — pode demorar semanas.
-
-**Dica:** adiciona uma estação aos favoritos ou define um alerta para acelerar a fase de aprendizagem.
-
-## Porque não há banner para o meu favorito?
-
-Razões mais comuns:
-
-1. **Ainda não há histórico suficiente** — aguarda que a tarefa em segundo plano complete várias execuções.
-2. **Os preços não variaram de forma significativa** — se a diferença máximo-mínimo nos 30 dias for inferior a 0,1 c/L, nenhuma recomendação é mostrada (não valeria a pena agir sobre ela).
-3. **A estação só tem um tipo de combustível registado** — o banner por tipo de combustível precisa de pelo menos 10 amostras desse combustível.
-
-## O que o algoritmo *não* faz
-
-Divulgação honesta:
-
-- **Não é uma previsão**. Não prevê o preço de amanhã; resume o que aconteceu nos últimos 30 dias.
-- **Não tem consciência** do tempo nem do mercado petrolífero.
-- **Não usa** dados de outros utilizadores. O teu telemóvel, o teu histórico.
-
-Se queres uma verdadeira previsão de mercado, segue as notícias de preços de combustível do teu país. O trabalho da aplicação aqui é identificar padrões **nos teus dados locais** — por exemplo, o aumento regional da segunda-feira de manhã.
-
-## Exportar
-
-Vai a **Definições → Dados → Exportar histórico de preços** para obteres um CSV de cada registo: estação, combustível, preço, carimbo temporal. O ficheiro é guardado na pasta pública **Transferências** do dispositivo para qualquer gestor de ficheiros o conseguir abrir.
+A aplicação constrói uma imagem **privada e local** de como os preços se movem à sua volta, e daí tira uma recomendação honesta.
 
 ---
 
-**Ver também:** [Encontrar estações](User-pt-Finding-Stations) · [Favoritos e alertas](User-pt-Favorites-And-Alerts)
-**Seguinte:** [Privacidade, perfis e sincronização →](User-pt-Privacy-Profiles-Sync)
+## O que é registado, e onde
+
+Sempre que o preço de um posto passa pela aplicação — uma pesquisa, uma atualização de favoritos ou uma verificação de alertas em segundo plano — a aplicação escreve **no seu telemóvel** um registo: posto, combustível, preço, data e hora. Nada é enviado, e não se descarregam dados de mais ninguém.
+
+- **Desduplicado a um registo por posto e por hora.** Cinco pesquisas em dez minutos dão uma entrada.
+- **Conservado 30 dias.** Os registos mais antigos são apagados automaticamente.
+- **Ativado por** *Funcionalidades e modo de utilização → Preços e alertas → Histórico de preços*. Desligado, não se escreve nenhum registo.
+
+<img src="guide/prices-and-alerts-settings.jpg" width="340" alt="Preços e alertas: histórico, previsão TFLite, relatos comunitários, QR de pagamento">
+
+*Definições → Preços e alertas. O **histórico de preços** é o pré-requisito da previsão abaixo — sem histórico não tem com que trabalhar.*
+
+---
+
+## Consultar o histórico de um posto
+
+Abra a página de detalhe de um posto e desça até **Histórico de preços**:
+
+- **Gráfico horário** — preço médio para cada hora do dia nos últimos 30 dias.
+- **Gráfico por dia da semana** — média por dia.
+- **Mín / máx / média / tendência** em resumo.
+
+A hora ou o dia mais barato aparece a verde, o mais caro a vermelho.
+
+---
+
+## « Melhor momento para abastecer »
+
+Assim que houver histórico suficiente, o posto mostra um aviso:
+
+> 💡 **Os preços costumam descer à terça-feira 18:00–20:00** — poupe ~3,2 cts/L
+
+### O que é — e o que não é
+
+É um **resumo do que já aconteceu naquele posto nos últimos 30 dias**, nos *seus* dados. Deliberadamente **não** é:
+
+- uma previsão do preço de amanhã,
+- consciente do mercado do petróleo, de impostos ou do tempo,
+- construído com dados de outros utilizadores.
+
+Essa contenção é o ponto. Um agravamento regional de segunda-feira de manhã é um padrão local real e repetível sobre o qual se pode agir; uma previsão de mercado feita por um telemóvel, não.
+
+### A fase de aprendizagem
+
+O aviso fica escondido até haver pelo menos **10 registos desse posto nos últimos 30 dias**. Quanto demora depende só da frequência com que o preço passa pela aplicação:
+
+| Situação | Tempo até ao aviso |
+|---|---|
+| O posto tem um **alerta de preço** | Poucas horas — a verificação de fundo regista de 30 em 30 a 60 min |
+| O posto é um **favorito** que abre todos os dias | Uns dez dias |
+| Nenhum dos dois — pesquisas ocasionais | Semanas, talvez nunca |
+
+**O truque prático:** ponha um alerta no posto que usa mesmo. O alerta rende a dobrar — avisa-o da descida e enche o histórico que produz a recomendação.
+
+### Porque é que o seu favorito ainda não tem aviso
+
+1. **Ainda não há registos suficientes** (ver acima).
+2. **O preço quase não se moveu.** Se a amplitude em 30 dias for inferior a 0,1 cts/L não há nada sobre que agir, por isso nada é mostrado.
+3. **Só um combustível tem amostras.** O limiar é por tipo de combustível, não por posto.
+
+---
+
+## Previsão de preços no dispositivo
+
+*Funcionalidades e modo de utilização → Preços e alertas → **Melhor momento para abastecer*** ativa um pequeno modelo TensorFlow Lite que corre **inteiramente no dispositivo**. As suas características e previsões nunca saem do telemóvel. É o que alimenta a variante *preditiva* do widget do ecrã inicial (**Definições → Unidades e apresentação → Widget do ecrã inicial → Variante de conteúdo**), que mostra o melhor momento para abastecer em vez do simples preço atual.
+
+Se preferir que nada seja inferido, desative-o: histórico e aviso de padrão continuam a funcionar.
+
+---
+
+## Relatos de preço da comunidade
+
+*Funcionalidades e modo de utilização → Preços e alertas → **Relatos de preço comunitários*** acrescenta uma ação de reporte ao detalhe do posto, para corrigir um preço que a fonte oficial tem errado. Os relatos vão para a base TankSync partilhada sob a sua conta pseudónima e são visíveis a outros utilizadores autenticados — é portanto a única funcionalidade de preços que **não** é puramente local. Requer TankSync e está desligada até a ativar.
+
+---
+
+## Exportar
+
+**Definições → Privacidade e dados → Painel de privacidade → Exportar o histórico de preços** escreve um CSV — posto, combustível, preço, data e hora — na sua pasta pública de Transferências.
+
+---
+
+**Ver também:** [Favoritos e alertas](User-pt-Favorites-And-Alerts) · [Encontrar postos → A frescura](User-pt-Finding-Stations#a-frescura-mais-importante-do-que-o-preço)
+**Seguinte:** [Referência de definições →](User-pt-Settings-Reference)

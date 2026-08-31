@@ -1,68 +1,90 @@
 # Price History & Predictions
 
-## What the app records
-
-Every time you search a station, the app records the current price locally on your phone. Over time, this builds a **30-day price history** per station.
-
-No price data is sent anywhere. Recording happens on your device only.
-
-**Dedup:** only one record per station per hour. If you search the same station five times in 10 minutes, the history only gets one entry.
-
-**Retention:** records older than 30 days are automatically deleted.
-
-## Viewing history
-
-Open a station detail page. Below the current-price block you'll see:
-
-- **Hourly chart** — average price for each hour of day, based on the last 30 days
-- **Day-of-week chart** — average price for each weekday
-- **Min / Max / Avg / Trend** — summary statistics
-
-The **cheapest** hour/day is highlighted in green, the most expensive in red.
-
-## "Best time to fill" recommendation
-
-If the app has seen enough price changes it will surface a banner like:
-
-> 💡 **Prices typically drop Tuesday 18:00–20:00** — save ~3.2 c/L
-
-This is a simple, honest recommendation based on the pattern in your history, not a prediction of the future.
-
-## The learning phase
-
-To avoid giving noisy or misleading advice, the recommendation only appears once the app has seen **at least 10 price records** for that station in the last 30 days. Below that threshold the banner stays hidden.
-
-How long until the banner appears?
-
-- If you search this station **often** (daily or from favorites), expect ~10 days.
-- If the station is also part of a **price alert**, the background task records prices every 30–60 minutes — the learning phase completes in a few hours.
-- If the station is neither a favorite nor an alert, recordings happen only when you search it manually — could take weeks.
-
-**Tip:** add a station to your favorites or set an alert to speed up the learning phase.
-
-## Why is there no banner for my favorite?
-
-Most common reasons:
-
-1. **Not enough history yet** — wait for the background task to complete several runs.
-2. **Prices haven't varied meaningfully** — if the max-to-min gap across the 30 days is under 0.1 c/L, no recommendation is shown (it wouldn't be worth acting on).
-3. **Station has only one fuel type recorded** — the banner per fuel type needs at least 10 samples of that fuel.
-
-## What the algorithm does *not* do
-
-Honest disclosure:
-
-- It is **not a forecast**. It doesn't predict tomorrow's price; it summarises what has happened in the last 30 days.
-- It is **not weather- or oil-market-aware**.
-- It does **not** use other users' data. Your phone, your history.
-
-If you want a true market forecast, follow your country's fuel-price news. The app's job here is to spot patterns **in your local data** — e.g. your regional Monday-morning markup.
-
-## Exporting
-
-Go to **Settings → Data → Export price history** to get a CSV of every record: station, fuel, price, timestamp. The file is saved to your device's public **Downloads** folder so any file manager can pick it up.
+The app builds a **private, local** picture of how prices move around you, and turns it into one honest recommendation.
 
 ---
 
-**See also:** [Finding Stations](User-en-Finding-Stations) · [Favorites & Alerts](User-en-Favorites-And-Alerts)
-**Next:** [Privacy, Profiles & Sync →](User-en-Privacy-Profiles-Sync)
+## What is recorded, and where
+
+Every time a station's price passes through the app — a search, a favourites refresh, or a background alert check — the app writes a record **on your phone**: station, fuel, price, timestamp. Nothing is uploaded, and no one else's data is downloaded.
+
+- **De-duplicated to one record per station per hour.** Searching the same station five times in ten minutes adds one entry.
+- **Retained 30 days.** Older records are deleted automatically.
+- **Enabled by** *Features & use mode → Prices & alerts → Price history*. Switch it off and no records are written at all.
+
+<img src="guide/prices-and-alerts-settings.jpg" width="340" alt="Prices &amp; alerts settings: price history, TFLite prediction, community reports, payment QR">
+
+*Settings → Prices & alerts. **Price history** is the prerequisite for the prediction below it — turn history off and the prediction has nothing to work with.*
+
+---
+
+## Viewing a station's history
+
+Open a station's detail page and scroll to **Price history**:
+
+- **Hourly chart** — the average price for each hour of the day over the last 30 days.
+- **Day-of-week chart** — the average for each weekday.
+- **Min / max / average / trend** summary.
+
+The cheapest hour or day is highlighted green, the dearest red.
+
+---
+
+## "Best time to fill"
+
+Once there is enough history the station grows a banner:
+
+> 💡 **Prices typically drop Tuesday 18:00–20:00** — save ~3.2 c/L
+
+### What it is — and is not
+
+It is a **summary of what has already happened at this station in the last 30 days**, in *your* data. It is deliberately **not**:
+
+- a forecast of tomorrow's price,
+- aware of oil markets, tax changes or weather,
+- built from other users' data.
+
+That restraint is the point. A regional Monday-morning markup is a real, repeating, local pattern you can act on; a market prediction from a phone is not.
+
+### The learning phase
+
+The banner stays hidden until the app has at least **10 price records for that station in the last 30 days**. How long that takes depends entirely on how often the station's price passes through the app:
+
+| Situation | Time to the banner |
+|---|---|
+| Station has a **price alert** on it | A few hours — the background check records every 30–60 min |
+| Station is a **favourite** you open daily | About 10 days |
+| Neither — you only search it occasionally | Weeks, possibly never |
+
+**The practical trick:** put an alert on the station you actually use. The alert earns its keep twice — it pings you on a drop, and it fills the history that produces the recommendation.
+
+### Why your favourite still has no banner
+
+1. **Not enough records yet** (see above).
+2. **The price barely moved.** If the 30-day spread is under 0.1 c/L there is nothing worth acting on, so nothing is shown.
+3. **Only one fuel has samples.** The threshold is per fuel type, not per station.
+
+---
+
+## On-device price prediction
+
+*Features & use mode → Prices & alerts → **Best time to fill up*** enables a small TensorFlow Lite model that runs **entirely on the device**. Its features and its predictions never leave the phone. It is what powers the *predictive* variant of the home-screen widget (**Settings → Units & display → Home-screen widget → Content variant**), which shows the best moment to fill rather than just the current price.
+
+If you would rather have nothing inferred at all, switch it off: history and the pattern banner keep working without it.
+
+---
+
+## Community price reports
+
+*Features & use mode → Prices & alerts → **Community price reports*** adds a flag action to the station detail so you can report a price the official source has wrong. Reports go to the shared TankSync database under your pseudonymous account and are visible to other signed-in users — so this is the one price feature that is **not** purely local. It requires TankSync and is off unless you turn it on.
+
+---
+
+## Exporting
+
+**Settings → Privacy & data → Privacy Dashboard → Export price history** writes a CSV — station, fuel, price, timestamp — to your public Downloads folder, ready for a spreadsheet.
+
+---
+
+**See also:** [Favourites & Alerts](User-en-Favorites-And-Alerts) · [Finding Stations → Freshness](User-en-Finding-Stations#freshness-and-why-it-matters-more-than-the-price)
+**Next:** [Settings Reference →](User-en-Settings-Reference)

@@ -1,71 +1,108 @@
 # Planificación de ruta
 
-Encuentra la parada adecuada para repostar en un viaje planificado — no solo "la más barata cerca de mí", sino "la más barata de camino".
-
-## Iniciar una búsqueda por ruta
-
-Pulsa el **FAB central de búsqueda** y cambia el origen a **Ruta** en la hoja de criterios. Introduce:
-
-- **Inicio** — tu ubicación GPS actual, o escribe una ciudad/código postal de inicio
-- **Destino** — ciudad, código postal o coordenadas
-- **Tipo de combustible** — el combustible que buscas
-- **Longitud de segmento** — a qué distancia deben estar las estaciones candidatas (de 50 a 1000 km)
-- **Estrategia de búsqueda** — ver más abajo
-
-El FAB permanece atenuado hasta que rellenes destino y tipo de combustible; un segundo toque lanza la búsqueda. La app consulta el servicio público de routing (OSRM) para calcular una polilínea, después muestrea estaciones candidatas cerca de la polilínea y obtiene sus precios.
-
-## Los resultados parciales llegan en streaming
-
-Una ruta puede cruzar varios países, y una API lenta no debería hacerte esperar al resto. La búsqueda por ruta ahora emite **resultados parciales** — a medida que cada país responde, sus estaciones aparecen en la lista y un pequeño banner indica qué fuentes siguen pendientes. Puedes pulsar un resultado barato en cuanto aparece sin esperar a que el país más lento termine.
-
-## Las estrategias
-
-### 🏆 Mejores paradas *(por defecto)*
-
-Saca a la superficie las **3–5 estaciones más baratas de la ruta** como chips ordenados en la parte superior de la lista. Los desvíos se mantienen pequeños para que los chips sean realmente alcanzables. Esto es lo que la mayoría de conductores quiere: una lista corta, ordenada por precio, lista para pulsar.
-
-### 🎯 Más barata
-
-Elige la única estación de menor precio de toda la ruta.
-
-Recomendada para: viajes largos en los que solo repostas una vez y quieres el máximo ahorro.
-
-### ⚖️ Equilibrada
-
-Puntúa cada candidata mediante una mezcla de precio y proximidad a la polilínea. Una estación a 5 km de la ruta pero 10 c/L más barata puede ganar; una a 50 km tiene que ser mucho más barata para ganar.
-
-Recomendada para: trayectos diarios en los que un pequeño desvío es aceptable.
-
-### 📏 Uniforme
-
-Divide la ruta en segmentos iguales y sugiere una parada por segmento.
-
-Recomendada para: trayectos largos transfronterizos en los que sabes que vas a repostar varias veces.
-
-## Resultados
-
-La lista de resultados muestra:
-
-- **Distancia desde el inicio** — a qué punto de la ruta se sitúa cada estación
-- **Desvío** — cuántos km extra añades frente a la ruta directa
-- **Precio**
-- **Ahorro vs. media** — comparado con la media de la ruta
-- **Desliza a la derecha** — abre la estación en tu app de navegación
-
-Cambia a **Todas las estaciones** si quieres ver todas las estaciones de la ruta, no solo las mejores paradas. El mapa muestra la polilínea y todos los pines.
-
-## Consejos
-
-- Activa **Evitar autopistas** en tu perfil si quieres que el router prefiera vías secundarias.
-- Para rutas muy largas (>500 km), dale a la búsqueda unos segundos extra — muestrea muchas estaciones por país.
-- Si el inicio es "GPS automático" y te quedas sin conexión, la búsqueda por ruta recurre a las últimas coordenadas fijas.
-- Una ruta que cruce 3 o más países se irá rellenando progresivamente — el banner de resultados parciales te indica qué APIs siguen respondiendo.
-
-## Itinerarios guardados
-
-Pulsa **Guardar ruta** en la pantalla de resultados para conservarla para más adelante. Los itinerarios guardados aparecen en la parte superior del formulario de búsqueda por ruta; púlsalos para volver a lanzar la búsqueda con precios frescos.
+No « el más barato cerca de mí » sino **el más barato en el camino** — la diferencia vale varios euros en cualquier viaje largo.
 
 ---
 
-**Ver también:** [Buscar estaciones](User-es-Finding-Stations) · [Favoritos y alertas](User-es-Favorites-And-Alerts)
-**Siguiente:** [Carga eléctrica →](User-es-EV-Charging)
+## Lanzar una búsqueda por ruta
+
+<img src="guide/search-criteria-route-1.jpg" width="340" alt="Criterios en modo ruta: salida, parada, destino, combustible, segmento, desvío, ahorro mínimo">
+
+*Toca **Buscar** → cambia a **Buscar a lo largo de la ruta**. El botón sigue desactivado hasta que haya destino y combustible.*
+
+| Campo | Significado |
+|---|---|
+| **Salida** | Tu posición actual, o una ciudad / código postal escritos |
+| **Añadir una parada** | Puntos intermedios — el corredor los sigue |
+| **Destino** | Ciudad, código postal o coordenadas |
+| **Combustible** | La calidad tarificada a lo largo del corredor |
+| **Segmento de ruta** | Mostrar la estación más barata cada *n* km (50–1000 km) |
+| **Desvío máximo** | A qué distancia de la línea directa puede estar una estación |
+| **Ahorro mínimo** | Oculta las paradas que no baten la media del corredor al menos por esa cantidad; *Desactivado* muestra todo |
+
+<img src="guide/search-criteria-route-2.jpg" width="340" alt="Parte baja de los criterios de ruta: solo abiertas, servicios, marcas, guardar predeterminados">
+
+*Los mismos filtros de apertura, servicios y marcas de una búsqueda cercana valen para el corredor.*
+
+### Cómo funciona de verdad
+
+1. La app llama al servicio público de rutas **OSRM** y obtiene la polilínea vial del trayecto.
+2. Coloca puntos candidatos a lo largo de esa línea, separados según tu **segmento de ruta**.
+3. En torno a cada punto consulta al proveedor de precios **del país donde está ese punto**, con la calidad del perfil de ese país.
+4. Ordena las candidatas de cada segmento según tu estrategia y el límite de **desvío máximo**.
+
+### Qué cambia en la práctica
+
+- **La longitud de segmento es el verdadero mando.** 50 km sobre 600 km da doce listas; 200 km da tres. Elígela según lo a menudo que pares de verdad.
+- **El desvío máximo se mide desde la ruta directa**, no desde ti. 5 km significa « hasta 5 km de camino extra ».
+- **Las rutas largas tardan más.** Un corredor de 600 km muestrea muchos puntos, quizá en varios proveedores.
+- Si la salida es « GPS automático » y pierdes señal, la búsqueda recurre a la última posición conocida.
+
+---
+
+## Corredores transfronterizos
+
+Cuando una ruta cruza una frontera, **cada país del corredor se consulta con su propio proveedor**, y la cabecera los cita todos:
+
+> *España — Geoportal Gasolineras (MITECO) · France — Prix Carburants (data.economie.gouv.fr)*
+
+Como las calidades difieren por país, un resultado transfronterizo muestra legítimamente E85 en el tramo francés y Gasolina 95/E5 en el español. Cada uno está tarificado correctamente para su lado, nunca promediado.
+
+**Necesitas un perfil por país** con la calidad preferida correcta, o el segundo tramo no tendrá nada que tarificar y mostrará `--`. Ver [Cómo funciona Sparkilo → Perfiles](User-es-How-It-Works#perfiles-un-contexto-un-juego-de-valores-por-defecto).
+
+---
+
+## Los resultados llegan por partes
+
+Una API nacional lenta no debe bloquear el resto del corredor: los resultados llegan **progresivamente**, apareciendo las estaciones de cada país en cuanto ese proveedor responde, con un aviso que nombra las fuentes pendientes. Puedes tocar un resultado barato en cuanto llega.
+
+---
+
+## Las cuatro estrategias
+
+### 🏆 Mejores paradas *(por defecto)*
+Sube arriba las 3–5 estaciones más baratas realmente alcanzables como chips ordenados. Los desvíos se mantienen cortos. Es lo que quiere la mayoría de conductores.
+
+### 🎯 La más barata
+La única estación con el precio más bajo de toda la ruta. Ideal si repostas una vez y quieres el máximo ahorro por litro.
+
+### ⚖️ Equilibrada
+Puntúa cada candidata por precio *y* cercanía a la línea. Una estación a 5 km pero 10 cts/L más barata gana; una a 50 km debe ser mucho más barata.
+
+### 📏 Uniforme
+Divide la ruta en segmentos iguales y propone una parada por segmento. Ideal para viajes largos transfronterizos con varios repostajes.
+
+La estrategia por defecto, la longitud de segmento, el desvío máximo, el ahorro mínimo y el número de candidatas por punto de muestreo se guardan **por perfil**:
+
+<img src="guide/profile-edit-2.jpg" width="340" alt="Parámetros de planificación de ruta en el editor de perfil">
+
+*Ajustes → Perfiles y región → editar → Planificación de ruta. Se fija una vez aquí en lugar de retocar la hoja en cada viaje.*
+
+---
+
+## Leer los resultados
+
+Cada fila añade dos números que una búsqueda cercana no tiene:
+
+- **Distancia desde la salida** — dónde está la estación en la ruta, para casarla con el momento en que el depósito estará bajo.
+- **Desvío** — los kilómetros extra frente a la línea directa.
+- **Ahorro respecto a la media** — frente a la media del corredor, no una nacional.
+
+Cambia a **Todas las estaciones** para ver cada estación de la ruta en vez de la selección. El mapa traza la polilínea con todas las chinchetas.
+
+---
+
+## Evitar autopistas
+
+**Ajustes → Perfiles y región → Visualización y estaciones → Evitar autopistas** hace que el enrutador prefiera carreteras secundarias. Eso cambia la *polilínea*, y por tanto qué estaciones son candidatas: las áreas de servicio desaparecen del corredor en vez de solo bajar de puesto. Útil precisamente porque el combustible de autopista suele ser el más caro de cualquier ruta.
+
+---
+
+## Itinerarios guardados
+
+Toca **Guardar ruta** en la pantalla de resultados. Los itinerarios guardados aparecen arriba en el formulario; un toque reejecuta el mismo corredor con **precios frescos**. Se guarda la geometría, no los precios.
+
+---
+
+**Ver también:** [Encontrar gasolineras](User-es-Finding-Stations) · [Referencia de ajustes](User-es-Settings-Reference#perfiles-y-región)
+**Siguiente:** [Favoritos y alertas →](User-es-Favorites-And-Alerts)

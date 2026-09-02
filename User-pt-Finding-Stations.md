@@ -67,7 +67,7 @@ A frescura é uma propriedade do **fornecedor do país**, não da aplicação. U
 ### Gestos
 
 - **Deslizar para a direita** — abrir na sua aplicação de navegação (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Deslizar para a esquerda** — esconder o posto de todos os resultados futuros. Repõe-se na lista de postos ignorados do painel de privacidade.
+- **Deslizar para a esquerda** — esconder o posto de todos os resultados futuros. Repõe-se em **Privacidade e dados → Dados neste dispositivo → Postos ignorados**.
 
 ---
 

@@ -33,7 +33,7 @@ Every feature in the app ladders up to the same goal — **reduce what your car 
 | Layer | What it does | Pays out |
 |---|---|---|
 | **1. Buy cheaper** | Live cross-country price + EV-charging comparison; one central **Search** button (raised in the bottom-bar notch) owns search across every tab; route-aware "best stops" planning with partial-results streaming; per-station **and** radius drop alerts with stats; a fuel-cost calculator; 30-day price history with a "best time to fill" model. | Every fill-up |
-| **2. Burn less** | OBD-II + GPS-only trip recording (adapter optional), per-trip driving score, eco-coaching (wasteful-behaviour breakdown, throttle/RPM histograms), GPS diagnostics. The PiP overlay's **approach mode** flips to a huge-price layout when you cross a station's radius — testable in-app from the Privacy Dashboard. | Every kilometre |
+| **2. Burn less** | OBD-II + GPS-only trip recording (adapter optional), per-trip driving score, eco-coaching (wasteful-behaviour breakdown, throttle/RPM histograms), GPS diagnostics. The PiP overlay's **approach mode** flips to a huge-price layout when you cross a station's radius — testable in-app from Settings → Developer tools. | Every kilometre |
 | **3. See what you spent** | Fill-up log (manual / pump-OCR / receipt-OCR), consumption + cost stats, the Trips logbook, the **Carbon dashboard** (cost + CO₂ by trip length and speed band). | Every month |
 
 Cheap fuel is the easiest win. Lean driving pays out forever. Transparency is what stops you fooling yourself.
@@ -79,7 +79,7 @@ Every language version carries the same **14 pages**, in the same order, illustr
 **Reference**
 
 12. **Settings Reference** — every screen of the two-level settings tree, with each switch's operational impact
-13. **Privacy, Data & Sync** — consents, the Privacy Dashboard, TankSync, backup, GDPR rights
+13. **Privacy, Data & Sync** — consents, the Privacy & data topics, TankSync, backup, GDPR rights
 14. **Troubleshooting & FAQ** — nothing found, adapter won't connect, stale widget, wrong consumption figure
 
 > The guide explains **the mechanism, not just the click path** — why the pump is the only trustworthy consumption figure, what a use-mode preset actually flips, and what each setting costs in battery, data or privacy.

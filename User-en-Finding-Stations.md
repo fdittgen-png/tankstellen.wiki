@@ -67,7 +67,7 @@ Freshness is a property of the **country's provider**, not of the app. A Spanish
 ### Swipe actions
 
 - **Swipe right** — open in your navigation app (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Swipe left** — hide the station from every future result. Un-hide from the Privacy Dashboard's ignored-stations list.
+- **Swipe left** — hide the station from every future result. Un-hide from **Privacy & data → Data on this device → Ignored stations**.
 
 ---
 

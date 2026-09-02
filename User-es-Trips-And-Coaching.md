@@ -149,7 +149,7 @@ Está construido enteramente con datos de tu teléfono, y se activa en Funciones
 
 - **Compartir** un viaje concreto (resumen + GPX).
 - **Exportar la traza de análisis de conducción** — los KPI de GPS, la puntuación y las lecciones del viaje en JSON, con un campo libre para describir cómo fue de verdad. Recompartirla ayuda a calibrar los umbrales de estilo con viajes reales. Función del modo desarrollador.
-- **Exportar todos mis datos** en el panel de privacidad incluye cada viaje y un GPX por viaje.
+- **Exportar mis datos → Archivo ZIP** en Privacidad y datos → Exportar o eliminar incluye cada viaje y un GPX por viaje.
 
 ---
 

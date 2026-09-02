@@ -67,7 +67,7 @@ Friskhed er en egenskab ved **landets leverandør**, ikke ved appen. En spansk p
 ### Strygebevægelser
 
 - **Stryg til højre** — åbn i din navigationsapp (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Stryg til venstre** — skjul stationen fra alle fremtidige resultater. Den vises igen fra listen over ignorerede stationer i privatlivsoversigten.
+- **Stryg til venstre** — skjul stationen fra alle fremtidige resultater. Den vises igen fra **Privatliv og data → Data på denne enhed → Ignorerede stationer**.
 
 ---
 

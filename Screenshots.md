@@ -127,9 +127,7 @@ The two-level settings tree: a root of topic tiles with keyword search, one scre
 
 <img src="guide/privacy-and-data-1.jpg" width="360" alt="Privacy controls — tile proxy and brand logos">
 <img src="guide/privacy-and-data-2.jpg" width="360" alt="Storage usage by category">
-<img src="guide/privacy-dashboard-1.jpg" width="360" alt="Privacy dashboard header">
-<img src="guide/privacy-dashboard-2.jpg" width="360" alt="Data held on this device">
-<img src="guide/privacy-dashboard-5.jpg" width="360" alt="Export and delete everything">
+<img src="guide/privacy-and-data-3.jpg" width="360" alt="Cache details and clear cache">
 <img src="guide/backup-restore.jpg" width="360" alt="Backup and restore">
 
 ---

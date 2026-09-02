@@ -149,7 +149,7 @@ Il coaching può avvenire anche in marcia:
 
 - **Condividi** un singolo viaggio (riepilogo + GPX).
 - **Esporta la traccia di analisi di guida** — KPI GPS, punteggio e lezioni del viaggio in JSON, con un campo libero per descrivere com'è andata davvero. Ricondividerla aiuta a calibrare le soglie di stile su viaggi reali. Funzione della modalità sviluppatore.
-- **Esporta tutti i miei dati** nel cruscotto privacy include ogni viaggio e un GPX per viaggio.
+- **Esporta i miei dati → Archivio ZIP** in Privacy e dati → Esporta o elimina include ogni viaggio e un GPX per viaggio.
 
 ---
 

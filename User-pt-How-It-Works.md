@@ -99,9 +99,9 @@ O Sparkilo não agrega. Cada país é consultado através da sua própria fonte 
 
 O Sparkilo é **local-first**. Tudo o que sabe está em bases cifradas no seu telemóvel; a chave está no Android Keystore / Porta-chaves do iOS.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Painel de privacidade com cada categoria de dados deste dispositivo">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Dados neste dispositivo: cada categoria de dados guardada localmente, com tamanho e contagem">
 
-*Definições → Privacidade e dados → Painel de privacidade mostra cada categoria com um contador real: nada dos seus dados lhe é invisível.*
+*Definições → Privacidade e dados → Dados neste dispositivo mostra cada categoria com um contador real: nada dos seus dados lhe é invisível.*
 
 Só quatro coisas saem do telemóvel, e três são opcionais:
 

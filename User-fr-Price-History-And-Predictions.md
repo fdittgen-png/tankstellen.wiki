@@ -82,7 +82,7 @@ Si vous préférez qu'on n'infère rien du tout, désactivez-le : l'historique e
 
 ## Exporter
 
-**Réglages → Confidentialité et données → Tableau de bord Confidentialité → Exporter l'historique des prix** écrit un CSV — station, carburant, prix, horodatage — dans votre dossier Téléchargements public.
+**Réglages → Confidentialité et données → Exporter ou supprimer → Exporter mes données → CSV** écrit un CSV — sa table d'historique des prix contient station, carburant, prix, horodatage — dans votre dossier Téléchargements public.
 
 ---
 

@@ -99,9 +99,9 @@ Sparkilo aggregiert nicht. Jedes Land wird über seine eigene offizielle Quelle 
 
 Sparkilo ist **local-first**. Alles, was die App weiß, liegt in verschlüsselten Datenbanken auf deinem Telefon; der Schlüssel steckt im Android Keystore bzw. iOS Keychain.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Datenschutz-Dashboard mit jeder auf dem Gerät gespeicherten Datenkategorie">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Daten auf diesem Gerät: jede lokal gespeicherte Datenkategorie mit Größe und Anzahl">
 
-*Einstellungen → Datenschutz & Daten → Datenschutz-Dashboard zeigt jede Kategorie mit einem echten Zähler — nichts an deinen Daten bleibt dir verborgen.*
+*Einstellungen → Datenschutz & Daten → Daten auf diesem Gerät zeigt jede Kategorie mit einem echten Zähler — nichts an deinen Daten bleibt dir verborgen.*
 
 Nur vier Dinge verlassen jemals das Telefon, drei davon freiwillig:
 

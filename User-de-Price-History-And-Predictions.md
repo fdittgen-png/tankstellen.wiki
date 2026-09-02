@@ -82,7 +82,7 @@ Wenn du gar nichts abgeleitet haben willst, schalte es aus: Verlauf und Musterba
 
 ## Exportieren
 
-**Einstellungen → Datenschutz & Daten → Datenschutz-Dashboard → Preisverlauf exportieren** schreibt eine CSV — Station, Sorte, Preis, Zeitstempel — in deinen öffentlichen Downloads-Ordner.
+**Einstellungen → Datenschutz & Daten → Exportieren oder löschen → Meine Daten exportieren → CSV** schreibt eine CSV — ihre Preisverlaufstabelle enthält Station, Sorte, Preis, Zeitstempel — in deinen öffentlichen Downloads-Ordner.
 
 ---
 

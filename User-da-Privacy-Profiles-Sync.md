@@ -6,10 +6,6 @@ Sparkilos privatlivsløfter kan efterprøves, og det er på denne side, du efter
 
 ## Privatliv som standard
 
-<img src="guide/privacy-dashboard-1.jpg" width="340" alt="Privatlivsoversigtens hoved: dine data tilhører dig, profil, API-nøgler, synkroniseringsstatus">
-
-*Indstillinger → Privatliv og data → **Privatlivsoversigt**. Alt hvad appen har, på én læsbar skærm.*
-
 Konkret:
 
 - **Ingen Google Play Services. Ingen Firebase. Ingen Google Analytics. Ingen reklame-id'er.**
@@ -44,15 +40,57 @@ Det afhænger fuldstændig af, hvordan du bruger TankSync:
 | **En gruppes database** | **Gruppens ejer**, som driver det projekt |
 | **Sparkilo Community** | **Udvikleren, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)); Supabase, Inc. er databehandler; hostet i EU (AWS eu-central-1, Frankfurt) |
 
-Appen oplyser det gældende tilfælde **før** du forbinder, og igen i oversigten.
+Appen oplyser det gældende tilfælde **før** du forbinder, og igen i rækken *Synkroniseringstilstand* under **Synkronisering & konto**.
 
 ---
 
-## Hvad der er gemt på din telefon
+## Skærmen Privatliv og data
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Data på denne enhed: favoritter, noter, søgeprofiler, cachede poster, API-nøgle, anslået lagerplads">
+**Indstillinger → Privatliv og data** er den ene indgang. Den åbner med et oversigtskort efterfulgt af fire emnefelter:
 
-*Tællere, ikke vage forsikringer. « Vis 5 tomme rækker » folder de kategorier ud, der lige nu er tomme.*
+| Linje eller felt | Hvad den fortæller dig |
+|---|---|
+| *Dine data bliver på denne enhed* / *Dine data synkroniseres også til TankSync* | Hvor dine data fysisk ligger lige nu |
+| *Sync: fra* / *Sync: til · anonym konto* / *Sync: til · e-mailkonto* | Om TankSync er forbundet, og med hvilken slags konto |
+| *… gemt på denne enhed* | Den samlede lagerplads, appen bruger lige nu |
+| **Dine valg** — *n af 5 slået til* | De fem samtykker og de to netværkskontakter |
+| **Data på denne enhed** — *størrelse · n kategorier* | Hver kategori, der ligger lokalt, med størrelse og antal |
+| **Synkronisering & konto** | TankSync-status, konto, database og synkroniseringshandlingerne |
+| **Eksportér eller slet** — *ZIP, JSON, CSV · fejllog (n)* | Eksporterne, fejlloggen og farezonen |
+
+Den tidligere *Privatlivsoversigt* findes ikke længere: dens tællere, synkroniseringsfakta, eksporter og sletteknap ligger nu under disse fire emner. Gamle links og hjemmeskærmswidgets, der pegede på oversigten, åbner i stedet **Privatliv og data**.
+
+---
+
+## Dine valg
+
+<img src="guide/privacy-and-data-1.jpg" width="340" alt="Privatlivskontakter: kortfliseproxy og hentning af mærkelogoer">
+
+*De to netværkskontakter, hver beskrevet som det, den faktisk lækker. De fem samtykker sidder over dem på samme kort.*
+
+Hver række er en kontakt — *« Du kan ændre dine privatlivsvalg til enhver tid. »*
+
+| Række | Hvad den afgør |
+|---|---|
+| **Adgang til placering** | Find tankstationer i nærheden ud fra din placering. Fra: søg på postnummer |
+| **Fejlrapportering** | Send anonyme nedbrudsrapporter for at forbedre appen. Fra som standard — intet uploades nogensinde uden |
+| **Cloud-synkronisering** | Synkroniser favoritter og advarsler på tværs af enheder — samtykket bag TankSync |
+| **VIN online-afkodning** | Afkod stelnummeret via NHTSA's gratis offentlige tjeneste. Fra: tast køretøjsdata selv |
+| **Synkroniser turoptagelser** | Sikkerhedskopiér OBD2 + GPS-ture til TankSync. Nedtonet, indtil *Cloud-synkronisering* er slået til |
+| **Hent kortfliser via Sparkilo-proxyen** | Til: kortudsnittet og din IP-adresse når udviklerens EU-server, som henter fliserne fra OpenStreetMap. Fra: fliserne hentes direkte fra tile.openstreetmap.org, som så ser din IP i stedet |
+| **Hent mærkelogoer fra internettet** | Fra som standard: medfølgende pladsholdere vises. Til: logoer hentes fra logo.clearbit.com, som ser din IP-adresse |
+
+De to netværkskontakter har en infoknap (*Læs mere*) med den fulde forklaring. Sidefoden noterer *Samtykke givet den … · politikversion …* — det revisionsspor, GDPR beder om — og linker til **Privatlivspolitik** på dit sprog. At trække et samtykke tilbage standser den behandling med det samme; tidligere behandling forbliver lovlig.
+
+---
+
+## Data på denne enhed
+
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Lagringsforbrug fordelt på kategorier med størrelser">
+
+*Lagerplads, post for post: en bjælke pr. kategori, derefter én række pr. kategori med dens størrelse, dens antal og en prik i bjælkens farve. Tomme kategorier nedtones, ikke skjules.*
+
+Rækkerne under **Lagringsforbrug på denne enhed**: **Favoritter** · **Stationsbedømmelser** · **Søgeprofiler** · **Prisalarmer** · **Prishistorik-stationer** · **Ignorerede stationer** · **Blokerede brugere** · **Gemte ruter** · **Cache** · **Indstillinger** (*API-nøgle, aktiv profil*) · **Total**.
 
 Alt ligger i **krypterede Hive-databaser**; nøglen ligger i Android Keystore / iOS Keychain.
 
@@ -72,9 +110,17 @@ Alt ligger i **krypterede Hive-databaser**; nøglen ligger i Android Keystore / 
 
 API-nøgler, GitHub-tokenet og TankSync-sessionen ligger i det hardwarebaserede pengeskab, ikke i Hive.
 
-<img src="guide/privacy-dashboard-3.jpg" width="340" alt="Fortsatte tællere: advarsler, fulgte stationer, ruter, cachede poster, nøgleindikatorer">
+### Cachedetaljer
 
-*Fortsat — herunder om et nøglefelt er udfyldt, uden nogensinde at vise nøglen.*
+<img src="guide/privacy-and-data-3.jpg" width="340" alt="Cache-levetider pr. kategori og handlingen ryd cache">
+
+*Feltet **Cachedetaljer** folder sig ud til levetiden for hver cachet klasse — søgninger 5 min, stationsdetaljer 15 min, prisforespørgsler 5 min, favoritdata 30 min, byopslag 30 min, postnummer-geokodning 24 t — og knappen **Ryd cache**.*
+
+Cachen gemmer API-svar til hurtigere indlæsning og offline-adgang. Rydder du den, slettes kun cachede resultater og priser — profiler, favoritter og indstillinger røres ikke; de næste par søgninger er langsommere, intet går tabt. Knappen viser *Cachen er tom* og er deaktiveret, når der intet er at rydde.
+
+### Blokerede brugere
+
+**Blokerede brugere** er den eneste række, der kan trykkes på: den åbner listen over konti, du har blokeret, hver med en knap **Fjern blokering**. Indhold delt af disse brugere skjules på denne enhed; blokering er lokal — den anmelder ikke kontoen.
 
 ---
 
@@ -93,27 +139,22 @@ Til og med Android 11 kræver systemet **placering** for enhver Bluetooth-scanni
 
 ---
 
-## Samtykker
+## Synkronisering & konto
 
-<img src="guide/sync-and-account.jpg" width="340" alt="Synkronisering og konto med punktet Samtykker, der forklarer hvor ture gemmes">
+<img src="guide/sync-and-account.jpg" width="340" alt="Synkronisering & konto med TankSync-status, en advarsel om forældet skema og punktet Samtykker">
 
-*Samtykker vises med **datoen du gav dem** og den **politikversion du så** — det revisionsspor, GDPR beder om.*
+*Kan nås fra feltet under Privatliv og data og direkte fra indstillingernes rod. Skærmen viser også problemer — her et selvhostet skema, der er forældet og derfor stiltiende undlader at synkronisere nogle tabeller.*
 
-At trække ét tilbage standser den behandling med det samme; tidligere behandling forbliver lovlig. Samtykker til cloud-synkronisering og turdata ligger sammen med de øvrige, så hele billedet er ét sted.
+Kræver tilvalg. *Deaktiveret* betyder, at intet gemmes på nogen server, noget sted. Oversigtskortet øverst oplyser fakta:
 
----
-
-## Blokerede brugere
-
-<img src="guide/privacy-dashboard-4.jpg" width="340" alt="Afsnittet blokerede brugere og cloud-synkroniseringsblokken med kontakten for lærte profiler">
-
-*Indhold delt af en blokeret konto skjules på denne enhed. Blokering er lokal — den anmelder ikke kontoen.*
-
----
-
-## TankSync (valgfri cloud-synkronisering)
-
-Kræver tilvalg. Slået fra betyder, at intet gemmes på nogen server, noget sted.
+| Række | Værdi |
+|---|---|
+| **Status** | *Tilsluttet* eller *Deaktiveret* |
+| **Synkroniseringstilstand** | *Sparkilo Community — udviklerens EU-server* · *Delt gruppe — en database, du har tilsluttet dig* · *Selvhostet — din egen Supabase* |
+| **Konto** | *Anonym konto, knyttet til denne enhed* eller *E-mailkonto: …* |
+| **Bruger-ID** | Din UUID med en kopieringsknap — angiv den i en supporthenvendelse |
+| **Databasevært** | Værtsnavnet på den database, du synkroniserer til; nøglen vises aldrig |
+| **Del lærte køretøjsprofiler** | Upload forbrugsbasislinjer pr. køretøj, så en anden enhed kan genbruge dem |
 
 ### Tre opsætningsformer
 
@@ -123,15 +164,26 @@ Kræver tilvalg. Slået fra betyder, at intet gemmes på nogen server, noget ste
 
 ### Opsætning
 
-**Indstillinger → Synkronisering & konto → Slå til.** For Community: scan QR-koden fra wikien, eller indsæt URL og anon-nøgle; for eget eller gruppens projekt: indsæt projekt-URL og anon-nøgle. Begge ligger i det hardwarebaserede pengeskab, og endpoints over ren HTTP afvises blankt.
+**Synkronisering & konto → Opsæt cloud-synkronisering.** For Community: scan QR-koden fra wikien, eller indsæt URL og anon-nøgle; for eget eller gruppens projekt: indsæt projekt-URL og anon-nøgle. Begge ligger i det hardwarebaserede pengeskab, og endpoints over ren HTTP afvises blankt.
 
 > **Selvhostere:** efter en appopdatering kan skærmen advare om, at dit **skema er forældet**. Kør den tilbudte opsætnings-SQL igen — ellers fejler synkroniseringen af de nyere tabeller **stiltiende**, hvilket er langt værre end en synlig fejl.
+
+### Handlinger, når du er forbundet
+
+- **Skift til e-mail** — behold data, tilføj login fra andre enheder; UUID'en forbliver den samme. **Skift til anonym** gør det modsatte.
+- **Samtykker** — et krydslink til *Dine valg*: samtykkerne til Cloud-synkronisering og tursynkronisering ligger dér, ikke her.
+- **Se mine data** — skærmen *Datatransparens* viser de rækker, serveren har om dig; dens knap **Glem alle synkroniserede ture** rydder kun turrækkerne.
+- **Tilknyt enhed** — få en anden telefon på samme konto.
+- **Slet synkroniserede data** — vælg *Ture*, *Køretøjer*, *Tankninger* eller *Alt* for at fjerne dem fra synkroniseringsdatabasen; de lokale kopier bliver.
+- **Del database** — en QR-kode, så familie eller venner kan tilslutte sig din egen eller en gruppes database (tilbydes ikke på Community).
+- **Afbryd** — stop synkroniseringen; lokale data beholdes.
+- **Slet konto** — fjern alle serverdata permanent og derefter selve kontoidentiteten, inklusive en tilknyttet e-mail. Tilbydes for din egen og gruppens database; på Community bruger du *Slet synkroniserede data → Alt* eller farezonen beskrevet nedenfor.
 
 ### Hvad der synkroniseres
 
 Favoritter · prisadvarsler · ignorerede stationer · bedømmelser (med et privatlivsflag pr. bedømmelse: lokal / privat synkroniseret / offentligt delt) · ruter · køretøjer inklusive stelnummer og adapter-id · tankninger og ladelogger · forbrugsbasislinjer · fællesskabs- og indholdsrapporter du indsender.
 
-**Ture er noget for sig.** Tursynkronisering er tilvalg *selv efter* TankSync er slået til. Slår du den til, synkroniseres kun fremtidige ture, indtil du også trykker **Hent bagud**. På serveren bliver turresuméer, indtil du sletter dem; de detaljerede GPS-prøver ryddes efter 90 dage.
+**Ture er noget for sig.** Tursynkronisering er tilvalg *selv efter* Cloud-synkronisering er slået til — kontakten *Synkroniser turoptagelser* forbliver nedtonet indtil da. På serveren bliver turresuméer, indtil du sletter dem; de detaljerede GPS-prøver ryddes efter 90 dage.
 
 Hver tabel er beskyttet af row-level security: en konto kan kun læse eller slette sine egne rækker. Delte bedømmelser og fællesskabets prisrapporter er de eneste rækker, andre indloggede brugere kan se.
 
@@ -141,20 +193,21 @@ Hver tabel er beskyttet af row-level security: en konto kan kun læse eller slet
 
 ---
 
-## Eksport, sikkerhedskopi og sletning
+## Eksportér eller slet
 
-<img src="guide/privacy-dashboard-5.jpg" width="340" alt="Eksportér alle data som ZIP, JSON, CSV, gem fejllog og slet alt">
+Én knap, ét formatark, én rød zone. **Eksportér mine data** åbner *Vælg et format*:
 
-*Fire eksporter og én uigenkaldelig rød knap, alt sammen ét sted.*
+| Format | Hjælpetekst i arket | Hvad du får |
+|---|---|---|
+| **ZIP-arkiv** | *Alt, inklusive vedhæftninger — til en komplet sikkerhedskopi* | `sparkilo-my-data-<dato>.zip`: én maskinlæsbar JSON pr. kategori — favoritter, advarsler, profiler, ruter, prishistorik, køretøjer, tankninger, ture med GPS-prøver plus én GPX pr. tur, basislinjer, servicepåmindelser, ladelogger, præstationer og din samtykkeregistrering — plus hver servertabel, når TankSync er forbundet |
+| **JSON** | *Maskinlæsbart — til en anden app* | `tankstellen-data.json`: kategorierne på enheden i én flad fil, også kopieret til udklipsholderen |
+| **CSV** | *Regneark — én tabel pr. kategori* | `tankstellen-data.csv`: én `# table`-blok pr. kategori — favoritter, advarsler, prishistorik og resten — også kopieret til udklipsholderen |
 
-| Handling | Hvad du får |
-|---|---|
-| **Eksportér alle mine data (ZIP)** | Én maskinlæsbar JSON pr. kategori — favoritter, advarsler, profiler, ruter, prishistorik, køretøjer, tankninger, ture med GPS-prøver plus én GPX pr. tur, basislinjer, servicepåmindelser, ladelogger og din samtykkeregistrering — plus hver servertabel, når TankSync er forbundet |
-| **Eksportér som JSON / CSV** | Samme indhold i én flad fil |
-| **Gem fejllog** | Rensede spor — ingen e-mails, koordinater, nøgler eller tokens — skrevet til Downloads til en fejlrapport. Intet uploades nogensinde automatisk |
-| **Slet alt** | Rydder enheden og sætter appen tilbage til førstegangstilstanden. Uigenkaldeligt |
+Alle eksporter lander i din **offentlige Downloads**-mappe (*Gemt i mappen Downloads*), så enhver filhåndtering kan finde dem.
 
-Alle eksporter lander i din **offentlige Downloads**-mappe, så enhver filhåndtering kan finde dem; en besked bekræfter filnavnet.
+**Fejllog** viser, hvor mange rensede spor appen har (*Ingen poster* … *n poster*). **Gem** skriver dem til Downloads til en fejlrapport — ingen e-mails, koordinater, nøgler eller tokens i dem, og intet uploades nogensinde automatisk; **Ryd** tømmer loggen.
+
+**Farezone** — *Sletter permanent alt, hvad appen gemmer på denne enhed. Er sync slået til, slettes dine data på TankSync-serveren også.* **Slet alle mine data** beder om bekræftelse og opremser, hvad der ryger: alle favoritter og stationsdata, alle søgeprofiler, alle prisadvarsler, al prishistorik, alle cachedata, din API-nøgle, alle appindstillinger. Med TankSync forbundet slettes dine serverrækker først; kunne en tabel ikke slettes, **siger appen hvilken** i stedet for at påstå succes. Appen vender derefter tilbage til førstegangsopsætningen. Uigenkaldeligt.
 
 Vil du have et gendannelsesbart øjebliksbillede frem for en dataeksport, så brug **Indstillinger → Sikkerhedskopi & gendannelse** — se [Indstillingsoversigt](User-da-Settings-Reference#sikkerhedskopi--gendannelse).
 
@@ -164,29 +217,20 @@ Vil du have et gendannelsesbart øjebliksbillede frem for en dataeksport, så br
 
 Hver rettighed i artikel 15–22 har en knap. Ingen supporthenvendelse nødvendig.
 
-- **Indsigt** — oversigten viser hver kategori på enheden og, når forbundet, hver række i din TankSync-database.
-- **Dataportabilitet** — *Eksportér alle mine data*.
+- **Indsigt** — *Data på denne enhed* viser hver kategori på enheden; *Se mine data* viser hver række i din TankSync-database.
+- **Dataportabilitet** — *Eksportér mine data* som ZIP-arkiv.
 - **Berigtigelse** — redigér enhver post på stedet; ændringen synkroniseres, hvis TankSync er slået til.
 - **Sletning**
-  - *Enhed:* **Slet alt**.
-  - *Server:* **Synkronisering & konto → Datatransparens → Slet konto** sletter hver række, du ejer, **i én transaktion** — favoritter, advarsler, ignorerede stationer, pris- og indholdsrapporter, køretøjer, tankninger, ruter, basislinjer, bedømmelser, ture, turdelinger du har givet og modtaget, synkroniseringsindstillinger, sletteregistreringer og din brugerrække — og derefter selve kontoidentiteten, inklusive en tilknyttet e-mail. Kunne en tabel ikke slettes, **siger appen hvilken** i stedet for at påstå succes.
-  - *Enkeltposter:* alt kan slettes hver for sig; **Glem alle synkroniserede ture** rydder kun turrækkerne.
-- **Tilbagekald samtykke** — Indstillinger → Privatliv og data; behandlingen standser med det samme.
+  - *Enhed:* **Eksportér eller slet → Slet alle mine data**.
+  - *Server:* **Synkronisering & konto → Slet konto** sletter hver række, du ejer, **i én transaktion** — favoritter, advarsler, ignorerede stationer, pris- og indholdsrapporter, køretøjer, tankninger, ruter, basislinjer, bedømmelser, ture, turdelinger du har givet og modtaget, synkroniseringsindstillinger, sletteregistreringer og din brugerrække — og derefter selve kontoidentiteten, inklusive en tilknyttet e-mail. Kunne en tabel ikke slettes, **siger appen hvilken** i stedet for at påstå succes.
+  - *Enkeltposter:* alt kan slettes hver for sig; **Slet synkroniserede data** fjerner ture, køretøjer eller tankninger fra serveren, og **Glem alle synkroniserede ture** rydder kun turrækkerne.
+- **Tilbagekald samtykke** — Privatliv og data → Dine valg; behandlingen standser med det samme.
 - **Begrænsning / indsigelse** — slå TankSync, tursynkronisering, fliseproxyen eller diagnostik fra; tilbagekald tilladelser i systemindstillingerne.
 - **Klage** — til en tilsynsmyndighed, navnlig i dit bopælsland, arbejdsland eller landet for den påståede overtrædelse. Udvikleren vil gerne have chancen for at rette op først: [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
 
 Kan du ikke længere åbne appen, så bed om sletning pr. e-mail fra den adresse, der er knyttet til kontoen. **En anonym konto, der aldrig blev knyttet til en e-mail, kan ikke identificeres af nogen — heller ikke udvikleren — uden den enhed, der oprettede den.** Det er prisen for ikke at bede dig registrere dig.
 
 Fuld tekst: **[Privatlivspolitik v3, 29. august 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/)**, tilgængelig på alle 23 appsprog. Appen noterer, hvilken version du samtykkede til, og viser politikken igen, hver gang den ændres.
-
----
-
-<details>
-<summary>Helskærmsopslag — privatlivsoversigten, hele siden</summary>
-
-<img src="guide/full/privacy-dashboard.jpg" width="420" alt="Fuld privatlivsoversigt sammensat af fem optagelser">
-
-</details>
 
 ---
 

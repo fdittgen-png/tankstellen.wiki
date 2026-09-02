@@ -82,7 +82,7 @@ If you would rather have nothing inferred at all, switch it off: history and the
 
 ## Exporting
 
-**Settings → Privacy & data → Privacy Dashboard → Export price history** writes a CSV — station, fuel, price, timestamp — to your public Downloads folder, ready for a spreadsheet.
+**Settings → Privacy & data → Export or delete → Export my data → CSV** writes a CSV — its price-history table holds station, fuel, price, timestamp — to your public Downloads folder, ready for a spreadsheet.
 
 ---
 

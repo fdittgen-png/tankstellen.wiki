@@ -82,7 +82,7 @@ Se preferir que nada seja inferido, desative-o: histórico e aviso de padrão co
 
 ## Exportar
 
-**Definições → Privacidade e dados → Painel de privacidade → Exportar o histórico de preços** escreve um CSV — posto, combustível, preço, data e hora — na sua pasta pública de Transferências.
+**Definições → Privacidade e dados → Exportar ou eliminar → Exportar os meus dados → CSV** escreve um CSV — a sua tabela de histórico de preços contém posto, combustível, preço, data e hora — na sua pasta pública de Transferências.
 
 ---
 

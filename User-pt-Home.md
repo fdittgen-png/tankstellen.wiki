@@ -56,7 +56,7 @@ O nível 1 já poupa e não precisa de nada além da aplicação. Os níveis 2 e
 | Página | O que vai aprender |
 |---|---|
 | [Referência de definições](User-pt-Settings-Reference) | Cada ecrã da árvore de dois níveis, com o impacto operacional de cada interruptor |
-| [Privacidade, dados e sincronização](User-pt-Privacy-Profiles-Sync) | Consentimentos, painel de privacidade, TankSync, cópia de segurança, os seus direitos RGPD |
+| [Privacidade, dados e sincronização](User-pt-Privacy-Profiles-Sync) | Consentimentos, os temas de Privacidade e dados, TankSync, cópia de segurança, os seus direitos RGPD |
 | [Resolução de problemas e FAQ](User-pt-Troubleshooting-FAQ) | Nada encontrado? O adaptador não liga? Widget parado? |
 
 ---

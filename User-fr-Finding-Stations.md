@@ -67,7 +67,7 @@ La fraîcheur est une propriété du **fournisseur du pays**, pas de l'applicati
 ### Gestes de balayage
 
 - **Balayer à droite** — ouvrir dans votre application de navigation (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Balayer à gauche** — masquer la station de tous les résultats futurs. On la ré-affiche depuis la liste des stations ignorées du tableau de bord confidentialité.
+- **Balayer à gauche** — masquer la station de tous les résultats futurs. On la ré-affiche depuis **Confidentialité et données → Données sur cet appareil → Stations ignorées**.
 
 ---
 

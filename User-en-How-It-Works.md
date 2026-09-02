@@ -99,9 +99,9 @@ Sparkilo does not aggregate. Each country is queried through its own official so
 
 Sparkilo is **local-first**. Everything it knows is in encrypted databases on your phone; the encryption key is in the Android Keystore / iOS Keychain.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Privacy dashboard listing every data category held on this device">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Data on this device: every data category held locally, with size and count">
 
-*Settings → Privacy & data → Privacy Dashboard shows every category with a live count, so nothing about your data is invisible to you.*
+*Settings → Privacy & data → Data on this device shows every category with a live count, so nothing about your data is invisible to you.*
 
 Only four things ever leave the phone, and three of them are optional:
 

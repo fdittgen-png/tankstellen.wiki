@@ -56,7 +56,7 @@ Ebene 1 spart schon Geld und braucht nichts außer der App. Ebene 2 und 3 brauch
 | Seite | Was du lernst |
 |---|---|
 | [Einstellungen-Referenz](User-de-Settings-Reference) | Jeder Bildschirm des zweistufigen Einstellungsbaums, mit den Auswirkungen jedes Schalters |
-| [Datenschutz, Daten & Sync](User-de-Privacy-Profiles-Sync) | Einwilligungen, Datenschutz-Dashboard, TankSync, Sicherung, deine DSGVO-Rechte |
+| [Datenschutz, Daten & Sync](User-de-Privacy-Profiles-Sync) | Einwilligungen, die Themen unter Datenschutz & Daten, TankSync, Sicherung, deine DSGVO-Rechte |
 | [Fehlersuche & FAQ](User-de-Troubleshooting-FAQ) | Nichts gefunden? Adapter verbindet nicht? Widget veraltet? |
 
 ---

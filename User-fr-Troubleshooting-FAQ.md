@@ -175,7 +175,7 @@ Activez **Trace d'initialisation au démarrage** (Fonctions et mode d'utilisatio
 
 ## Comment sauvegarder mes données ?
 
-**Réglages → Sauvegarde et restauration → Exporter la sauvegarde** écrit un ZIP dans les Téléchargements ; la restauration propose fusionner ou remplacer. Pour un export de données lisible par machine, utilisez plutôt **Exporter toutes mes données** dans le tableau de bord confidentialité.
+**Réglages → Sauvegarde et restauration → Exporter la sauvegarde** écrit un ZIP dans les Téléchargements ; la restauration propose fusionner ou remplacer. Pour un export de données lisible par machine, utilisez plutôt **Confidentialité et données → Exporter ou supprimer → Exporter mes données → Archive ZIP**.
 
 TankSync n'est **pas** une sauvegarde — il réplique des catégories choisies, et les trajets seulement si vous avez aussi activé leur synchronisation.
 
@@ -183,7 +183,7 @@ TankSync n'est **pas** une sauvegarde — il réplique des catégories choisies,
 
 ## Comment tout supprimer ?
 
-- **Appareil :** Tableau de bord Confidentialité → **Tout supprimer**. Irréversible.
+- **Appareil :** Confidentialité et données → Exporter ou supprimer → **Supprimer toutes mes données**. Irréversible.
 - **Serveur (TankSync) :** supprimez d'abord le côté serveur — Synchronisation et compte → Transparence des données → **Supprimer le compte** retire chaque ligne vous appartenant en une transaction et nomme toute table qui n'a pas pu être effacée.
 
 Détails : [Confidentialité, données et sync → Vos droits](User-fr-Privacy-Profiles-Sync#vos-droits-au-titre-du-rgpd).

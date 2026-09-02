@@ -175,7 +175,7 @@ Attiva **Traccia di inizializzazione all'avvio** (Funzioni e modalità d'uso →
 
 ## Come faccio il backup dei dati?
 
-**Impostazioni → Backup e ripristino → Esporta backup** scrive uno ZIP nei Download; il ripristino offre unisci o sostituisci. Per un'esportazione leggibile da macchina, usa invece **Esporta tutti i miei dati** nel cruscotto privacy.
+**Impostazioni → Backup e ripristino → Esporta backup** scrive uno ZIP nei Download; il ripristino offre unisci o sostituisci. Per un'esportazione leggibile da macchina, usa invece **Privacy e dati → Esporta o elimina → Esporta i miei dati → Archivio ZIP**.
 
 TankSync **non** è un backup — replica categorie scelte, e i viaggi solo se hai attivato anche la loro sincronizzazione.
 
@@ -183,7 +183,7 @@ TankSync **non** è un backup — replica categorie scelte, e i viaggi solo se h
 
 ## Come elimino tutto?
 
-- **Dispositivo:** Cruscotto privacy → **Elimina tutto**. Irreversibile.
+- **Dispositivo:** Privacy e dati → Esporta o elimina → **Elimina tutti i miei dati**. Irreversibile.
 - **Server (TankSync):** elimina prima il lato server — Sincronizzazione e account → Trasparenza dei dati → **Elimina account** rimuove ogni riga di tua proprietà in una transazione e nomina ogni tabella che non è stato possibile cancellare.
 
 Dettagli: [Privacy, dati e sincronizzazione → I tuoi diritti](User-it-Privacy-Profiles-Sync#i-tuoi-diritti-secondo-il-gdpr).

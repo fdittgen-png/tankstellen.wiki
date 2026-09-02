@@ -175,7 +175,7 @@ Slå **Opstartsspor** til (Funktioner & brugstilstand → Udvikler og eksperimen
 
 ## Hvordan tager jeg backup af mine data?
 
-**Indstillinger → Sikkerhedskopi & gendannelse → Eksportér sikkerhedskopi** skriver en ZIP til Downloads; gendannelse tilbyder flet eller erstat. Vil du have en maskinlæsbar dataeksport i stedet, så brug **Eksportér alle mine data** i privatlivsoversigten.
+**Indstillinger → Sikkerhedskopi & gendannelse → Eksportér sikkerhedskopi** skriver en ZIP til Downloads; gendannelse tilbyder flet eller erstat. Vil du have en maskinlæsbar dataeksport i stedet, så brug **Privatliv og data → Eksportér eller slet → Eksportér mine data → ZIP-arkiv**.
 
 TankSync er **ikke** en sikkerhedskopi — det spejler udvalgte kategorier, og ture kun hvis du også slog tursynkronisering til.
 
@@ -183,7 +183,7 @@ TankSync er **ikke** en sikkerhedskopi — det spejler udvalgte kategorier, og t
 
 ## Hvordan sletter jeg alt?
 
-- **Enhed:** Privatlivsoversigt → **Slet alt**. Uigenkaldeligt.
+- **Enhed:** Privatliv og data → Eksportér eller slet → **Slet alle mine data**. Uigenkaldeligt.
 - **Server (TankSync):** slet serversiden **først** — Synkronisering & konto → Datatransparens → **Slet konto** fjerner hver række du ejer i én transaktion og navngiver enhver tabel, der ikke kunne slettes.
 
 Detaljer: [Privatliv, data og synkronisering → Dine rettigheder](User-da-Privacy-Profiles-Sync#dine-rettigheder-efter-gdpr).

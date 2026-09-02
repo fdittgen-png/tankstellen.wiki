@@ -149,7 +149,7 @@ It is built entirely from data on your phone, and switched on under Features & u
 
 - **Share** a single trip (summary + GPX).
 - **Export driving-analysis trace** — the trip's GPS KPIs, score and lessons as JSON, with a free-text field for how the drive actually felt. Sharing it back helps calibrate the driving-style thresholds against real drives. Developer-mode feature.
-- **Export all my data** in the Privacy Dashboard includes every trip and one GPX per trip.
+- **Export my data → ZIP archive** under Privacy & data → Export or delete includes every trip and one GPX per trip.
 
 ---
 

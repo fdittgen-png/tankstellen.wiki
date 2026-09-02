@@ -67,7 +67,7 @@ La frescura es una propiedad del **proveedor del país**, no de la app. Un preci
 ### Gestos de deslizamiento
 
 - **Deslizar a la derecha** — abrir en tu app de navegación (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Deslizar a la izquierda** — ocultar la estación de todos los resultados futuros. Se restaura desde la lista de estaciones ignoradas del panel de privacidad.
+- **Deslizar a la izquierda** — ocultar la estación de todos los resultados futuros. Se restaura desde **Privacidad y datos → Datos en este dispositivo → Estaciones ignoradas**.
 
 ---
 

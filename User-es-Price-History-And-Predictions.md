@@ -82,7 +82,7 @@ Si prefieres que no se infiera nada, desactívalo: historial y aviso de patrón 
 
 ## Exportar
 
-**Ajustes → Privacidad y datos → Panel de privacidad → Exportar el historial de precios** escribe un CSV — estación, combustible, precio, marca de tiempo — en tu carpeta pública de Descargas.
+**Ajustes → Privacidad y datos → Exportar o eliminar → Exportar mis datos → CSV** escribe un CSV — su tabla de historial de precios contiene estación, combustible, precio, marca de tiempo — en tu carpeta pública de Descargas.
 
 ---
 

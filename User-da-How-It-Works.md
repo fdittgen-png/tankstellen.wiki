@@ -99,9 +99,9 @@ Sparkilo aggregerer ikke. Hvert land forespørges gennem sin egen officielle kil
 
 Sparkilo er **local-first**. Alt appen ved ligger i krypterede databaser på din telefon; nøglen ligger i Android Keystore / iOS Keychain.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Privatlivsoversigt med hver datakategori på denne enhed">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Data på denne enhed: hver lokalt gemt datakategori med størrelse og antal">
 
-*Indstillinger → Privatliv og data → Privatlivsoversigt viser hver kategori med en reel tæller, så intet om dine data er usynligt for dig.*
+*Indstillinger → Privatliv og data → Data på denne enhed viser hver kategori med en reel tæller, så intet om dine data er usynligt for dig.*
 
 Kun fire ting forlader nogensinde telefonen, og tre af dem er valgfrie:
 

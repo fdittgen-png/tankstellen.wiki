@@ -175,7 +175,7 @@ Activa **Traza de inicialización al arranque** (Funciones y modo de uso → Des
 
 ## ¿Cómo hago copia de seguridad?
 
-**Ajustes → Copia de seguridad y restauración → Exportar copia** escribe un ZIP en Descargas; la restauración ofrece fusionar o reemplazar. Para una exportación legible por máquina, usa en su lugar **Exportar todos mis datos** en el panel de privacidad.
+**Ajustes → Copia de seguridad y restauración → Exportar copia** escribe un ZIP en Descargas; la restauración ofrece fusionar o reemplazar. Para una exportación legible por máquina, usa en su lugar **Privacidad y datos → Exportar o eliminar → Exportar mis datos → Archivo ZIP**.
 
 TankSync **no** es una copia de seguridad — replica categorías escogidas, y los viajes solo si también activaste su sincronización.
 
@@ -183,7 +183,7 @@ TankSync **no** es una copia de seguridad — replica categorías escogidas, y l
 
 ## ¿Cómo lo borro todo?
 
-- **Dispositivo:** Panel de privacidad → **Borrarlo todo**. Irreversible.
+- **Dispositivo:** Privacidad y datos → Exportar o eliminar → **Eliminar todos mis datos**. Irreversible.
 - **Servidor (TankSync):** borra primero el lado servidor — Sincronización y cuenta → Transparencia de datos → **Eliminar cuenta** quita cada fila de tu propiedad en una transacción y nombra cualquier tabla que no se haya podido borrar.
 
 Detalles: [Privacidad, datos y sincronización → Tus derechos](User-es-Privacy-Profiles-Sync#tus-derechos-según-el-rgpd).

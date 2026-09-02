@@ -82,7 +82,7 @@ Vil du hellere have, at intet udledes, så slå den fra: historik og mønsterban
 
 ## Eksport
 
-**Indstillinger → Privatliv og data → Privatlivsoversigt → Eksportér prishistorik** skriver en CSV — station, brændstof, pris, tidsstempel — til din offentlige Downloads-mappe.
+**Indstillinger → Privatliv og data → Eksportér eller slet → Eksportér mine data → CSV** skriver en CSV — dens prishistorik-tabel indeholder station, brændstof, pris, tidsstempel — til din offentlige Downloads-mappe.
 
 ---
 

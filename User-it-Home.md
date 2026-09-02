@@ -56,7 +56,7 @@ Il livello 1 fa già risparmiare e non richiede nulla oltre all'app. I livelli 2
 | Pagina | Cosa imparerai |
 |---|---|
 | [Riferimento impostazioni](User-it-Settings-Reference) | Ogni schermata dell'albero a due livelli, con l'impatto operativo di ogni interruttore |
-| [Privacy, dati e sincronizzazione](User-it-Privacy-Profiles-Sync) | Consensi, cruscotto privacy, TankSync, backup, i tuoi diritti GDPR |
+| [Privacy, dati e sincronizzazione](User-it-Privacy-Profiles-Sync) | Consensi, gli argomenti di Privacy e dati, TankSync, backup, i tuoi diritti GDPR |
 | [Risoluzione problemi e FAQ](User-it-Troubleshooting-FAQ) | Nessun risultato? L'adattatore non si collega? Widget fermo? |
 
 ---

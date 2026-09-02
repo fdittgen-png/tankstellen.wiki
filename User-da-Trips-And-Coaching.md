@@ -149,7 +149,7 @@ Den bygges udelukkende på data på din telefon og slås til under Funktioner & 
 
 - **Del** en enkelt tur (resumé + GPX).
 - **Eksportér kørselsanalysesporet** — turens GPS-KPI'er, score og læringer som JSON, med et fritekstfelt til at beskrive, hvordan kørslen faktisk føltes. At dele det tilbage hjælper med at kalibrere kørestilstærskler mod virkelige ture. Udviklertilstands-funktion.
-- **Eksportér alle mine data** i privatlivsoversigten indeholder hver tur og én GPX pr. tur.
+- **Eksportér mine data → ZIP-arkiv** under Privatliv og data → Eksportér eller slet indeholder hver tur og én GPX pr. tur.
 
 ---
 

@@ -175,7 +175,7 @@ Schalte **Startup-Trace** ein (Funktionen & Nutzungsmodus → Entwickler & exper
 
 ## Wie sichere ich meine Daten?
 
-**Einstellungen → Sicherung & Wiederherstellung → Sicherung exportieren** schreibt eine ZIP in die Downloads; die Wiederherstellung bietet Zusammenführen oder Ersetzen. Für einen maschinenlesbaren Datenexport stattdessen **Alle meine Daten exportieren** im Datenschutz-Dashboard.
+**Einstellungen → Sicherung & Wiederherstellung → Sicherung exportieren** schreibt eine ZIP in die Downloads; die Wiederherstellung bietet Zusammenführen oder Ersetzen. Für einen maschinenlesbaren Datenexport stattdessen **Datenschutz & Daten → Exportieren oder löschen → Meine Daten exportieren → ZIP-Archiv**.
 
 TankSync ist **keine** Sicherung — es spiegelt ausgewählte Kategorien, und Fahrten nur, wenn du auch die Fahrten-Synchronisierung eingeschaltet hast.
 
@@ -183,7 +183,7 @@ TankSync ist **keine** Sicherung — es spiegelt ausgewählte Kategorien, und Fa
 
 ## Wie lösche ich alles?
 
-- **Gerät:** Datenschutz-Dashboard → **Alles löschen**. Unwiderruflich.
+- **Gerät:** Datenschutz & Daten → Exportieren oder löschen → **Alle meine Daten löschen**. Unwiderruflich.
 - **Server (TankSync):** die Serverseite **zuerst** löschen — Synchronisierung & Konto → Datentransparenz → **Konto löschen** entfernt jede dir gehörende Zeile in einer Transaktion und nennt jede Tabelle, die nicht gelöscht werden konnte.
 
 Details: [Datenschutz, Daten & Sync → Deine Rechte](User-de-Privacy-Profiles-Sync#deine-rechte-nach-der-dsgvo).

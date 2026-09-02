@@ -149,7 +149,7 @@ O coaching também pode acontecer em andamento:
 
 - **Partilhar** uma viagem (resumo + GPX).
 - **Exportar o rasto de análise de condução** — os KPI de GPS, a pontuação e as lições da viagem em JSON, com um campo livre para descrever como correu de facto. Voltar a partilhá-lo ajuda a calibrar os limiares de estilo com viagens reais. Funcionalidade do modo programador.
-- **Exportar todos os meus dados** no painel de privacidade inclui cada viagem e um GPX por viagem.
+- **Exportar os meus dados → Arquivo ZIP** em Privacidade e dados → Exportar ou eliminar inclui cada viagem e um GPX por viagem.
 
 ---
 

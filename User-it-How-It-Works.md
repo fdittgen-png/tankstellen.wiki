@@ -99,9 +99,9 @@ Sparkilo non aggrega. Ogni paese è interrogato tramite la sua fonte ufficiale, 
 
 Sparkilo è **local-first**. Tutto ciò che sa è in database cifrati sul tuo telefono; la chiave sta nell'Android Keystore / Portachiavi iOS.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Cruscotto privacy che elenca ogni categoria di dati su questo dispositivo">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Dati su questo dispositivo: ogni categoria di dati conservata localmente, con dimensione e conteggio">
 
-*Impostazioni → Privacy e dati → Cruscotto privacy mostra ogni categoria con un contatore reale: nulla dei tuoi dati ti è invisibile.*
+*Impostazioni → Privacy e dati → Dati su questo dispositivo mostra ogni categoria con un contatore reale: nulla dei tuoi dati ti è invisibile.*
 
 Solo quattro cose lasciano il telefono, e tre sono facoltative:
 

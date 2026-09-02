@@ -6,10 +6,6 @@ Les promesses de confidentialité de Sparkilo sont vérifiables, et c'est sur ce
 
 ## La confidentialité par défaut
 
-<img src="guide/privacy-dashboard-1.jpg" width="340" alt="En-tête du tableau de bord confidentialité : vos données vous appartiennent, profil, clés API, état de synchronisation">
-
-*Réglages → Confidentialité et données → **Tableau de bord Confidentialité**. Tout ce que l'application détient, sur un écran lisible.*
-
 Concrètement :
 
 - **Pas de Google Play Services. Pas de Firebase. Pas de Google Analytics. Pas d'identifiants publicitaires.**
@@ -26,7 +22,7 @@ Concrètement :
 | Coordonnées de recherche ou code de région | Le fournisseur officiel de votre pays | À chaque recherche en direct | Chercher par code postal plutôt qu'au GPS |
 | Zone de carte + IP | Le proxy de tuiles UE du développeur, qui récupère chez OpenStreetMap | Usage de la carte | Désactiver le proxy — OpenStreetMap voit alors votre IP directement |
 | Votre IP | logo.clearbit.com | Uniquement si vous activez les logos en ligne | Laisser désactivé (défaut) |
-| Traces de plantage expurgées | Sentry | Uniquement avec *Rapport d'erreurs* activé | Désactivé par défaut |
+| Traces de plantage expurgées | Sentry | Uniquement avec *Rapports d'erreurs* activé | Désactivé par défaut |
 | Vos lignes synchronisées | La base TankSync que vous avez choisie | Uniquement avec TankSync activé | Désactivé par défaut |
 
 **Votre identité ne fait jamais partie d'une requête de prix**, et le développeur n'exploite aucun serveur qui stocke vos recherches.
@@ -44,15 +40,57 @@ Cela dépend entièrement de votre usage de TankSync :
 | **La base d'un groupe** | **Le propriétaire du groupe** qui exploite ce projet |
 | **Sparkilo Community** | **Le développeur, Florian DITTGEN** ([fdittgen@gmail.com](mailto:fdittgen@gmail.com)) ; Supabase, Inc. est sous-traitant ; hébergement dans l'UE (AWS eu-central-1, Francfort) |
 
-L'application indique le cas qui s'applique **avant** la connexion, puis à nouveau dans le tableau de bord.
+L'application indique le cas qui s'applique **avant** la connexion, puis à nouveau sur la ligne *Mode de synchronisation* de **Synchronisation et compte**.
 
 ---
 
-## Ce qui est stocké sur votre téléphone
+## L'écran Confidentialité et données
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Données sur cet appareil : favoris, notes, profils de recherche, entrées en cache, clé API, stockage estimé">
+**Réglages → Confidentialité et données** est le point d'entrée unique. Il s'ouvre sur une carte de synthèse suivie de quatre tuiles thématiques :
 
-*Des compteurs, pas des assurances vagues. « Afficher 5 lignes vides » déplie les catégories actuellement vides.*
+| Ligne ou tuile | Ce qu'elle vous dit |
+|---|---|
+| *Vos données restent sur cet appareil* / *Vos données sont aussi synchronisées sur TankSync* | Où vos données vivent physiquement en ce moment |
+| *Synchronisation : désactivée* / *Synchronisation : activée · compte anonyme* / *Synchronisation : activée · compte e-mail* | Si TankSync est connecté, et avec quel type de compte |
+| *… stockés sur cet appareil* | Le stockage total que l'application utilise actuellement |
+| **Vos choix** — *n sur 5 activés* | Les cinq consentements et les deux contrôles réseau |
+| **Données sur cet appareil** — *taille · n catégories* | Chaque catégorie conservée localement, avec taille et compteur |
+| **Synchronisation et compte** | État de TankSync, compte, base de données et actions de synchronisation |
+| **Exporter ou supprimer** — *ZIP, JSON, CSV · journal d'erreurs (n)* | Les exports, le journal d'erreurs et la zone dangereuse |
+
+L'ancien *Tableau de bord Confidentialité* n'existe plus : ses compteurs, ses informations de synchronisation, ses exports et son bouton de suppression vivent désormais sous ces quatre thèmes. Les anciens liens et widgets d'écran d'accueil qui pointaient vers le tableau de bord ouvrent **Confidentialité et données** à la place.
+
+---
+
+## Vos choix
+
+<img src="guide/privacy-and-data-1.jpg" width="340" alt="Contrôles de confidentialité : proxy de tuiles et chargement des logos de marque">
+
+*Les deux contrôles liés au réseau, chacun formulé pour ce qu'il divulgue réellement. Les cinq consentements sont au-dessus, sur la même carte.*
+
+Chaque ligne est un interrupteur — *« Vous pouvez modifier vos choix de confidentialité à tout moment. »*
+
+| Ligne | Ce qu'elle décide |
+|---|---|
+| **Accès à la localisation** | Trouver les stations-service à proximité grâce à votre localisation. Désactivé : chercher par code postal |
+| **Rapports d'erreurs** | Envoyer des rapports de plantage anonymes pour améliorer l'application. Désactivé par défaut — rien n'est jamais envoyé sans |
+| **Synchronisation cloud** | Synchroniser les favoris et alertes entre appareils — le consentement derrière TankSync |
+| **Décodage VIN en ligne** | Décoder le VIN via le service public gratuit de la NHTSA. Désactivé : saisir les données du véhicule vous-même |
+| **Synchroniser les trajets enregistrés** | Sauvegarder les trajets OBD2 + GPS dans TankSync. Grisé tant que *Synchronisation cloud* est désactivée |
+| **Charger les tuiles de carte via le proxy Sparkilo** | Activé : la zone de carte affichée et votre adresse IP parviennent au serveur UE du développeur, qui récupère les tuiles auprès d'OpenStreetMap. Désactivé : les tuiles sont chargées directement depuis tile.openstreetmap.org, qui voit alors votre IP |
+| **Charger les logos des marques depuis Internet** | Désactivé par défaut : des logos génériques intégrés sont affichés. Activé : les logos sont récupérés depuis logo.clearbit.com, qui voit votre adresse IP |
+
+Les deux contrôles réseau portent un bouton d'information (*En savoir plus*) avec l'explication complète. Le pied de carte note *Consentement donné le … · version … de la politique* — la piste d'audit exigée par le RGPD — et renvoie vers la **Politique de confidentialité** dans votre langue. Retirer un consentement arrête immédiatement le traitement correspondant ; les traitements antérieurs restent licites.
+
+---
+
+## Données sur cet appareil
+
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Utilisation du stockage détaillée par catégorie avec les tailles">
+
+*Le stockage, détaillé : une barre par catégorie, puis une ligne par catégorie avec sa taille, son compteur et un point à la couleur de la barre. Les catégories vides sont grisées, pas masquées.*
+
+Les lignes sous **Utilisation du stockage sur cet appareil** : **Favoris** · **Notes des stations** · **Profils de recherche** · **Alertes de prix** · **Stations avec historique des prix** · **Stations ignorées** · **Utilisateurs bloqués** · **Itinéraires enregistrés** · **Cache** · **Paramètres** (*Clé API, profil actif*) · **Total**.
 
 Tout réside dans des **bases Hive chiffrées** ; la clé est dans l'Android Keystore / le Trousseau iOS.
 
@@ -72,9 +110,17 @@ Tout réside dans des **bases Hive chiffrées** ; la clé est dans l'Android Key
 
 Les clés API, le jeton GitHub et la session TankSync vivent dans le coffre matériel, pas dans Hive.
 
-<img src="guide/privacy-dashboard-3.jpg" width="340" alt="Suite des compteurs : alertes, stations suivies, itinéraires, entrées en cache, indicateurs de clés">
+### Détails du cache
 
-*Suite — y compris le fait qu'un champ de clé soit rempli, sans jamais montrer la clé.*
+<img src="guide/privacy-and-data-3.jpg" width="340" alt="Durées de cache par catégorie et action Vider le cache">
+
+*La tuile **Détails du cache** se déplie sur la durée de vie de chaque classe en cache — recherches 5 min, détails station 15 min, requêtes de prix 5 min, données favoris 30 min, recherches de ville 30 min, géocodage de code postal 24 h — et sur le bouton **Vider le cache**.*
+
+Le cache stocke les réponses API pour un chargement plus rapide et l'accès hors ligne. Le vider supprime uniquement les résultats et prix en cache — profils, favoris et réglages sont conservés ; les recherches suivantes sont plus lentes, rien n'est perdu. Le bouton affiche *Le cache est vide* et reste inactif quand il n'y a rien à vider.
+
+### Utilisateurs bloqués
+
+**Utilisateurs bloqués** est la seule ligne tactile : elle ouvre la liste des comptes que vous avez bloqués, chacun avec un bouton **Débloquer**. Le contenu partagé par ces utilisateurs est masqué sur cet appareil ; le blocage est local — il ne signale pas le compte.
 
 ---
 
@@ -93,27 +139,22 @@ Jusqu'à Android 11, le système exige la **position** pour tout balayage Blueto
 
 ---
 
-## Consentements
+## Synchronisation et compte
 
-<img src="guide/sync-and-account.jpg" width="340" alt="Synchronisation et compte avec l'entrée Consentements expliquant où les trajets sont stockés">
+<img src="guide/sync-and-account.jpg" width="340" alt="Synchronisation et compte avec l'état TankSync, un avertissement de schéma obsolète et l'entrée Consentements">
 
-*Les consentements sont listés avec la **date à laquelle vous les avez donnés** et la **version de la politique** que vous avez vue — la piste d'audit exigée par le RGPD.*
+*Accessible depuis la tuile Confidentialité et données et directement depuis la racine des Réglages. L'écran fait aussi remonter les problèmes — ici un schéma auto-hébergé obsolète qui, de ce fait, échoue silencieusement à synchroniser certaines tables.*
 
-En retirer un arrête immédiatement le traitement correspondant ; les traitements antérieurs restent licites. Les consentements de synchronisation cloud et de trajets sont rangés avec les autres, pour que l'image complète soit au même endroit.
+Sur activation. *Désactivée* signifie que rien n'est stocké sur aucun serveur, nulle part. La carte de synthèse en haut énonce les faits :
 
----
-
-## Utilisateurs bloqués
-
-<img src="guide/privacy-dashboard-4.jpg" width="340" alt="Section utilisateurs bloqués et bloc de synchronisation cloud avec l'interrupteur des profils appris">
-
-*Le contenu partagé par un compte bloqué est masqué sur cet appareil. Le blocage est local — il ne signale pas le compte.*
-
----
-
-## TankSync (synchronisation cloud facultative)
-
-Sur activation. Désactivé signifie que rien n'est stocké sur aucun serveur, nulle part.
+| Ligne | Valeur |
+|---|---|
+| **État** | *Connectée* ou *Désactivée* |
+| **Mode de synchronisation** | *Sparkilo Community — serveur UE du développeur* · *Groupe partagé — une base de données que vous avez rejointe* · *Auto-hébergé — votre propre Supabase* |
+| **Compte** | *Compte anonyme, lié à cet appareil* ou *Compte e-mail : …* |
+| **Identifiant utilisateur** | Votre UUID, avec un bouton de copie — citez-le dans une demande d'assistance |
+| **Hôte de la base de données** | Le nom d'hôte de la base vers laquelle vous synchronisez ; la clé n'est jamais affichée |
+| **Partager les profils de véhicules appris** | Téléverser les baselines de consommation par véhicule pour qu'un second appareil puisse les réutiliser |
 
 ### Trois formes de déploiement
 
@@ -123,15 +164,26 @@ Sur activation. Désactivé signifie que rien n'est stocké sur aucun serveur, n
 
 ### Mise en place
 
-**Réglages → Synchronisation et compte → Activer.** Pour Community, scannez le QR du wiki ou collez l'URL et la clé anon ; pour un projet propre ou de groupe, collez l'URL du projet et la clé anon. Les deux sont conservées dans le coffre matériel, et les points d'accès en HTTP simple sont refusés d'emblée.
+**Synchronisation et compte → Configurer la synchronisation cloud.** Pour Community, scannez le QR du wiki ou collez l'URL et la clé anon ; pour un projet propre ou de groupe, collez l'URL du projet et la clé anon. Les deux sont conservées dans le coffre matériel, et les points d'accès en HTTP simple sont refusés d'emblée.
 
 > **Auto-hébergeurs :** après une mise à jour, l'écran peut avertir que votre **schéma est obsolète**. Rejouez le SQL d'installation proposé — sinon la synchronisation des nouvelles tables échoue **en silence**, ce qui est bien pire qu'une erreur visible.
+
+### Actions une fois connecté
+
+- **Passer à l'e-mail** — conserver les données, se connecter depuis d'autres appareils ; l'UUID reste le même. **Passer en anonyme** fait l'inverse.
+- **Consentements** — un renvoi vers *Vos choix* : les consentements Synchronisation cloud et trajets se trouvent là-bas, pas ici.
+- **Voir mes données** — l'écran *Transparence des données* liste les lignes que le serveur détient pour vous ; son bouton **Oublier tous les trajets synchronisés** ne nettoie que les lignes de trajets.
+- **Lier un appareil** — amener un second téléphone sur le même compte.
+- **Supprimer les données synchronisées** — choisissez *Trajets*, *Véhicules*, *Pleins* ou *Tout* à retirer de la base de synchronisation ; les copies locales restent.
+- **Partager la base de données** — un QR pour que des proches rejoignent votre propre base ou celle d'un groupe (non proposé sur Community).
+- **Déconnecter** — arrêter la synchronisation ; les données locales sont conservées.
+- **Supprimer le compte** — supprimer définitivement toutes les données serveur, puis l'identité du compte elle-même, e-mail lié compris. Proposé pour votre propre base et celle d'un groupe ; sur Community, utilisez *Supprimer les données synchronisées → Tout* ou la zone dangereuse décrite plus bas.
 
 ### Ce qui se synchronise
 
 Favoris · alertes de prix · stations ignorées · notes (avec un indicateur de confidentialité par note : locale / privée synchronisée / partagée publiquement) · itinéraires · véhicules VIN et identifiant d'adaptateur compris · pleins et journaux de recharge · baselines de consommation · signalements communautaires et de contenu que vous soumettez.
 
-**Les trajets sont à part.** Leur synchronisation reste facultative *même après* l'activation de TankSync. Une fois activée, seuls les trajets futurs se synchronisent tant que vous n'avez pas aussi touché **Rattraper**. Côté serveur, les résumés de trajet restent jusqu'à suppression ; les échantillons GPS détaillés sont purgés après 90 jours.
+**Les trajets sont à part.** Leur synchronisation reste facultative *même après* l'activation de la Synchronisation cloud — l'interrupteur *Synchroniser les trajets enregistrés* reste grisé jusque-là. Côté serveur, les résumés de trajet restent jusqu'à suppression ; les échantillons GPS détaillés sont purgés après 90 jours.
 
 Chaque table est protégée par sécurité au niveau ligne : un compte ne peut lire ou supprimer que ses propres lignes. Les notes partagées et les signalements communautaires sont les seules lignes visibles des autres utilisateurs connectés.
 
@@ -141,20 +193,21 @@ Chaque table est protégée par sécurité au niveau ligne : un compte ne peut l
 
 ---
 
-## Export, sauvegarde et effacement
+## Exporter ou supprimer
 
-<img src="guide/privacy-dashboard-5.jpg" width="340" alt="Exporter toutes les données en ZIP, JSON, CSV, enregistrer le journal d'erreurs et tout supprimer">
+Un bouton, une feuille de format, une zone rouge. **Exporter mes données** ouvre *Choisir un format* :
 
-*Quatre exports et un bouton rouge irréversible, au même endroit.*
+| Format | Indication dans la feuille | Ce que vous obtenez |
+|---|---|---|
+| **Archive ZIP** | *Tout, y compris les pièces jointes — pour une sauvegarde complète* | `sparkilo-my-data-<date>.zip` : un JSON lisible par machine par catégorie — favoris, alertes, profils, itinéraires, historique des prix, véhicules, pleins, trajets avec échantillons GPS et un GPX par trajet, baselines, rappels d'entretien, journaux de recharge, succès et votre trace de consentement — plus chaque table serveur si TankSync est connecté |
+| **JSON** | *Lisible par machine — pour un autre logiciel* | `tankstellen-data.json` : les catégories de l'appareil en un fichier à plat, également copié dans le presse-papiers |
+| **CSV** | *Tableur — une table par catégorie* | `tankstellen-data.csv` : un bloc `# table` par catégorie — favoris, alertes, historique des prix et le reste — également copié dans le presse-papiers |
 
-| Action | Ce que vous obtenez |
-|---|---|
-| **Exporter toutes mes données (ZIP)** | Un JSON lisible par machine par catégorie — favoris, alertes, profils, itinéraires, historique des prix, véhicules, pleins, trajets avec échantillons GPS et un GPX par trajet, baselines, rappels d'entretien, journaux de recharge et votre trace de consentement — plus chaque table serveur si TankSync est connecté |
-| **Exporter en JSON / CSV** | Le même contenu en un fichier à plat |
-| **Enregistrer le journal d'erreurs** | Traces expurgées — sans e-mails, coordonnées, clés ni jetons — écrites dans les Téléchargements pour un rapport de bug. Rien n'est jamais envoyé automatiquement |
-| **Tout supprimer** | Efface l'appareil et remet l'application à son état de premier lancement. Irréversible |
+Tous les exports atterrissent dans le dossier **Téléchargements public** (*Enregistré dans le dossier Téléchargements*), pour que n'importe quel gestionnaire de fichiers les trouve.
 
-Tous les exports atterrissent dans le dossier **Téléchargements public**, pour que n'importe quel gestionnaire de fichiers les trouve ; un message confirme le nom du fichier.
+**Journal d'erreurs** indique combien de traces expurgées l'application détient (*Aucune entrée* … *n entrées*). **Enregistrer** les écrit dans les Téléchargements pour un rapport de bug — sans e-mails, coordonnées, clés ni jetons, et rien n'est jamais envoyé automatiquement ; **Effacer** vide le journal.
+
+**Zone dangereuse** — *Supprime définitivement tout ce que l'application stocke sur cet appareil. Avec la synchronisation activée, vos données sur le serveur TankSync sont aussi effacées.* **Supprimer toutes mes données** demande confirmation et liste ce qui disparaît : favoris et données de stations, profils de recherche, alertes de prix, historique des prix, données en cache, votre clé API, tous les paramètres de l'application. Avec TankSync connecté, l'application efface d'abord vos lignes serveur ; si une table n'a pas pu être effacée, elle **vous dit laquelle** au lieu de proclamer le succès. L'application revient ensuite à la configuration de premier lancement. Irréversible.
 
 Pour un instantané restaurable plutôt qu'un export de données, voyez **Réglages → Sauvegarde et restauration** — voir [Référence des réglages](User-fr-Settings-Reference#sauvegarde-et-restauration).
 
@@ -164,29 +217,20 @@ Pour un instantané restaurable plutôt qu'un export de données, voyez **Régla
 
 Chaque droit des articles 15 à 22 a un bouton. Aucune demande d'assistance nécessaire.
 
-- **Accès** — le tableau de bord liste chaque catégorie sur l'appareil et, si connecté, chaque ligne de votre base TankSync.
-- **Portabilité** — *Exporter toutes mes données*.
+- **Accès** — *Données sur cet appareil* liste chaque catégorie sur l'appareil ; *Voir mes données* liste chaque ligne de votre base TankSync.
+- **Portabilité** — *Exporter mes données* en archive ZIP.
 - **Rectification** — modifiez n'importe quelle entrée sur place ; la modification se synchronise si TankSync est actif.
 - **Effacement**
-  - *Appareil :* **Tout supprimer**.
-  - *Serveur :* **Synchronisation et compte → Transparence des données → Supprimer le compte** efface chaque ligne vous appartenant **en une transaction** — favoris, alertes, stations ignorées, signalements de prix et de contenu, véhicules, pleins, itinéraires, baselines, notes, trajets, partages de trajets donnés et reçus, réglages de synchronisation, traces de suppression et votre ligne utilisateur — puis l'identité du compte elle-même, e-mail lié compris. Si une table n'a pas pu être effacée, l'application **vous dit laquelle** au lieu de proclamer le succès.
-  - *Éléments isolés :* tout est supprimable individuellement ; **Oublier tous les trajets synchronisés** ne nettoie que les lignes de trajets.
-- **Retrait du consentement** — Réglages → Confidentialité et données ; le traitement cesse immédiatement.
+  - *Appareil :* **Exporter ou supprimer → Supprimer toutes mes données**.
+  - *Serveur :* **Synchronisation et compte → Supprimer le compte** efface chaque ligne vous appartenant **en une transaction** — favoris, alertes, stations ignorées, signalements de prix et de contenu, véhicules, pleins, itinéraires, baselines, notes, trajets, partages de trajets donnés et reçus, réglages de synchronisation, traces de suppression et votre ligne utilisateur — puis l'identité du compte elle-même, e-mail lié compris. Si une table n'a pas pu être effacée, l'application **vous dit laquelle** au lieu de proclamer le succès.
+  - *Éléments isolés :* tout est supprimable individuellement ; **Supprimer les données synchronisées** retire trajets, véhicules ou pleins du serveur, et **Oublier tous les trajets synchronisés** ne nettoie que les lignes de trajets.
+- **Retrait du consentement** — Confidentialité et données → Vos choix ; le traitement cesse immédiatement.
 - **Limitation / opposition** — désactivez TankSync, la synchronisation des trajets, le proxy de tuiles ou les diagnostics ; révoquez les autorisations dans les réglages système.
 - **Réclamation** — auprès d'une autorité de contrôle, notamment celle de votre résidence, de votre lieu de travail ou du lieu de la violation supposée. Le développeur apprécierait de pouvoir corriger d'abord : [fdittgen@gmail.com](mailto:fdittgen@gmail.com).
 
 Si vous ne pouvez plus ouvrir l'application, demandez la suppression par e-mail depuis l'adresse liée au compte. **Un compte anonyme jamais lié à un e-mail ne peut être identifié par personne — y compris le développeur — sans l'appareil qui l'a créé.** C'est le prix de ne pas vous demander de vous inscrire.
 
-Texte intégral : **[Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/)**, disponible dans les 23 langues de l'application. L'application retient la version à laquelle vous avez consenti et la réaffiche à chaque changement.
-
----
-
-<details>
-<summary>Vue d'ensemble — tableau de bord confidentialité, page entière</summary>
-
-<img src="guide/full/privacy-dashboard.jpg" width="420" alt="Tableau de bord confidentialité complet assemblé à partir de cinq captures">
-
-</details>
+Texte intégral : **[Politique de confidentialité v3, 29 août 2026](https://fdittgen-png.github.io/tankstellen/privacy-policy/fr/)**, disponible dans les 23 langues de l'application ([Deutsch](https://fdittgen-png.github.io/tankstellen/privacy-policy/de/), [English](https://fdittgen-png.github.io/tankstellen/privacy-policy/), …). L'application retient la version à laquelle vous avez consenti et la réaffiche à chaque changement.
 
 ---
 

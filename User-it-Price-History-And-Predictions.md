@@ -82,7 +82,7 @@ Se preferisci che non venga inferito nulla, disattivalo: storico e banner di sch
 
 ## Esportare
 
-**Impostazioni → Privacy e dati → Cruscotto privacy → Esporta lo storico prezzi** scrive un CSV — stazione, carburante, prezzo, orario — nella tua cartella Download pubblica.
+**Impostazioni → Privacy e dati → Esporta o elimina → Esporta i miei dati → CSV** scrive un CSV — la sua tabella dello storico prezzi contiene stazione, carburante, prezzo, orario — nella tua cartella Download pubblica.
 
 ---
 

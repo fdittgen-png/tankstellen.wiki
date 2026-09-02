@@ -56,7 +56,7 @@ Le niveau 1 fait déjà économiser et ne demande rien de plus que l'application
 | Page | Ce que vous y apprenez |
 |---|---|
 | [Référence des réglages](User-fr-Settings-Reference) | Chaque écran de l'arborescence à deux niveaux, avec l'impact opérationnel de chaque interrupteur |
-| [Confidentialité, données et sync](User-fr-Privacy-Profiles-Sync) | Consentements, tableau de bord confidentialité, TankSync, sauvegarde, vos droits RGPD |
+| [Confidentialité, données et sync](User-fr-Privacy-Profiles-Sync) | Consentements, les rubriques Confidentialité et données, TankSync, sauvegarde, vos droits RGPD |
 | [Dépannage et FAQ](User-fr-Troubleshooting-FAQ) | Rien trouvé ? L'adaptateur ne se connecte pas ? Widget figé ? |
 
 ---

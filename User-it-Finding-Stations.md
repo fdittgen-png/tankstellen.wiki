@@ -67,7 +67,7 @@ La freschezza è una proprietà del **fornitore del paese**, non dell'app. Un pr
 ### Gesti di scorrimento
 
 - **Scorri a destra** — apri nella tua app di navigazione (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Scorri a sinistra** — nascondi la stazione da tutti i risultati futuri. Si ripristina dall'elenco delle stazioni ignorate nel cruscotto privacy.
+- **Scorri a sinistra** — nascondi la stazione da tutti i risultati futuri. Si ripristina da **Privacy e dati → Dati su questo dispositivo → Stazioni ignorate**.
 
 ---
 

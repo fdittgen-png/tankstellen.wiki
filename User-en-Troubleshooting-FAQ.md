@@ -175,7 +175,7 @@ Turn on **Startup initialization trace** (Features & use mode → Developer & ex
 
 ## How do I back up my data?
 
-**Settings → Backup & restore → Export backup** writes a ZIP to Downloads; restore offers merge or replace. For a machine-readable data export instead, use the Privacy Dashboard's **Export all my data**.
+**Settings → Backup & restore → Export backup** writes a ZIP to Downloads; restore offers merge or replace. For a machine-readable data export instead, use **Privacy & data → Export or delete → Export my data → ZIP archive**.
 
 TankSync is **not** a backup — it mirrors selected categories, and trips only if you also enabled trip sync.
 
@@ -183,7 +183,7 @@ TankSync is **not** a backup — it mirrors selected categories, and trips only 
 
 ## How do I delete everything?
 
-- **Device:** Privacy Dashboard → **Delete everything**. Irreversible.
+- **Device:** Privacy & data → Export or delete → **Delete all my data**. Irreversible.
 - **Server (TankSync):** delete the server side **first** — Sync & account → Data transparency → **Delete account** removes every row you own in one transaction and names any table it could not erase.
 
 Details: [Privacy, Data & Sync → Your rights](User-en-Privacy-Profiles-Sync#your-rights-under-the-gdpr).

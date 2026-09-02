@@ -175,7 +175,7 @@ Ative **Rasto de inicialização no arranque** (Funcionalidades e modo de utiliz
 
 ## Como faço cópia de segurança dos meus dados?
 
-**Definições → Cópia de segurança e restauro → Exportar cópia** escreve um ZIP nas Transferências; o restauro oferece fundir ou substituir. Para uma exportação legível por máquina, use antes **Exportar todos os meus dados** no painel de privacidade.
+**Definições → Cópia de segurança e restauro → Exportar cópia** escreve um ZIP nas Transferências; o restauro oferece fundir ou substituir. Para uma exportação legível por máquina, use antes **Privacidade e dados → Exportar ou eliminar → Exportar os meus dados → Arquivo ZIP**.
 
 O TankSync **não** é uma cópia de segurança — replica categorias escolhidas, e as viagens só se também tiver ativado a sua sincronização.
 
@@ -183,7 +183,7 @@ O TankSync **não** é uma cópia de segurança — replica categorias escolhida
 
 ## Como apago tudo?
 
-- **Dispositivo:** Painel de privacidade → **Apagar tudo**. Irreversível.
+- **Dispositivo:** Privacidade e dados → Exportar ou eliminar → **Eliminar todos os meus dados**. Irreversível.
 - **Servidor (TankSync):** apague primeiro o lado servidor — Sincronização e conta → Transparência de dados → **Eliminar conta** remove cada linha sua numa transação e nomeia qualquer tabela que não tenha sido possível apagar.
 
 Detalhes: [Privacidade, dados e sincronização → Os seus direitos](User-pt-Privacy-Profiles-Sync#os-seus-direitos-ao-abrigo-do-rgpd).

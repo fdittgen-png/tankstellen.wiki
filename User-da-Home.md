@@ -56,7 +56,7 @@ Niveau 1 sparer allerede penge og kræver intet ud over appen. Niveau 2 og 3 kr�
 | Side | Hvad du lærer |
 |---|---|
 | [Indstillingsoversigt](User-da-Settings-Reference) | Hver skærm i træet med to niveauer, med den driftsmæssige konsekvens af hver kontakt |
-| [Privatliv, data og synkronisering](User-da-Privacy-Profiles-Sync) | Samtykker, privatlivsoversigt, TankSync, sikkerhedskopi, dine GDPR-rettigheder |
+| [Privatliv, data og synkronisering](User-da-Privacy-Profiles-Sync) | Samtykker, emnerne under Privatliv og data, TankSync, sikkerhedskopi, dine GDPR-rettigheder |
 | [Fejlfinding og FAQ](User-da-Troubleshooting-FAQ) | Intet fundet? Adapteren vil ikke forbinde? Widget står stille? |
 
 ---

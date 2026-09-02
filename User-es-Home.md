@@ -56,7 +56,7 @@ El nivel 1 ya hace ahorrar y no necesita nada más que la app. Los niveles 2 y 3
 | Página | Qué aprenderás |
 |---|---|
 | [Referencia de ajustes](User-es-Settings-Reference) | Cada pantalla del árbol de dos niveles, con el impacto operativo de cada interruptor |
-| [Privacidad, datos y sincronización](User-es-Privacy-Profiles-Sync) | Consentimientos, panel de privacidad, TankSync, copia de seguridad, tus derechos RGPD |
+| [Privacidad, datos y sincronización](User-es-Privacy-Profiles-Sync) | Consentimientos, los temas de Privacidad y datos, TankSync, copia de seguridad, tus derechos RGPD |
 | [Solución de problemas y FAQ](User-es-Troubleshooting-FAQ) | ¿Nada encontrado? ¿El adaptador no conecta? ¿Widget congelado? |
 
 ---

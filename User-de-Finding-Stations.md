@@ -67,7 +67,7 @@ Aktualität ist eine Eigenschaft des **Landesanbieters**, nicht der App. Ein spa
 ### Wischgesten
 
 - **Nach rechts wischen** — in deiner Navi-App öffnen (Google Maps, Waze, OsmAnd, Organic Maps).
-- **Nach links wischen** — Station aus allen künftigen Ergebnissen ausblenden. Rückgängig über die Liste ignorierter Stationen im Datenschutz-Dashboard.
+- **Nach links wischen** — Station aus allen künftigen Ergebnissen ausblenden. Rückgängig über **Datenschutz & Daten → Daten auf diesem Gerät → Ausgeblendete Stationen**.
 
 ---
 

@@ -149,7 +149,7 @@ Es entsteht vollständig aus Daten auf deinem Telefon und wird unter Funktionen 
 
 - **Teilen** einer einzelnen Fahrt (Zusammenfassung + GPX).
 - **Fahranalyse-Trace exportieren** — GPS-Kennzahlen, Note und Lehren der Fahrt als JSON, mit Freitextfeld, wie sich die Fahrt wirklich anfühlte. Zurückgeteilt hilft das, die Fahrstil-Schwellen an echten Fahrten zu kalibrieren. Entwicklermodus-Funktion.
-- **Alle meine Daten exportieren** im Datenschutz-Dashboard enthält jede Fahrt und je ein GPX.
+- **Meine Daten exportieren → ZIP-Archiv** unter Datenschutz & Daten → Exportieren oder löschen enthält jede Fahrt und je ein GPX.
 
 ---
 

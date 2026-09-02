@@ -99,9 +99,9 @@ Sparkilo n'agrège pas. Chaque pays est interrogé via sa propre source officiel
 
 Sparkilo est **local-first**. Tout ce qu'elle sait est dans des bases chiffrées sur votre téléphone ; la clé est dans l'Android Keystore / le Trousseau iOS.
 
-<img src="guide/privacy-dashboard-2.jpg" width="340" alt="Tableau de bord confidentialité listant chaque catégorie de données sur cet appareil">
+<img src="guide/privacy-and-data-2.jpg" width="340" alt="Données sur cet appareil : chaque catégorie de données conservée localement, avec taille et nombre">
 
-*Réglages → Confidentialité et données → Tableau de bord Confidentialité montre chaque catégorie avec un compteur réel : rien de vos données ne vous est invisible.*
+*Réglages → Confidentialité et données → Données sur cet appareil montre chaque catégorie avec un compteur réel : rien de vos données ne vous est invisible.*
 
 Seules quatre choses quittent le téléphone, et trois sont facultatives :
 

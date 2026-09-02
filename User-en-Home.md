@@ -56,7 +56,7 @@ Layer 1 alone already saves money and needs nothing but the app. Layers 2 and 3 
 | Page | What you'll learn |
 |---|---|
 | [Settings Reference](User-en-Settings-Reference) | Every screen of the two-level settings tree, with the operational impact of each switch |
-| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Consents, the Privacy Dashboard, TankSync, backup, your GDPR rights |
+| [Privacy, Profiles & Sync](User-en-Privacy-Profiles-Sync) | Consents, the Privacy & data topics, TankSync, backup, your GDPR rights |
 | [Troubleshooting & FAQ](User-en-Troubleshooting-FAQ) | Nothing found? Adapter won't connect? Widget stale? |
 
 ---

@@ -149,7 +149,7 @@ Il est bâti entièrement sur des données de votre téléphone, et s'active sou
 
 - **Partager** un trajet (résumé + GPX).
 - **Exporter la trace d'analyse de conduite** — les KPI GPS, le score et les leçons du trajet en JSON, avec un champ libre pour décrire comment la conduite s'est vraiment passée. Le repartager aide à calibrer les seuils de style sur de vrais trajets. Fonction du mode développeur.
-- **Exporter toutes mes données** dans le tableau de bord confidentialité inclut chaque trajet et un GPX par trajet.
+- **Exporter mes données → Archive ZIP** sous Confidentialité et données → Exporter ou supprimer inclut chaque trajet et un GPX par trajet.
 
 ---
 

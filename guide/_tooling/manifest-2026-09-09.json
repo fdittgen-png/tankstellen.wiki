@@ -1,0 +1,386 @@
+{
+ "search-results": {
+  "pages": [
+   "batch7_39_fa623828.jpg"
+  ],
+  "crops": {
+   "search-results": "batch7_39_fa623828.jpg"
+  },
+  "full": true
+ },
+ "search-results-matrix": {
+  "pages": [
+   "batch7_38_51976e8f.jpg"
+  ],
+  "crops": {
+   "search-results-matrix": "batch7_38_51976e8f.jpg"
+  }
+ },
+ "search-results-ev": {
+  "pages": [
+   "batch7_35_5de56bf6.jpg"
+  ],
+  "crops": {
+   "search-results-ev": "batch7_35_5de56bf6.jpg"
+  }
+ },
+ "search-criteria-nearby": {
+  "pages": [
+   "batch7_40_5c7a8ef1.jpg"
+  ],
+  "crops": {
+   "search-criteria-nearby": "batch7_40_5c7a8ef1.jpg"
+  },
+  "full": true
+ },
+ "favorites": {
+  "pages": [
+   "batch7_36_b6f76100.jpg"
+  ],
+  "crops": {
+   "favorites": "batch7_36_b6f76100.jpg"
+  },
+  "full": true
+ },
+ "favorites-ev": {
+  "pages": [
+   "batch7_33_da7e805d.jpg"
+  ],
+  "crops": {
+   "favorites-ev": "batch7_33_da7e805d.jpg"
+  }
+ },
+ "map-view": {
+  "pages": [
+   "batch7_37_c4a95289.jpg"
+  ],
+  "crops": {
+   "map-view": "batch7_37_c4a95289.jpg"
+  },
+  "full": true
+ },
+ "map-ev": {
+  "pages": [
+   "batch7_34_ac2140f5.jpg"
+  ],
+  "crops": {
+   "map-ev": "batch7_34_ac2140f5.jpg"
+  }
+ },
+ "obd2-adapter": {
+  "pages": [
+   "batch7_10_cebd4932.jpg"
+  ],
+  "crops": {
+   "obd2-adapter": "batch7_10_cebd4932.jpg"
+  }
+ },
+ "vehicle-add": {
+  "pages": [
+   "batch7_05_9b23f725.jpg"
+  ],
+  "crops": {
+   "vehicle-add": "batch7_05_9b23f725.jpg"
+  }
+ },
+ "vehicle-catalog-makes": {
+  "pages": [
+   "batch7_04_eb629ab5.jpg"
+  ],
+  "crops": {
+   "vehicle-catalog-makes": "batch7_04_eb629ab5.jpg"
+  }
+ },
+ "vehicle-catalog-models": {
+  "pages": [
+   "batch7_03_54a63ebf.jpg"
+  ],
+  "crops": {
+   "vehicle-catalog-models": "batch7_03_54a63ebf.jpg"
+  }
+ },
+ "recording-connecting": {
+  "pages": [
+   "batch7_14_1a906ae2.jpg"
+  ],
+  "crops": {
+   "recording-connecting": "batch7_14_1a906ae2.jpg"
+  }
+ },
+ "fuel-tab": {
+  "pages": [
+   "batch7_32_a78ab8b7.jpg",
+   "batch7_31_60f98ad5.jpg"
+  ],
+  "crops": {
+   "fuel-tab": "batch7_32_a78ab8b7.jpg",
+   "fuel-tab-2": "batch7_31_60f98ad5.jpg"
+  },
+  "full": true,
+  "joins": {
+   "0": 1581
+  }
+ },
+ "trips-tab": {
+  "pages": [
+   "batch7_30_fd041f77.jpg",
+   "batch7_29_c0662c63.jpg",
+   "batch7_20_23fd0d01.jpg"
+  ],
+  "crops": {
+   "trips-tab": "batch7_30_fd041f77.jpg",
+   "trips-tab-2": "batch7_29_c0662c63.jpg"
+  },
+  "full": true,
+  "joins": {
+   "0": 1736
+  }
+ },
+ "trip-detail": {
+  "pages": [
+   "batch7_28_acd2b48c.jpg",
+   "batch7_27_28916115.jpg",
+   "batch7_26_17df5ae8.jpg",
+   "batch7_25_be7fb5a5.jpg",
+   "batch7_24_7a527a32.jpg",
+   "batch7_23_da2b98ff.jpg",
+   "batch7_22_afe59749.jpg",
+   "batch7_21_6d9638fd.jpg"
+  ],
+  "crops": {
+   "trip-detail-1": "batch7_28_acd2b48c.jpg",
+   "trip-detail-2": "batch7_27_28916115.jpg",
+   "trip-detail-3": "batch7_26_17df5ae8.jpg",
+   "trip-detail-4": "batch7_25_be7fb5a5.jpg",
+   "trip-detail-5": "batch7_24_7a527a32.jpg",
+   "trip-detail-6": "batch7_23_da2b98ff.jpg",
+   "trip-detail-7": "batch7_22_afe59749.jpg"
+  },
+  "full": true
+ },
+ "consumption-stats": {
+  "pages": [
+   "batch7_19_fd019a59.jpg",
+   "batch7_18_2bef62fe.jpg",
+   "batch7_17_cd52b3b8.jpg",
+   "batch7_16_f11841f9.jpg",
+   "batch7_15_74b24343.jpg"
+  ],
+  "crops": {
+   "consumption-stats-1": "batch7_19_fd019a59.jpg",
+   "consumption-stats-2": "batch7_18_2bef62fe.jpg",
+   "consumption-stats-3": "batch7_17_cd52b3b8.jpg",
+   "consumption-stats-4": "batch7_16_f11841f9.jpg",
+   "consumption-stats-5": "batch7_15_74b24343.jpg"
+  },
+  "full": true
+ },
+ "vehicle-edit": {
+  "pages": [
+   "batch7_13_b35fdb3f.jpg",
+   "batch7_12_15d34433.jpg",
+   "batch7_11_5340498b.jpg"
+  ],
+  "crops": {
+   "vehicle-edit-1": "batch7_13_b35fdb3f.jpg",
+   "vehicle-edit-2": "batch7_12_15d34433.jpg",
+   "vehicle-sections": "batch7_11_5340498b.jpg"
+  },
+  "full": true,
+  "cuts": {
+   "0": 1985
+  }
+ },
+ "calibration": {
+  "pages": [
+   "batch7_09_31b42b19.jpg",
+   "batch7_08_41c23692.jpg",
+   "batch7_07_3394adcc.jpg",
+   "batch7_06_c2371b87.jpg"
+  ],
+  "crops": {
+   "vehicle-edit-3": "batch7_09_31b42b19.jpg",
+   "vehicle-edit-4": "batch7_08_41c23692.jpg",
+   "vehicle-edit-5": {
+    "page": "batch7_08_41c23692.jpg",
+    "rect": [
+     875,
+     1480
+    ]
+   },
+   "calibration-advanced": "batch7_07_3394adcc.jpg",
+   "calibration-live-accuracy": "batch7_06_c2371b87.jpg"
+  },
+  "full": true,
+  "joins": {
+   "1": 950
+  }
+ },
+ "station-detail": {
+  "pages": [
+   "batch7_54_40e4f7bb.jpg",
+   "batch7_53_385b4e32.jpg"
+  ],
+  "crops": {
+   "station-detail-1": "batch7_54_40e4f7bb.jpg",
+   "station-detail-2": "batch7_53_385b4e32.jpg"
+  },
+  "full": true
+ },
+ "search-criteria-route": {
+  "pages": [
+   "batch7_51_9126c496.jpg"
+  ],
+  "crops": {
+   "search-criteria-route-1": "batch7_51_9126c496.jpg"
+  }
+ },
+ "search-criteria-route-destination": {
+  "pages": [
+   "batch7_62_b8d6deec.jpg"
+  ],
+  "crops": {
+   "search-criteria-route-destination": "batch7_62_b8d6deec.jpg"
+  }
+ },
+ "radar-view": {
+  "pages": [
+   "batch7_41_b1acf631.jpg"
+  ],
+  "crops": {
+   "radar-view": "batch7_41_b1acf631.jpg"
+  }
+ },
+ "search-results-menu": {
+  "pages": [
+   "batch7_42_31ca2a5a.jpg"
+  ],
+  "crops": {
+   "search-results-menu": "batch7_42_31ca2a5a.jpg"
+  }
+ },
+ "search-results-brands": {
+  "pages": [
+   "batch7_43_a565db77.jpg"
+  ],
+  "crops": {
+   "search-results-brands": "batch7_43_a565db77.jpg"
+  }
+ },
+ "favorites-swipe": {
+  "pages": [
+   "batch7_44_827a244e.jpg"
+  ],
+  "crops": {
+   "favorites-swipe": "batch7_44_827a244e.jpg"
+  }
+ },
+ "fuel-tab-swipe-delete": {
+  "pages": [
+   "batch7_45_71743564.jpg"
+  ],
+  "crops": {
+   "fuel-tab-swipe-delete": "batch7_45_71743564.jpg"
+  }
+ },
+ "route-results": {
+  "pages": [
+   "batch7_57_7a631f17.jpg"
+  ],
+  "crops": {
+   "route-results": "batch7_57_7a631f17.jpg"
+  }
+ },
+ "route-results-all": {
+  "pages": [
+   "batch7_60_4bd17eb6.jpg"
+  ],
+  "crops": {
+   "route-results-all": "batch7_60_4bd17eb6.jpg"
+  }
+ },
+ "route-results-cross-border": {
+  "pages": [
+   "batch7_50_628e703d.jpg"
+  ],
+  "crops": {
+   "route-results-cross-border": "batch7_50_628e703d.jpg"
+  }
+ },
+ "route-results-swipe-navigate": {
+  "pages": [
+   "batch7_47_4ee36391.jpg"
+  ],
+  "crops": {
+   "route-results-swipe-navigate": "batch7_47_4ee36391.jpg"
+  }
+ },
+ "route-results-swipe-hide": {
+  "pages": [
+   "batch7_46_1bf23d8a.jpg"
+  ],
+  "crops": {
+   "route-results-swipe-hide": "batch7_46_1bf23d8a.jpg"
+  }
+ },
+ "route-map-best-stops": {
+  "pages": [
+   "batch7_55_cb9ac5bb.jpg"
+  ],
+  "crops": {
+   "route-map-best-stops": "batch7_55_cb9ac5bb.jpg"
+  }
+ },
+ "route-map-all-stations": {
+  "pages": [
+   "batch7_56_277f2c48.jpg"
+  ],
+  "crops": {
+   "route-map-all-stations": "batch7_56_277f2c48.jpg"
+  }
+ },
+ "route-map-cross-border": {
+  "pages": [
+   "batch7_48_3fd62960.jpg"
+  ],
+  "crops": {
+   "route-map-cross-border": "batch7_48_3fd62960.jpg"
+  }
+ },
+ "route-map-ev": {
+  "pages": [
+   "batch7_59_ea363689.jpg"
+  ],
+  "crops": {
+   "route-map-ev": "batch7_59_ea363689.jpg"
+  }
+ },
+ "profiles-and-region": {
+  "pages": [
+   "batch7_52_50e54f41.jpg"
+  ],
+  "crops": {
+   "profiles-and-region": "batch7_52_50e54f41.jpg"
+  }
+ },
+ "trips-tab-landscape": {
+  "pages": [
+   "batch7_01_a29ce508.jpg"
+  ],
+  "crops": {
+   "trips-tab-landscape": "batch7_01_a29ce508.jpg"
+  },
+  "landscape": true,
+  "width": 1080
+ },
+ "fuel-tab-landscape": {
+  "pages": [
+   "batch7_02_7a36cbbc.jpg"
+  ],
+  "crops": {
+   "fuel-tab-landscape": "batch7_02_7a36cbbc.jpg"
+  },
+  "landscape": true,
+  "width": 1080
+ }
+}
